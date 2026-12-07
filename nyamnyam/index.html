@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="apple-touch-icon" href="favicon.png" />
     <title>냠냠체크 — 유명인이 진짜 찾는 단골 맛집</title>
-    <meta name="description" content="성시경·최자·풍자·백종원·이영자가 방송에서 찾은 집부터 방탄소년단·아이유·블랙핑크, 최태원·정용진 회장의 단골, 나경원·권성동 의원의 지역 맛집까지. 대표 메뉴 가격과 위치·방문 팁까지 붙인 단골 맛집 60곳." />
+    <meta name="description" content="성시경·최자·풍자·백종원·이영자가 방송에서 찾은 집부터 방탄소년단·아이유·블랙핑크, 최태원·정용진 회장의 단골까지. 대표 메뉴 가격과 위치·방문 팁을 한 카드에 담은 유명인 단골 맛집 모음." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://wingsh.github.io/nyamnyam/" />
     <link rel="alternate" hreflang="ko" href="https://wingsh.github.io/nyamnyam/" />
@@ -17,13 +17,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="냠냠체크" />
     <meta property="og:title" content="냠냠체크 — 유명인이 진짜 찾는 단골 맛집" />
-    <meta property="og:description" content="방송·인터뷰·SNS에서 직접 꼽은 단골 맛집 60곳을 지역·인물별로 모았어요. 대표 메뉴 가격, 가까운 역, 웨이팅·휴무 팁까지 한 카드에 담았습니다." />
+    <meta property="og:description" content="방송·인터뷰·SNS에서 직접 꼽은 단골 맛집을 지역·인물별로 모았어요. 대표 메뉴 가격, 가까운 역, 웨이팅·휴무 팁까지 한 카드에 담았습니다." />
     <meta property="og:url" content="https://wingsh.github.io/nyamnyam/" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:image" content="https://wingsh.github.io/nyamnyam/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="냠냠체크 — 유명인이 진짜 찾는 단골 맛집" />
-    <meta name="twitter:description" content="방송·인터뷰·SNS에서 직접 꼽은 단골 맛집 60곳을 지역·인물별로 모았어요. 대표 메뉴 가격, 가까운 역, 웨이팅·휴무 팁까지 한 카드에 담았습니다." />
+    <meta name="twitter:description" content="방송·인터뷰·SNS에서 직접 꼽은 단골 맛집을 지역·인물별로 모았어요. 대표 메뉴 가격, 가까운 역, 웨이팅·휴무 팁까지 한 카드에 담았습니다." />
     <meta name="twitter:image" content="https://wingsh.github.io/nyamnyam/og.png" />
     <meta name="naver-site-verification" content="a780655b3a1f5be27f114659e4536d031b1f656d" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -222,11 +222,6 @@
         overflow: hidden; position: relative; display: block;
       }
       .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .thumb .dish {
-        position: absolute; left: 12px; bottom: 10px; font-size: 11.5px; font-weight: 900;
-        color: var(--ink); background: rgba(255, 253, 248, .92); border-radius: 999px; padding: 3px 10px;
-        backdrop-filter: blur(4px);
-      }
       .who { display: flex; align-items: center; gap: 10px; }
       .who .ava { width: 40px; height: 40px; }
       .who-t { min-width: 0; flex: 1; }
@@ -237,12 +232,10 @@
       }
       .cat.creator { background: var(--mango-soft); color: var(--link); }
       .cat.business { background: var(--navy-soft); color: var(--navy); }
-      .cat.politics { background: var(--leaf-soft); color: var(--leaf-deep); }
 
       .place { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
       .place h3 { margin: 0; font-size: 21px; font-weight: 400; letter-spacing: -.01em; }
       .place .where { font-size: 11.5px; font-weight: 800; color: var(--ink-3); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
-      .place .where.district { color: var(--leaf-deep); background: var(--leaf-soft); border-color: #cfe9d6; }
       .menu { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink-2); }
       .menu span { display: inline-block; font-size: 10.5px; font-weight: 900; color: var(--mango-deep); background: #fff4df; border-radius: 6px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
       .price {
@@ -269,6 +262,7 @@
       .acts .src:hover { background: #ffe1b3; }
       .acts .map { color: var(--ink-2); border: 1.5px solid var(--line); background: var(--bg-soft); }
       .acts .map:hover { border-color: var(--mango); color: var(--link); }
+      .acts .gmap::before { content: "G"; font-weight: 900; color: #1a73e8; }
       .acts .naver::before { content: "N"; font-weight: 900; color: #03c75a; }
       .acts .kakao::before { content: "K"; font-weight: 900; color: #3c1e1e; }
 
@@ -286,6 +280,7 @@
       footer .credits { font-size: 11.5px; color: var(--ink-3); line-height: 1.8; }
       footer .credits a { font-weight: 700; }
       footer a { color: var(--link); font-weight: 700; }
+      footer .creditlink { margin-top: 10px; font-size: 12px; }
       footer details { margin-top: 10px; }
       footer summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
       footer summary:hover { color: var(--link); }
@@ -377,22 +372,13 @@
       <footer>
         <p>공식 유튜브·방송·언론·본인 SNS에서 확인된 곳만 담았고, 광고나 협찬은 받지 않았어요. 가격은 확인된 메뉴판 기준이라 바뀔 수 있고, 소개 이후 영업시간·메뉴가 달라지거나 문을 닫았을 수 있으니 방문 전에 꼭 확인하세요.</p>
         <p>개인정보를 수집하지 않아요. 문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a></p>
-        <details>
-          <summary>이미지 라이선스 · 출처 보기</summary>
-          <div class="lic">
-            <p><b>인물 사진</b></p>
-            <p class="credits" id="credits"></p>
-            <p><b>음식 사진</b></p>
-            <p class="credits" id="photoCredits"></p>
-            <p class="credits">음식 사진은 해당 식당에서 찍은 실제 사진이 아니라, 그 집 대표 메뉴를 보여주는 예시 사진이에요. 모두 위키미디어 커먼즈에서 CC 라이선스·퍼블릭 도메인으로 공개된 이미지를 내려받아 16:10으로 잘라 썼고, 사진마다 저작자와 라이선스를 적었습니다.</p>
-          </div>
-        </details>
+        <p class="creditlink"><a href="credits.html">사진 크레딧 · 라이선스 보기</a></p>
       </footer>
     </div>
 
     <script>
       const DATA =       {
-        "updated": "2026-12-07",
+        "updated": "2026-12-08",
         "people": [
           {
             "id": "ssg",
@@ -473,17 +459,6 @@
             "licUrl": "https://creativecommons.org/licenses/by/4.0"
           },
           {
-            "id": "na",
-            "name": "나경원",
-            "role": "국민의힘 · 동작을",
-            "category": "politics",
-            "avatar": "avatars/na-kyungwon.jpg",
-            "credit": "acrofan.com · CC BY-SA 3.0",
-            "creditUrl": "https://commons.wikimedia.org/wiki/File:Na_Kyung-won_from_acrofan.jpg",
-            "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-            "district": "서울 동작을"
-          },
-          {
             "id": "baek",
             "name": "백종원",
             "role": "요리연구가 · 백종원 유튜브",
@@ -502,15 +477,6 @@
             "credit": "NewsInStar · CC BY 3.0",
             "creditUrl": "https://commons.wikimedia.org/wiki/File:191025_%EC%9D%B4%EC%98%81%EC%9E%90.jpg",
             "licUrl": "https://creativecommons.org/licenses/by/3.0"
-          },
-          {
-            "id": "kwon",
-            "name": "권성동",
-            "role": "국민의힘 · 강원 강릉",
-            "category": "politics",
-            "initials": "권",
-            "district": "강원 강릉시",
-            "credit": "재사용이 확인된 공식 사진이 없어 이니셜 아바타로 표시합니다."
           }
         ],
         "places": [
@@ -1605,52 +1571,6 @@
             }
           },
           {
-            "id": "yetnalomak",
-            "name": "옛날오막집",
-            "region": "부산 서구",
-            "menu": "특양 · 대창 · 곱창",
-            "memo": "65년 3대 양곱창 노포. 나경원 의원이 부산지법 판사 시절 자주 찾던 단골이고, 백반기행 209회에 나왔어요.",
-            "person": "na",
-            "source": {
-              "name": "TV조선 백반기행 209회 — 나경원과 부산 복달임 밥상",
-              "url": "https://www.tvchosun.com/pressroom/pressroom_004/659635/detail.cstv"
-            },
-            "naver": "https://map.naver.com/p/search/%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91",
-            "kakao": "https://place.map.kakao.com/25050154",
-            "photo": "photos/yetnalomak.jpg",
-            "photoAlt": "곱창구이 사진",
-            "photoCredit": {
-              "author": "채지형",
-              "license": "CC0",
-              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-              "filePage": "https://commons.wikimedia.org/wiki/File:Makchang.jpg"
-            },
-            "loc": "부산 남포동·자갈치 사이 등대로",
-            "tip": "특양·대창·곱창·밥창 등 부위별로 주문"
-          },
-          {
-            "id": "buwon",
-            "name": "부원면옥",
-            "region": "서울 중구",
-            "menu": "평양냉면 · 녹두전",
-            "memo": "남대문시장 부원상가 2층 평양냉면집. 나경원 의원이 '좋아하는 냉면'이라며 SNS에 올린 집이에요.",
-            "person": "na",
-            "source": {
-              "name": "헤럴드경제 — 나경원 인스타그램 냉면 인증 사진",
-              "url": "https://biz.heraldcorp.com/article/1677565"
-            },
-            "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%9B%90%EB%A9%B4%EC%98%A5",
-            "kakao": "https://place.map.kakao.com/7914330",
-            "photo": "photos/buwon.jpg",
-            "photoAlt": "물냉면 사진",
-            "photoCredit": {
-              "author": "chomjong",
-              "license": "CC BY 2.0",
-              "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-              "filePage": "https://commons.wikimedia.org/wiki/File:Mul-naengmyeon_2.jpg"
-            }
-          },
-          {
             "id": "gyerim",
             "name": "계림식당",
             "region": "서울 종로구",
@@ -1912,30 +1832,6 @@
               "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
               "filePage": "https://commons.wikimedia.org/wiki/File:Beef_Shortribs_(4658342795).jpg"
             }
-          },
-          {
-            "id": "gamjabau",
-            "name": "감자바우",
-            "region": "강원 강릉시",
-            "menu": "감자전 · 감자옹심이",
-            "memo": "권성동 의원이 '제 단골 음식점'이라고 직접 소개한 강릉 감자 요리집. 정식 상호는 '옹심이장칼국수 감자바우'로, 감자전과 감자옹심이로 강릉 향토 음식을 내요.",
-            "person": "kwon",
-            "source": {
-              "name": "이데일리 — 권성동 의원 페이스북 소개",
-              "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02683046629083032"
-            },
-            "naver": "https://map.naver.com/p/search/%EA%B0%90%EC%9E%90%EB%B0%94%EC%9A%B0%20%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C",
-            "kakao": "https://place.map.kakao.com/11395119",
-            "price": "감자전 15,000원대 · 감자옹심이 10,000원대",
-            "loc": "강릉 금성로35번길, 강릉 시내",
-            "photo": "photos/gamjabau.jpg",
-            "photoAlt": "감자전 사진",
-            "photoCredit": {
-              "author": "최광모 (Choe Kwangmo)",
-              "license": "CC0",
-              "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-              "filePage": "https://commons.wikimedia.org/wiki/File:2014-04-21_IMG_7223_%EC%B5%9C%EA%B4%91%EB%AA%A8.JPG"
-            }
           }
         ]
       };
@@ -1943,12 +1839,10 @@
       const CATS = [
         { id: "all", label: "전체" },
         { id: "creator", label: "가수·크리에이터" },
-        { id: "business", label: "기업인" },
-        { id: "politics", label: "국회의원" }
+        { id: "business", label: "기업인" }
       ];
-      const CAT_LABEL = { creator: "가수·크리에이터", business: "기업인", politics: "국회의원" };
+      const CAT_LABEL = { creator: "가수·크리에이터", business: "기업인" };
       const REGION_PREFIX = "region:";
-      const DISTRICT_PREFIX = "district:";
 
       const peopleById = Object.fromEntries(DATA.people.map(p => [p.id, p]));
       const state = { cat: "all", region: "all", person: null, q: "" };
@@ -1973,48 +1867,9 @@
         return box;
       };
 
-      function renderCredits() {
-        const box = $("#credits");
-        box.innerHTML = "";
-        DATA.people.forEach((p, i) => {
-          if (i) box.appendChild(document.createTextNode(" · "));
-          box.appendChild(document.createTextNode(p.name + " — "));
-          if (p.creditUrl) {
-            const a = el("a", null, p.credit);
-            a.href = p.creditUrl; a.target = "_blank"; a.rel = "noopener";
-            box.appendChild(a);
-            if (p.licUrl) {
-              const b = el("a", null, " (라이선스)");
-              b.href = p.licUrl; b.target = "_blank"; b.rel = "noopener";
-              box.appendChild(b);
-            }
-          } else {
-            box.appendChild(document.createTextNode(p.credit));
-          }
-        });
-      }
-
-      function renderPhotoCredits() {
-        const box = $("#photoCredits");
-        box.innerHTML = "";
-        DATA.places.forEach((p, i) => {
-          if (!p.photoCredit) return;
-          if (i) box.appendChild(document.createTextNode(" · "));
-          box.appendChild(document.createTextNode(p.name + " — " + p.photoCredit.author + " · "));
-          const a = el("a", null, p.photoCredit.license);
-          a.href = p.photoCredit.licenseUrl; a.target = "_blank"; a.rel = "noopener";
-          box.appendChild(a);
-          const b = el("a", null, " 원본");
-          b.href = p.photoCredit.filePage; b.target = "_blank"; b.rel = "noopener";
-          box.appendChild(b);
-        });
-      }
-
       function renderStats() {
         $("#statPeople").textContent = DATA.people.length;
         $("#statPlaces").textContent = DATA.places.length;
-        renderCredits();
-        renderPhotoCredits();
       }
 
       function renderCats() {
@@ -2044,33 +1899,32 @@
         all.value = "all";
         sel.appendChild(all);
 
-        const gRegion = el("optgroup");
-        gRegion.label = "지역";
-        const regions = [...new Set(DATA.places.map(p => p.region))].sort((a, b) => a.localeCompare(b, "ko"));
-        regions.forEach(r => {
-          const o = el("option", null, r + " (" + DATA.places.filter(p => p.region === r).length + ")");
-          o.value = REGION_PREFIX + r;
-          gRegion.appendChild(o);
+        const byCity = new Map();
+        DATA.places.forEach(p => {
+          const sp = p.region.indexOf(" ");
+          const city = sp === -1 ? p.region : p.region.slice(0, sp);
+          const rest = sp === -1 ? "" : p.region.slice(sp + 1);
+          if (!byCity.has(city)) byCity.set(city, new Map());
+          const m = byCity.get(city);
+          m.set(rest, (m.get(rest) || 0) + 1);
         });
-        sel.appendChild(gRegion);
-
-        const districts = [...new Set(DATA.people.map(p => p.district).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
-        if (districts.length) {
-          const gD = el("optgroup");
-          gD.label = "국회의원 지역구";
-          districts.forEach(d => {
-            const n = DATA.places.filter(p => peopleById[p.person].district === d).length;
-            const o = el("option", null, d + " (" + n + ")");
-            o.value = DISTRICT_PREFIX + d;
-            gD.appendChild(o);
+        [...byCity.keys()].sort((a, b) => a.localeCompare(b, "ko")).forEach(city => {
+          const g = el("optgroup");
+          g.label = city;
+          const subs = byCity.get(city);
+          [...subs.keys()].sort((a, b) => a.localeCompare(b, "ko")).forEach(rest => {
+            const region = rest ? city + " " + rest : city;
+            const label = rest ? city + " · " + rest : city;
+            const o = el("option", null, label + " (" + subs.get(rest) + ")");
+            o.value = REGION_PREFIX + region;
+            g.appendChild(o);
           });
-          sel.appendChild(gD);
-        }
+          sel.appendChild(g);
+        });
         sel.value = state.region;
         sel.addEventListener("change", () => {
           state.region = sel.value;
           state.person = null;
-          if (state.region.startsWith(DISTRICT_PREFIX)) { state.cat = "politics"; renderPeople(); }
           render();
         });
       }
@@ -2115,14 +1969,10 @@
         const person = peopleById[p.person];
         if (state.person && p.person !== state.person) return false;
         if (state.cat !== "all" && person.category !== state.cat) return false;
-        if (state.region !== "all") {
-          if (state.region.startsWith(DISTRICT_PREFIX)) {
-            if (person.district !== state.region.slice(DISTRICT_PREFIX.length)) return false;
-          } else if (p.region !== state.region.slice(REGION_PREFIX.length)) return false;
-        }
+        if (state.region !== "all" && p.region !== state.region.slice(REGION_PREFIX.length)) return false;
         const q = state.q.trim().toLowerCase();
         if (!q) return true;
-        const hay = [p.name, p.menu, p.price || "", p.loc || "", p.tip || "", p.memo, p.region, person.name, person.role, person.district || "", CAT_LABEL[person.category]].join(" ").toLowerCase();
+        const hay = [p.name, p.menu, p.price || "", p.loc || "", p.tip || "", p.memo, p.region, person.name, person.role, CAT_LABEL[person.category]].join(" ").toLowerCase();
         return q.split(/\s+/).every(t => hay.includes(t));
       }
 
@@ -2138,7 +1988,6 @@
           img.loading = "lazy";
           img.width = 960; img.height = 600;
           fig.appendChild(img);
-          fig.appendChild(el("figcaption", "dish", p.menu.split("·")[0].trim()));
           art.appendChild(fig);
         }
 
@@ -2153,8 +2002,8 @@
 
         const place = el("div", "place");
         place.appendChild(el("h3", "display", p.name));
-        place.appendChild(el("span", "where", p.region));
-        if (person.district) place.appendChild(el("span", "where district", "지역구 · " + person.district));
+        const rsp = p.region.indexOf(" ");
+        place.appendChild(el("span", "where", rsp === -1 ? p.region : p.region.slice(0, rsp) + " · " + p.region.slice(rsp + 1)));
         art.appendChild(place);
 
         const menu = el("p", "menu");
@@ -2199,13 +2048,24 @@
         src.appendChild(ext);
         acts.appendChild(src);
 
-        [["naver", "네이버", p.naver, "네이버지도"], ["kakao", "카카오", p.kakao, "카카오맵"]].forEach(([k, label, url, full]) => {
-          if (!url) return;
-          const a = el("a", "map " + k, label);
-          a.href = url; a.target = "_blank"; a.rel = "noopener";
-          a.setAttribute("aria-label", p.name + " " + full + "에서 보기");
-          acts.appendChild(a);
-        });
+        const g = el("a", "map gmap", "구글");
+        g.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.region);
+        g.target = "_blank"; g.rel = "noopener";
+        g.setAttribute("aria-label", p.name + " 구글 지도에서 보기");
+        acts.appendChild(g);
+        if (p.naver) {
+          const nv = el("a", "map naver", "네이버");
+          nv.href = "https://map.naver.com/p/search/" + encodeURIComponent(p.name + " " + p.region);
+          nv.target = "_blank"; nv.rel = "noopener";
+          nv.setAttribute("aria-label", p.name + " 네이버지도에서 보기");
+          acts.appendChild(nv);
+        }
+        if (p.kakao) {
+          const kk = el("a", "map kakao", "카카오");
+          kk.href = p.kakao; kk.target = "_blank"; kk.rel = "noopener";
+          kk.setAttribute("aria-label", p.name + " 카카오맵에서 보기");
+          acts.appendChild(kk);
+        }
         art.appendChild(acts);
         return art;
       }
