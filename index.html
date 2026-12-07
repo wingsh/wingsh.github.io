@@ -282,6 +282,35 @@ details.faq .faq-body a{font-weight:600}
 }
 .slot.active{display:flex; min-height:96px; background:var(--surface)}
 
+/* ---------- affiliate (쿠팡 파트너스 준비물 추천) ---------- */
+.affil-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+@media (max-width:620px){ .affil-grid{grid-template-columns:1fr} }
+.affil-item{
+  display:flex; flex-direction:column; gap:14px;
+  border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px;
+  background:var(--surface-dim);
+}
+.affil-top{display:flex; gap:12px; align-items:flex-start}
+.affil-ico{
+  flex:none; width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent);
+}
+.affil-ico svg{width:19px; height:19px}
+.affil-item h3{font-size:.94rem; font-weight:700; letter-spacing:-.02em}
+.affil-use{font-size:.84rem; color:var(--muted); margin-top:4px; line-height:1.62}
+.affil-btn{
+  margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:7px;
+  font-size:.84rem; font-weight:600; color:var(--text-2); background:var(--surface);
+  border:1px solid var(--line); border-radius:10px; padding:9px 13px;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.affil-btn:hover{background:#fff; border-color:#C9D3E2; color:var(--accent)}
+.affil-btn svg{width:13px; height:13px; flex:none; opacity:.65}
+.affil-note{
+  margin-top:15px; padding-top:13px; border-top:1px solid var(--line-soft);
+  font-size:.78rem; color:var(--muted); line-height:1.6;
+}
+
 /* ---------- footer ---------- */
 footer{
   margin-top:48px; padding:30px 0 48px; border-top:1px solid var(--line);
@@ -488,6 +517,46 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
           </details>
         </div>
       </div>
+
+      <!-- 제휴 추천 (쿠팡 파트너스) — 탭 1 하단 -->
+      <div class="card" id="affil-visa">
+        <div class="card-head">
+          <div>
+            <h2>출국 준비물 추천</h2>
+            <p class="card-desc">필리핀 도착 후 바로 쓰는 통신·충전 준비물입니다. 가격과 재고는 쿠팡에서 확인하세요.</p>
+          </div>
+        </div>
+
+        <div class="affil-grid">
+          <div class="affil-item">
+            <div class="affil-top">
+              <span class="affil-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h6.8L19 7.7V20a1 1 0 0 1-1 1H7.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><rect x="9.5" y="11" width="6" height="5.5" rx="1.2"/></svg>
+              </span>
+              <div>
+                <h3>필리핀 유심</h3>
+                <p class="affil-use">도착하자마자 데이터를 쓸 수 있는 현지 유심. eTravel QR 확인과 지도·번역 앱을 공항에서 바로 열 수 있습니다.</p>
+              </div>
+            </div>
+            <a class="affil-btn" href="https://link.coupang.com/a/jhd7HoekTs" target="_blank" rel="noopener noreferrer sponsored" aria-label="필리핀 유심 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5L11 13"/><path d="M17 14.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V9.5A2.5 2.5 0 0 1 6 7h3.5"/></svg></a>
+          </div>
+
+          <div class="affil-item">
+            <div class="affil-top">
+              <span class="affil-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5v3.8M15 3.5v3.8"/><path d="M6.2 7.3h11.6v3.2a5.8 5.8 0 0 1-11.6 0V7.3z"/><path d="M12 16.3v4.2"/></svg>
+              </span>
+              <div>
+                <h3>해외여행 멀티어댑터 (GaN 45W PD)</h3>
+                <p class="affil-use">필리핀 콘센트에 휴대폰·노트북을 한 번에 꽂아 충전하는 멀티어댑터. 45W PD면 노트북도 함께 충전됩니다.</p>
+              </div>
+            </div>
+            <a class="affil-btn" href="https://link.coupang.com/a/jhd8BygPO8" target="_blank" rel="noopener noreferrer sponsored" aria-label="해외여행 멀티어댑터 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5L11 13"/><path d="M17 14.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V9.5A2.5 2.5 0 0 1 6 7h3.5"/></svg></a>
+          </div>
+        </div>
+
+        <p class="affil-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -638,6 +707,46 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
       </div>
 
       <div class="slot" id="slot-bag-bottom" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
+
+      <!-- 제휴 추천 (쿠팡 파트너스) — 탭 2 하단 -->
+      <div class="card" id="affil-bag">
+        <div class="card-head">
+          <div>
+            <h2>수하물 준비물 추천</h2>
+            <p class="card-desc">짐 무게와 부피를 미리 줄여 초과 요금을 피하는 준비물입니다. 가격과 재고는 쿠팡에서 확인하세요.</p>
+          </div>
+        </div>
+
+        <div class="affil-grid">
+          <div class="affil-item">
+            <div class="affil-top">
+              <span class="affil-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8V6.2A3 3 0 0 1 15 6.2V8"/><rect x="4" y="8" width="16" height="12.5" rx="3"/><path d="M9.5 14.5h5"/></svg>
+              </span>
+              <div>
+                <h3>휴대용 수하물 전자저울</h3>
+                <p class="affil-use">출발 전 캐리어 무게를 재서 기내·위탁 한도 초과를 미리 막는 저울. 공항 카운터에서 붙는 초과 요금을 아낄 수 있습니다.</p>
+              </div>
+            </div>
+            <a class="affil-btn" href="https://link.coupang.com/a/jhd9AnKvNk" target="_blank" rel="noopener noreferrer sponsored" aria-label="휴대용 수하물 전자저울 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5L11 13"/><path d="M17 14.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V9.5A2.5 2.5 0 0 1 6 7h3.5"/></svg></a>
+          </div>
+
+          <div class="affil-item">
+            <div class="affil-top">
+              <span class="affil-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.6"/><path d="M5 8h14"/><path d="M9.5 14l2.5 2.2 2.5-2.2"/></svg>
+              </span>
+              <div>
+                <h3>여행용 압축 파우치 4종 세트</h3>
+                <p class="affil-use">옷가지를 눌러 부피를 줄이는 압축 파우치. 캐리어 한 칸을 더 확보해 위탁 무게와 개수를 줄일 수 있습니다.</p>
+              </div>
+            </div>
+            <a class="affil-btn" href="https://link.coupang.com/a/jheavDFpsW" target="_blank" rel="noopener noreferrer sponsored" aria-label="여행용 압축 파우치 4종 세트 — 쿠팡에서 보기 (새 창)">쿠팡에서 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5L11 13"/><path d="M17 14.5V18a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V9.5A2.5 2.5 0 0 1 6 7h3.5"/></svg></a>
+          </div>
+        </div>
+
+        <p class="affil-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
     </section>
 
   </div>
@@ -657,7 +766,8 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
       <li>· eTravel: <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a> (공식·무료) · SSP: <a href="https://www.philippinetourism.co.kr/ssp" target="_blank" rel="noopener">필리핀 관광부</a></li>
       <li>· 수하물: <a href="https://www.jinair.com" target="_blank" rel="noopener">진에어</a> · <a href="https://www.cebupacificair.com" target="_blank" rel="noopener">세부퍼시픽</a> · <a href="https://www.jejuair.net/ko/linkService/boardingProcessGuide/trustBaggage.do" target="_blank" rel="noopener">제주항공</a> · <a href="https://www.trinityairways.com" target="_blank" rel="noopener">트리니티항공</a> · <a href="https://www.airbusan.com/content/common/service/baggage/free" target="_blank" rel="noopener">에어부산</a></li>
     </ul>
-    <p style="margin-top:14px">이 사이트의 내용은 일반적인 정보 안내이며 법적·행정적 효력이 없습니다. 규정은 예고 없이 바뀔 수 있으므로 출발 전 공식 기관과 항공사 안내를 우선하세요. © 2026 트립체크</p>
+    <p style="margin-top:14px">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 추천 품목의 가격과 재고는 쿠팡에서 확인하세요.</p>
+    <p style="margin-top:8px">이 사이트의 내용은 일반적인 정보 안내이며 법적·행정적 효력이 없습니다. 규정은 예고 없이 바뀔 수 있으므로 출발 전 공식 기관과 항공사 안내를 우선하세요. © 2026 트립체크</p>
   </div>
 </footer>
 
