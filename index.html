@@ -194,6 +194,9 @@
       .tag { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; flex: none; }
       .tag.must { background: var(--danger-soft); color: var(--danger-deep); }
       .tag.rec { background: var(--leaf-soft); color: var(--leaf-deep); }
+      .doc-links { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+      .doc-links a { color: var(--mango-deep); font-weight: 800; font-size: 13.5px; text-decoration: none; }
+      .doc-links a:hover { text-decoration: underline; }
 
       /* ── 일정 ─────────────────────────── */
       .steps { list-style: none; margin: 0; padding: 0; }
@@ -408,11 +411,11 @@
         </details>
         <details>
           <summary>WEG가 뭔가요?</summary>
-          <p>만 15세 미만 아이가 부모 없이(인솔자나 친척과) 입국할 때 필요한 입국 제외 면제(Waiver of Exclusion Ground)예요. 부모 동의서 등 서류를 갖춰 공항 이민국에서 신청하고 수수료를 내요. 부모 중 한 명이라도 함께 입국하면 WEG 대상은 아니지만, 함께 오지 않는 부모의 영문 여행동의서를 챙기는 게 안전해요.</p>
+          <p>만 15세 미만 아이가 부모 없이(인솔자나 친척과) 입국할 때 필요한 입국 제외 면제(Waiver of Exclusion Ground)예요. 부모 동의서 등 서류를 갖춰 공항 이민국에서 신청하고 수수료를 내요. 부모 중 한 명이라도 함께 입국하면 WEG 대상은 아니지만, 함께 오지 않는 부모의 영문 여행동의서를 챙기는 게 안전해요. 신청은 <a href="https://e-services.immigration.gov.ph" target="_blank" rel="noopener">필리핀 이민국 BI e-Services</a>에서, 자세한 준비물은 <a href="https://mofa.go.kr/ph-ko/brd/m_3640/view.do?seq=1346259" target="_blank" rel="noopener">주필리핀 대한민국 대사관 WEG 안내</a>에서 확인하세요.</p>
         </details>
         <details>
           <summary>eTravel은 아이도 따로 해야 하나요?</summary>
-          <p>네, 입국자 전원이 각자 등록해요. 아이 것도 보호자가 대신 등록할 수 있고, 입국 72시간 전부터 출발 전까지 <a href="https://etravel.gov.ph" target="_blank" rel="noopener">공식 eTravel 사이트</a>에서 무료로 할 수 있어요. 등록 후 QR을 캡처해두면 공항에서 빨라요.</p>
+          <p>네, 입국자 전원이 각자 등록해요. 아이 것도 보호자가 대신 등록할 수 있고, 입국 72시간 전부터 출발 전까지 <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">공식 eTravel 사이트</a>에서 무료로 할 수 있어요. 등록 후 QR을 캡처해두면 공항에서 빨라요.</p>
         </details>
       </section>
 
@@ -469,7 +472,9 @@
         <p>이 계산은 한국 국적 기준 무비자 30일(입국일 = 1일째)로 계산한 참고용 결과예요. 입국 심사 최종 판단은 필리핀 이민국에 있고, 규정은 바뀔 수 있으니 출발 전에 꼭 공식 안내를 확인하세요.</p>
         <p>
           공식 확인:
-          <a href="https://etravel.gov.ph" target="_blank" rel="noopener">eTravel 공식 사이트</a> ·
+          <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">eTravel 공식 사이트</a> ·
+          <a href="https://e-services.immigration.gov.ph" target="_blank" rel="noopener">WEG 신청 (BI e-Services)</a> ·
+          <a href="https://mofa.go.kr/ph-ko/brd/m_3640/view.do?seq=1346259" target="_blank" rel="noopener">WEG 안내 (주필리핀 대한민국 대사관)</a> ·
           <a href="https://immigration.gov.ph" target="_blank" rel="noopener">필리핀 이민국</a>
         </p>
       </footer>
@@ -572,7 +577,8 @@
           var passport = { icon: "passport", title: "아이 여권", tag: "필수", cls: "must",
             desc: "유효기간이 입국일 기준 6개월 이상 남았는지 확인하세요. 아이도 본인 여권이 따로 있어야 해요." };
           var etravel = { icon: "qr", title: "eTravel QR", tag: "필수", cls: "must",
-            desc: "가족 전원 각자 등록해요. " + fmt(etravelOpen) + "부터 등록할 수 있고, QR은 캡처해서 보관하세요." };
+            desc: "가족 전원 각자 등록해요. " + fmt(etravelOpen) + "부터 등록할 수 있고, QR은 캡처해서 보관하세요.",
+            links: [{ url: "https://etravel.gov.ph/kr", text: "eTravel 공식 사이트에서 등록하기 →" }] };
           if (companion === "both") {
             return [passport,
               { icon: "family", title: "영문 가족관계증명서", tag: "권장", cls: "rec",
@@ -595,7 +601,8 @@
           }
           return [passport,
             { icon: "stamp", title: "WEG 신청 서류", tag: "필수", cls: "must",
-              desc: "만 15세 미만 + 부모 미동반이면 공항 이민국에서 WEG를 신청해요. 수수료를 낼 현금(페소)도 준비하세요." },
+              desc: "만 15세 미만 + 부모 미동반이면 공항 이민국에서 WEG를 신청해요. 수수료를 낼 현금(페소)도 준비하세요.",
+              links: [{ url: "https://e-services.immigration.gov.ph", text: "BI e-Services에서 WEG 신청하기 →" }, { url: "https://mofa.go.kr/ph-ko/brd/m_3640/view.do?seq=1346259", text: "대사관 WEG 안내 보기 →" }] },
             { icon: "pen", title: "부모동의서 · 위임장 (영문)", tag: "필수", cls: "must",
               desc: "부모 서명이 들어간 영문 동의서와 인솔자 여권 사본을 함께 준비하세요. eTravel은 아래 일정에서 날짜를 확인하세요." }];
         }
@@ -677,9 +684,15 @@
           /* 서류 카드 */
           var docs = docsFor(age, etravelOpen);
           $("docs").innerHTML = docs.map(function (d) {
+            var linksHtml = "";
+            if (d.links && d.links.length) {
+              linksHtml = '<div class="doc-links">' + d.links.map(function (l) {
+                return '<a href="' + l.url + '" target="_blank" rel="noopener">' + l.text + "</a>";
+              }).join("") + "</div>";
+            }
             return '<article class="doc"><div class="icon">' + ICONS[d.icon] + '</div>' +
               "<h3>" + d.title + '<span class="tag ' + d.cls + '">' + d.tag + "</span></h3>" +
-              "<p>" + d.desc + "</p></article>";
+              "<p>" + d.desc + "</p>" + linksHtml + "</article>";
           }).join("");
           $("docsSub").textContent = companion === "both"
             ? "부모 둘 다 함께 가면 이 3개면 충분해요."
@@ -690,7 +703,7 @@
           /* 일정 */
           var steps = [
             { d: addDays(entry, -7), t: "서류 최종 확인", p: "여권 유효기간과 위 서류 3개를 한 번에 점검하세요.", dd: "D-7" },
-            { d: etravelOpen, t: "eTravel 등록 시작", p: "가족 전원 각자 등록하고 QR을 캡처해두세요.", dd: "D-3" },
+            { d: etravelOpen, t: "eTravel 등록 시작", p: "가족 전원 각자 등록하고 QR을 캡처해두세요.", dd: "D-3", link: { url: "https://etravel.gov.ph/kr", text: "eTravel 공식 사이트 →" } },
             { d: entry, t: "필리핀 입국", p: "여권, eTravel QR, 출국 항공권을 바로 꺼낼 수 있게 준비하세요.", dd: "D-Day" }
           ];
           if (stay > LIMIT) {
@@ -699,8 +712,9 @@
           steps.push({ d: exit, t: "출국", p: stay > LIMIT ? "연장받은 날짜 안에 출국하면 돼요." : "무비자 기간 안에 출국해요. 수고하셨어요!", dd: "귀국" });
           steps.sort(function (a, b) { return a.d - b.d; });
           $("steps").innerHTML = steps.map(function (s) {
+            var linkHtml = s.link ? ' <a href="' + s.link.url + '" target="_blank" rel="noopener" style="color:var(--mango-deep);font-weight:800;text-decoration:none">' + s.link.text + "</a>" : "";
             return '<li><div class="when"><div class="d">' + fmt(s.d) + '</div><div class="dd">' + s.dd + '</div></div>' +
-              '<div class="what"><div class="t">' + s.t + '</div><div class="p">' + s.p + "</div></div></li>";
+              '<div class="what"><div class="t">' + s.t + '</div><div class="p">' + s.p + linkHtml + "</div></div></li>";
           }).join("");
 
           lastSummary =
