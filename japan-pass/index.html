@@ -172,6 +172,8 @@
         padding: 10px 8px; min-height: 50px;
       }
       .stepper .val b { font-size: 21px; font-weight: 900; line-height: 1.1; }
+      .val-input { width: 2.4em; text-align: center; font-size: 21px; font-weight: 900; line-height: 1.1; border: none; border-bottom: 2px solid transparent; background: transparent; color: inherit; padding: 0; }
+      .val-input:focus { outline: none; border-bottom-color: var(--gold); }
       .stepper .val small { font-size: 13px; font-weight: 700; color: var(--ink-2); }
 
       /* ── 체크리스트 ─────────────────────── */
@@ -481,7 +483,7 @@
               <div class="val" id="ridesVal"><b>4</b><small>회</small></div>
               <button type="button" id="ridesInc" aria-label="탑승 횟수 늘리기">+</button>
             </div>
-            <p class="hint">왕복은 2회예요.</p>
+            <p class="hint">왕복은 2회예요. 관광지 2곳 왕복이면 4회예요.</p>
             <p class="cap-note" id="ridesCap" hidden>하루 8회까지만 입력할 수 있어요. 8회보다 많이 타면 패스가 더 유리해져요.</p>
           </div>
 
@@ -565,6 +567,7 @@
               <div class="v" id="factCard">–</div>
             </div>
           </div>
+          <p class="break-even" id="breakEven" style="margin:12px 0 0"></p>
 
           <div class="share">
             <button type="button" class="primary" id="shareBtn">친구에게 공유 (카톡 등)</button>
@@ -577,7 +580,6 @@
             <div class="fold-body">
               <div class="sum-body">
                 <p class="status-msg" id="statusMsg"></p>
-                <p class="break-even" id="breakEven"></p>
                 <p class="air-note" id="airNote"></p>
               </div>
           <div class="plans">
@@ -1213,9 +1215,9 @@
             b.setAttribute("aria-pressed", b.getAttribute("data-air") === "1" ? (state.airport ? "true" : "false") : (state.airport ? "false" : "true"));
           });
 
-          $("daysVal").innerHTML = "<b>" + state.days + "</b><small>일</small>";
-          $("ridesVal").innerHTML = "<b>" + state.rides + "</b><small>회</small>";
-          $("trainVal").innerHTML = "<b>" + state.trainTrips + "</b><small>회</small>";
+          $("daysVal").innerHTML = "<input class=\"val-input\" type=\"text\" inputmode=\"numeric\" value=\"" + state.days + "\" aria-label=\"여행 일수 직접 입력\"><small>일</small>";
+          $("ridesVal").innerHTML = "<input class=\"val-input\" type=\"text\" inputmode=\"numeric\" value=\"" + state.rides + "\" aria-label=\"하루 탑승 횟수 직접 입력\"><small>회</small>";
+          $("trainVal").innerHTML = "<input class=\"val-input\" type=\"text\" inputmode=\"numeric\" value=\"" + state.trainTrips + "\" aria-label=\"근교 왕복 횟수 직접 입력\"><small>회</small>";
 
           $("daysDec").disabled = state.days <= 1;
           $("daysInc").disabled = state.days >= 7;
@@ -1302,6 +1304,15 @@
           });
         });
 
+        document.addEventListener("change", function (e) {
+          var el = e.target;
+          if (!el || !el.classList || !el.classList.contains("val-input")) return;
+          var n = parseInt(el.value, 10);
+          if (el.getAttribute("aria-label") === "여행 일수 직접 입력") { if (isFinite(n)) state.days = Math.min(7, Math.max(1, n)); }
+          else if (el.getAttribute("aria-label") === "하루 탑승 횟수 직접 입력") { if (isFinite(n)) state.rides = Math.min(8, Math.max(1, n)); }
+          else if (el.getAttribute("aria-label") === "근교 왕복 횟수 직접 입력") { if (isFinite(n)) state.trainTrips = Math.min(3, Math.max(0, n)); }
+          render();
+        });
         $("daysDec").addEventListener("click", function () { if (state.days > 1) { state.days--; render(); } });
         $("daysInc").addEventListener("click", function () { if (state.days < 7) { state.days++; render(); } });
         $("ridesDec").addEventListener("click", function () { if (state.rides > 1) { state.rides--; render(); } });
