@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=2">
+<link rel="stylesheet" href="../shared.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -57,7 +57,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "2"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "3"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "../";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -212,6 +212,7 @@ function initMap() {
     }).addTo(map);
     map.setView([36.5, 127.9], 7); /* Korea-wide default until pins are placed */
     map.on("zoomend", declutterPins);
+    map.on("moveend", declutterPins); /* re-run once the view settles after fitBounds */
     return true;
   } catch (e) { return false; }
 }
@@ -374,7 +375,15 @@ function renderPins() {
       routeLine = window.L.polyline(pts, { color: "#0e7a5f", weight: 4, opacity: 0.9 }).addTo(map);
     }
   }
-  if (bounds.length) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+    /* fitBounds() animates: getZoom() is stale until the view settles, so
+       declutter again once the move ends, and once more on a timer in case
+       no moveend fires (e.g. the zoom did not change). declutterPins()
+       recomputes from the stored true coords, so repeats never drift. */
+    map.once("moveend", declutterPins);
+    setTimeout(declutterPins, 350);
+  }
   declutterPins();
 }
 
