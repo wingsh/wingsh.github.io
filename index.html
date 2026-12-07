@@ -23,345 +23,447 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563EB'/%3E%3Cpath d='M28 38h44a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z' fill='%23fff'/%3E%3Cpath d='M40 38v-6a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v6' stroke='%23fff' stroke-width='6' fill='none'/%3E%3C/svg%3E">
 <style>
 :root{
-  color-scheme:light;
-  --bg:#F7F9FB; --surface:#FFFFFF; --surface-soft:#F7F9FB; --surface-dim:#FBFCFD;
-  --text:#191F28; --text-2:#333D4B; --muted:#6B7684; --faint:#8B95A1;
-  --line:#E5E8EB; --line-soft:#F2F4F6;
-  --accent:#2563EB; --accent-dark:#1D4ED8; --accent-soft:#EFF4FF;
-  --ok:#0B8457; --ok-soft:#E7F7EF; --warn:#9A6500; --warn-soft:#FFF6E5;
-  --bad:#D14343; --bad-soft:#FFF1F0;
-  --radius:18px;
-  --maxw:960px;
+  color-scheme: light;
+  --bg:#FFFFFF; --tint:#F8FAFC; --tint-2:#F3F5F8;
+  --ink:#0B1220; --text:#1A2230; --text-2:#3B4656; --muted:#66707F; --faint:#98A1AE;
+  --line:#EAECEF; --line-2:#F1F3F6; --line-3:#DCE0E6;
+  --accent:#1F5FE0; --accent-dark:#164CB8; --accent-soft:#F1F5FF;
+  --ok:#0A7A4E; --ok-soft:#EAF6F0; --warn:#8A5A00; --warn-soft:#FFF7E8; --bad:#BE3A2F; --bad-soft:#FCEFED;
+  --shell:1180px;
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
 body{
   margin:0; background:var(--bg); color:var(--text);
   word-break:keep-all; overflow-wrap:break-word;
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
-  font-size:16px; line-height:1.65; letter-spacing:-.012em;
+  font-size:16px; line-height:1.6; letter-spacing:-.011em;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
 }
 img,svg{max-width:100%}
 a{color:var(--accent); text-decoration:none; border-bottom:1px solid transparent}
-a:hover{border-bottom-color:color-mix(in srgb, var(--accent) 45%, transparent)}
-h1,h2,h3,h4{margin:0; line-height:1.32; letter-spacing:-.025em}
+a:hover{border-bottom-color:currentColor}
+h1,h2,h3,h4{margin:0; line-height:1.3; letter-spacing:-.03em; color:var(--ink)}
 p{margin:0}
-.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.shell{max-width:var(--shell); margin:0 auto; padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ---------- header ---------- */
-.site-header{background:var(--surface); border-bottom:1px solid var(--line)}
-.topbar{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 0 0}
-.brand{display:flex; align-items:center; gap:10px; border-bottom:0; color:inherit; min-width:0}
+/* ================= header ================= */
+.hdr{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(10px);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{display:flex; align-items:center; gap:40px; height:64px}
+.brand{display:flex; align-items:center; gap:10px; border-bottom:0; color:var(--ink); flex:none}
 .brand-mark{
-  width:32px; height:32px; border-radius:10px; background:var(--accent);
+  width:26px; height:26px; border-radius:7px; background:var(--ink);
   display:grid; place-items:center; flex:none;
 }
-.brand-mark svg{width:18px; height:18px}
-.brand-text{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; min-width:0}
-.brand-name{font-size:1.02rem; font-weight:800; letter-spacing:-.025em; color:var(--text)}
-.brand-sub{font-size:.8rem; font-weight:500; color:var(--faint); letter-spacing:0}
-.topbar-note{font-size:.8rem; color:var(--faint); font-weight:500; white-space:nowrap}
-
-.hero{padding:32px 0 30px; max-width:660px}
-.hero h1{
-  font-size:clamp(1.72rem, 4.3vw, 2.4rem); font-weight:800;
-  letter-spacing:-.04em; line-height:1.3; color:var(--text);
+.brand-mark svg{width:15px; height:15px}
+.brand-name{font-size:1rem; font-weight:800; letter-spacing:-.03em}
+.brand-desc{font-size:.76rem; font-weight:500; color:var(--faint); letter-spacing:0; margin-top:2px}
+.hnav{display:flex; align-items:center; gap:26px; flex:1 1 auto}
+.hnav a{
+  position:relative; font-size:.9rem; font-weight:500; color:var(--muted);
+  padding:21px 0; border-bottom:0; white-space:nowrap;
 }
-.hero h1 .h1-light{display:block; margin-top:10px; font-size:.56em; color:#9AA4B2; font-weight:700; letter-spacing:-.035em}
-.hero .lede{margin-top:14px; font-size:1rem; line-height:1.72; color:var(--muted); max-width:52ch}
-.hero .meta{margin-top:18px; font-size:.82rem; color:var(--faint); display:flex; align-items:center; gap:8px}
-.hero .meta::before{content:""; width:6px; height:6px; border-radius:50%; background:#9DD8BC; flex:none}
+.hnav a:hover{color:var(--ink)}
+.hnav a[aria-current="page"]{color:var(--ink); font-weight:700}
+.hnav a[aria-current="page"]::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--ink);
+}
+.hdr-note{font-size:.76rem; color:var(--faint); font-weight:500; white-space:nowrap; flex:none}
+.hdr-note b{color:var(--text-2); font-weight:600}
 
-/* ---------- tabs ---------- */
-.tabs{display:flex; gap:30px; position:relative}
+/* ================= hero ================= */
+.hero{padding:38px 0 0}
+.hero h1{
+  font-size:clamp(1.75rem, 2.9vw, 2.3rem); font-weight:800; letter-spacing:-.045em;
+  line-height:1.24; color:var(--ink);
+}
+.hero .lede{margin-top:11px; font-size:.95rem; line-height:1.65; color:var(--muted); max-width:68ch}
+.hero-meta{margin-top:13px; display:flex; align-items:center; gap:9px; font-size:.76rem; color:var(--faint)}
+.hero-meta .dot{width:5px; height:5px; border-radius:50%; background:#7CC7A4; flex:none}
+
+/* ================= tabs ================= */
+.tabs{display:flex; gap:30px; margin-top:24px; border-bottom:1px solid var(--line)}
 .tab{
   appearance:none; background:none; border:0; cursor:pointer; font:inherit;
-  font-size:.95rem; font-weight:600; color:var(--muted); letter-spacing:-.015em;
-  padding:14px 0 15px; position:relative; display:inline-flex; align-items:center; gap:6px;
+  position:relative; padding:11px 1px 13px;
+  font-size:.92rem; font-weight:600; color:var(--muted); letter-spacing:-.02em;
   transition:color .15s;
 }
 .tab:hover{color:var(--text-2)}
-.tab[aria-selected="true"]{color:var(--text); font-weight:700}
+.tab[aria-selected="true"]{color:var(--ink); font-weight:700}
 .tab[aria-selected="true"]::after{
-  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px;
-  background:var(--accent); border-radius:2px;
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--ink);
 }
-.tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
-@media (max-width:560px){
-  .topbar-note{display:none}
-  .hero{padding:24px 0 22px}
-  .hero .lede{font-size:.94rem}
-  .tabs{gap:0}
-  .tab{flex:1 1 0; justify-content:center; font-size:.9rem; gap:0}
-  .tab-more{display:none}
-}
+.tab:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.tab .cnt{font-size:.74rem; font-weight:600; color:var(--faint); margin-left:6px; letter-spacing:0}
 
-main{padding:26px 0 0}
-.panel[hidden]{display:none}
+/* ================= workspace split ================= */
+main{padding-bottom:0}
 .panel:focus{outline:none}
+.workspace{
+  display:grid; grid-template-columns:420px minmax(0,1fr);
+  padding:34px 0 46px; align-items:start;
+}
+.ws-form{padding-right:40px}
+.ws-out{padding-left:44px; min-width:0; border-left:1px solid var(--line)}
+@media (min-width:961px){
+  .ws-form{position:sticky; top:80px; align-self:start}
+}
 
-/* ---------- cards ---------- */
-.card{
-  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-  padding:28px;
-}
-.card + .card{margin-top:14px}
-@media (max-width:620px){ .card{padding:20px; border-radius:16px} }
-.card-head{margin-bottom:18px}
-.card-head h2{font-size:1.1rem; font-weight:700; letter-spacing:-.025em}
-.card-desc{color:var(--muted); font-size:.88rem; margin:7px 0 0; line-height:1.62}
-.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-@media (max-width:620px){ .grid2{grid-template-columns:1fr} }
+/* form groups */
+.fgroup + .fgroup{margin-top:30px; padding-top:28px; border-top:1px solid var(--line-2)}
+.fg-head{display:flex; align-items:baseline; gap:9px; margin-bottom:6px}
+.fg-step{font-size:.7rem; font-weight:800; letter-spacing:.08em; color:var(--accent); font-variant-numeric:tabular-nums}
+.fgroup h2{font-size:.98rem; font-weight:750; letter-spacing:-.028em}
+.fg-desc{font-size:.82rem; line-height:1.6; color:var(--muted); margin-bottom:16px}
+.fg-desc strong{color:var(--text-2); font-weight:650}
+.flabel{display:block; font-size:.79rem; font-weight:650; color:var(--text-2); margin:16px 0 8px; letter-spacing:0}
+.flabel .hint{font-weight:500; color:var(--faint); font-size:.75rem}
 
-/* ---------- form ---------- */
-.field{display:flex; flex-direction:column; gap:8px; min-width:0}
-.field label{font-size:.84rem; font-weight:600; color:var(--text-2); letter-spacing:0}
-.field .hint{font-size:.78rem; color:var(--faint); font-weight:500}
-input[type=date], select{
-  appearance:none; font:inherit; font-size:.95rem; color:var(--text); background:var(--surface);
-  border:1px solid var(--line); border-radius:12px; padding:13px 14px; width:100%;
-  min-height:50px; transition:border-color .15s, box-shadow .15s;
+/* inputs */
+.date-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.field{display:flex; flex-direction:column; gap:7px; min-width:0}
+.field > label{font-size:.78rem; font-weight:650; color:var(--text-2); letter-spacing:0; display:flex; gap:6px; align-items:baseline; flex-wrap:wrap}
+.field > label .hint{font-size:.72rem; font-weight:500; color:var(--faint)}
+input[type=date]{
+  appearance:none; font:inherit; font-size:.9rem; color:var(--ink); background:#fff;
+  border:1px solid var(--line-3); border-radius:8px; padding:11px 12px; width:100%;
+  min-height:44px; font-variant-numeric:tabular-nums;
+  transition:border-color .15s, box-shadow .15s;
 }
-input[type=date]:hover, select:hover{border-color:#D5DAE0}
-input[type=date]::-webkit-calendar-picker-indicator{opacity:.4; cursor:pointer}
-select{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7684' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat; background-position:right 14px center; padding-right:40px;
-}
-input[type=date]:focus-visible, select:focus-visible{
-  outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,.12);
-}
-.field.err input{border-color:var(--bad)}
-.field-msg{font-size:.78rem; color:var(--bad); font-weight:600; min-height:1.1em}
+input[type=date]:hover{border-color:#C3CAD4}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.45; cursor:pointer}
+input[type=date]:focus-visible{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,95,224,.12)}
+.field.err input[type=date]{border-color:var(--bad); background:#FFFBFA}
+.field-msg{font-size:.74rem; color:var(--bad); font-weight:600; min-height:1.05em; letter-spacing:0}
+#f-passport{margin-top:12px}
 
-/* ---------- result ---------- */
-.result{
-  margin-top:22px; border-radius:16px; border:1px solid var(--line); background:var(--surface-soft);
-  padding:20px; display:none;
+/* segmented controls */
+.seg{display:flex; border:1px solid var(--line-3); border-radius:9px; overflow:hidden; background:#fff}
+.seg label{flex:1 1 0; position:relative; min-width:0; cursor:pointer}
+.seg input{position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.seg span{
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:10px 8px; font-size:.79rem; font-weight:600; color:var(--muted);
+  line-height:1.35; letter-spacing:-.01em; min-height:42px;
+  border-left:1px solid var(--line-2); transition:background .15s, color .15s;
 }
-.result.show{display:block; animation:fade .22s ease}
-@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
-.verdict{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.seg label:first-child span{border-left:0}
+.seg label:hover span{background:var(--tint); color:var(--text-2)}
+.seg input:checked + span{background:var(--ink); color:#fff; font-weight:650}
+.seg input:focus-visible + span{outline:2px solid var(--accent); outline-offset:-2px}
+
+/* tiles */
+.tiles{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.tile{position:relative; cursor:pointer; list-style:none}
+.tile input{position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.tile .tile-face{
+  display:flex; flex-direction:column; gap:2px; justify-content:center;
+  border:1px solid var(--line-3); border-radius:9px; padding:10px 12px;
+  background:#fff; min-height:52px; transition:border-color .15s, background .15s;
+}
+.tile .t-title{font-size:.8rem; font-weight:650; color:var(--text-2); letter-spacing:-.01em}
+.tile .t-sub{font-size:.71rem; font-weight:500; color:var(--faint); letter-spacing:0}
+.tile:hover .tile-face{border-color:#C3CAD4; background:var(--tint)}
+.tile input:checked ~ .tile-face{border-color:var(--ink); background:#fff; box-shadow:inset 0 0 0 1px var(--ink)}
+.tile input:checked ~ .tile-face .t-title{color:var(--ink); font-weight:750}
+.tile input:focus-visible ~ .tile-face{outline:2px solid var(--accent); outline-offset:2px}
+.cond{margin-top:0}
+
+/* ================= result column ================= */
+.out-panel{
+  border:1px solid var(--line); border-radius:12px; background:var(--tint);
+  padding:26px 28px 22px;
+}
+.out-kicker{
+  font-size:.71rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--faint);
+}
+.bignum{
+  display:flex; align-items:baseline; gap:8px; margin-top:6px;
+  font-weight:800; color:var(--ink); letter-spacing:-.055em; line-height:1;
+}
+.bignum #st-days{font-size:clamp(3.2rem, 5.2vw, 4.2rem); font-variant-numeric:tabular-nums}
+.bignum .unit{font-size:1.35rem; font-weight:700; letter-spacing:-.03em; color:var(--text-2)}
+.out-hint{margin-top:12px; font-size:.84rem; color:var(--muted); line-height:1.6; max-width:48ch}
+.verdict{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px}
 .badge{
-  display:inline-flex; align-items:center; gap:6px; font-size:.84rem; font-weight:700;
-  padding:8px 13px; border-radius:10px; border:1px solid transparent; letter-spacing:-.01em;
+  display:inline-flex; align-items:center; gap:6px; font-size:.76rem; font-weight:700;
+  padding:5px 9px; border-radius:5px; letter-spacing:-.01em; white-space:nowrap;
 }
-.badge.ok{background:var(--ok-soft); color:var(--ok); border-color:rgba(11,132,87,.12)}
-.badge.warn{background:var(--warn-soft); color:var(--warn); border-color:rgba(154,101,0,.12)}
-.badge.bad{background:var(--bad-soft); color:var(--bad); border-color:rgba(209,67,67,.12)}
-.verdict-note{font-size:.86rem; color:var(--muted); flex:1 1 260px; line-height:1.6}
-.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0 0}
-@media (max-width:560px){ .stats{grid-template-columns:1fr 1fr} .stats .stat:first-child{grid-column:1/-1} }
-.stat{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
-.stat dt{font-size:.78rem; font-weight:600; color:var(--muted); letter-spacing:0}
-.stat dd{margin:6px 0 0; font-size:1.3rem; font-weight:700; letter-spacing:-.035em}
-.stat dd small{display:block; font-size:.78rem; font-weight:500; color:var(--muted); margin-top:4px; letter-spacing:-.01em}
-.result-actions{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+.badge.ok{background:var(--ok-soft); color:var(--ok)}
+.badge.warn{background:var(--warn-soft); color:var(--warn)}
+.badge.bad{background:var(--bad-soft); color:var(--bad)}
+.verdict-note{font-size:.83rem; color:var(--muted); line-height:1.58; flex:1 1 260px}
+.out-facts{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;
+  margin:22px 0 0; padding-top:18px; border-top:1px solid #E3E8EF;
+}
+.out-facts > div{padding-right:16px; min-width:0}
+.out-facts > div + div{padding-left:18px; border-left:1px solid #E3E8EF}
+.out-facts dt{font-size:.73rem; font-weight:600; color:var(--muted); letter-spacing:0}
+.out-facts dd{
+  margin:6px 0 0; font-size:1rem; font-weight:750; color:var(--ink);
+  letter-spacing:-.025em; font-variant-numeric:tabular-nums; line-height:1.35;
+}
+.out-facts dd small{display:block; margin-top:3px; font-size:.71rem; font-weight:500; color:var(--muted); letter-spacing:0; line-height:1.45}
+.out-actions{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap}
+.btn-line{
+  appearance:none; font:inherit; font-size:.79rem; font-weight:650; cursor:pointer;
+  border:1px solid var(--line-3); background:#fff; color:var(--text-2);
+  border-radius:7px; padding:8px 12px; transition:border-color .15s, color .15s, background .15s;
+}
+.btn-line:hover{border-color:var(--ink); color:var(--ink)}
+.btn-line:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 
-/* ---------- buttons ---------- */
-.btn{
-  appearance:none; font:inherit; font-weight:600; font-size:.88rem; cursor:pointer;
-  border-radius:10px; padding:11px 16px; border:1px solid var(--line);
-  background:var(--surface); color:var(--text-2);
-  transition:background .15s, border-color .15s, color .15s;
+.note{
+  margin-top:14px; padding:12px 14px; font-size:.8rem; line-height:1.62;
+  color:var(--text-2); background:var(--tint); border-left:2px solid var(--line-3);
 }
-.btn:hover{background:var(--surface-dim); border-color:#D5DAE0}
-.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
-.btn.primary:hover{background:var(--accent-dark); border-color:var(--accent-dark)}
-.btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-.toast{
-  position:fixed; left:50%; bottom:28px; transform:translate(-50%, 12px); opacity:0;
-  background:#191F28; color:#fff; font-size:.84rem; font-weight:600; padding:11px 17px;
-  border-radius:10px; pointer-events:none; transition:opacity .2s, transform .2s; z-index:50;
-}
-.toast.show{opacity:1; transform:translate(-50%,0)}
+.note .ico{display:block; font-size:.67rem; font-weight:800; letter-spacing:.1em; color:var(--faint); margin-bottom:3px}
+.note strong{font-weight:700; color:var(--ink)}
+.note.caution{background:var(--warn-soft); border-left-color:#E0B155}
+.note.caution .ico{color:var(--warn)}
+.note.quiet{background:transparent; border-left-color:var(--accent); padding:4px 0 4px 14px}
 
-/* ---------- checklist ---------- */
-.checklist-head{
-  display:flex; align-items:baseline; justify-content:space-between; gap:12px;
-  margin-top:26px; padding-top:22px; border-top:1px solid var(--line-soft); flex-wrap:wrap;
+/* checklist */
+.doc-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+  margin-top:30px; padding-bottom:10px; border-bottom:1px solid var(--ink); flex-wrap:wrap;
 }
-.checklist-head h2{font-size:1rem; font-weight:700}
-.checklist-head .count{font-size:.8rem; color:var(--faint); font-weight:500}
-.clist{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px}
+.doc-head h2{font-size:.98rem; font-weight:750}
+.doc-head .count{font-size:.75rem; color:var(--faint); font-weight:500; letter-spacing:0; font-variant-numeric:tabular-nums}
+.clist{list-style:none; margin:0; padding:0}
 .clist li{
-  display:flex; gap:11px; align-items:flex-start; padding:14px 15px; border-radius:12px;
-  border:1px solid var(--line-soft); background:var(--surface-dim);
+  display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px; align-items:start;
+  padding:15px 0; border-bottom:1px solid var(--line-2);
 }
 .clist .tag{
-  flex:none; font-size:.7rem; font-weight:700; letter-spacing:.01em; padding:3px 7px;
-  border-radius:6px; margin-top:3px; line-height:1.5;
+  justify-self:start; margin-top:2px; font-size:.67rem; font-weight:700; letter-spacing:.02em;
+  padding:2px 6px; border-radius:4px; line-height:1.5; white-space:nowrap;
 }
 .clist li.req .tag{background:var(--bad-soft); color:var(--bad)}
 .clist li.cond .tag{background:var(--warn-soft); color:var(--warn)}
 .clist li.rec .tag{background:var(--accent-soft); color:var(--accent)}
-.clist h3{font-size:.92rem; font-weight:700}
-.clist p{font-size:.84rem; color:var(--muted); margin-top:3px; line-height:1.6}
+.clist h3{font-size:.9rem; font-weight:700; letter-spacing:-.022em; color:var(--ink)}
+.clist p{font-size:.81rem; color:var(--muted); margin-top:4px; line-height:1.62}
 .clist p a{font-weight:600}
 
-/* ---------- notes ---------- */
-.note{
-  padding:15px 16px; border-radius:12px; font-size:.84rem; line-height:1.65;
-  background:var(--accent-soft); color:var(--text-2); border:1px solid #DDE7FF;
-  margin-top:16px;
-}
-.note .ico{display:block; font-size:.72rem; font-weight:800; letter-spacing:.04em; color:var(--accent); margin-bottom:4px}
-.note strong{font-weight:700; color:var(--text)}
-.note.caution{background:var(--warn-soft); border-color:#F7E5BD}
-.note.caution .ico{color:var(--warn)}
+/* ================= sections ================= */
+.band{border-top:1px solid var(--line); padding:44px 0 46px}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:24px; flex-wrap:wrap}
+.sec-head h2{font-size:1.22rem; font-weight:750; letter-spacing:-.035em}
+.sec-head .desc{font-size:.84rem; color:var(--muted); margin-top:7px; max-width:66ch; line-height:1.6}
+.sec-tag{font-size:.7rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); padding-bottom:3px}
 
-/* ---------- comparison table ---------- */
-.legend{display:flex; flex-wrap:wrap; gap:16px; margin:14px 0 0; font-size:.8rem; color:var(--muted)}
-.legend b{color:var(--text-2); font-weight:600}
-.tbl-wrap{margin-top:16px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
-table.cmp{width:100%; border-collapse:collapse; font-size:.86rem}
-table.cmp th, table.cmp td{padding:13px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line-soft)}
-table.cmp thead th{
-  background:#FAFBFC; font-size:.78rem; font-weight:600; color:var(--muted);
-  letter-spacing:0; white-space:nowrap;
+/* ================= affiliate ================= */
+.affil-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.affil-item{
+  display:flex; flex-direction:column; gap:16px;
+  border:1px solid var(--line); border-radius:10px; padding:20px 22px 18px; background:#fff;
+  transition:border-color .15s, box-shadow .15s;
 }
-table.cmp tbody th{font-weight:700; white-space:nowrap}
-table.cmp tbody tr:last-child th, table.cmp tbody tr:last-child td{border-bottom:0}
-table.cmp td .sub{display:block; color:var(--muted); font-size:.78rem; margin-top:3px; font-weight:400}
-.cm-chip{display:inline-block; font-weight:700; font-size:.78rem; padding:3px 8px; border-radius:6px}
+.affil-item:hover{border-color:var(--line-3); box-shadow:0 2px 10px rgba(11,18,32,.04)}
+.affil-top{display:flex; gap:14px; align-items:flex-start}
+.affil-ico{
+  flex:none; width:34px; height:34px; border-radius:8px; display:grid; place-items:center;
+  background:var(--tint-2); color:var(--text-2);
+}
+.affil-ico svg{width:18px; height:18px}
+.affil-item h3{font-size:.92rem; font-weight:700; letter-spacing:-.025em}
+.affil-use{font-size:.81rem; color:var(--muted); margin-top:5px; line-height:1.62}
+.affil-btn{
+  margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:6px;
+  font-size:.79rem; font-weight:650; color:var(--ink); background:#fff;
+  border:1px solid var(--line-3); border-radius:7px; padding:8px 12px;
+  transition:border-color .15s, color .15s;
+}
+.affil-btn:hover{border-color:var(--ink); color:var(--ink); border-bottom-color:var(--ink)}
+.affil-btn svg{width:12px; height:12px; flex:none; opacity:.6}
+.affil-note{
+  margin-top:18px; font-size:.72rem; color:var(--faint); line-height:1.6;
+  padding-top:12px; border-top:1px solid var(--line-2);
+}
+
+/* ================= FAQ ================= */
+.qa-grid{display:grid; grid-template-columns:1fr 1fr; column-gap:48px; row-gap:0}
+.qa{padding:18px 0 4px; border-top:1px solid var(--line); min-width:0}
+.qa h3{display:flex; gap:9px; align-items:baseline; font-size:.92rem; font-weight:700; letter-spacing:-.025em}
+.qa h3 .q{flex:none; font-size:.72rem; font-weight:800; color:var(--accent); letter-spacing:.02em; padding-top:1px}
+.qa p{margin-top:8px; font-size:.82rem; color:var(--muted); line-height:1.68}
+.qa p + p{margin-top:6px}
+.qa p a{font-weight:600}
+
+/* ================= chips ================= */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px}
+.chip{
+  appearance:none; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer;
+  border:1px solid var(--line-3); background:#fff; color:var(--text-2);
+  border-radius:999px; padding:7px 14px; letter-spacing:-.01em;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.chip:hover{border-color:var(--ink); color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+.chip:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ================= comparison table ================= */
+.legend{display:flex; flex-wrap:wrap; gap:18px; margin:0 0 14px; font-size:.76rem; color:var(--muted)}
+.legend b{color:var(--text-2); font-weight:650}
+table.cmp{width:100%; border-collapse:collapse; font-size:.83rem; border-top:2px solid var(--ink)}
+table.cmp caption{text-align:left}
+table.cmp th, table.cmp td{padding:15px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+table.cmp thead th{
+  background:var(--tint); font-size:.73rem; font-weight:650; color:var(--muted);
+  letter-spacing:.01em; white-space:nowrap; border-bottom:1px solid var(--line);
+  padding-top:11px; padding-bottom:11px;
+}
+table.cmp tbody th{font-weight:700; color:var(--ink); white-space:nowrap; font-size:.86rem}
+table.cmp tbody tr:hover td, table.cmp tbody tr:hover th{background:#FCFDFE}
+table.cmp td .sub{display:block; color:var(--muted); font-size:.74rem; margin-top:4px; font-weight:400; line-height:1.5}
+.cm-chip{display:inline-block; font-weight:700; font-size:.75rem; padding:2px 7px; border-radius:4px; font-variant-numeric:tabular-nums}
 .cm-chip.no{background:var(--bad-soft); color:var(--bad)}
 .cm-chip.yes{background:var(--ok-soft); color:var(--ok)}
 .cm-chip.mid{background:var(--warn-soft); color:var(--warn)}
-@media (max-width:720px){
-  .tbl-wrap{border:0; background:transparent; overflow:visible}
-  table.cmp, table.cmp thead, table.cmp tbody, table.cmp tr, table.cmp th, table.cmp td{display:block}
-  table.cmp thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  table.cmp tr{
-    background:var(--surface); border:1px solid var(--line); border-radius:13px;
-    padding:15px 16px; margin-bottom:10px;
-  }
-  table.cmp tbody th{
-    font-size:.95rem; padding:0 0 10px; border-bottom:1px solid var(--line-soft); margin-bottom:10px;
-    white-space:normal;
-  }
-  table.cmp td{padding:5px 0; border:0; display:flex; gap:12px; justify-content:space-between; align-items:baseline}
-  table.cmp td::before{
-    content:attr(data-label); flex:none; width:37%; font-size:.75rem; font-weight:600; color:var(--muted);
-  }
-  table.cmp td > span{text-align:right}
-  table.cmp td .sub{text-align:right}
-}
+.cmp-wrap{overflow-x:auto}
 
-/* ---------- tips ---------- */
-.tips{margin-top:18px; display:grid; gap:10px}
-@media (min-width:700px){ .tips{grid-template-columns:1fr 1fr} }
-.tip{background:var(--surface-dim); border:1px solid var(--line-soft); border-radius:12px; padding:16px 17px}
-.tip h3{font-size:.9rem; font-weight:700; display:flex; gap:9px; align-items:baseline}
-.tip h3 .n{color:var(--accent); font-size:.76rem; font-weight:700; letter-spacing:.02em}
-.tip p{font-size:.84rem; color:var(--muted); margin-top:6px; line-height:1.6}
-.tip p + p{margin-top:8px}
+/* ================= tips ================= */
+.tips{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:36px; row-gap:28px}
+.tip{padding-top:14px; border-top:1px solid var(--ink); min-width:0}
+.tip h3{display:flex; gap:9px; align-items:baseline; font-size:.9rem; font-weight:700; letter-spacing:-.02em}
+.tip h3 .n{flex:none; font-size:.72rem; font-weight:800; color:var(--accent); letter-spacing:.03em; font-variant-numeric:tabular-nums}
+.tip p{font-size:.82rem; color:var(--muted); margin-top:7px; line-height:1.65}
+.tip p + p{margin-top:7px}
+.tip strong{color:var(--text-2); font-weight:650}
 
-/* ---------- FAQ ---------- */
-details.faq{
-  background:var(--surface-dim); border:1px solid var(--line-soft); border-radius:12px;
-  margin-top:8px; overflow:hidden;
-}
-details.faq summary{
-  cursor:pointer; padding:15px 16px; font-weight:600; font-size:.9rem; list-style:none;
-  display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--text);
-}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"＋"; color:var(--faint); font-weight:500; flex:none}
-details.faq[open]{background:var(--surface); border-color:var(--line)}
-details.faq[open] summary::after{content:"－"}
-details.faq .faq-body{padding:0 16px 16px; font-size:.86rem; color:var(--muted); line-height:1.65}
-details.faq .faq-body a{font-weight:600}
-
-/* ---------- sponsor slots (예약된 여백) ---------- */
+/* ================= ad slots (예약된 여백) ================= */
 .slot{
-  margin:14px 0; border:1px dashed var(--line); border-radius:14px;
+  margin:20px 0; border:1px dashed var(--line-3);
   display:none; align-items:center; justify-content:center;
-  color:var(--faint); font-size:.8rem; padding:18px;
+  color:var(--faint); font-size:.76rem; padding:18px;
 }
-.slot.active{display:flex; min-height:96px; background:var(--surface)}
+.slot.active{display:flex; min-height:90px; background:var(--tint)}
 
-/* ---------- affiliate (쿠팡 파트너스 준비물 추천) ---------- */
-.affil-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
-@media (max-width:620px){ .affil-grid{grid-template-columns:1fr} }
-.affil-item{
-  display:flex; flex-direction:column; gap:14px;
-  border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px;
-  background:var(--surface-dim);
+/* ================= toast ================= */
+.toast{
+  position:fixed; left:50%; bottom:30px; transform:translate(-50%, 10px); opacity:0;
+  background:var(--ink); color:#fff; font-size:.8rem; font-weight:600; padding:10px 16px;
+  border-radius:7px; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60;
 }
-.affil-top{display:flex; gap:12px; align-items:flex-start}
-.affil-ico{
-  flex:none; width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
-  background:var(--accent-soft); color:var(--accent);
-}
-.affil-ico svg{width:19px; height:19px}
-.affil-item h3{font-size:.94rem; font-weight:700; letter-spacing:-.02em}
-.affil-use{font-size:.84rem; color:var(--muted); margin-top:4px; line-height:1.62}
-.affil-btn{
-  margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:7px;
-  font-size:.84rem; font-weight:600; color:var(--text-2); background:var(--surface);
-  border:1px solid var(--line); border-radius:10px; padding:9px 13px;
-  transition:background .15s, border-color .15s, color .15s;
-}
-.affil-btn:hover{background:#fff; border-color:#C9D3E2; color:var(--accent)}
-.affil-btn svg{width:13px; height:13px; flex:none; opacity:.65}
-.affil-note{
-  margin-top:15px; padding-top:13px; border-top:1px solid var(--line-soft);
-  font-size:.78rem; color:var(--muted); line-height:1.6;
-}
+.toast.show{opacity:1; transform:translate(-50%,0)}
 
-/* ---------- footer ---------- */
-footer{
-  margin-top:48px; padding:30px 0 48px; border-top:1px solid var(--line);
-  background:var(--surface); color:var(--muted); font-size:.8rem;
+/* ================= footer ================= */
+footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 34px; font-size:.79rem; color:var(--muted)}
+.foot-grid{display:grid; grid-template-columns:1.7fr 1fr 1.1fr 1.2fr; gap:36px}
+.foot-brand .brand{margin-bottom:12px}
+.foot-brand .brand-name{font-size:.94rem}
+.foot-brand p{font-size:.78rem; line-height:1.65; color:var(--muted); max-width:34ch}
+.foot-col h4{font-size:.72rem; font-weight:750; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); margin-bottom:10px}
+.foot-col ul{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+.foot-col a{color:var(--muted); border-bottom:0; font-size:.78rem}
+.foot-col a:hover{color:var(--ink)}
+.foot-legal{
+  margin-top:32px; padding-top:20px; border-top:1px solid #E6EAF0;
+  display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  font-size:.72rem; color:var(--faint); line-height:1.65;
 }
-footer .frow{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
-footer p + p{margin-top:8px}
-footer a{color:var(--muted); border-bottom:1px solid transparent}
-footer a:hover{color:var(--accent); border-bottom-color:transparent}
-.src-list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:5px; font-size:.78rem; color:var(--faint)}
+.foot-legal p + p{margin-top:4px}
+
+/* ================= responsive ================= */
+@media (max-width:1080px){
+  .workspace{grid-template-columns:380px minmax(0,1fr)}
+  .ws-form{padding-right:32px}
+  .ws-out{padding-left:32px}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr; row-gap:30px}
+}
+@media (max-width:960px){
+  .workspace{grid-template-columns:1fr; padding:28px 0 36px}
+  .ws-form{padding-right:0; position:static; padding-bottom:32px; border-bottom:1px solid var(--line)}
+  .ws-out{padding-left:0; padding-top:30px; border-left:0}
+  .hnav a{padding:21px 0}
+  .sec-head{margin-bottom:18px}
+}
+@media (max-width:760px){
+  .hdr-in{height:58px; gap:18px}
+  .hdr-note{display:none}
+  .brand-desc{display:none}
+  .hnav{gap:18px; justify-content:flex-end}
+  .hnav a{font-size:.84rem; padding:19px 0}
+  .hero{padding-top:26px}
+  .hero .lede{font-size:.9rem}
+  .tabs{gap:0; margin-top:18px}
+  .tab{flex:1 1 0; text-align:center; font-size:.85rem}
+  .tab .cnt{display:none}
+  .date-grid{grid-template-columns:1fr}
+  .out-panel{padding:20px 18px 18px}
+  .out-facts{grid-template-columns:1fr; padding-top:14px}
+  .out-facts > div{padding:10px 0; border-top:1px solid #E3E8EF}
+  .out-facts > div:first-child{border-top:0; padding-top:0}
+  .out-facts > div + div{padding-left:0; border-left:0}
+  .out-facts dd{font-size:.95rem}
+  .clist li{grid-template-columns:40px minmax(0,1fr); gap:10px}
+  .affil-grid{grid-template-columns:1fr}
+  .qa-grid{grid-template-columns:1fr; column-gap:0}
+  .tips{grid-template-columns:1fr; row-gap:22px}
+  .band{padding:32px 0 34px}
+  .sec-head h2{font-size:1.08rem}
+  .foot-grid{grid-template-columns:1fr 1fr; gap:26px}
+  .foot-brand{grid-column:1/-1}
+  .cmp-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table.cmp{min-width:640px}
+}
 @media print{
-  body{background:#fff}
-  .site-header{background:#fff; border-bottom:1px solid #ccc}
-  .hero h1 .h1-light{color:#555}
-  .tabs,.result-actions,.slot{display:none!important}
-  .card{border-color:#ccc}
+  .hdr,.tabs,.chips,.out-actions,.slot,.toast{display:none!important}
+  body{font-size:12px}
+  .workspace{display:block}
+  .ws-form,.ws-out{padding:0; border:0}
+  .affil-item,.out-panel{border-color:#ccc}
+  footer{background:#fff}
 }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <div class="topbar">
-      <a class="brand" href="https://wingsh.github.io/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8h15"/><path d="M7 8V6.5A2.5 2.5 0 0 1 9.5 4h5A2.5 2.5 0 0 1 17 6.5V8"/><path d="M5.5 8h13v10a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 18V8z"/><path d="M10 14.5h4"/></svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">트립체크</span>
-          <span class="brand-sub">필리핀 여행 준비 도구</span>
-        </span>
-      </a>
-      <span class="topbar-note">무료 · 개인정보 수집 없음</span>
-    </div>
-
-    <div class="hero">
-      <h1>필리핀 무비자 체류일수 계산기<span class="h1-light">LCC 수하물 비교</span></h1>
-      <p class="lede">입국일과 출국일만 입력하면 30일 무비자 초과 여부와 필요한 서류를 바로 확인할 수 있습니다. 항공사별 수하물 규정도 같은 화면에서 비교해 보세요.</p>
-      <p class="meta">2026년 12월 기준, 필리핀 관광부와 항공사 공식 안내를 확인해 정리했습니다.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="도구 선택">
-      <button class="tab" role="tab" id="tab-visa" aria-controls="panel-visa" aria-selected="true" tabindex="0">무비자 체류일수<span class="tab-more"> · 서류</span></button>
-      <button class="tab" role="tab" id="tab-bag" aria-controls="panel-bag" aria-selected="false" tabindex="-1">LCC 수하물 비교</button>
-    </div>
+<header class="hdr">
+  <div class="shell hdr-in">
+    <a class="brand" href="https://wingsh.github.io/" aria-label="트립체크 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">트립체크</span>
+        <span class="brand-desc" style="display:block">필리핀 여행 준비 도구</span>
+      </span>
+    </a>
+    <nav class="hnav" aria-label="주요 메뉴">
+      <a href="#visa" data-tab="0" aria-current="page">체류일수·서류</a>
+      <a href="#baggage" data-tab="1">LCC 수하물 비교</a>
+    </nav>
+    <p class="hdr-note"><b>2026.12</b> 기준 · 개인정보 수집 없음</p>
   </div>
 </header>
 
+<div class="shell">
+  <section class="hero">
+    <h1>필리핀 무비자 체류일수 계산기</h1>
+    <p class="lede">입국일과 출국일만 넣으면 30일 무비자 초과 여부와 필요한 서류를 바로 확인합니다.</p>
+    <p class="hero-meta"><span class="dot" aria-hidden="true"></span>2026년 12월 기준, 필리핀 관광부와 항공사 공식 안내를 확인해 정리했습니다.</p>
+    <div class="tabs" role="tablist" aria-label="도구 선택">
+      <button class="tab" role="tab" id="tab-visa" aria-controls="panel-visa" aria-selected="true" tabindex="0">무비자 체류일수 · 서류</button>
+      <button class="tab" role="tab" id="tab-bag" aria-controls="panel-bag" aria-selected="false" tabindex="-1">LCC 수하물 비교<span class="cnt">5개 항공사</span></button>
+    </div>
+  </section>
+</div>
+
 <main>
-  <div class="wrap">
+  <div class="shell">
 
     <!-- ============================================================
          TAB 1 — 무비자 체류일수 계산기 & 필요 서류 확인
@@ -371,160 +473,123 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
       <!-- AD SLOT 1 (상단 가로형, 향후 삽입 예정) : class="slot" 에 active 를 붙이면 표시됩니다 -->
       <div class="slot" id="slot-top" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
 
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>여행 날짜 입력</h2>
-            <p class="card-desc">체류일수는 <strong>입국일 다음 날부터</strong> 셉니다. 대한민국 여권으로는 관광 목적 30일까지 무비자로 머물 수 있습니다.</p>
+      <div class="workspace">
+
+        <!-- 좌측: 입력 -->
+        <div class="ws-form">
+          <div class="fgroup">
+            <div class="fg-head"><span class="fg-step">01</span><h2>여행 날짜</h2></div>
+            <p class="fg-desc">체류일수는 <strong>입국일 다음 날부터</strong> 셉니다. 대한민국 여권으로는 관광 목적 30일까지 무비자로 머물 수 있습니다.</p>
+
+            <div class="date-grid">
+              <div class="field" id="f-arrive">
+                <label for="arrive">필리핀 입국일</label>
+                <input type="date" id="arrive" autocomplete="off">
+                <span class="field-msg" id="msg-arrive"></span>
+              </div>
+              <div class="field" id="f-leave">
+                <label for="leave">출국일 <span class="hint">한국 도착일</span></label>
+                <input type="date" id="leave" autocomplete="off">
+                <span class="field-msg" id="msg-leave"></span>
+              </div>
+            </div>
+
+            <div class="field" id="f-passport">
+              <label for="passport">여권 만료일 <span class="hint">선택 · 유효기간까지 확인</span></label>
+              <input type="date" id="passport" autocomplete="off">
+              <span class="field-msg" id="msg-passport"></span>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <div class="fg-head"><span class="fg-step">02</span><h2>동반 형태</h2></div>
+            <p class="fg-desc">동반 형태와 자녀 나이에 따라 필요한 서류만 추려서 안내합니다. 나이는 필리핀 입국일 기준입니다.</p>
+
+            <span class="flabel" id="lbl-minor">만 15세 미만 자녀와 함께 가나요?</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-minor">
+              <label><input type="radio" name="minor" value="none" checked><span>아니요</span></label>
+              <label><input type="radio" name="minor" value="under15"><span>예 · 만 15세 미만</span></label>
+            </div>
+
+            <div class="cond" id="box-group" hidden>
+              <span class="flabel" id="lbl-group">누구와 함께 가나요?</span>
+              <div class="tiles" role="radiogroup" aria-labelledby="lbl-group">
+                <label class="tile"><input type="radio" name="group" value="both" checked><span class="tile-face"><span class="t-title">부모 모두</span></span></label>
+                <label class="tile"><input type="radio" name="group" value="one"><span class="tile-face"><span class="t-title">부모 중 한 명</span></span></label>
+                <label class="tile"><input type="radio" name="group" value="other"><span class="tile-face"><span class="t-title">보호자·인솔자</span><span class="t-sub">부모 불참</span></span></label>
+                <label class="tile"><input type="radio" name="group" value="solo"><span class="tile-face"><span class="t-title">단독</span><span class="t-sub">비동반 소아</span></span></label>
+              </div>
+            </div>
+
+            <div class="cond" id="box-surname" hidden>
+              <span class="flabel" id="lbl-surname">부모와 자녀의 여권 영문 성</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lbl-surname">
+                <label><input type="radio" name="surname" value="same" checked><span>같음</span></label>
+                <label><input type="radio" name="surname" value="diff"><span>다름</span></label>
+              </div>
+            </div>
+
+            <div class="cond">
+              <span class="flabel" id="lbl-school">어학원이나 캠프에 등록하나요?</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lbl-school">
+                <label><input type="radio" name="school" value="no" checked><span>아니요 · 관광</span></label>
+                <label><input type="radio" name="school" value="yes"><span>예 · 어학연수</span></label>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="grid2" style="margin-top:16px">
-          <div class="field" id="f-arrive">
-            <label for="arrive">필리핀 입국일</label>
-            <input type="date" id="arrive" autocomplete="off">
-            <span class="field-msg" id="msg-arrive"></span>
+        <!-- 우측: 결과 + 체크리스트 -->
+        <div class="ws-out">
+          <div class="out-panel" id="result" aria-live="polite">
+            <p class="out-kicker">체류일수</p>
+            <div class="bignum"><span id="st-days">—</span><span class="unit">일</span></div>
+            <p class="out-hint" id="out-hint">입국일과 출국일을 입력하면 무비자 30일 초과 여부를 바로 계산합니다.</p>
+            <div class="verdict">
+              <span class="badge ok" id="verdict-badge" hidden>무비자로 충분</span>
+              <span class="verdict-note" id="verdict-note"></span>
+            </div>
+            <dl class="out-facts">
+              <div><dt>무비자 마지막 날</dt><dd id="st-limit">—</dd></div>
+              <div><dt>여권 유효기간</dt><dd id="st-passport">—</dd></div>
+              <div><dt>입국 → 출국</dt><dd id="st-range">—</dd></div>
+            </dl>
+            <div class="out-actions">
+              <button class="btn-line" type="button" id="btn-copy">결과 복사</button>
+              <button class="btn-line" type="button" id="btn-reset">입력 초기화</button>
+            </div>
           </div>
-          <div class="field" id="f-leave">
-            <label for="leave">필리핀 출국일 <span class="hint">(한국 도착일 기준)</span></label>
-            <input type="date" id="leave" autocomplete="off">
-            <span class="field-msg" id="msg-leave"></span>
+
+          <div class="note caution">
+            <span class="ico" aria-hidden="true">주의</span>
+            <div><strong>가장 정확한 건 입국할 때 여권에 찍히는 체류 만료일(ADMITTED UNTIL)입니다.</strong> 자료마다 하루씩 계산이 달라질 수 있으니, 입국 직후 스탬프를 사진으로 남겨 두고 그 날짜에 맞춰 일정을 잡으세요. 체류 기간을 넘기면 하루만 지나도 과태료가 붙습니다.</div>
           </div>
-        </div>
 
-        <div class="field" id="f-passport" style="margin-top:6px">
-          <label for="passport">여권 만료일 <span class="hint">선택 · 유효기간까지 확인해 드립니다</span></label>
-          <input type="date" id="passport" autocomplete="off">
-          <span class="field-msg" id="msg-passport"></span>
-        </div>
-
-        <div class="result" id="result" aria-live="polite">
-          <div class="verdict">
-            <span class="badge ok" id="verdict-badge">무비자 체류 가능</span>
-            <span class="verdict-note" id="verdict-note"></span>
+          <div class="doc-head">
+            <h2>필요 서류</h2>
+            <span class="count" id="clist-count"></span>
           </div>
-          <dl class="stats">
-            <div class="stat"><dt>체류일수</dt><dd id="st-days">–</dd></div>
-            <div class="stat"><dt>무비자 마지막 날</dt><dd id="st-limit">–</dd></div>
-            <div class="stat"><dt>여권 유효기간</dt><dd id="st-passport">–</dd></div>
-          </dl>
-          <div class="result-actions">
-            <button class="btn primary" type="button" id="btn-copy">결과 복사</button>
-            <button class="btn" type="button" id="btn-reset">입력 초기화</button>
-          </div>
-        </div>
+          <ul class="clist" id="clist"></ul>
 
-        <div class="note caution" style="margin-top:14px">
-          <span class="ico" aria-hidden="true">주의</span>
-          <div><strong>가장 정확한 건 입국할 때 여권에 찍히는 체류 만료일(ADMITTED UNTIL)입니다.</strong> 자료마다 하루씩 계산이 달라질 수 있으니, 입국 직후 스탬프를 사진으로 남겨 두고 그 날짜에 맞춰 일정을 잡으세요. 체류 기간을 넘기면 하루만 지나도 과태료가 붙습니다.</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>필요 서류 확인</h2>
-            <p class="card-desc">동반 형태와 자녀 나이를 고르면 필요한 서류만 추려서 안내해 드립니다. 나이는 필리핀 입국일 기준입니다.</p>
+          <div class="note quiet" style="margin-top:16px">
+            <span class="ico" aria-hidden="true">안내</span>
+            <div>이 안내는 일반적인 관광·단기 연수 기준입니다. 서류 요건은 수시로 바뀌고 심사관 재량이 적용되므로, 출발 전 <a href="https://www.philippinetourism.co.kr/travel/kids" target="_blank" rel="noopener">필리핀 관광부 안내</a>와 <a href="https://philembassy-seoul.com/visa" target="_blank" rel="noopener">주한 필리핀 대사관</a> 공지를 한 번 더 확인하세요.</div>
           </div>
         </div>
 
-        <div class="grid2" style="margin-top:16px">
-          <div class="field">
-            <label for="minor">만 15세 미만 자녀와 함께 가나요?</label>
-            <select id="minor">
-              <option value="none">아니요 (성인만 여행하거나 만 15세 이상)</option>
-              <option value="under15">예 (만 15세 미만)</option>
-            </select>
-          </div>
-          <div class="field" id="f-group" hidden>
-            <label for="group">누구와 함께 가나요?</label>
-            <select id="group">
-              <option value="both">부모 모두</option>
-              <option value="one">부모 중 한 명</option>
-              <option value="other">부모가 아닌 보호자·인솔자</option>
-              <option value="solo">동반자 없이 단독</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid2" id="row-surname" style="margin-top:14px" hidden>
-          <div class="field">
-            <label for="surname">부모와 자녀의 여권 영문 성이 같은가요?</label>
-            <select id="surname">
-              <option value="same">같음</option>
-              <option value="diff">다름 (자녀가 어머니 성을 쓰는 경우 등)</option>
-            </select>
-          </div>
-          <div class="field"></div>
-        </div>
-
-        <div class="grid2" style="margin-top:14px">
-          <div class="field">
-            <label for="school">어학원이나 캠프에 등록하나요?</label>
-            <select id="school">
-              <option value="no">아니오 (관광·방문)</option>
-              <option value="yes">예 (어학연수·캠프 등록)</option>
-            </select>
-          </div>
-          <div class="field"></div>
-        </div>
-
-        <div class="checklist-head">
-          <h2>필요 서류</h2>
-          <span class="count" id="clist-count"></span>
-        </div>
-        <ul class="clist" id="clist"></ul>
-
-        <div class="note" style="margin-top:16px">
-          <span class="ico" aria-hidden="true">안내</span>
-          <div>이 안내는 일반적인 관광·단기 연수 기준입니다. 서류 요건은 수시로 바뀌고 심사관 재량이 적용되므로, 출발 전 <a href="https://www.philippinetourism.co.kr/travel/kids" target="_blank" rel="noopener">필리핀 관광부 안내</a>와 <a href="https://philembassy-seoul.com/visa" target="_blank" rel="noopener">주한 필리핀 대사관</a> 공지를 한 번 더 확인하세요.</div>
-        </div>
       </div>
 
       <!-- AD SLOT 2 (본문 하단, 제휴 배너 예약 위치) -->
       <div class="slot" id="slot-visa-bottom" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
 
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>자주 묻는 질문</h2>
-          </div>
-        </div>
-        <div style="margin-top:10px">
-          <details class="faq">
-            <summary>30일은 입국일부터인가요, 다음 날부터인가요?</summary>
-            <div class="faq-body">자료마다 설명이 조금씩 다릅니다. 이 계산기는 필리핀 관광부 안내와 실제 입국 스탬프 표기를 따라 <strong>입국일 다음 날부터</strong> 셉니다. 1월 5일에 입국했다면 2월 4일이 30일째이고, 2월 4일 출국까지 무비자입니다. 다만 심사관이 찍는 <strong>ADMITTED UNTIL</strong> 날짜가 최종 기준이니, 하루라도 애매하면 스탬프를 확인하세요.</div>
-          </details>
-          <details class="faq">
-            <summary>30일을 넘기면 어떻게 하나요?</summary>
-            <div class="faq-body">입국한 뒤 필리핀 이민국(BI)에서 체류 연장을 신청합니다. 보통 무비자 30일에 29일을 더하는 1차 연장을 하고, 만료 최소 일주일 전에는 신청해야 합니다. 59일을 넘기면 ACR I-Card(외국인 등록증)를 받아야 합니다. 출발 전에 주한 필리핀 대사관에서 59일 비자를 받아 가는 방법도 있습니다.</div>
-          </details>
-          <details class="faq">
-            <summary>엄마 혼자 아이와 갈 때도 WEG(면제허가)가 필요한가요?</summary>
-            <div class="faq-body">필요 없습니다. 부모 중 한 명이라도 함께 가면 WEG 대상이 아닙니다. 다만 부모라는 걸 증명할 수 있어야 하니, <strong>여권상 성이 다르면 영문 가족관계증명서(또는 영문 주민등록등본)</strong>를 챙기세요. 성이 같아도 심사관 재량으로 요구할 수 있어 준비해 두는 편이 좋습니다. WEG와 수수료 3,120페소는 부모 없이 가는 만 15세 미만 아동에게만 해당합니다.</div>
-          </details>
-          <details class="faq">
-            <summary>eTravel 등록은 돈을 내야 하나요?</summary>
-            <div class="faq-body">무료입니다. 도착 예정 시각 기준 72시간(3일) 이내에 <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a> 공식 사이트에서만 등록하세요. 등록이나 QR 발급에 돈을 요구하는 사이트는 사칭입니다. 발급된 QR은 탑승 전에 항공사 직원이 확인하니 캡처해 두세요.</div>
-          </details>
-          <details class="faq">
-            <summary>어학원에 다니면 SSP가 꼭 필요한가요?</summary>
-            <div class="faq-body">필리핀에서 공부하려면 기간과 상관없이 SSP(특별학업허가서)가 필요합니다. 이민국에 정식 등록된 교육기관만 신청할 수 있고, 보통 학원이 대신 처리합니다. 등록 전에 BI 인증 기관인지, SSP 비용이 등록비에 포함되는지 확인하세요. SSP를 받아도 체류 기간은 늘지 않습니다.</div>
-          </details>
-          <details class="faq">
-            <summary>여권 유효기간은 얼마나 남아야 하나요?</summary>
-            <div class="faq-body">필리핀 입국에는 <strong>체류 기간이 끝난 뒤로 6개월 이상</strong> 남은 여권이 필요합니다. 즉 귀국일부터 6개월까지 유효해야 합니다. 3월 31일에 귀국한다면 9월 30일 이후까지 유효한 여권이어야 합니다. 위에 여권 만료일을 입력하면 자동으로 확인해 드립니다.</div>
-          </details>
-        </div>
-      </div>
-
       <!-- 제휴 추천 (쿠팡 파트너스) — 탭 1 하단 -->
-      <div class="card" id="affil-visa">
-        <div class="card-head">
+      <section class="band" id="affil-visa" aria-labelledby="h-affil-visa">
+        <div class="sec-head">
           <div>
-            <h2>출국 준비물 추천</h2>
-            <p class="card-desc">필리핀 도착 후 바로 쓰는 통신·충전 준비물입니다. 가격과 재고는 쿠팡에서 확인하세요.</p>
+            <h2 id="h-affil-visa">출국 준비물 추천</h2>
+            <p class="desc">필리핀 도착 후 바로 쓰는 통신·충전 준비물입니다. 가격과 재고는 쿠팡에서 확인하세요.</p>
           </div>
+          <span class="sec-tag">Packing</span>
         </div>
 
         <div class="affil-grid">
@@ -556,7 +621,46 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
         </div>
 
         <p class="affil-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      </div>
+      </section>
+
+      <!-- FAQ — 탭 1 -->
+      <section class="band" aria-labelledby="h-faq-visa">
+        <div class="sec-head">
+          <div>
+            <h2 id="h-faq-visa">자주 묻는 질문</h2>
+            <p class="desc">현장에서 가장 많이 나오는 질문 여섯 가지를 한 번에 정리했습니다.</p>
+          </div>
+          <span class="sec-tag">FAQ</span>
+        </div>
+
+        <div class="qa-grid">
+          <article class="qa">
+            <h3><span class="q">Q</span>30일은 입국일부터인가요, 다음 날부터인가요?</h3>
+            <p>자료마다 설명이 조금씩 다릅니다. 이 계산기는 필리핀 관광부 안내와 실제 입국 스탬프 표기를 따라 <strong>입국일 다음 날부터</strong> 셉니다. 1월 5일에 입국했다면 2월 4일이 30일째이고, 2월 4일 출국까지 무비자입니다. 다만 심사관이 찍는 <strong>ADMITTED UNTIL</strong> 날짜가 최종 기준이니, 하루라도 애매하면 스탬프를 확인하세요.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>30일을 넘기면 어떻게 하나요?</h3>
+            <p>입국한 뒤 필리핀 이민국(BI)에서 체류 연장을 신청합니다. 보통 무비자 30일에 29일을 더하는 1차 연장을 하고, 만료 최소 일주일 전에는 신청해야 합니다. 59일을 넘기면 ACR I-Card(외국인 등록증)를 받아야 합니다. 출발 전에 주한 필리핀 대사관에서 59일 비자를 받아 가는 방법도 있습니다.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>엄마 혼자 아이와 갈 때도 WEG(면제허가)가 필요한가요?</h3>
+            <p>필요 없습니다. 부모 중 한 명이라도 함께 가면 WEG 대상이 아닙니다. 다만 부모라는 걸 증명할 수 있어야 하니, <strong>여권상 성이 다르면 영문 가족관계증명서(또는 영문 주민등록등본)</strong>를 챙기세요. 성이 같아도 심사관 재량으로 요구할 수 있어 준비해 두는 편이 좋습니다. WEG와 수수료 3,120페소는 부모 없이 가는 만 15세 미만 아동에게만 해당합니다.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>eTravel 등록은 돈을 내야 하나요?</h3>
+            <p>무료입니다. 도착 예정 시각 기준 72시간(3일) 이내에 <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a> 공식 사이트에서만 등록하세요. 등록이나 QR 발급에 돈을 요구하는 사이트는 사칭입니다. 발급된 QR은 탑승 전에 항공사 직원이 확인하니 캡처해 두세요.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>어학원에 다니면 SSP가 꼭 필요한가요?</h3>
+            <p>필리핀에서 공부하려면 기간과 상관없이 SSP(특별학업허가서)가 필요합니다. 이민국에 정식 등록된 교육기관만 신청할 수 있고, 보통 학원이 대신 처리합니다. 등록 전에 BI 인증 기관인지, SSP 비용이 등록비에 포함되는지 확인하세요. SSP를 받아도 체류 기간은 늘지 않습니다.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>여권 유효기간은 얼마나 남아야 하나요?</h3>
+            <p>필리핀 입국에는 <strong>체류 기간이 끝난 뒤로 6개월 이상</strong> 남은 여권이 필요합니다. 즉 귀국일부터 6개월까지 유효해야 합니다. 3월 31일에 귀국한다면 9월 30일 이후까지 유효한 여권이어야 합니다. 위에 여권 만료일을 입력하면 자동으로 확인해 드립니다.</p>
+          </article>
+        </div>
+      </section>
+
     </section>
 
     <!-- ============================================================
@@ -566,22 +670,32 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
 
       <div class="slot" id="slot-bag-top" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
 
-      <div class="card">
-        <div class="card-head">
+      <section class="band" style="border-top:0; padding-top:34px" aria-labelledby="h-bag-table">
+        <div class="sec-head">
           <div>
-            <h2>항공사별 수하물 한눈에 보기</h2>
-            <p class="card-desc">2026년 12월 항공사 공식 안내 기준, 국제선 일반 노선 성인 요금입니다. 노선과 운임에 따라 달라질 수 있으니 결제 전에 예약 내역과 항공사 홈페이지를 한 번 더 확인하세요.</p>
+            <h2 id="h-bag-table">항공사별 수하물 한눈에 보기</h2>
+            <p class="desc">2026년 12월 항공사 공식 안내 기준, 국제선 일반 노선 성인 요금입니다. 노선과 운임에 따라 달라질 수 있으니 결제 전에 예약 내역과 항공사 홈페이지를 한 번 더 확인하세요.</p>
           </div>
+          <span class="sec-tag">Baggage</span>
         </div>
 
-        <div class="legend" aria-hidden="true">
+        <div class="chips" role="group" aria-label="항공사 필터">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-filter="jinair" aria-pressed="false">진에어</button>
+          <button class="chip" type="button" data-filter="cebu" aria-pressed="false">세부퍼시픽</button>
+          <button class="chip" type="button" data-filter="jeju" aria-pressed="false">제주항공</button>
+          <button class="chip" type="button" data-filter="trinity" aria-pressed="false">트리니티</button>
+          <button class="chip" type="button" data-filter="busan" aria-pressed="false">에어부산</button>
+        </div>
+
+        <div class="legend">
           <span><b>기내</b> = 무료 휴대 수하물</span>
           <span><b>최저 운임</b> = 가장 저렴한 운임에 포함된 위탁 수하물</span>
         </div>
 
-        <div class="tbl-wrap">
-          <table class="cmp">
-            <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">저가항공사별 기내·위탁 수하물 규정 비교표</caption>
+        <div class="cmp-wrap">
+          <table class="cmp" id="bag-table">
+            <caption class="sr-only">저가항공사별 기내·위탁 수하물 규정 비교표</caption>
             <thead>
               <tr>
                 <th scope="col">항공사</th>
@@ -592,35 +706,35 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr data-airline="jinair">
                 <th scope="row">진에어<br><span class="sub">LJ</span></th>
                 <td data-label="기내 수하물"><span>10kg 1개 <span class="sub">115cm · 일부 노선 12kg</span></span></td>
                 <td data-label="최저 운임 위탁"><span><span class="cm-chip yes">15kg</span><span class="sub">동남아·일본 등 기본 포함</span></span></td>
                 <td data-label="위탁 포함 운임"><span>전 운임 15kg<span class="sub">괌은 23kg 2개</span></span></td>
                 <td data-label="위탁 1개 한도"><span>3면 합 203cm<br>32kg</span></td>
               </tr>
-              <tr>
+              <tr data-airline="cebu">
                 <th scope="row">세부퍼시픽<br><span class="sub">5J</span></th>
                 <td data-label="기내 수하물"><span>7kg <span class="sub">가방 1 + 소지품 1 합산 · 56×36×23cm</span></span></td>
                 <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">GO Basic</span></span></td>
                 <td data-label="위탁 포함 운임"><span>GO Easy·Flexi 20kg<span class="sub">+4·8·12kg 단위 추가</span></span></td>
                 <td data-label="위탁 1개 한도"><span>32kg<br>한 변 99cm 초과 시 추가 요금</span></td>
               </tr>
-              <tr>
+              <tr data-airline="jeju">
                 <th scope="row">제주항공<br><span class="sub">7C</span></th>
                 <td data-label="기내 수하물"><span>10kg <span class="sub">캐리어 1 + 소지품 1 합산 · 115cm</span></span></td>
                 <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">베이직</span></span></td>
                 <td data-label="위탁 포함 운임"><span>스탠다드 15kg<br>BIZ LITE 30kg</span></td>
                 <td data-label="위탁 1개 한도"><span>3면 합 158cm<br>32kg</span></td>
               </tr>
-              <tr>
+              <tr data-airline="trinity">
                 <th scope="row">트리니티항공<br><span class="sub">옛 티웨이 · TW</span></th>
                 <td data-label="기내 수하물"><span>10kg <span class="sub">가방 1 + 소지품 1 합산 · 115cm</span></span></td>
                 <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">이벤트 운임</span></span></td>
                 <td data-label="위탁 포함 운임"><span>스마트 15kg<br>일반 20kg</span></td>
                 <td data-label="위탁 1개 한도"><span>3면 합 203cm<br>32kg</span></td>
               </tr>
-              <tr>
+              <tr data-airline="busan">
                 <th scope="row">에어부산<br><span class="sub">BX</span></th>
                 <td data-label="기내 수하물"><span>10kg 1개 <span class="sub">+ 노트북·핸드백 1개 · 115cm</span></span></td>
                 <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">특가·이벤트</span></span></td>
@@ -631,18 +745,19 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
           </table>
         </div>
 
-        <div class="note" style="margin-top:16px">
+        <div class="note caution" style="margin-top:18px">
           <span class="ico" aria-hidden="true">참고</span>
           <div><strong>2026~2027년에는 항공사 이름과 체제가 바뀝니다.</strong> 티웨이항공은 2026년 9월 10일부터 <strong>트리니티항공</strong>으로 이름을 바꿔 운항하며(항공사 코드 TW·편명·예약 조건 동일), 진에어·에어부산·에어서울은 2027년 3월 17일 <strong>통합 진에어</strong>로 출범할 예정입니다. 예약 확인서에 옛 이름이 남아 있어도 탑승에는 문제가 없지만, 통합 이후 탑승분은 수하물 기준이 달라질 수 있습니다.</div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-head">
+      <section class="band" aria-labelledby="h-tips">
+        <div class="sec-head">
           <div>
-            <h2>수하물 요금, 이렇게 아끼세요</h2>
-            <p class="card-desc">같은 짐도 어디서 사느냐에 따라 값이 크게 달라집니다. 아래 순서대로 확인하면 대부분 가장 저렴하게 끝납니다.</p>
+            <h2 id="h-tips">수하물 요금, 이렇게 아끼세요</h2>
+            <p class="desc">같은 짐도 어디서 사느냐에 따라 값이 크게 달라집니다. 아래 순서대로 확인하면 대부분 가장 저렴하게 끝납니다.</p>
           </div>
+          <span class="sec-tag">Tips</span>
         </div>
 
         <div class="tips">
@@ -674,47 +789,18 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
             <p>위탁 가방 1개는 32kg을 넘을 수 없습니다. 넘으면 가방을 나눠야 하고, 개수가 늘면 요금도 따로 붙습니다. 큰 캐리어는 3면 합 기준(제주항공 158cm, 나머지 203cm)도 함께 확인하세요.</p>
           </div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>수하물 자주 묻는 질문</h2>
-          </div>
-        </div>
-        <div style="margin-top:10px">
-          <details class="faq">
-            <summary>기내 7kg과 10kg은 체감이 많이 다른가요?</summary>
-            <div class="faq-body">네. 세부퍼시픽은 가방과 소지품을 합쳐 7kg이라 20인치 캐리어를 채우면 쉽게 넘습니다. 국내 LCC(10kg)와 왕복을 섞어 타는 경우, 가는 편과 오는 편의 기준이 다르다는 점을 기억하세요.</div>
-          </details>
-          <details class="faq">
-            <summary>가족끼리 수하물 무게를 합칠 수 있나요?</summary>
-            <div class="faq-body">항공사마다 다릅니다. 트리니티항공은 함께 탑승하는 가족·일행 간 합산을 공식 안내하고 있고, 세부퍼시픽은 탑승객 간 합산이 되지 않습니다. 진에어·제주항공 등도 대체로 합산이 가능하지만 괌·사이판 등 일부 노선은 예외입니다. 예약 시 항공사 안내를 확인하세요.</div>
-          </details>
-          <details class="faq">
-            <summary>공항에서 사면 얼마나 더 비싼가요?</summary>
-            <div class="faq-body">노선과 무게에 따라 다르지만, 온라인 사전 구매 대비 1.5~2배 수준으로 붙는 경우가 많습니다. 특히 성수기·만석편은 현장 판매가 아예 막히기도 하니, 짐이 확실하면 출발 24시간 전까지 미리 결제하세요.</div>
-          </details>
-          <details class="faq">
-            <summary>세부퍼시픽 GO Easy에 20kg이 포함되어 있으면 따로 살 필요가 없나요?</summary>
-            <div class="faq-body">맞습니다. GO Easy·GO Flexi에는 20kg 위탁 1개가 포함됩니다. 짐이 20kg을 넘을 것 같으면 +4kg·+8kg·+12kg 단위로 예약 관리에서 미리 늘릴 수 있습니다. 반대로 GO Basic은 위탁이 없으니, 캐리어를 부칠 생각이면 처음부터 GO Easy 총액과 비교하는 편이 낫습니다.</div>
-          </details>
-          <details class="faq">
-            <summary>항공사가 이름이 바뀌면 예약이 취소되나요?</summary>
-            <div class="faq-body">아니요. 티웨이항공의 트리니티항공 전환은 사명·브랜드 변경으로, 항공사 코드(TW)와 편명, 기존 예약과 항공권 조건이 그대로 유지됩니다. 2027년 3월 진에어 통합도 예약 승계 방식으로 진행될 예정이지만, 탑승 전 수하물 규정은 다시 확인하는 것이 안전합니다.</div>
-          </details>
-        </div>
-      </div>
+      </section>
 
       <div class="slot" id="slot-bag-bottom" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
 
       <!-- 제휴 추천 (쿠팡 파트너스) — 탭 2 하단 -->
-      <div class="card" id="affil-bag">
-        <div class="card-head">
+      <section class="band" id="affil-bag" aria-labelledby="h-affil-bag">
+        <div class="sec-head">
           <div>
-            <h2>수하물 준비물 추천</h2>
-            <p class="card-desc">짐 무게와 부피를 미리 줄여 초과 요금을 피하는 준비물입니다. 가격과 재고는 쿠팡에서 확인하세요.</p>
+            <h2 id="h-affil-bag">수하물 준비물 추천</h2>
+            <p class="desc">짐 무게와 부피를 미리 줄여 초과 요금을 피하는 준비물입니다. 가격과 재고는 쿠팡에서 확인하세요.</p>
           </div>
+          <span class="sec-tag">Packing</span>
         </div>
 
         <div class="affil-grid">
@@ -746,28 +832,96 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
         </div>
 
         <p class="affil-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      </div>
+      </section>
+
+      <!-- FAQ — 탭 2 -->
+      <section class="band" aria-labelledby="h-faq-bag">
+        <div class="sec-head">
+          <div>
+            <h2 id="h-faq-bag">수하물 자주 묻는 질문</h2>
+            <p class="desc">무게 합산, 사전 구매, 운임별 포함 여부를 정리했습니다.</p>
+          </div>
+          <span class="sec-tag">FAQ</span>
+        </div>
+
+        <div class="qa-grid">
+          <article class="qa">
+            <h3><span class="q">Q</span>기내 7kg과 10kg은 체감이 많이 다른가요?</h3>
+            <p>네. 세부퍼시픽은 가방과 소지품을 합쳐 7kg이라 20인치 캐리어를 채우면 쉽게 넘습니다. 국내 LCC(10kg)와 왕복을 섞어 타는 경우, 가는 편과 오는 편의 기준이 다르다는 점을 기억하세요.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>가족끼리 수하물 무게를 합칠 수 있나요?</h3>
+            <p>항공사마다 다릅니다. 트리니티항공은 함께 탑승하는 가족·일행 간 합산을 공식 안내하고 있고, 세부퍼시픽은 탑승객 간 합산이 되지 않습니다. 진에어·제주항공 등도 대체로 합산이 가능하지만 괌·사이판 등 일부 노선은 예외입니다. 예약 시 항공사 안내를 확인하세요.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>공항에서 사면 얼마나 더 비싼가요?</h3>
+            <p>노선과 무게에 따라 다르지만, 온라인 사전 구매 대비 1.5~2배 수준으로 붙는 경우가 많습니다. 특히 성수기·만석편은 현장 판매가 아예 막히기도 하니, 짐이 확실하면 출발 24시간 전까지 미리 결제하세요.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>세부퍼시픽 GO Easy에 20kg이 포함되어 있으면 따로 살 필요가 없나요?</h3>
+            <p>맞습니다. GO Easy·GO Flexi에는 20kg 위탁 1개가 포함됩니다. 짐이 20kg을 넘을 것 같으면 +4kg·+8kg·+12kg 단위로 예약 관리에서 미리 늘릴 수 있습니다. 반대로 GO Basic은 위탁이 없으니, 캐리어를 부칠 생각이면 처음부터 GO Easy 총액과 비교하는 편이 낫습니다.</p>
+          </article>
+          <article class="qa">
+            <h3><span class="q">Q</span>항공사가 이름이 바뀌면 예약이 취소되나요?</h3>
+            <p>아니요. 티웨이항공의 트리니티항공 전환은 사명·브랜드 변경으로, 항공사 코드(TW)와 편명, 기존 예약과 항공권 조건이 그대로 유지됩니다. 2027년 3월 진에어 통합도 예약 승계 방식으로 진행될 예정이지만, 탑승 전 수하물 규정은 다시 확인하는 것이 안전합니다.</p>
+          </article>
+        </div>
+      </section>
+
     </section>
 
   </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="frow">
-      <div>
-        <p><strong style="color:var(--text)">트립체크</strong> — 필리핀 여행 준비에 필요한 계산과 비교를 한 화면에.</p>
-        <p>모든 계산은 이용 중인 기기 안에서 끝나고, 개인정보는 수집하지 않습니다.</p>
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="https://wingsh.github.io/" aria-label="트립체크 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+          </span>
+          <span class="brand-name">트립체크</span>
+        </a>
+        <p>필리핀 여행 준비에 필요한 계산과 비교를 한 화면에. 모든 계산은 이용 중인 기기 안에서 끝나고, 개인정보는 수집하지 않습니다.</p>
       </div>
-      <p>최종 확인 2026-12-07</p>
+
+      <div class="foot-col">
+        <h4>도구</h4>
+        <ul>
+          <li><a href="#visa" data-tab="0">무비자 체류일수 계산기</a></li>
+          <li><a href="#visa" data-tab="0">자녀 동반 필요 서류</a></li>
+          <li><a href="#baggage" data-tab="1">LCC 수하물 비교</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>출처</h4>
+        <ul>
+          <li><a href="https://philembassy-seoul.com/visa" target="_blank" rel="noopener">주한 필리핀 대사관</a></li>
+          <li><a href="https://www.philippinetourism.co.kr/travel/kids" target="_blank" rel="noopener">필리핀 관광부 (15세 미만 입국)</a></li>
+          <li><a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">eTravel (공식·무료)</a></li>
+          <li><a href="https://www.philippinetourism.co.kr/ssp" target="_blank" rel="noopener">필리핀 관광부 SSP</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>항공사 수하물 안내</h4>
+        <ul>
+          <li><a href="https://www.jinair.com" target="_blank" rel="noopener">진에어</a> · <a href="https://www.cebupacificair.com" target="_blank" rel="noopener">세부퍼시픽</a></li>
+          <li><a href="https://www.jejuair.net/ko/linkService/boardingProcessGuide/trustBaggage.do" target="_blank" rel="noopener">제주항공</a> · <a href="https://www.trinityairways.com" target="_blank" rel="noopener">트리니티항공</a></li>
+          <li><a href="https://www.airbusan.com/content/common/service/baggage/free" target="_blank" rel="noopener">에어부산</a></li>
+        </ul>
+      </div>
     </div>
-    <ul class="src-list">
-      <li>· 무비자·입국 요건: <a href="https://philembassy-seoul.com/visa" target="_blank" rel="noopener">주한 필리핀 대사관</a>, <a href="https://www.philippinetourism.co.kr/travel/kids" target="_blank" rel="noopener">필리핀 관광부(15세 미만 입국)</a></li>
-      <li>· eTravel: <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a> (공식·무료) · SSP: <a href="https://www.philippinetourism.co.kr/ssp" target="_blank" rel="noopener">필리핀 관광부</a></li>
-      <li>· 수하물: <a href="https://www.jinair.com" target="_blank" rel="noopener">진에어</a> · <a href="https://www.cebupacificair.com" target="_blank" rel="noopener">세부퍼시픽</a> · <a href="https://www.jejuair.net/ko/linkService/boardingProcessGuide/trustBaggage.do" target="_blank" rel="noopener">제주항공</a> · <a href="https://www.trinityairways.com" target="_blank" rel="noopener">트리니티항공</a> · <a href="https://www.airbusan.com/content/common/service/baggage/free" target="_blank" rel="noopener">에어부산</a></li>
-    </ul>
-    <p style="margin-top:14px">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 추천 품목의 가격과 재고는 쿠팡에서 확인하세요.</p>
-    <p style="margin-top:8px">이 사이트의 내용은 일반적인 정보 안내이며 법적·행정적 효력이 없습니다. 규정은 예고 없이 바뀔 수 있으므로 출발 전 공식 기관과 항공사 안내를 우선하세요. © 2026 트립체크</p>
+
+    <div class="foot-legal">
+      <div>
+        <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 추천 품목의 가격과 재고는 쿠팡에서 확인하세요.</p>
+        <p>이 사이트의 내용은 일반적인 정보 안내이며 법적·행정적 효력이 없습니다. 규정은 예고 없이 바뀔 수 있으므로 출발 전 공식 기관과 항공사 안내를 우선하세요.</p>
+      </div>
+      <p>© 2026 트립체크 · 최종 확인 2026-12-07</p>
+    </div>
   </div>
 </footer>
 
@@ -833,9 +987,12 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
 (function () {
   "use strict";
 
+  var $ = function (id) { return document.getElementById(id); };
+
   /* ---------------- tabs ---------------- */
-  var tabs = [document.getElementById("tab-visa"), document.getElementById("tab-bag")];
-  var panels = [document.getElementById("panel-visa"), document.getElementById("panel-bag")];
+  var tabs = [$("tab-visa"), $("tab-bag")];
+  var panels = [$("panel-visa"), $("panel-bag")];
+  var navLinks = [].slice.call(document.querySelectorAll("[data-tab]"));
 
   function selectTab(i, focus) {
     tabs.forEach(function (t, idx) {
@@ -843,6 +1000,10 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
       panels[idx].hidden = !on;
+    });
+    navLinks.forEach(function (a) {
+      if (Number(a.getAttribute("data-tab")) === i) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
     });
     if (focus) tabs[i].focus();
     if (history.replaceState) {
@@ -862,8 +1023,19 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
     });
   });
 
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var i = Number(a.getAttribute("data-tab")) || 0;
+      selectTab(i);
+      var top = document.querySelector(".tabs");
+      if (top && top.getBoundingClientRect().top < 0) {
+        window.scrollTo({ top: top.offsetTop - 76, behavior: "smooth" });
+      }
+    });
+  });
+
   if (location.hash === "#baggage") selectTab(1);
-  else if (location.hash === "#visa") selectTab(0);
 
   /* ---------------- date helpers (all UTC, no timezone drift) ---------------- */
   var DAY = 86400000;
@@ -900,33 +1072,60 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
 
   /* ---------------- elements ---------------- */
   var el = {
-    arrive: document.getElementById("arrive"),
-    leave: document.getElementById("leave"),
-    passport: document.getElementById("passport"),
-    msgArrive: document.getElementById("msg-arrive"),
-    msgLeave: document.getElementById("msg-leave"),
-    msgPassport: document.getElementById("msg-passport"),
-    fArrive: document.getElementById("f-arrive"),
-    fLeave: document.getElementById("f-leave"),
-    fPassport: document.getElementById("f-passport"),
-    result: document.getElementById("result"),
-    badge: document.getElementById("verdict-badge"),
-    vnote: document.getElementById("verdict-note"),
-    days: document.getElementById("st-days"),
-    limit: document.getElementById("st-limit"),
-    passportOut: document.getElementById("st-passport"),
-    minor: document.getElementById("minor"),
-    group: document.getElementById("group"),
-    fGroup: document.getElementById("f-group"),
-    rowSurname: document.getElementById("row-surname"),
-    surname: document.getElementById("surname"),
-    school: document.getElementById("school"),
-    clist: document.getElementById("clist"),
-    clistCount: document.getElementById("clist-count"),
-    toast: document.getElementById("toast")
+    arrive: $("arrive"),
+    leave: $("leave"),
+    passport: $("passport"),
+    msgArrive: $("msg-arrive"),
+    msgLeave: $("msg-leave"),
+    msgPassport: $("msg-passport"),
+    fArrive: $("f-arrive"),
+    fLeave: $("f-leave"),
+    fPassport: $("f-passport"),
+    panel: $("result"),
+    badge: $("verdict-badge"),
+    vnote: $("verdict-note"),
+    days: $("st-days"),
+    limit: $("st-limit"),
+    passportOut: $("st-passport"),
+    range: $("st-range"),
+    hint: $("out-hint"),
+    minor: $("box-group") ? document.querySelectorAll('input[name="minor"]') : null,
+    boxGroup: $("box-group"),
+    boxSurname: $("box-surname"),
+    clist: $("clist"),
+    clistCount: $("clist-count"),
+    toast: $("toast")
   };
 
-  var state = { days: null, valid: false };
+  function radioVal(name) {
+    var checked = document.querySelector('input[name="' + name + '"]:checked');
+    return checked ? checked.value : null;
+  }
+
+  var state = { days: null, valid: false, limitText: "", rangeText: "" };
+
+  function clearFields() {
+    el.fArrive.classList.remove("err");
+    el.fLeave.classList.remove("err");
+    el.fPassport.classList.remove("err");
+    el.msgArrive.textContent = "";
+    el.msgLeave.textContent = "";
+    el.msgPassport.textContent = "";
+  }
+
+  function showEmpty() {
+    el.days.textContent = "—";
+    el.hint.hidden = false;
+    el.badge.hidden = true;
+    el.vnote.textContent = "";
+    el.limit.textContent = "—";
+    el.limit.innerHTML = "—";
+    el.passportOut.textContent = "—";
+    el.range.textContent = "—";
+    el.passportOut.style.color = "";
+    state.limitText = "";
+    state.rangeText = "";
+  }
 
   /* ---------------- calculation ---------------- */
   function calc() {
@@ -934,19 +1133,14 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
     var l = parseDate(el.leave.value);
     var p = parseDate(el.passport.value);
 
-    el.fArrive.classList.remove("err");
-    el.fLeave.classList.remove("err");
-    el.fPassport.classList.remove("err");
-    el.msgArrive.textContent = "";
-    el.msgLeave.textContent = "";
-    el.msgPassport.textContent = "";
+    clearFields();
     state.days = null;
     state.valid = false;
 
-    if (!a && !l) { el.result.classList.remove("show"); buildChecklist(); return; }
+    if (!a && !l) { showEmpty(); buildChecklist(); return; }
 
     if (!a || !l) {
-      el.result.classList.remove("show");
+      showEmpty();
       if (!a) { el.fArrive.classList.add("err"); el.msgArrive.textContent = "입국일을 선택해 주세요."; }
       if (!l) { el.fLeave.classList.add("err"); el.msgLeave.textContent = "출국일을 선택해 주세요."; }
       buildChecklist();
@@ -957,14 +1151,14 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
     if (diff <= 0) {
       el.fLeave.classList.add("err");
       el.msgLeave.textContent = "출국일이 입국일보다 뒤여야 합니다.";
-      el.result.classList.remove("show");
+      showEmpty();
       buildChecklist();
       return;
     }
     if (diff > 400) {
       el.fLeave.classList.add("err");
       el.msgLeave.textContent = "체류 기간이 너무 깁니다. 날짜를 확인해 주세요.";
-      el.result.classList.remove("show");
+      showEmpty();
       buildChecklist();
       return;
     }
@@ -990,12 +1184,18 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
       note = "59일을 " + (diff - 59) + "일 넘습니다. 체류 연장과 함께 ACR I-Card(외국인 등록증) 발급 절차가 필요합니다.";
     }
 
+    el.badge.hidden = false;
     el.badge.className = "badge " + cls;
     el.badge.textContent = label;
     el.vnote.textContent = note;
+    el.hint.hidden = true;
 
-    el.days.innerHTML = diff + "일<small>" + fmtShort(a) + " → " + fmtShort(l) + "</small>";
-    el.limit.innerHTML = fmtShort(limit) + "<small>입국일 + 30일</small>";
+    el.days.textContent = diff;
+    state.rangeText = fmtShort(a) + " → " + fmtShort(l);
+    el.range.textContent = state.rangeText;
+
+    state.limitText = fmtShort(limit);
+    el.limit.innerHTML = state.limitText + "<small>입국일 + 30일</small>";
 
     /* passport */
     if (p !== null) {
@@ -1012,7 +1212,6 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
       el.passportOut.style.color = "";
     }
 
-    el.result.classList.add("show");
     buildChecklist();
   }
 
@@ -1023,10 +1222,10 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
 
   function buildChecklist() {
     var list = [];
-    var minor = el.minor.value;              // none | under15
-    var group = el.group.value;              // both | one | other | solo
-    var surname = el.surname.value;          // same | diff
-    var school = el.school.value;            // yes | no
+    var minor = radioVal("minor");            // none | under15
+    var group = radioVal("group") || "both";  // both | one | other | solo
+    var surname = radioVal("surname") || "same"; // same | diff
+    var school = radioVal("school") || "no";  // yes | no
     var days = state.days;
 
     /* 기본 */
@@ -1137,35 +1336,44 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
     input.addEventListener("change", calc);
   });
 
-  el.minor.addEventListener("change", function () {
-    var isMinor = el.minor.value === "under15";
-    el.fGroup.hidden = !isMinor;
-    updateSurnameRow();
-    buildChecklist();
+  document.querySelectorAll('input[name="minor"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      updateConditionalRows();
+      buildChecklist();
+    });
   });
 
-  el.group.addEventListener("change", function () {
-    updateSurnameRow();
-    buildChecklist();
+  document.querySelectorAll('input[name="group"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      updateConditionalRows();
+      buildChecklist();
+    });
   });
 
-  function updateSurnameRow() {
-    var show = el.minor.value === "under15" && (el.group.value === "both" || el.group.value === "one");
-    el.rowSurname.hidden = !show;
+  document.querySelectorAll('input[name="surname"]').forEach(function (r) {
+    r.addEventListener("change", buildChecklist);
+  });
+
+  document.querySelectorAll('input[name="school"]').forEach(function (r) {
+    r.addEventListener("change", buildChecklist);
+  });
+
+  function updateConditionalRows() {
+    var isMinor = radioVal("minor") === "under15";
+    var group = radioVal("group") || "both";
+    el.boxGroup.hidden = !isMinor;
+    el.boxSurname.hidden = !(isMinor && (group === "both" || group === "one"));
   }
 
-  el.surname.addEventListener("change", buildChecklist);
-  el.school.addEventListener("change", buildChecklist);
-
   /* copy */
-  document.getElementById("btn-copy").addEventListener("click", function () {
+  $("btn-copy").addEventListener("click", function () {
     var textParts = [];
     textParts.push("[필리핀 체류일수 계산]");
     if (state.days !== null) {
       textParts.push("입국 " + fmtShort(parseDate(el.arrive.value)) + " / 출국 " + fmtShort(parseDate(el.leave.value)));
       textParts.push("체류 " + state.days + "일 · " + el.badge.textContent);
       textParts.push(el.vnote.textContent);
-      textParts.push("무비자 마지막 날: " + el.limit.textContent.replace(/\s*입국일 \+ 30일/, ""));
+      textParts.push("무비자 마지막 날: " + state.limitText);
     }
     textParts.push("");
     textParts.push("[필수 서류]");
@@ -1196,19 +1404,14 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
     }
   });
 
-  document.getElementById("btn-reset").addEventListener("click", function () {
+  $("btn-reset").addEventListener("click", function () {
     el.arrive.value = "";
     el.leave.value = "";
     el.passport.value = "";
-    el.result.classList.remove("show");
-    el.msgArrive.textContent = "";
-    el.msgLeave.textContent = "";
-    el.msgPassport.textContent = "";
-    el.fArrive.classList.remove("err");
-    el.fLeave.classList.remove("err");
-    el.fPassport.classList.remove("err");
+    clearFields();
     state.days = null;
     state.valid = false;
+    showEmpty();
     buildChecklist();
     el.arrive.focus();
   });
@@ -1221,8 +1424,24 @@ footer a:hover{color:var(--accent); border-bottom-color:transparent}
     toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 2200);
   }
 
+  /* ---------------- airline filter chips ---------------- */
+  var chips = [].slice.call(document.querySelectorAll(".chip"));
+  var bagRows = [].slice.call(document.querySelectorAll("#bag-table tbody tr"));
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var filter = chip.getAttribute("data-filter");
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      bagRows.forEach(function (row) {
+        row.hidden = filter !== "all" && row.getAttribute("data-airline") !== filter;
+      });
+    });
+  });
+
   /* ---------------- init ---------------- */
-  updateSurnameRow();
+  updateConditionalRows();
   buildChecklist();
 })();
 </script>
