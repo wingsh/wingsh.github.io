@@ -5,6 +5,7 @@
       "id": "ssg",
       "name": "성시경",
       "role": "가수 · 성시경의 먹을텐데",
+      "role_en": "Singer · Sung Si-kyung's Meogeultende",
       "category": "creator",
       "avatar": "avatars/sung-sikyung.jpg",
       "credit": "월아조운 · CC BY 2.0 KR",
@@ -16,26 +17,29 @@
       "id": "choiza",
       "name": "최자",
       "role": "래퍼 · 최자로드",
+      "role_en": "Rapper · Choi Ja Road",
       "category": "creator",
       "avatar": "avatars/choiza.jpg",
       "credit": "Explicit · CC BY-SA 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:181013_%EC%9D%B4%ED%83%9C%EC%9B%90_%EC%A7%80%EA%B5%AC%EC%B4%8C_%EC%B6%95%EC%A0%9C_%EC%B0%A9%ED%95%9C%EC%BD%98%EC%84%9C%ED%8A%B8_%EC%B5%9C%EC%9E%90.jpg",
       "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "name_en": ""
+      "name_en": "Choiza"
     },
     {
       "id": "pungja",
       "name": "풍자",
       "role": "코미디언 · 또간집",
+      "role_en": "Comedian · Ttoganjip",
       "category": "creator",
       "initials": "풍",
       "credit": "재사용이 확인된 공식 사진이 없어 이니셜 아바타로 표시합니다.",
-      "name_en": ""
+      "name_en": "Pungja"
     },
     {
       "id": "bts",
       "name": "방탄소년단",
       "role": "그룹 · BTS",
+      "role_en": "Group · BTS",
       "category": "creator",
       "avatar": "avatars/bts.jpg",
       "credit": "Dispatch · CC BY 3.0",
@@ -47,6 +51,7 @@
       "id": "iu",
       "name": "아이유",
       "role": "가수 · 배우",
+      "role_en": "Singer · Actor",
       "category": "creator",
       "avatar": "avatars/iu.jpg",
       "credit": "Marie Claire Korea · CC BY 3.0",
@@ -58,6 +63,7 @@
       "id": "blackpink",
       "name": "블랙핑크",
       "role": "그룹 · BLACKPINK",
+      "role_en": "Group · BLACKPINK",
       "category": "creator",
       "avatar": "avatars/blackpink.jpg",
       "credit": "Андрей Грязнов · CC BY 3.0",
@@ -69,45 +75,49 @@
       "id": "chey",
       "name": "최태원",
       "role": "SK그룹 회장",
+      "role_en": "Chairman of SK Group",
       "category": "business",
       "avatar": "avatars/chey-taewon.jpg",
       "credit": "대한민국 국회 · 공공누리 제1유형",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Chey_Tae-won_20241217.jpg",
       "licUrl": "http://www.kogl.or.kr/info/licenseType1.do",
-      "name_en": ""
+      "name_en": "Chey Tae-won"
     },
     {
       "id": "chung",
       "name": "정용진",
       "role": "신세계그룹 회장",
+      "role_en": "Chairman of Shinsegae Group",
       "category": "business",
       "avatar": "avatars/chung-yongjin.jpg",
       "credit": "SSG BLOG · CC BY 4.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EC%9A%A9%EC%A7%84-%EC%8B%A0%EC%84%B8%EA%B3%84%EA%B7%B8%EB%A3%B9-%EB%B6%80%ED%9A%8C%EC%9E%A5_Chung_Yong-jin.jpg",
       "licUrl": "https://creativecommons.org/licenses/by/4.0",
-      "name_en": ""
+      "name_en": "Chung Yong-jin"
     },
     {
       "id": "baek",
       "name": "백종원",
       "role": "요리연구가 · 백종원 유튜브",
+      "role_en": "Culinary researcher · YouTube",
       "category": "creator",
       "avatar": "avatars/baek.jpg",
       "credit": "밥상위의 국가대표 우리돼지 한돈 · CC BY 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%A2%85%EC%9B%90_%ED%95%9C%EB%8F%88_%EC%B6%94%EC%B6%9C.png",
       "licUrl": "https://creativecommons.org/licenses/by/3.0",
-      "name_en": ""
+      "name_en": "Baek Jong-won"
     },
     {
       "id": "lee",
       "name": "이영자",
       "role": "코미디언 · 전지적 참견 시점",
+      "role_en": "Comedian · Omniscient Interfering View",
       "category": "creator",
       "avatar": "avatars/lee.jpg",
       "credit": "NewsInStar · CC BY 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:191025_%EC%9D%B4%EC%98%81%EC%9E%90.jpg",
       "licUrl": "https://creativecommons.org/licenses/by/3.0",
-      "name_en": ""
+      "name_en": "Lee Young-ja"
     }
   ],
   "places": [

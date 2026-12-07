@@ -69,6 +69,7 @@ const STR = {
   courseSuffix: " 코스",
   distanceSort: "거리순",
   locate: "내 위치",
+  random: "오늘 뭐 먹지?",
   locating: "위치 확인 중…",
   locateDenied: "위치 권한이 없어 거리 표시를 켤 수 없어요.",
   locateUnavailable: "이 기기에서 위치를 가져올 수 없어요.",
@@ -100,7 +101,6 @@ const STR = {
   copyInfo: "이름·주소 복사",
   share: "공유하기",
   close: "닫기",
-  personUnknown: "인물 정보 없음",
   courseOnly: "코스에는 지도 위치가 아직 없는 곳이 있어요. 목록 순서대로 안내합니다."
 };
 /* ===== I18N-KO-END ===== */
@@ -139,6 +139,25 @@ const esc = (s) => String(s == null ? "" : s)
 const L = (obj, key) => (LANG === "en" ? (obj[key + "_en"] || obj[key] || "") : (obj[key] || obj[key + "_en"] || ""));
 const personName = (p) => L(p, "name");
 const personRole = (p) => L(p, "role");
+/* Non-empty text (guards against "" / whitespace-only fields) */
+const has = (v) => v != null && String(v).trim() !== "";
+/* Card/detail person line: omit the person part entirely when unknown
+   (never render "person info missing"); region is always shown. */
+function cardMeta(p, person) {
+  const parts = [];
+  if (person) parts.push(personName(person));
+  parts.push(LANG === "en" ? regionEn(p.region) : p.region);
+  return parts.join(" · ");
+}
+function detailSub(p, person) {
+  const parts = [];
+  if (person) {
+    const role = personRole(person);
+    parts.push(personName(person) + (role ? " · " + role : ""));
+  }
+  parts.push(LANG === "en" ? regionEn(p.region) : p.region);
+  return parts.join(" · ");
+}
 
 function toast(msg) {
   const el = $("#toast");
@@ -184,9 +203,9 @@ function initMap() {
   try {
     map = window.L.map("map", { zoomControl: false, attributionControl: true });
     window.L.control.zoom({ position: "bottomright" }).addTo(map);
-    window.L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
     }).addTo(map);
     map.setView([36.5, 127.9], 7); /* Korea-wide default until pins are placed */
     return true;
@@ -250,10 +269,25 @@ function renderRegionFilter() {
     regions.map((r) => '<option value="' + esc(r) + '"' + (filterRegion === r ? " selected" : "") + ">" +
       esc(LANG === "en" ? (regionEn(r)) : r) + "</option>").join("");
 }
+/* Regions with no region_en anywhere in data: standard romanization */
+const REGION_EN = {
+  "경기 성남시 분당구": "Seongnam · Bundang",
+  "경기 의정부시": "Uijeongbu",
+  "경남 진주시": "Jinju",
+  "경북 문경시": "Mungyeong",
+  "광주 동구": "Gwangju · Dong",
+  "부산 서구": "Busan · Seo",
+  "서울 강서구": "Seoul · Gangseo",
+  "서울 구로구": "Seoul · Guro",
+  "전남 담양군": "Damyang",
+  "전북 임실군": "Imsil",
+  "충북 충주시": "Chungju"
+};
 function regionEn(r) {
-  /* region_en lives on places; map region -> region_en (first match) */
-  const p = DATA.places.find((x) => x.region === r);
-  return (p && p.region_en) || r;
+  /* region_en lives on places; take the first NON-EMPTY one for the region,
+     else the fallback map above (some regions have no region_en in data). */
+  const p = DATA.places.find((x) => x.region === r && x.region_en);
+  return (p && p.region_en) || REGION_EN[r] || r;
 }
 function renderCourseFilter() {
   const sel = $("#course");
@@ -289,9 +323,8 @@ function renderList() {
         '<span class="pin-num">' + (i + 1) + "</span></span>" +
         '<span class="card-body">' +
         '<span class="card-name">' + esc(L(p, "name")) + "</span>" +
-        '<span class="card-meta">' + esc(person ? personName(person) : STR.personUnknown) + " · " +
-          esc(LANG === "en" ? (p.region_en || p.region) : p.region) + "</span>" +
-        (L(p, "menu") ? '<span class="card-menu">' + esc(L(p, "menu")) + "</span>" : "") +
+        '<span class="card-meta">' + esc(cardMeta(p, person)) + "</span>" +
+        (has(L(p, "menu")) ? '<span class="card-menu">' + esc(L(p, "menu")) + "</span>" : "") +
         (d != null ? '<span class="card-dist">' + fmtDist(d) + "</span>"
           : (userLoc ? '<span class="card-meta">' + esc(STR.noLocationYet) + "</span>" : "")) +
         (filterCourse && visited.has(p.id) ? '<span class="card-visited">✓ ' + esc(STR.visited) + "</span>" : "") +
@@ -311,18 +344,29 @@ function renderPins() {
   if (routeLine) { routeLine.remove(); routeLine = null; }
   const list = filteredPlaces().slice(0, visibleCount);
   const bounds = [];
+  const placed = []; /* [lat, lng] of pins already placed, for overlap offset */
   list.forEach((p, i) => {
     if (p.lat == null || p.lng == null) return;
+    /* Offset pins that would land on top of an earlier pin (e.g. BTS course
+       stops 2 and 3 are ~800m apart and collide at course-overview zoom).
+       The route polyline keeps the true coordinates. */
+    let lat = p.lat, lng = p.lng;
+    const near = placed.filter((q) => Math.abs(q[0] - lat) < 0.008 && Math.abs(q[1] - lng) < 0.008).length;
+    if (near > 0) {
+      const step = [[0.0012, 0.0008], [-0.0012, 0.0008], [0.0012, -0.0008], [-0.0012, -0.0008]][(near - 1) % 4];
+      lng += step[0]; lat += step[1];
+    }
+    placed.push([lat, lng]);
     const icon = window.L.divIcon({
       className: "",
       html: '<div class="map-pin' + (p.id === activePlaceId ? " active" : "") +
             (filterCourse ? " course" : "") + '"><span>' + (i + 1) + "</span></div>",
       iconSize: [28, 28], iconAnchor: [14, 28]
     });
-    const mk = window.L.marker([p.lat, p.lng], { icon }).addTo(map);
+    const mk = window.L.marker([lat, lng], { icon }).addTo(map);
     mk.on("click", () => openDetail(p.id, true));
     markers.push(mk);
-    bounds.push([p.lat, p.lng]);
+    bounds.push([lat, lng]);
   });
   if (filterCourse) {
     const pts = courseStops(filterCourse)
@@ -359,15 +403,14 @@ function openDetail(id, pan) {
     (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(p.photoAlt || p.name) + '">' : "") +
     '<div class="detail-body">' +
     "<h2>" + esc(L(p, "name")) + "</h2>" +
-    '<div class="detail-sub">' + esc(person ? personName(person) + " · " + personRole(person) : STR.personUnknown) +
-      " · " + esc(LANG === "en" ? (p.region_en || p.region) : p.region) + "</div>" +
+    '<div class="detail-sub">' + esc(detailSub(p, person)) + "</div>" +
     (p.lat != null && p.geo_precise === false ? '<div class="approx-note">' + esc(STR.approxLocation) + "</div>" : "") +
     (d != null ? '<div class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + fmtDist(d) + "</dd></div>" : "") +
-    (L(p, "menu") ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(L(p, "menu")) + "</dd></dl>" : "") +
-    (L(p, "price") ? '<dl class="detail-row"><dt>' + esc(STR.price) + "</dt><dd>" + esc(L(p, "price")) + "</dd></dl>" : "") +
-    (L(p, "loc") ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(L(p, "loc")) + "</dd></dl>"
+    (has(L(p, "menu")) ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(L(p, "menu")) + "</dd></dl>" : "") +
+    (has(L(p, "price")) ? '<dl class="detail-row"><dt>' + esc(STR.price) + "</dt><dd>" + esc(L(p, "price")) + "</dd></dl>" : "") +
+    (has(L(p, "loc")) ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(L(p, "loc")) + "</dd></dl>"
       : (p.lat == null ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(STR.noLocationYet) + "</dd></dl>" : "")) +
-    (L(p, "memo") ? '<p class="detail-memo">' + esc(L(p, "memo")) + "</p>" : "") +
+    (has(L(p, "memo")) ? '<p class="detail-memo">' + esc(L(p, "memo")) + "</p>" : "") +
     (vid ? '<div class="detail-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid +
       '" title="' + esc(STR.watchVideo) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "") +
     '<div class="detail-actions">' +
@@ -511,6 +554,11 @@ $("#more").addEventListener("click", () => {
 });
 $("#btn-locate").addEventListener("click", locate);
 $("#btn-random").addEventListener("click", randomPick);
+/* Button labels come from STR so the EN page never shows Korean labels */
+$("#btn-locate").textContent = STR.locate;
+$("#btn-random").textContent = STR.random;
+$("#sort-distance").textContent = STR.distanceSort;
+
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
 
 (async function boot() {
