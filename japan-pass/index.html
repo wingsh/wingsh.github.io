@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <title>일본 교통패스 계산기 — 오사카 주유패스·도쿄 지하철패스, 살까? | 망고체크</title>
+    <meta name="description" content="도쿄·오사카·후쿠오카 여행, 교통패스가 이득인지 3초 만에 계산해요. 오사카 주유패스 1일권 3,500엔, Tokyo Subway Ticket 24시간권 1,000엔 등 2026년 12월 최신 요금으로 패스와 교통카드를 비교합니다." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://wingsh.github.io/japan-pass/" />
+    <!-- 공유 미리보기 (카카오톡·페이스북 등) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="망고체크" />
+    <meta property="og:title" content="일본 교통패스 계산기 — 오사카 주유패스·도쿄 지하철패스, 살까?" />
+    <meta property="og:description" content="여행 일수랑 하루 탑승 횟수만 넣으면 패스가 이득인지 바로 알려드려요. 2026년 12월 최신 요금 반영." />
+    <meta property="og:url" content="https://wingsh.github.io/japan-pass/" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://wingsh.github.io/japan-pass/mango-mascot.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="일본 교통패스 계산기 — 오사카 주유패스·도쿄 지하철패스, 살까?" />
+    <meta name="twitter:description" content="여행 일수랑 하루 탑승 횟수만 넣으면 패스가 이득인지 바로 알려드려요. 2026년 12월 최신 요금 반영." />
+    <meta name="twitter:image" content="https://wingsh.github.io/japan-pass/mango-mascot.webp" />
+    <meta name="naver-site-verification" content="a780655b3a1f5be27f114659e4536d031b1f656d" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #fff6e9;
+        --bg-soft: #fffdf8;
+        --card: #ffffff;
+        --ink: #33241a;
+        --ink-2: #6b513f;
+        --ink-3: #75573f;
+        --line: #f0dfc6;
+        --mango: #f59e0b;
+        --mango-deep: #c77400;
+        --link: #8a4b00;
+        --mango-soft: #ffedd0;
+        --leaf: #22863a;
+        --leaf-deep: #1a6b2e;
+        --leaf-soft: #e4f6e8;
+        --danger: #d6336c;
+        --danger-deep: #b02556;
+        --danger-soft: #fdeef3;
+        --navy: #274268;
+        --shadow: 0 10px 30px rgba(180, 110, 20, .10);
+        --radius: 20px;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        word-break: keep-all;
+      }
+      .display { font-family: "Gowun Dodum", "Pretendard Variable", sans-serif; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 20px 56px; }
+
+      /* ── 상단 바 ─────────────────────────── */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        margin-bottom: 22px; flex-wrap: wrap;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink);
+        font-family: "Gowun Dodum", "Pretendard Variable", sans-serif; font-size: 20px; font-weight: 400;
+      }
+      .brand img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--bg-soft); }
+      .brand .jp {
+        font-family: "Pretendard Variable", sans-serif; font-size: 11.5px; font-weight: 900;
+        background: var(--mango-soft); color: var(--link); border-radius: 999px; padding: 3px 9px;
+      }
+      .back {
+        display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+        font-size: 13.5px; font-weight: 800; color: var(--ink-2);
+        border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+        padding: 8px 14px; min-height: 40px;
+      }
+      .back:hover { border-color: var(--mango); color: var(--link); }
+
+      /* ── 히어로 ─────────────────────────── */
+      .hero { display: flex; gap: 28px; align-items: center; margin-bottom: 30px; }
+      .hero-text { flex: 1; min-width: 0; }
+      .hero h1 { font-size: clamp(29px, 5.2vw, 44px); line-height: 1.22; margin: 0 0 10px; font-weight: 400; letter-spacing: -.01em; }
+      .hero h1 .hl { color: var(--mango-deep); }
+      .hero p { margin: 0; color: var(--ink-2); font-size: clamp(15px, 2.4vw, 17.5px); max-width: 30em; }
+      .hero-mango { flex: none; width: clamp(120px, 22vw, 176px); position: relative; }
+      .hero-mango img { width: 100%; height: auto; display: block; border-radius: 28px; }
+      .bubble {
+        position: absolute; top: -14px; left: -66px; max-width: 196px;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+        padding: 9px 13px; font-size: 13.5px; font-weight: 700; line-height: 1.45;
+        box-shadow: var(--shadow);
+      }
+      .bubble::after {
+        content: ""; position: absolute; right: 22px; bottom: -7px; width: 12px; height: 12px;
+        background: var(--card); border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);
+        transform: rotate(45deg);
+      }
+      @media (max-width: 640px) {
+        .hero { gap: 16px; }
+        .bubble { left: auto; right: calc(100% - 6px); top: -8px; max-width: 152px; font-size: 12.5px; }
+      }
+      @media (max-width: 480px) {
+        .bubble { display: none; }
+        .hero-mango { width: 100px; }
+      }
+
+      /* ── 메인 그리드 ─────────────────────── */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+      @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+      .card {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+        padding: 26px; box-shadow: var(--shadow);
+      }
+      .card h2 { font-size: 19px; margin: 0 0 4px; font-weight: 400; }
+      .card .sub { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; }
+
+      .field { margin-bottom: 20px; }
+      .field:last-child { margin-bottom: 0; }
+      .field > label, .field > .flabel { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+      .field .hint { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; font-weight: 600; }
+      .field[hidden] { display: none; }
+
+      /* ── 세그먼트 ───────────────────────── */
+      .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .seg.two { grid-template-columns: repeat(2, 1fr); }
+      .seg button {
+        appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink-2);
+        border-radius: 14px; padding: 10px 6px; font: inherit; cursor: pointer; min-height: 58px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      }
+      .seg button .t { font-size: 14.5px; font-weight: 800; }
+      .seg button .d { font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.3; text-align: center; }
+      .seg button[aria-pressed="true"] { background: var(--mango-soft); border-color: var(--mango); color: var(--ink); }
+      .seg button[aria-pressed="true"] .d { color: var(--link); }
+      .seg button:focus-visible, .stepper button:focus-visible, .check:focus-within {
+        outline: 3px solid var(--mango); outline-offset: 2px;
+      }
+
+      /* ── 스테퍼 ─────────────────────────── */
+      .stepper { display: flex; align-items: stretch; gap: 9px; }
+      .stepper button {
+        flex: none; width: 50px; min-height: 50px; border-radius: 14px;
+        border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink);
+        font: inherit; font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .stepper button:hover:not(:disabled) { border-color: var(--mango); background: var(--mango-soft); color: var(--mango-deep); }
+      .stepper button:disabled { opacity: .38; cursor: default; }
+      .stepper .val {
+        flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 5px;
+        background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 10px 8px; min-height: 50px;
+      }
+      .stepper .val b { font-size: 21px; font-weight: 900; line-height: 1.1; }
+      .stepper .val small { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+
+      /* ── 체크리스트 ─────────────────────── */
+      .checks { display: grid; gap: 8px; }
+      .check {
+        display: flex; align-items: flex-start; gap: 11px; cursor: pointer;
+        background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 12px 14px; min-height: 54px;
+      }
+      .check:hover { border-color: var(--mango); }
+      .check.is-on { background: var(--mango-soft); border-color: var(--mango); }
+      .check input {
+        appearance: none; -webkit-appearance: none; flex: none;
+        width: 22px; height: 22px; min-height: 22px; margin: 1px 0 0; padding: 0;
+        border: 2px solid #e8cfa8; border-radius: 7px; background: #fff; cursor: pointer;
+        position: relative;
+      }
+      .check input:checked { background: var(--mango); border-color: var(--mango); }
+      .check input:checked::after {
+        content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 14px; font-weight: 900; line-height: 1;
+      }
+      .check .txt { min-width: 0; }
+      .check .t { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+      .check .p { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-3); margin-top: 2px; }
+
+      /* ── 결과 ───────────────────────────── */
+      .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 7px 14px; }
+      .status.ok { background: var(--leaf-soft); color: var(--leaf-deep); }
+      .status.warn { background: var(--danger-soft); color: var(--danger-deep); }
+      .status.idle { background: var(--mango-soft); color: var(--link); }
+
+      .bignum { margin: 14px 0 2px; }
+      .bignum .lab { font-size: 12.5px; font-weight: 800; color: var(--ink-3); margin-bottom: 2px; }
+      .bignum .row { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+      .bignum .n { font-size: clamp(38px, 7vw, 54px); line-height: 1; font-weight: 400; letter-spacing: -.02em; }
+      .bignum .u { font-size: 15px; color: var(--ink-2); font-weight: 800; }
+      .status-msg { color: var(--ink-2); font-size: 14.5px; margin: 12px 0 0; line-height: 1.6; }
+      .status-msg strong { color: var(--ink); }
+
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+      .fact { background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+      .fact .k { font-size: 12px; font-weight: 800; color: var(--ink-3); margin-bottom: 3px; }
+      .fact .v { font-size: 16px; font-weight: 800; }
+      .fact .v small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+      .air-note { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-3); line-height: 1.55; }
+
+      .plans { margin-top: 18px; border-top: 1.5px dashed var(--line); padding-top: 6px; }
+      .plans-title { font-size: 12.5px; font-weight: 900; color: var(--ink-3); margin: 8px 0 4px; }
+      .plan { display: flex; align-items: center; gap: 10px; padding: 10px 10px; margin: 0 -10px; border-radius: 12px; }
+      .plan + .plan { border-top: 1.5px dashed var(--line); border-radius: 0; }
+      .plan.is-best { background: var(--leaf-soft); border-radius: 12px; }
+      .plan .b { flex: 1; min-width: 0; }
+      .plan .n { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; line-height: 1.35; }
+      .plan .d { font-size: 12px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+      .plan .amt { flex: none; font-size: 14.5px; font-weight: 900; white-space: nowrap; }
+      .badge { font-size: 10.5px; font-weight: 900; background: var(--leaf); color: #fff; border-radius: 999px; padding: 2px 7px; }
+
+      .tip {
+        margin-top: 16px; background: var(--leaf-soft); border-radius: 16px; padding: 14px 16px;
+      }
+      .tip .h { font-size: 12.5px; font-weight: 900; color: var(--leaf-deep); margin-bottom: 6px; }
+      .tip ul { margin: 0; padding-left: 18px; }
+      .tip li { font-size: 13px; color: #2c4530; line-height: 1.6; margin-bottom: 4px; }
+      .tip li:last-child { margin-bottom: 0; }
+
+      /* ── 기준 요금표 ─────────────────────── */
+      section.block { margin-top: 40px; }
+      section.block > h2 { font-size: clamp(21px, 3.4vw, 26px); font-weight: 400; margin: 0 0 6px; }
+      section.block > .sub { color: var(--ink-2); margin: 0 0 18px; font-size: 14.5px; }
+      .stamp {
+        display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800;
+        background: var(--card); border: 1.5px dashed #fcd34d; border-radius: 999px;
+        padding: 7px 13px; color: var(--ink-2); margin-bottom: 16px;
+      }
+      .stamp b { color: var(--mango-deep); }
+      .fare-wrap {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden;
+      }
+      .fare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table.fare { width: 100%; border-collapse: collapse; min-width: 560px; }
+      table.fare caption {
+        text-align: left; font-size: 15px; font-weight: 900; padding: 16px 20px 10px;
+        color: var(--ink); background: var(--bg-soft); border-bottom: 1.5px solid var(--line);
+      }
+      table.fare caption span { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-left: 6px; }
+      table.fare th, table.fare td {
+        text-align: left; padding: 10px 20px; font-size: 13.5px; border-bottom: 1.5px dashed var(--line);
+        vertical-align: top; line-height: 1.5;
+      }
+      table.fare th { font-size: 11.5px; font-weight: 900; color: var(--ink-3); background: #fffdf6; white-space: nowrap; }
+      table.fare td.num { font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      table.fare td.memo { color: var(--ink-2); font-weight: 600; }
+      table.fare tr:last-child td { border-bottom: 0; }
+      .fare-src { padding: 14px 20px 18px; font-size: 12px; color: var(--ink-3); line-height: 1.7; background: var(--bg-soft); }
+      .fare-src a { color: var(--link); font-weight: 800; text-decoration: none; }
+      .fare-src a:hover { text-decoration: underline; }
+
+      /* ── FAQ ────────────────────────────── */
+      .faq details {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+        padding: 4px 20px; margin-bottom: 10px; box-shadow: var(--shadow);
+      }
+      .faq summary { cursor: pointer; font-weight: 800; font-size: 15.5px; padding: 13px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 22px; color: var(--mango-deep); font-weight: 400; flex: none; }
+      .faq details[open] summary::after { content: "−"; }
+      .faq details p { margin: 0 0 16px; color: var(--ink-2); font-size: 14.5px; max-width: 64em; }
+      .faq a, footer a { color: var(--link); font-weight: 700; }
+
+      /* ── 준비물 (제휴) ─────────────────── */
+      .shop { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 640px) { .shop { grid-template-columns: 1fr; } }
+      .shop-item {
+        display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .shop-item:hover { border-color: var(--mango); }
+      .shop-item .icon {
+        flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--mango-soft);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .shop-item .icon svg { width: 24px; height: 24px; stroke: var(--mango-deep); }
+      .shop-item .body { flex: 1; min-width: 0; }
+      .shop-item .name { font-weight: 800; font-size: 15.5px; line-height: 1.4; }
+      .shop-item .desc { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; }
+      .shop-item .go { flex: none; font-size: 13px; font-weight: 800; color: var(--link); white-space: nowrap; }
+      .aff-note { margin: 14px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+      footer { margin-top: 44px; border-top: 1.5px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 13px; }
+      footer p { margin: 0 0 8px; max-width: 68em; }
+      footer .fback { margin: 12px 0 16px; }
+      footer .fback a {
+        display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+        font-weight: 800; border: 1.5px solid var(--line); background: var(--card);
+        border-radius: 999px; padding: 8px 14px; min-height: 40px;
+      }
+      footer .fback a:hover { border-color: var(--mango); }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .seg button, .stepper button, .check, .back { transition: background .14s ease, border-color .14s ease, color .14s ease; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="topbar">
+        <a class="brand" href="./"><img src="mango-mascot.webp" alt="" width="30" height="30" />망고체크<span class="jp">일본</span></a>
+        <a class="back" href="../">← 필리핀 무비자·수하물</a>
+      </div>
+
+      <header class="hero">
+        <div class="hero-text">
+          <h1 class="display">일본 교통패스,<br /><span class="hl">살까 말까?</span></h1>
+          <p>도시랑 하루 탑승 횟수만 넣으면, 패스가 이득인지 교통카드가 나은지 바로 계산해 드려요.</p>
+        </div>
+        <div class="hero-mango">
+          <div class="bubble" id="bubble">패스가 이득인지 계산해볼까요?</div>
+          <img src="mango-mascot.webp" alt="여권을 들고 있는 망고 마스코트" width="360" height="360" />
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- 입력 -->
+        <section class="card" aria-label="여행 조건 입력">
+          <h2 class="display">우리 일정</h2>
+          <p class="sub">바꿀 때마다 결과가 바로 바뀌어요.</p>
+
+          <div class="field">
+            <span class="flabel">어디로 가요?</span>
+            <div class="seg city" role="group" aria-label="도시 선택">
+              <button type="button" data-city="tokyo" aria-pressed="true"><span class="t">도쿄</span><span class="d">나리타·하네다</span></button>
+              <button type="button" data-city="osaka" aria-pressed="false"><span class="t">오사카·교토</span><span class="d">간사이공항</span></button>
+              <button type="button" data-city="fukuoka" aria-pressed="false"><span class="t">후쿠오카</span><span class="d">후쿠오카공항</span></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">여행 일수</span>
+            <div class="stepper" role="group" aria-label="여행 일수">
+              <button type="button" id="daysDec" aria-label="하루 줄이기">−</button>
+              <div class="val" id="daysVal" aria-live="polite"><b>3</b><small>일</small></div>
+              <button type="button" id="daysInc" aria-label="하루 늘리기">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel">하루 평균 지하철·버스</span>
+            <div class="stepper" role="group" aria-label="하루 평균 탑승 횟수">
+              <button type="button" id="ridesDec" aria-label="탑승 횟수 줄이기">−</button>
+              <div class="val" id="ridesVal" aria-live="polite"><b>4</b><small>회</small></div>
+              <button type="button" id="ridesInc" aria-label="탑승 횟수 늘리기">+</button>
+            </div>
+            <p class="hint">한 번 타는 걸 1회로 세요. 왕복이면 2회예요.</p>
+          </div>
+
+          <div class="field">
+            <span class="flabel">공항 왕복 포함</span>
+            <div class="seg two air" role="group" aria-label="공항 왕복 포함 여부">
+              <button type="button" data-air="1" aria-pressed="true"><span class="t">포함</span><span class="d">공항↔시내 교통비도 같이</span></button>
+              <button type="button" data-air="0" aria-pressed="false"><span class="t">미포함</span><span class="d">시내 교통만 비교</span></button>
+            </div>
+            <p class="hint" id="airHint">나리타↔시내 스카이라이너 왕복 ¥4,500으로 계산해요.</p>
+          </div>
+
+          <div class="field" id="tokyoNote">
+            <p class="hint" style="margin:0">도쿄는 패스에 무료입장 관광지가 없어서 <b>교통만</b> 비교해요. 요금표는 아래에 있어요.</p>
+          </div>
+
+          <div class="field" id="osakaField" hidden>
+            <span class="flabel">주유패스로 무료입장할 곳</span>
+            <div class="checks" id="attrList"></div>
+            <p class="hint">고른 곳은 입장료를 따로 안 내는 걸로 계산해요. 주유패스는 시설마다 1회예요.</p>
+          </div>
+
+          <div class="field" id="fukuokaField" hidden>
+            <span class="flabel">근교 기차 왕복</span>
+            <div class="stepper" role="group" aria-label="근교 기차 왕복 횟수">
+              <button type="button" id="trainDec" aria-label="왕복 횟수 줄이기">−</button>
+              <div class="val" id="trainVal" aria-live="polite"><b>0</b><small>회</small></div>
+              <button type="button" id="trainInc" aria-label="왕복 횟수 늘리기">+</button>
+            </div>
+            <p class="hint">유후인·나가사키 같은 근교에 기차로 다녀오는 왕복 횟수예요. 1회 약 ¥11,000으로 봐요.</p>
+          </div>
+        </section>
+
+        <!-- 결과 -->
+        <section class="card" id="resultCard" aria-label="계산 결과" aria-live="polite">
+          <div class="result-top">
+            <h2 class="display">결과</h2>
+            <span class="status ok" id="statusPill">패스가 이득이에요</span>
+          </div>
+
+          <div class="bignum">
+            <div class="lab" id="bigLabel">패스로 아끼는 돈</div>
+            <div class="row">
+              <span class="n" id="bigNum">₩0</span>
+              <span class="u" id="bigYen">약 ¥0</span>
+            </div>
+          </div>
+
+          <p class="status-msg" id="statusMsg"></p>
+
+          <div class="facts">
+            <div class="fact">
+              <div class="k">패스 조합 총액</div>
+              <div class="v" id="factPass">–</div>
+            </div>
+            <div class="fact">
+              <div class="k">교통카드로 다닐 때</div>
+              <div class="v" id="factCard">–</div>
+            </div>
+          </div>
+          <p class="air-note" id="airNote"></p>
+
+          <div class="plans">
+            <div class="plans-title">이렇게 계산했어요</div>
+            <div id="planList"></div>
+          </div>
+
+          <div class="tip" id="tipBox">
+            <div class="h">망고 한마디</div>
+            <ul id="tipList"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- 기준 요금 -->
+      <section class="block" id="fares" aria-label="요금 기준">
+        <h2 class="display">이 요금으로 계산했어요</h2>
+        <p class="sub">2026년 12월 7일에 각 사 공식 홈페이지에서 확인한 값이에요. 요금은 바뀔 수 있으니 출발 전에 한 번 더 확인하세요.</p>
+        <div class="stamp">확인일 <b>2026-12-07</b> · 환율 <b>100엔 = 820원</b> (참고용)</div>
+
+        <div class="fare-wrap">
+          <div class="fare-scroll">
+            <table class="fare">
+              <caption>도쿄 <span>Tokyo</span></caption>
+              <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
+              <tbody>
+                <tr><td>Tokyo Subway Ticket 24시간</td><td class="num">¥1,000</td><td class="memo">2026-03-14 인상 (800→1,000)</td></tr>
+                <tr><td>Tokyo Subway Ticket 48시간</td><td class="num">¥1,500</td><td class="memo">2026-03-14 인상 (1,200→1,500)</td></tr>
+                <tr><td>Tokyo Subway Ticket 72시간</td><td class="num">¥2,000</td><td class="memo">2026-03-14 인상 (1,500→2,000)</td></tr>
+                <tr><td>도쿄 메트로 24시간권</td><td class="num">¥700</td><td class="memo">2025-03-15 인상 (600→700) · 메트로만, 도에이 제외</td></tr>
+                <tr><td>스카이라이너 (나리타↔니시닛포리·게이세이우에노)</td><td class="num">¥2,580</td><td class="memo">IC ¥2,567 · 온라인 ¥2,310 · 온라인 왕복 ¥4,500</td></tr>
+                <tr><td>N'EX (나리타↔도쿄)</td><td class="num">¥3,140</td><td class="memo">신주쿠·시부야 ¥3,330 · 외국 여권 왕복 ¥5,200</td></tr>
+                <tr><td>지하철 기본운임</td><td class="num">¥180</td><td class="memo">IC ¥178 · 7~11km ¥210 (IC ¥209)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fare-scroll">
+            <table class="fare">
+              <caption>오사카·교토 <span>Osaka / Kyoto</span></caption>
+              <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
+              <tbody>
+                <tr><td>오사카 주유패스 1day</td><td class="num">¥3,500</td><td class="memo">2025-04 인상 (3,300→3,500) · 관광지 약 40곳 무료입장</td></tr>
+                <tr><td>오사카 주유패스 2day</td><td class="num">¥5,000</td><td class="memo">2025-04 인하 (5,500→5,000) · 연속 2일</td></tr>
+                <tr><td>오사카 주유패스 28시간권 (간사이공항판)</td><td class="num">¥5,300</td><td class="memo">난바행 난카이 1회 포함 · 2026-10 판매 시작</td></tr>
+                <tr><td>엔조이 에코 카드 (Osaka Metro·시버스 1일)</td><td class="num">¥820</td><td class="memo">평일 기준 · 토·일·공휴일 ¥620</td></tr>
+                <tr><td>난카이 라피트 (간사이공항↔난바)</td><td class="num">¥1,670</td><td class="memo">운임 970 + 특급 700 · 디지털 티켓 ¥1,410 · 공항급행은 ¥970</td></tr>
+                <tr><td>하루카 (간사이공항↔오사카·교토)</td><td class="num">¥2,910</td><td class="memo">오사카 기준 · 교토 ¥3,590 · 외국 여권 할인 오사카 ¥1,800, 교토 ¥2,700(2026-11-01부터)</td></tr>
+                <tr><td>교토 지하철·버스 1일권</td><td class="num">¥1,100</td><td class="memo">교토시 버스·지하철 전 노선</td></tr>
+                <tr><td>오사카 메트로 기본운임</td><td class="num">¥190</td><td class="memo">3km까지 · 3~7km ¥240</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fare-scroll">
+            <table class="fare">
+              <caption>후쿠오카·근교 <span>Fukuoka</span></caption>
+              <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
+              <tbody>
+                <tr><td>후쿠오카 시영지하철 1일권</td><td class="num">¥640</td><td class="memo">공항선 포함 · 하카타↔공항 편도 ¥260</td></tr>
+                <tr><td>JR 규슈 레일패스 북큐슈 3일권</td><td class="num">¥15,000</td><td class="memo">외국 여권(단기 체류) 전용 · 연속 3일</td></tr>
+                <tr><td>JR 규슈 레일패스 북큐슈 5일권</td><td class="num">¥17,000</td><td class="memo">연속 5일</td></tr>
+                <tr><td>하카타↔유후인 (편도)</td><td class="num">¥5,100</td><td class="memo">자유석 · 지정석 ¥5,630 · 왕복 약 ¥11,000</td></tr>
+                <tr><td>지하철 기본운임</td><td class="num">¥210</td><td class="memo">3km까지</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fare-src">
+            출처:
+            <a href="https://www.tokyometro.jp/ticket/value/travel/index.html" target="_blank" rel="noopener">도쿄메트로</a> ·
+            <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/index.php" target="_blank" rel="noopener">게이세이</a> ·
+            <a href="https://osaka-amazing-pass.com/howto_about_1day.html" target="_blank" rel="noopener">오사카 주유패스</a> ·
+            <a href="https://subway.osakametro.co.jp/guide/page/enjoy-eco.php" target="_blank" rel="noopener">Osaka Metro</a> ·
+            <a href="https://www.nankai.co.jp/traffic/express/rapit.html" target="_blank" rel="noopener">난카이</a> ·
+            <a href="https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html" target="_blank" rel="noopener">교토시</a> ·
+            <a href="https://subway.city.fukuoka.lg.jp/fare/card/oneday.php" target="_blank" rel="noopener">후쿠오카시 지하철</a> ·
+            <a href="https://www.jrkyushu.co.jp/english/railpass/railpass.html" target="_blank" rel="noopener">JR 규슈</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block faq" aria-label="자주 묻는 질문">
+        <h2 class="display">자주 묻는 것만</h2>
+        <details open>
+          <summary>오사카 주유패스는 얼마인가요?</summary>
+          <p>2026년 12월 기준 1일권 3,500엔, 2일권 5,000엔이에요. 2024년 1일권이 3,300엔이었는데 2025년 4월에 3,500엔으로 올랐고, 반대로 2일권은 5,500엔에서 5,000엔으로 내렸어요. 교통만 쓸 거면 1일권 금액으로는 거의 손해라서, 무료입장 관광지를 2~3곳 이상 갈 때 이득이 됩니다.</p>
+        </details>
+        <details>
+          <summary>도쿄 지하철 패스는 몇 시간권이 이득인가요?</summary>
+          <p>하루에 3회 이상 지하철을 탄다면 Tokyo Subway Ticket이 이득이에요. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고, 72시간권이 하루 667엔으로 제일 쌉니다. 이틀 이하면 48시간권이 낫고, 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 게 계산상 제일 싸요.</p>
+        </details>
+        <details>
+          <summary>패스 없이 교통카드만 써도 되나요?</summary>
+          <p>네. 하루 2회 정도만 타거나 짧은 거리 위주라면 교통카드가 낫습니다. 위 계산기에서 탑승 횟수를 2회로 낮춰 보면 바로 확인할 수 있어요. 스이카·이코카·하야카켄 모두 기본운임에 1~6km 구간이면 178~210엔 정도예요.</p>
+        </details>
+        <details>
+          <summary>JR 북큐슈 레일패스는 언제 이득인가요?</summary>
+          <p>북큐슈 3일권이 15,000엔이에요. 하카타↔유후인 왕복이 약 11,000엔이니, 근교 기차 왕복을 두 번 가까이 타야 본전입니다. 하카타 안에서만 움직인다면 지하철 1일권 640엔 쪽이 훨씬 싸요. 레일패스는 외국 여권(단기 체류)만 살 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>나리타공항에서 도쿄 시내까지 뭐가 싸요?</summary>
+          <p>빠르고 저렴한 건 게이세이 스카이라이너(2,580엔, 온라인 2,310엔)예요. 도쿄역·신주쿠·시부야로 바로 가려면 N'EX(도쿄 3,140엔)가 편하고, 외국 여권이면 왕복 5,200엔짜리도 있어요. 지하철 패스와 묶은 '스카이라이너 & Tokyo Subway Ticket' 세트도 따로 사는 것보다 쌉니다.</p>
+        </details>
+        <details>
+          <summary>이 계산기 요금은 언제 기준인가요?</summary>
+          <p>2026년 12월 7일에 도쿄메트로·게이세이·오사카 주유패스·난카이·교토시·후쿠오카시·JR 규슈 공식 홈페이지에서 확인한 값입니다. 환율은 100엔 820원으로 계산했어요. 요금과 환율은 바뀔 수 있으니 출발 전에 공식 안내를 다시 확인해 주세요.</p>
+        </details>
+      </section>
+
+      <!-- 준비물 (쿠팡 파트너스) -->
+      <section class="block" aria-label="여행 준비물">
+        <h2 class="display">일본 가기 전에 이건 챙겨요</h2>
+        <p class="sub">필리핀 갈 때랑 똑같이 쓰는 것들이에요. 일본 콘센트도 110V라 어댑터가 필요해요.</p>
+        <div class="shop">
+          <a class="shop-item" href="https://link.coupang.com/a/jhd8BygPO8" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg></span>
+            <span class="body"><span class="name">해외여행 멀티어댑터 (GaN 45W PD)</span><span class="desc" style="display:block">일본 110V 콘센트에 바로 꽂고, 폰·태블릿을 빠르게 충전해요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+          <a class="shop-item" href="https://link.coupang.com/a/jhd9AnKvNk" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+            <span class="body"><span class="name">휴대용 수하물 전자저울</span><span class="desc" style="display:block">캐리어 무게부터 재두면 공항 초과 요금을 피할 수 있어요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+          <a class="shop-item" href="https://link.coupang.com/a/jheavDFpsW" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+            <span class="body"><span class="name">여행용 압축 파우치 4종 세트</span><span class="desc" style="display:block">며칠 치 옷을 부피 줄여 캐리어에 쏙 넣을 수 있어요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+        </div>
+        <p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </section>
+
+      <footer>
+        <p>이 계산은 성인 1명, 기본운임 기준 참고용 결과예요. 실제로는 이동 거리와 환승에 따라 달라지고, 패스마다 쓸 수 있는 노선이 정해져 있어요. 요금·환율·무료입장 시설은 바뀔 수 있으니 구매 전에 각 사 공식 안내를 확인하세요.</p>
+        <p>기준일 2026-12-07 · 참고 환율 100엔 = 820원 · 개인정보를 수집하지 않아요(모든 계산은 브라우저 안에서 끝나요).</p>
+        <p class="fback"><a href="../">← 필리핀 무비자·수하물 계산기로 돌아가기</a></p>
+        <p>
+          공식 확인:
+          <a href="https://www.tokyometro.jp/ticket/value/travel/index.html" target="_blank" rel="noopener">Tokyo Subway Ticket</a> ·
+          <a href="https://osaka-amazing-pass.com/" target="_blank" rel="noopener">오사카 주유패스</a> ·
+          <a href="https://subway.osakametro.co.jp/guide/page/enjoy-eco.php" target="_blank" rel="noopener">엔조이 에코 카드</a> ·
+          <a href="https://subway.city.fukuoka.lg.jp/fare/card/oneday.php" target="_blank" rel="noopener">후쿠오카 지하철 1일권</a> ·
+          <a href="https://www.jrkyushu.co.jp/english/railpass/railpass.html" target="_blank" rel="noopener">JR 규슈 레일패스</a>
+        </p>
+        <p>
+          문의:
+          <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a>
+          — 계산이 이상하거나 요금이 바뀐 걸 발견하시면 알려주세요.
+        </p>
+      </footer>
+    </div>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "오사카 주유패스는 얼마인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026년 12월 기준 1일권 3,500엔, 2일권 5,000엔입니다. 2025년 4월에 1일권이 3,300엔에서 3,500엔으로 올랐고, 2일권은 5,500엔에서 5,000엔으로 내렸습니다. 교통만 쓸 거면 1일권 금액으로는 거의 손해라서 무료입장 관광지를 2~3곳 이상 갈 때 이득입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "도쿄 지하철 패스는 몇 시간권이 이득인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "하루에 3회 이상 지하철을 탄다면 Tokyo Subway Ticket이 이득입니다. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고 72시간권이 하루 667엔으로 가장 쌉니다. 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 것이 계산상 가장 싸요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "패스 없이 교통카드만 써도 되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 하루 2회 정도만 타거나 짧은 거리 위주라면 교통카드가 낫습니다. 스이카·이코카·하야카켄 모두 기본운임이 178~210엔 정도입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "JR 북큐슈 레일패스는 언제 이득인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "북큐슈 3일권이 15,000엔입니다. 하카타와 유후인 왕복이 약 11,000엔이므로 근교 기차 왕복을 두 번 가까이 타야 본전입니다. 하카타 안에서만 움직인다면 지하철 1일권 640엔이 훨씬 쌉니다. 레일패스는 외국 여권(단기 체류)만 살 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "나리타공항에서 도쿄 시내까지 무엇이 싸나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "게이세이 스카이라이너가 2,580엔(온라인 2,310엔)으로 빠르고 저렴합니다. 도쿄역·신주쿠·시부야로 바로 가려면 N'EX(도쿄 3,140엔)가 편하고, 외국 여권이면 왕복 5,200엔짜리도 있습니다. 지하철 패스와 묶은 스카이라이너 세트도 따로 사는 것보다 쌉니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "이 계산기 요금은 언제 기준인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2026년 12월 7일에 도쿄메트로, 게이세이, 오사카 주유패스, 난카이, 교토시, 후쿠오카시, JR 규슈 공식 홈페이지에서 확인한 값입니다. 환율은 100엔 820원으로 계산했습니다."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var RATE = 820; /* 원/100엔, 2026-12-07 참고 환율 */
+        var JR_TRIP = 11000; /* 하카타↔유후인 왕복 약 ¥11,000 */
+
+        var CITY_NAME = { tokyo: "도쿄", osaka: "오사카·교토", fukuoka: "후쿠오카" };
+        var AIR = {
+          tokyo: { round: 4500, one: 2580, label: "스카이라이너 왕복", note: "나리타↔시내 스카이라이너 온라인 왕복 ¥4,500으로 계산했어요. 편도는 ¥2,580, N'EX 도쿄는 ¥3,140이에요." },
+          osaka: { round: 3340, one: 1670, label: "라피트 왕복", note: "간사이공항↔난바 라피트 편도 ¥1,670, 왕복 ¥3,340으로 계산했어요. 공항급행(¥970)이나 하루카(오사카 ¥2,910)도 있어요." },
+          fukuoka: { round: 520, one: 260, label: "지하철 공항 왕복", note: "하카타↔공항 지하철 편도 ¥260, 왕복 ¥520이에요. 1일권을 쓰는 날이면 이 구간도 무료예요." }
+        };
+
+        var ATTR = [
+          { key: "castle", name: "오사카성 천수각", price: 1200, note: "입장료 ¥1,200" },
+          { key: "umeda", name: "우메다 스카이빌딩 공중정원", price: 2000, note: "입장료 ¥2,000 · 패스 무료는 15시까지" },
+          { key: "cruise", name: "도톤보리 리버크루즈", price: 2000, note: "승선료 ¥2,000 · 약 20분" },
+          { key: "tsutenkaku", name: "츠텐카쿠 전망대", price: 1500, note: "입장료 ¥1,500" }
+        ];
+
+        var state = {
+          city: "tokyo",
+          days: 3,
+          rides: 4,
+          airport: true,
+          attr: { castle: true, umeda: true, cruise: true, tsutenkaku: false },
+          trainTrips: 0
+        };
+
+        function $(id) { return document.getElementById(id); }
+        function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+        function won(y) {
+          var w = y * RATE / 100;
+          return "₩" + (Math.round(w / 10) * 10).toLocaleString("ko-KR");
+        }
+        function yen(y) { return "¥" + Math.round(y).toLocaleString("ko-KR"); }
+
+        /* ── 계산 ───────────────────────────── */
+        function calc() {
+          var s = state;
+          var unit = (s.city === "osaka") ? 190 : 210;
+          var cardPerDay = unit * s.rides;
+          var cardTransit = cardPerDay * s.days;
+
+          var attrValue = 0, attrCount = 0;
+          if (s.city === "osaka") {
+            ATTR.forEach(function (a) {
+              if (s.attr[a.key]) { attrValue += a.price; attrCount++; }
+            });
+          }
+
+          var jrValue = (s.city === "fukuoka") ? s.trainTrips * JR_TRIP : 0;
+          var air = s.airport ? AIR[s.city].round : 0;
+          var plans = [];
+
+          function add(p) {
+            p.total = p.cost + (p.entry || 0) + (p.jr || 0) + (p.coversAirport ? 0 : air);
+            plans.push(p);
+          }
+
+          if (s.city === "tokyo") {
+            var cov = Math.min(s.days, 3);
+            var ticket = [0, 1000, 1500, 2000][cov];
+            var ticketName = (cov === 1 ? "24시간" : cov === 2 ? "48시간" : "72시간");
+            add({
+              key: "subway",
+              name: "Tokyo Subway Ticket " + ticketName + "권",
+              desc: cov < s.days
+                ? "처음 " + cov + "일 패스 + 남은 " + (s.days - cov) + "일은 교통카드"
+                : "도쿄 메트로·도에이 전 노선 무제한",
+              cost: ticket + (s.days - cov) * cardPerDay
+            });
+            add({
+              key: "metro24",
+              name: s.days === 1 ? "도쿄 메트로 24시간권" : "도쿄 메트로 24시간권 × " + s.days + "일",
+              desc: "메트로만(도에이·JR 제외) · 하루 ¥700",
+              cost: s.days * 700
+            });
+            add({
+              key: "card",
+              name: "스이카·PASMO 교통카드만",
+              desc: "1일 " + s.rides + "회 × " + s.days + "일, " + yen(unit) + " 기준",
+              cost: cardTransit
+            });
+          }
+
+          if (s.city === "osaka") {
+            add({
+              key: "ap1",
+              name: "오사카 주유패스 1일권",
+              desc: attrCount > 0
+                ? "관광지 " + attrCount + "곳 무료 + 1일 교통" + (s.days > 1 ? " (나머지 " + (s.days - 1) + "일은 교통카드)" : "")
+                : "관광지 선택 없음 · 1일 교통만",
+              cost: 3500 + (s.days - 1) * cardPerDay
+            });
+            if (s.days >= 2) {
+              add({
+                key: "ap2",
+                name: "오사카 주유패스 2일권",
+                desc: "연속 2일 · 관광지 " + attrCount + "곳 무료" + (s.days > 2 ? " + 남은 " + (s.days - 2) + "일은 교통카드" : ""),
+                cost: 5000 + (s.days - 2) * cardPerDay
+              });
+            }
+            add({
+              key: "eco",
+              name: "엔조이 에코 카드 × " + s.days + "일",
+              desc: "Osaka Metro·시버스 하루 ¥820(주말 ¥620) + 관광지 입장료 따로",
+              cost: s.days * 820,
+              entry: attrValue
+            });
+            add({
+              key: "card",
+              name: "이코카 교통카드만",
+              desc: "1일 " + s.rides + "회 × " + s.days + "일, " + yen(unit) + " 기준 + 관광지 입장료",
+              cost: cardTransit,
+              entry: attrValue
+            });
+          }
+
+          if (s.city === "fukuoka") {
+            add({
+              key: "sub",
+              name: s.days === 1 ? "지하철 1일권" : "지하철 1일권 × " + s.days + "일",
+              desc: "공항선 포함" + (s.trainTrips > 0 ? " · 근교 기차는 따로" : ""),
+              cost: s.days * 640,
+              jr: jrValue,
+              coversAirport: true
+            });
+            if (s.trainTrips > 0 && s.days >= 3) {
+              add({
+                key: "subjr3",
+                name: "지하철 1일권 + JR 북큐슈 3일권",
+                desc: "근교 왕복 " + s.trainTrips + "회를 JR 패스로 · ¥15,000",
+                cost: s.days * 640 + 15000,
+                coversAirport: true
+              });
+            }
+            if (s.trainTrips > 0 && s.days >= 5) {
+              add({
+                key: "subjr5",
+                name: "지하철 1일권 + JR 북큐슈 5일권",
+                desc: "근교 왕복 " + s.trainTrips + "회를 JR 패스로 · ¥17,000",
+                cost: s.days * 640 + 17000,
+                coversAirport: true
+              });
+            }
+            add({
+              key: "card",
+              name: "하야카켄 교통카드만",
+              desc: "1일 " + s.rides + "회 × " + s.days + "일, ¥210 기준" + (s.trainTrips > 0 ? " + 근교 기차 " + s.trainTrips + "회" : ""),
+              cost: cardTransit,
+              jr: jrValue
+            });
+          }
+
+          var baseline = plans.filter(function (p) { return p.key === "card"; })[0];
+          var passes = plans.filter(function (p) { return p.key !== "card"; });
+          var bestPass = passes[0];
+          passes.forEach(function (p) { if (p.total < bestPass.total) bestPass = p; });
+          var delta = baseline.total - bestPass.total;
+
+          return {
+            plans: plans,
+            bestPass: bestPass,
+            best: delta > 0 ? bestPass : baseline,
+            baseline: baseline,
+            delta: delta,
+            unit: unit,
+            air: air,
+            attrCount: attrCount
+          };
+        }
+
+        /* ── 문구 ───────────────────────────── */
+        function verdict(r) {
+          var d = r.delta;
+          var best = r.bestPass;
+          if (d > 100) {
+            return {
+              cls: "ok",
+              pill: "패스가 이득이에요",
+              label: "패스로 아끼는 돈",
+              msg: CITY_NAME[state.city] + "는 <strong>" + best.name + "</strong>이 제일 싸요. 교통카드로 다니는 것보다 약 <strong>" + won(d) + "</strong> (" + yen(d) + ") 아껴요.",
+              bubble: "패스가 약 " + won(d) + " 이득이에요!"
+            };
+          }
+          if (d < -100) {
+            return {
+              cls: "warn",
+              pill: "패스는 손해예요",
+              label: "패스로 더 내는 돈",
+              msg: "이 일정은 패스 사면 손해예요. 그냥 <strong>교통카드로 찍고 다니세요</strong>. 패스를 끊으면 약 <strong>" + won(-d) + "</strong> (" + yen(-d) + ") 더 들어요.",
+              bubble: "이 일정은 교통카드가 나아요!"
+            };
+          }
+          return {
+            cls: "idle",
+            pill: "거의 본전이에요",
+            label: "차액",
+            msg: "패스와 교통카드가 " + (d > 0 ? yen(d) + " 차이로 패스가 조금 싸요" : d < 0 ? yen(-d) + " 차이로 패스가 조금 비싸요" : "딱 같아요") + ". 이 정도면 본전이라 굳이 패스를 고를 이유는 없어요. 교통카드로 다니셔도 돼요.",
+            bubble: "거의 본전이에요!"
+          };
+        }
+
+        function tipsFor(r) {
+          var t = [];
+          if (state.city === "tokyo") {
+            t.push("나리타에서 바로 지하철을 탄다면 ‘스카이라이너 & Tokyo Subway Ticket’ 세트가 따로 사는 것보다 싸요.");
+            t.push("Tokyo Subway Ticket은 메트로·도에이만 돼요. JR 야마노테선은 따로 내야 해요.");
+            t.push("하루 2회 이하로 탄다면 패스보다 스이카가 낫습니다. 위 횟수를 낮춰서 확인해 보세요.");
+          } else if (state.city === "osaka") {
+            if (state.attr.umeda) t.push("우메다 스카이빌딩은 주유패스로 15시까지만 무료예요. 야경 보러 갈 거면 입장료를 따로 내야 해요.");
+            if (state.attr.cruise) t.push("도톤보리 리버크루즈는 당일 현장에서 시간 지정 승선권으로 바꿔야 해요. 저녁 배는 일찍 마감돼요.");
+            if (state.airport) t.push("공항 도착 당일부터 바로 움직인다면 28시간권(¥5,300, 난바행 공항열차 1회 포함)도 비교해 보세요.");
+            if (r.attrCount === 0) t.push("관광지를 하나도 안 고르면 주유패스는 거의 항상 손해예요. 교통만 비교하면 돼요.");
+          } else {
+            t.push("JR 북큐슈 3일권 ¥15,000은 하카타↔유후인 왕복(약 ¥11,000)을 두 번 가까이 타야 본전이에요.");
+            t.push("지하철 1일권 ¥640은 공항선까지 커버해요. 공항 오가는 날에 특히 이득이에요.");
+            t.push("JR 규슈 레일패스는 외국 여권(단기 체류)만 살 수 있어요.");
+          }
+          return t.slice(0, 3);
+        }
+
+        /* ── 그리기 ─────────────────────────── */
+        function paint() {
+          var r = calc();
+          var v = verdict(r);
+
+          $("statusPill").className = "status " + v.cls;
+          $("statusPill").textContent = v.pill;
+          $("bigLabel").textContent = v.label;
+          $("bigNum").textContent = won(Math.abs(r.delta));
+          $("bigYen").textContent = "약 " + yen(Math.abs(r.delta));
+          $("statusMsg").innerHTML = v.msg;
+          $("bubble").textContent = v.bubble;
+
+          $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + r.bestPass.name + "</small>";
+          $("factCard").innerHTML = yen(r.baseline.total) + "<small>교통카드 + 입장료 합계</small>";
+
+          $("airNote").textContent = state.airport
+            ? AIR[state.city].label + " " + yen(r.air) + " 포함 · " + AIR[state.city].note
+            : "공항↔시내 이동은 빼고 시내 교통만 비교했어요.";
+
+          $("planList").innerHTML = r.plans.map(function (p) {
+            var isBest = (p === r.best);
+            return '<div class="plan' + (isBest ? " is-best" : "") + '">'
+              + '<div class="b"><div class="n">' + p.name
+              + (isBest ? '<span class="badge">추천</span>' : "")
+              + '</div><div class="d">' + p.desc + '</div></div>'
+              + '<div class="amt">' + yen(p.total) + '</div></div>';
+          }).join("");
+
+          $("tipList").innerHTML = tipsFor(r).map(function (x) { return "<li>" + x + "</li>"; }).join("");
+
+          $("airHint").textContent = AIR[state.city].label + " " + yen(AIR[state.city].round) + "으로 계산해요.";
+        }
+
+        function render() {
+          all(".seg.city button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-city") === state.city ? "true" : "false");
+          });
+          all(".seg.air button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-air") === "1" ? (state.airport ? "true" : "false") : (state.airport ? "false" : "true"));
+          });
+
+          $("daysVal").innerHTML = "<b>" + state.days + "</b><small>일</small>";
+          $("ridesVal").innerHTML = "<b>" + state.rides + "</b><small>회</small>";
+          $("trainVal").innerHTML = "<b>" + state.trainTrips + "</b><small>회</small>";
+
+          $("daysDec").disabled = state.days <= 1;
+          $("daysInc").disabled = state.days >= 7;
+          $("ridesDec").disabled = state.rides <= 1;
+          $("ridesInc").disabled = state.rides >= 8;
+          $("trainDec").disabled = state.trainTrips <= 0;
+          $("trainInc").disabled = state.trainTrips >= 3;
+
+          $("osakaField").hidden = state.city !== "osaka";
+          $("fukuokaField").hidden = state.city !== "fukuoka";
+          $("tokyoNote").hidden = state.city !== "tokyo";
+
+          paint();
+        }
+
+        /* ── 이벤트 ─────────────────────────── */
+        all(".seg.city button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.city = b.getAttribute("data-city");
+            render();
+          });
+        });
+        all(".seg.air button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.airport = b.getAttribute("data-air") === "1";
+            render();
+          });
+        });
+
+        $("daysDec").addEventListener("click", function () { if (state.days > 1) { state.days--; render(); } });
+        $("daysInc").addEventListener("click", function () { if (state.days < 7) { state.days++; render(); } });
+        $("ridesDec").addEventListener("click", function () { if (state.rides > 1) { state.rides--; render(); } });
+        $("ridesInc").addEventListener("click", function () { if (state.rides < 8) { state.rides++; render(); } });
+        $("trainDec").addEventListener("click", function () { if (state.trainTrips > 0) { state.trainTrips--; render(); } });
+        $("trainInc").addEventListener("click", function () { if (state.trainTrips < 3) { state.trainTrips++; render(); } });
+
+        /* 관광지 체크박스 */
+        $("attrList").innerHTML = ATTR.map(function (a) {
+          var on = state.attr[a.key];
+          return '<label class="check' + (on ? " is-on" : "") + '">'
+            + '<input type="checkbox" data-attr="' + a.key + '"' + (on ? " checked" : "") + ' />'
+            + '<span class="txt"><span class="t">' + a.name + '</span><span class="p">' + a.note + '</span></span>'
+            + '</label>';
+        }).join("");
+        all("#attrList input").forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            var k = inp.getAttribute("data-attr");
+            state.attr[k] = inp.checked;
+            inp.parentNode.classList.toggle("is-on", inp.checked);
+            paint();
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
