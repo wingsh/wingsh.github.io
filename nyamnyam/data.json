@@ -83,7 +83,15 @@
         "url": "https://www.youtube.com/watch?v=wu1fOmsPEr8"
       },
       "naver": "https://map.naver.com/p/search/%EB%8C%80%EC%84%B1%EC%A7%91",
-      "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%84%B1%EC%A7%91"
+      "kakao": "https://place.map.kakao.com/24448306",
+      "photo": "photos/daesungjip.jpg",
+      "photoAlt": "도가니탕 사진",
+      "photoCredit": {
+        "author": "lazy fri13th",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Dogani-tang_1.jpg"
+      }
     },
     {
       "id": "jeonwon",
@@ -97,7 +105,15 @@
         "url": "https://www.youtube.com/watch?v=IJwIJZ3G-pw"
       },
       "naver": "https://map.naver.com/p/search/%EC%A0%84%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EC%86%8D%EC%B4%88",
-      "kakao": "https://map.kakao.com/?q=%EC%A0%84%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EC%86%8D%EC%B4%88"
+      "kakao": "https://place.map.kakao.com/16888189",
+      "photo": "photos/jeonwon.jpg",
+      "photoAlt": "김치 두루치기 사진",
+      "photoCredit": {
+        "author": "대경라이프",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Gimchi-duruchigi.jpg"
+      }
     },
     {
       "id": "manrihyang",
@@ -111,7 +127,15 @@
         "url": "https://www.youtube.com/watch?v=Wj_7fiFawMQ"
       },
       "naver": "https://map.naver.com/p/search/%EB%A7%8C%EB%A6%AC%ED%96%A5%20%EB%B6%80%EC%82%B0",
-      "kakao": "https://map.kakao.com/?q=%EB%A7%8C%EB%A6%AC%ED%96%A5%20%EB%B6%80%EC%82%B0"
+      "kakao": "https://place.map.kakao.com/16575731",
+      "photo": "photos/manrihyang.jpg",
+      "photoAlt": "깐풍기 사진",
+      "photoCredit": {
+        "author": "chomjong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Kkanpunggi_1.jpg"
+      }
     },
     {
       "id": "namyeongdon",
@@ -125,7 +149,15 @@
         "url": "https://www.youtube.com/watch?v=l378ZabeaTM"
       },
       "naver": "https://map.naver.com/p/search/%EB%82%A8%EC%98%81%EB%8F%88",
-      "kakao": "https://map.kakao.com/?q=%EB%82%A8%EC%98%81%EB%8F%88"
+      "kakao": "https://place.map.kakao.com/1228257268",
+      "photo": "photos/namyeongdon.jpg",
+      "photoAlt": "돼지고기 구이 사진",
+      "photoCredit": {
+        "author": "revi",
+        "license": "CC BY 2.0 KR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:%EC%82%BC%EA%B2%B9%EC%82%B4_001.jpg"
+      }
     },
     {
       "id": "odeong",
@@ -139,7 +171,15 @@
         "url": "https://m.blog.naver.com/30s_bucketlist/222250131867"
       },
       "naver": "https://map.naver.com/p/search/%EC%98%A4%EB%8E%85%EC%8B%9D%EB%8B%B9%20%EC%9D%98%EC%A0%95%EB%B6%80",
-      "kakao": "https://map.kakao.com/?q=%EC%98%A4%EB%8E%85%EC%8B%9D%EB%8B%B9%20%EC%9D%98%EC%A0%95%EB%B6%80"
+      "kakao": "https://place.map.kakao.com/8007052",
+      "photo": "photos/odeong.jpg",
+      "photoAlt": "부대찌개 사진",
+      "photoCredit": {
+        "author": "stuart_spivack (Flickr)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean_stew-Budae_jjigae-01.jpg"
+      }
     },
     {
       "id": "wanggeomi",
@@ -153,7 +193,15 @@
         "url": "https://www.youtube.com/watch?v=imAj43bW5xk"
       },
       "naver": "https://map.naver.com/p/search/%EC%99%95%EA%B1%B0%EB%AF%B8%EC%8B%9D%EB%8B%B9",
-      "kakao": "https://map.kakao.com/?q=%EC%99%95%EA%B1%B0%EB%AF%B8%EC%8B%9D%EB%8B%B9"
+      "kakao": "https://place.map.kakao.com/21227823",
+      "photo": "photos/wanggeomi.jpg",
+      "photoAlt": "육회 사진",
+      "photoCredit": {
+        "author": "Korea.net / Korean Culture and Information Service",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean_Beef_Tartare.jpg"
+      }
     },
     {
       "id": "obok",
@@ -167,7 +215,15 @@
         "url": "https://www.youtube.com/watch?v=PPpRJPTPAGM"
       },
       "naver": "https://map.naver.com/p/search/%EC%98%A4%EB%B3%B5%EC%88%9C%EB%8C%80%EA%B5%AD%20%EB%AC%B8%EB%9E%98",
-      "kakao": "https://map.kakao.com/?q=%EC%98%A4%EB%B3%B5%EC%88%9C%EB%8C%80%EA%B5%AD%20%EB%AC%B8%EB%9E%98"
+      "kakao": "https://place.map.kakao.com/24040605",
+      "photo": "photos/obok.jpg",
+      "photoAlt": "순대국 사진",
+      "photoCredit": {
+        "author": "국립국어원",
+        "license": "CC BY-SA 2.0 KR",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg"
+      }
     },
     {
       "id": "gwanghwamun",
@@ -181,7 +237,15 @@
         "url": "https://www.esquirekorea.co.kr/article/80652"
       },
       "naver": "https://map.naver.com/p/search/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5",
-      "kakao": "https://map.kakao.com/?q=%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5"
+      "kakao": "https://place.map.kakao.com/2067124772",
+      "photo": "photos/gwanghwamun.jpg",
+      "photoAlt": "돼지국밥 사진",
+      "photoCredit": {
+        "author": "LWY (Flickr)",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Dwaeji.gukbap-01.jpg"
+      }
     },
     {
       "id": "oneul",
@@ -195,7 +259,15 @@
         "url": "https://www.mk.co.kr/news/economy/5267351"
       },
       "naver": "https://map.naver.com/p/search/%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%98%A4%EB%8A%98",
-      "kakao": "https://map.kakao.com/?q=%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%98%A4%EB%8A%98"
+      "kakao": "https://place.map.kakao.com/17847794",
+      "photo": "photos/oneul.jpg",
+      "photoAlt": "한식 한상차림 사진",
+      "photoCredit": {
+        "author": "Mar del Este",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean_cuisine_hanjeongsik_Damyang_South_Korea.jpg"
+      }
     },
     {
       "id": "lakheeoak",
@@ -209,7 +281,15 @@
         "url": "https://www.esquirekorea.co.kr/article/80652"
       },
       "naver": "https://map.naver.com/p/search/%EB%9D%BD%ED%9D%AC%EC%98%A5%20%EB%A7%88%ED%8F%AC%EB%B3%B8%EC%A0%90",
-      "kakao": "https://map.kakao.com/?q=%EB%9D%BD%ED%9D%AC%EC%98%A5%20%EB%A7%88%ED%8F%AC%EB%B3%B8%EC%A0%90"
+      "kakao": "https://place.map.kakao.com/26843634",
+      "photo": "photos/lakheeoak.jpg",
+      "photoAlt": "보쌈 사진",
+      "photoCredit": {
+        "author": "Korea.net / Korean Culture and Information Service",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:KOCIS_BOSSAM,_napa_wraps_with_pork_(4618280268).jpg"
+      }
     },
     {
       "id": "geumdwaeji",
@@ -223,7 +303,15 @@
         "url": "https://www.joongang.co.kr/article/22645860"
       },
       "naver": "https://map.naver.com/p/search/%EA%B8%88%EB%8F%BC%EC%A7%80%EC%8B%9D%EB%8B%B9",
-      "kakao": "https://map.kakao.com/?q=%EA%B8%88%EB%8F%BC%EC%A7%80%EC%8B%9D%EB%8B%B9"
+      "kakao": "https://place.map.kakao.com/1065693087",
+      "photo": "photos/geumdwaeji.jpg",
+      "photoAlt": "삼겹살 사진",
+      "photoCredit": {
+        "author": "hellochris (Flickr)",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Samgyeopsal-01.jpg"
+      }
     },
     {
       "id": "yeogi",
@@ -237,7 +325,15 @@
         "url": "https://www.esquirekorea.co.kr/article/55619"
       },
       "naver": "https://map.naver.com/p/search/%EC%97%AC%EA%B8%B0%ED%92%8D%EC%B2%9C%EB%AF%BC%EB%AC%BC%EC%9E%A5%EC%96%B4",
-      "kakao": "https://map.kakao.com/?q=%EC%97%AC%EA%B8%B0%ED%92%8D%EC%B2%9C%EB%AF%BC%EB%AC%BC%EC%9E%A5%EC%96%B4"
+      "kakao": "https://place.map.kakao.com/12672970",
+      "photo": "photos/yeogi.jpg",
+      "photoAlt": "장어구이 사진",
+      "photoCredit": {
+        "author": "mino park",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Jangeo-gui_2.jpg"
+      }
     },
     {
       "id": "euljiroboseok",
@@ -251,7 +347,15 @@
         "url": "https://www.esquirekorea.co.kr/article/55619"
       },
       "naver": "https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C%EB%B3%B4%EC%84%9D",
-      "kakao": "https://map.kakao.com/?q=%EC%9D%84%EC%A7%80%EB%A1%9C%EB%B3%B4%EC%84%9D"
+      "kakao": "https://place.map.kakao.com/539686431",
+      "photo": "photos/euljiroboseok.jpg",
+      "photoAlt": "오마카세 요리 사진",
+      "photoCredit": {
+        "author": "Greg Ma",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Omakase.jpg"
+      }
     },
     {
       "id": "yetnalomak",
@@ -265,7 +369,15 @@
         "url": "https://www.tvchosun.com/pressroom/pressroom_004/659635/detail.cstv"
       },
       "naver": "https://map.naver.com/p/search/%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91",
-      "kakao": "https://map.kakao.com/?q=%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91"
+      "kakao": "https://place.map.kakao.com/25050154",
+      "photo": "photos/yetnalomak.jpg",
+      "photoAlt": "곱창구이 사진",
+      "photoCredit": {
+        "author": "채지형",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Makchang.jpg"
+      }
     },
     {
       "id": "buwon",
@@ -279,7 +391,15 @@
         "url": "https://biz.heraldcorp.com/article/1677565"
       },
       "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%9B%90%EB%A9%B4%EC%98%A5",
-      "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%9B%90%EB%A9%B4%EC%98%A5"
+      "kakao": "https://place.map.kakao.com/7914330",
+      "photo": "photos/buwon.jpg",
+      "photoAlt": "물냉면 사진",
+      "photoCredit": {
+        "author": "chomjong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Mul-naengmyeon_2.jpg"
+      }
     },
     {
       "id": "hapjeong",
@@ -293,7 +413,15 @@
         "url": "https://www.mt.co.kr/politics/2008/04/02/2008040116311692533"
       },
       "naver": "https://map.naver.com/p/search/%ED%95%A9%EC%A0%95%EC%AD%88%EA%BE%B8%EB%AF%B8",
-      "kakao": "https://map.kakao.com/?q=%ED%95%A9%EC%A0%95%EC%AD%88%EA%BE%B8%EB%AF%B8"
+      "kakao": null,
+      "photo": "photos/hapjeong.jpg",
+      "photoAlt": "주꾸미볶음 사진",
+      "photoCredit": {
+        "author": "travel oriented",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Jukkumi-samgyeopsal.jpg"
+      }
     }
   ]
 }
