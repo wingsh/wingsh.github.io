@@ -38,7 +38,7 @@ a{color:var(--link)}
 .hero h1 .hl{color:var(--pink)}
 .hero p{margin:0 0 8px;color:var(--ink2);max-width:62ch;font-size:15px}
 .fbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
-.arow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
+.arow{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px}
 .achip .aic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);vertical-align:-9px;margin-right:6px}
 .achip .aic img{width:100%;height:100%;object-fit:cover}
 .achip .aic.fit img{width:22px;height:22px;object-fit:contain}
@@ -51,7 +51,7 @@ a{color:var(--link)}
 .achip.alogo .atile img{max-height:22px;max-width:88px}
 .achip .aic.adots{gap:3px}
 .achip .aic.adots i{width:4px;height:4px;border-radius:50%;background:var(--ink2);display:block}
-.achip{flex:none;scroll-snap-align:start;min-height:46px;border-radius:999px;border:2px solid #fcc2d7;background:#fff;font-weight:800;font-size:15px;padding:8px 16px;color:var(--pink);cursor:pointer;font-family:inherit}
+.achip{flex:none;scroll-snap-align:start;min-height:46px;border-radius:999px;border:2px solid #fcc2d7;background:#fff;font-weight:800;font-size:15px;padding:8px 14px;color:var(--pink);cursor:pointer;font-family:inherit}
 .achip b{font-weight:800;opacity:.6;font-size:13px;margin-left:2px}
 .achip.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .achip.neutral{border-color:var(--line);color:var(--ink2)}
@@ -113,7 +113,7 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 @media(min-width:700px){.fbar{margin:0;padding-left:0;padding-right:0}.panel .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 
-@media(max-width:699px){.cmedia img,.cemoji{aspect-ratio:21/9}.cfame{-webkit-line-clamp:1}.achip{min-height:40px;font-size:13.5px;padding:6px 12px}}
+@media(max-width:699px){.cmedia img,.cemoji{aspect-ratio:21/9}.cfame{-webkit-line-clamp:1}.achip{min-height:40px;font-size:13px;padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -127,7 +127,7 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
     <p>Real restaurants where BTS, BLACKPINK, IU and more K-pop stars have eaten, plus Michelin and historic Korean classics. Pick a star, copy the Korean name, show it at the door or paste it into a map.</p>
   </div>
   <div class="arow" role="group" aria-label="Filter by star">
-      <button class="achip neutral on" data-artist="">All</button><button class="achip alogo" data-artist="bts" aria-label="BTS" title="BTS"><span class="aic fit" aria-hidden="true"><img src="logos/bts.svg" alt=""></span></button><button class="achip alogo" data-artist="blackpink" aria-label="BLACKPINK" title="BLACKPINK"><span class="atile" aria-hidden="true"><img src="logos/blackpink.svg" alt=""></span></button><button class="achip alogo" data-artist="seventeen" aria-label="SEVENTEEN" title="SEVENTEEN"><span class="aic fit" aria-hidden="true"><img src="logos/seventeen.svg" alt=""></span></button><button class="achip" data-artist="iu"><span class="aic" aria-hidden="true"><img src="../avatars/iu.jpg" alt=""></span>IU</button><button class="achip alogo" data-artist="aespa" aria-label="aespa" title="aespa"><span class="atile" aria-hidden="true"><img src="logos/aespa.svg" alt=""></span></button><button class="achip alogo" data-artist="skz" aria-label="Stray Kids" title="Stray Kids"><span class="atile" aria-hidden="true"><img src="logos/stray-kids.svg" alt=""></span></button><button class="achip" data-artist="ssg"><span class="aic" aria-hidden="true"><img src="../avatars/sung-sikyung.jpg" alt=""></span>Sung Si-kyung</button><button class="achip" data-artist="chef"><span class="aic" aria-hidden="true"><img src="logos/chef-stars.svg" alt=""></span>Chef stars (Culinary Class Wars)</button><button class="achip" data-artist="other"><span class="aic adots" aria-hidden="true"><i></i><i></i><i></i></span>Other K-pop stars</button><button class="achip neutral" data-artist="classic"><span class="aic fit" aria-hidden="true"><img src="logos/michelin.svg" alt=""></span>Michelin &amp; Classics</button>
+      <button class="achip neutral on" data-artist="">All</button><button class="achip alogo" data-artist="bts" aria-label="BTS" title="BTS"><span class="aic fit" aria-hidden="true"><img src="logos/bts.svg" alt=""></span></button><button class="achip alogo" data-artist="blackpink" aria-label="BLACKPINK" title="BLACKPINK"><span class="atile" aria-hidden="true"><img src="logos/blackpink.svg" alt=""></span></button><button class="achip alogo" data-artist="seventeen" aria-label="SEVENTEEN" title="SEVENTEEN"><span class="aic fit" aria-hidden="true"><img src="logos/seventeen.svg" alt=""></span></button><button class="achip" data-artist="iu"><span class="aic" aria-hidden="true"><img src="../avatars/iu.jpg" alt=""></span>IU</button><button class="achip alogo" data-artist="aespa" aria-label="aespa" title="aespa"><span class="atile" aria-hidden="true"><img src="logos/aespa.svg" alt=""></span></button><button class="achip alogo" data-artist="skz" aria-label="Stray Kids" title="Stray Kids"><span class="atile" aria-hidden="true"><img src="logos/stray-kids.svg" alt=""></span></button><button class="achip" data-artist="ssg"><span class="aic" aria-hidden="true"><img src="../avatars/sung-sikyung.jpg" alt=""></span>Sung Si-kyung</button><button class="achip" data-artist="chef" aria-label="Chef stars (Culinary Class Wars)" title="Chef stars (Culinary Class Wars)"><span class="aic" aria-hidden="true"><img src="logos/chef-stars.svg" alt=""></span>Chef stars</button><button class="achip" data-artist="other" aria-label="Other K-pop stars" title="Other K-pop stars"><span class="aic adots" aria-hidden="true"><i></i><i></i><i></i></span>Others</button><button class="achip neutral" data-artist="classic" aria-label="Michelin &amp; Classics" title="Michelin &amp; Classics"><span class="aic fit" aria-hidden="true"><img src="logos/michelin.svg" alt=""></span>Michelin</button>
     </div>
   <div class="fbar" id="filters">
     <div class="tools">
