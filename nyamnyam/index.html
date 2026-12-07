@@ -171,11 +171,8 @@
       select.region:focus { outline: 3px solid var(--mango); outline-offset: 1px; }
 
       /* ── 인물 바 ─────────────────────────── */
-      .people { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #e8cfa8 transparent; }
-      .people::-webkit-scrollbar { height: 6px; }
-      .people::-webkit-scrollbar-track { background: transparent; }
-      .people::-webkit-scrollbar-thumb { background: #e8cfa8; border-radius: 999px; }
-      .people::-webkit-scrollbar-thumb:hover { background: #d9b98b; }
+      .people { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; }
+      .people::-webkit-scrollbar { display: none; height: 0; }
       .person {
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); cursor: pointer;
         border-radius: 16px; padding: 10px 12px; font: inherit; color: var(--ink);
@@ -350,7 +347,7 @@
         </div>
         <div class="row">
           <div class="field" style="flex:1 1 100%">
-            <span class="flabel">인물 <span style="font-weight:700;color:var(--ink-3)">— 누르면 그 사람 맛집만 보여요</span></span>
+            <span class="flabel">인물 <span style="font-weight:700;color:var(--ink-3)">— 누르면 그 사람 맛집만, 옆으로 넘겨 보세요</span></span>
             <div class="people" id="peopleBar" role="group" aria-label="인물 선택"></div>
           </div>
         </div>
@@ -835,7 +832,7 @@
         const src = el("a", "src");
         src.href = p.source.url; src.target = "_blank"; src.rel = "noopener";
         src.title = p.source.name;
-        let short = p.source.name.split("—")[0].trim().replace(new RegExp("^" + person.name + "의\\s*"), "");
+        let short = p.source.name.split("—")[0].trim().replace(new RegExp("^" + person.name + "의\\s*"), "").replace(/^TV조선\s+/, "");
         src.appendChild(document.createTextNode("출처 · " + short));
         const ext = el("span", null, "↗");
         ext.setAttribute("aria-hidden", "true");
