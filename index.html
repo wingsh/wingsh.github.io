@@ -42,9 +42,11 @@
   }
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--text);
+  word-break:keep-all; overflow-wrap:break-word;
   font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   font-size:16px; line-height:1.65; letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
@@ -94,6 +96,11 @@ p{margin:0}
 .tab[aria-selected="true"]{background:var(--bg); color:var(--text); box-shadow:0 -1px 0 rgba(0,0,0,.04)}
 .tab .tab-ico{font-size:1rem; line-height:1}
 .tab:focus-visible{outline:3px solid #fff; outline-offset:-3px}
+@media (max-width:560px){
+  .tab{flex:1 1 0; justify-content:center; padding:12px 8px; font-size:.82rem; gap:5px}
+  .tab .tab-ico{display:none}
+  .tab-more{display:none}
+}
 
 main{padding:26px 0 0}
 .panel[hidden]{display:none}
@@ -153,7 +160,7 @@ input[type=date]:focus-visible, select:focus-visible{outline:2px solid var(--bra
 .stat{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
 .stat dt{font-size:.74rem; font-weight:700; color:var(--muted); letter-spacing:.01em}
 .stat dd{margin:3px 0 0; font-size:1.02rem; font-weight:800; letter-spacing:-.02em}
-.stat dd small{font-size:.78rem; font-weight:600; color:var(--muted); margin-left:4px}
+.stat dd small{display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-top:2px}
 .result-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
 .btn{
   appearance:none; font:inherit; font-weight:700; font-size:.84rem; cursor:pointer;
@@ -312,7 +319,7 @@ footer a:hover{border-bottom-color:var(--brand)}
 
     <div class="tabs" role="tablist" aria-label="도구 선택">
       <button class="tab" role="tab" id="tab-visa" aria-controls="panel-visa" aria-selected="true" tabindex="0">
-        <span class="tab-ico" aria-hidden="true">🛂</span> 무비자 체류일수 · 서류
+        <span class="tab-ico" aria-hidden="true">🛂</span> 무비자 체류일수<span class="tab-more"> · 서류</span>
       </button>
       <button class="tab" role="tab" id="tab-bag" aria-controls="panel-bag" aria-selected="false" tabindex="-1">
         <span class="tab-ico" aria-hidden="true">🧳</span> LCC 수하물 비교
