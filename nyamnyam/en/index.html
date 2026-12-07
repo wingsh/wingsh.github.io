@@ -39,19 +39,19 @@ a{color:var(--link)}
 .hero p{margin:0 0 8px;color:var(--ink2);max-width:62ch;font-size:15px}
 .fbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
 .arow{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:2px}
-.achip .aic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);vertical-align:-9px;margin-right:6px}
+.achip .aic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .achip .aic img{width:100%;height:100%;object-fit:cover}
 .achip .aic.fit img{width:22px;height:22px;object-fit:contain}
-.achip .atile{display:inline-flex;align-items:center;height:28px;padding:2px 8px;border-radius:9px;background:#fff;border:1px solid var(--line);vertical-align:-9px;margin-right:6px}
+.achip .atile{display:inline-flex;align-items:center;flex:none;height:28px;padding:2px 8px;border-radius:9px;background:#fff;border:1px solid var(--line)}
 .achip .atile img{max-height:17px;max-width:64px;display:block}
 .achip.alogo{min-height:44px}
-.achip.alogo .aic{width:34px;height:34px;margin-right:0}
+.achip.alogo .aic{width:34px;height:34px}
 .achip.alogo .aic.fit img{width:26px;height:26px}
-.achip.alogo .atile{height:34px;padding:3px 10px;margin-right:0}
+.achip.alogo .atile{height:34px;padding:3px 10px}
 .achip.alogo .atile img{max-height:22px;max-width:88px}
 .achip .aic.adots{gap:3px}
 .achip .aic.adots i{width:4px;height:4px;border-radius:50%;background:var(--ink2);display:block}
-.achip{flex:none;scroll-snap-align:start;min-height:46px;border-radius:999px;border:2px solid #fcc2d7;background:#fff;font-weight:800;font-size:15px;padding:8px 14px;color:var(--pink);cursor:pointer;font-family:inherit}
+.achip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:46px;border-radius:999px;border:2px solid #fcc2d7;background:#fff;font-weight:800;font-size:15px;padding:8px 14px;color:var(--pink);cursor:pointer;font-family:inherit}
 .achip b{font-weight:800;opacity:.6;font-size:13px;margin-left:2px}
 .achip.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .achip.neutral{border-color:var(--line);color:var(--ink2)}
