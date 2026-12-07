@@ -30,6 +30,36 @@
       "credit": "재사용이 확인된 공식 사진이 없어 이니셜 아바타로 표시합니다."
     },
     {
+      "id": "bts",
+      "name": "방탄소년단",
+      "role": "그룹 · BTS",
+      "category": "creator",
+      "avatar": "avatars/bts.jpg",
+      "credit": "Dispatch · CC BY 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:BTS_for_Dispatch_White_Day_Special%2C_27_February_2019_01.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "iu",
+      "name": "아이유",
+      "role": "가수 · 배우",
+      "category": "creator",
+      "avatar": "avatars/iu.jpg",
+      "credit": "Marie Claire Korea · CC BY 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:IU_singer.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "blackpink",
+      "name": "블랙핑크",
+      "role": "그룹 · BLACKPINK",
+      "category": "creator",
+      "avatar": "avatars/blackpink.jpg",
+      "credit": "Андрей Грязнов · CC BY 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Blackpink_Barcelona_May_25_2019_%282%29.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
       "id": "chey",
       "name": "최태원",
       "role": "SK그룹 회장",
@@ -52,22 +82,24 @@
     {
       "id": "na",
       "name": "나경원",
-      "role": "국민의힘 · 서울 동작구을",
+      "role": "국민의힘 · 동작을",
       "category": "politics",
       "avatar": "avatars/na-kyungwon.jpg",
       "credit": "acrofan.com · CC BY-SA 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Na_Kyung-won_from_acrofan.jpg",
-      "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+      "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "district": "서울 동작을"
     },
     {
       "id": "jung",
       "name": "정청래",
-      "role": "더불어민주당 · 서울 마포구을",
+      "role": "더불어민주당 · 마포을",
       "category": "politics",
       "avatar": "avatars/jung-chungrae.jpg",
       "credit": "델리민주(더불어민주당) · CC BY 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:Jung_Chung-rae%27s_Portrait_(2025.7).png",
-      "licUrl": "https://creativecommons.org/licenses/by/3.0"
+      "licUrl": "https://creativecommons.org/licenses/by/3.0",
+      "district": "서울 마포을"
     }
   ],
   "places": [
@@ -223,6 +255,182 @@
         "license": "CC BY-SA 2.0 KR",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
         "filePage": "https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg"
+      }
+    },
+    {
+      "id": "yujeong",
+      "name": "유정식당",
+      "region": "서울 강남구",
+      "menu": "흑돼지 돌솥비빔밥 · 유정쌈밥",
+      "memo": "BTS가 연습생 시절 즐겨 찾던 논현동 밥집. 멤버들이 먹던 흑돼지 돌솥비빔밥이 '방탄비빔밥'으로 통하고, 지금은 아미의 성지가 됐어요.",
+      "person": "bts",
+      "source": {
+        "name": "중앙일보 — BTS가 연습생 때 찾던 논현동 유정식당",
+        "url": "https://www.joongang.co.kr/article/22342286"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%9C%A0%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EB%85%BC%ED%98%84",
+      "kakao": "https://place.map.kakao.com/16037952",
+      "photo": "photos/yujeong.jpg",
+      "photoAlt": "돌솥비빔밥 사진",
+      "photoCredit": {
+        "author": "Andy Li",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Hot_stone_pot_bibimbap_with_beef_%28Bulgogi_dolsot_bibimbap%29_-_Kogi_2023-10-16.jpg"
+      }
+    },
+    {
+      "id": "yeongcheon",
+      "name": "영천영화 청담점",
+      "region": "서울 강남구",
+      "menu": "한우 육회 · 갈비살",
+      "memo": "정국이 97즈 멤버들과 다녀간 한우 육회·갈비살집. BTS 멤버들이 자주 찾는 곳으로도 알려졌어요.",
+      "person": "bts",
+      "source": {
+        "name": "에스콰이어 — Seven으로 돌아온 BTS 정국 고기 맛집 5",
+        "url": "https://www.esquirekorea.co.kr/article/79277"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%98%81%EC%B2%9C%EC%98%81%ED%99%94%20%EC%B2%AD%EB%8B%B4",
+      "kakao": "https://place.map.kakao.com/1996999092",
+      "photo": "photos/yeongcheon.jpg",
+      "photoAlt": "한우 육회 사진",
+      "photoCredit": {
+        "author": "Piotrus",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Yukhoe_%28Korean_raw_beef_dish%29.jpg"
+      }
+    },
+    {
+      "id": "gilmok",
+      "name": "길목",
+      "region": "서울 강남구",
+      "menu": "투뿔목살 · 껍살",
+      "memo": "정국이 별관 에어컨 앞자리에 앉아 목살을 먹었다고 알려진 청담 참숯구이집. 투뿔목살과 껍살이 대표 메뉴예요.",
+      "person": "bts",
+      "source": {
+        "name": "하퍼스 바자 — BTS 정국이 다녀간 고깃집 8",
+        "url": "https://www.harpersbazaar.co.kr/article/73314"
+      },
+      "naver": "https://map.naver.com/p/search/%EA%B8%B8%EB%AA%A9%20%EC%B2%AD%EB%8B%B4",
+      "kakao": "https://place.map.kakao.com/27512695",
+      "photo": "photos/gilmok.jpg",
+      "photoAlt": "돼지 목살 구이 사진",
+      "photoCredit": {
+        "author": "lazy fri13th",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Dwaeji-galbi-gui.jpg"
+      }
+    },
+    {
+      "id": "buyeonggak",
+      "name": "부영각",
+      "region": "서울 마포구",
+      "menu": "부추복어살 · 탕수육",
+      "memo": "유수빈이 '나 혼자 산다'에서 아이유·이연을 데려간 마포 단골 중식당. 부추복어살이 대표 메뉴예요.",
+      "person": "iu",
+      "source": {
+        "name": "뉴스버즈 — 유수빈이 아이유 데리고 간 중식당 부영각",
+        "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=21275"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%98%81%EA%B0%81%20%EB%A7%88%ED%8F%AC",
+      "kakao": "https://place.map.kakao.com/10470081",
+      "photo": "photos/buyeonggak.jpg",
+      "photoAlt": "탕수육 사진",
+      "photoCredit": {
+        "author": "최광모",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Tangsuyuk.jpg"
+      }
+    },
+    {
+      "id": "tamura",
+      "name": "타무라",
+      "region": "제주 제주시",
+      "menu": "팟타이 · 똠얌꿍",
+      "memo": "아이유가 SNS에서 직접 추천해 유명해진 제주 조천 태국음식점. 팟타이와 똠얌꿍을 내요.",
+      "person": "iu",
+      "source": {
+        "name": "위키푸디 — 아이유가 추천한 맛집 3",
+        "url": "https://www.wikifoodie.co.kr/news/articleView.html?idxno=1923"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%83%80%EB%AC%B4%EB%9D%BC%20%EC%A0%9C%EC%A3%BC",
+      "kakao": "https://place.map.kakao.com/2049233265",
+      "photo": "photos/tamura.jpg",
+      "photoAlt": "팟타이 사진",
+      "photoCredit": {
+        "author": "Andy Li",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Pad_Thai_Noodles_-_Little_Thai%2C_Brighton_2024-03-21.jpg"
+      }
+    },
+    {
+      "id": "kapom",
+      "name": "까폼",
+      "region": "서울 강남구",
+      "menu": "랭쎕 · 팟타이",
+      "memo": "태국인 리사가 '엄마 손맛이 느껴진다'며 즐겨 찾는 압구정 태국음식점. 태국식 등뼈찜 랭쎕이 대표 메뉴예요.",
+      "person": "blackpink",
+      "source": {
+        "name": "식신 — 세계적 케이팝 스타, 블랙핑크의 핫스팟 4곳",
+        "url": "https://www.siksinhot.com/theme/magazine/5734"
+      },
+      "naver": "https://map.naver.com/p/search/%EA%B9%8C%ED%8F%BC%20%EC%95%95%EA%B5%AC%EC%A0%95",
+      "kakao": "https://place.map.kakao.com/558503389",
+      "photo": "photos/kapom.jpg",
+      "photoAlt": "똠얌꿍 사진",
+      "photoCredit": {
+        "author": "kisocci",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Tom_yum_goong-01.jpg"
+      }
+    },
+    {
+      "id": "peterpan1978",
+      "name": "피터팬1978",
+      "region": "서울 서대문구",
+      "menu": "아기궁댕이 · 소금빵",
+      "memo": "빵순이 제니가 즐겨 찾는 연희동 40년 빵집. 크림치즈가 가득한 '아기궁댕이'와 소금빵이 인기예요.",
+      "person": "blackpink",
+      "source": {
+        "name": "식신 — 세계적 케이팝 스타, 블랙핑크의 핫스팟 4곳",
+        "url": "https://www.siksinhot.com/theme/magazine/5734"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%94%BC%ED%84%B0%ED%8C%AC1978%20%EC%97%B0%ED%9D%AC",
+      "kakao": "https://place.map.kakao.com/15717572",
+      "photo": "photos/peterpan1978.jpg",
+      "photoAlt": "크림빵 사진",
+      "photoCredit": {
+        "author": "최손",
+        "license": "CC BY 2.0 KR",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Cream_bread_2.jpg"
+      }
+    },
+    {
+      "id": "mullebang",
+      "name": "물레방아소주방",
+      "region": "광주 동구",
+      "menu": "낙지볶음 · 꽃게탕",
+      "memo": "로제가 신인 시절 공기밥 세 그릇을 비웠다는 광주천변 소주방. 이모가 내주는 제철 안주와 김치 코스가 유명해요.",
+      "person": "blackpink",
+      "source": {
+        "name": "식신 — 세계적 케이팝 스타, 블랙핑크의 핫스팟 4곳",
+        "url": "https://www.siksinhot.com/theme/magazine/5734"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%AC%BC%EB%A0%88%EB%B0%A9%EC%95%84%EC%86%8C%EC%A3%BC%EB%B0%A9%20%EA%B4%91%EC%A3%BC",
+      "kakao": "https://place.map.kakao.com/15407844",
+      "photo": "photos/mullebang.jpg",
+      "photoAlt": "낙지볶음 사진",
+      "photoCredit": {
+        "author": "lazy fri13th",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Ojingeo-bokkeum_1.jpg"
       }
     },
     {
