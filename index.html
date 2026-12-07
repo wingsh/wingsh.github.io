@@ -79,7 +79,7 @@
       .ctab.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
       .ctab.active .dot { background: var(--mango); }
       .ctab.soon { cursor: pointer; opacity: .75; }
-      .ctab .soon-badge { font-size: 11px; font-weight: 800; background: var(--mango-soft); color: var(--mango-deep); border-radius: 999px; padding: 2px 7px; }
+      .ctab .soon-badge { font-size: 11.5px; font-weight: 800; background: var(--mango-soft); color: var(--link); border-radius: 999px; padding: 2px 7px; }
       .ctab:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
         outline: 3px solid var(--mango); outline-offset: 2px;
       }
@@ -153,7 +153,7 @@
       .date-trigger .date-text { flex: 1; min-width: 0; }
       .date-trigger .date-text strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.2; color: var(--ink); white-space: nowrap; }
       .date-trigger .date-text span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; line-height: 1.35; white-space: normal; }
-      .date-trigger .chev { flex: none; font-size: 12px; font-weight: 900; color: var(--mango-deep); background: var(--mango-soft); border-radius: 999px; padding: 5px 9px; }
+      .date-trigger .chev { flex: none; font-size: 12.5px; font-weight: 900; color: var(--link); background: var(--mango-soft); border-radius: 999px; padding: 5px 9px; }
       .mini-cal {
         position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 302px; max-width: calc(100vw - 48px);
         background: #fff; border: 2px solid #fde68a; border-radius: 18px; padding: 12px;
@@ -213,7 +213,7 @@
       .birth-trigger .date-main { flex: 1; min-width: 0; }
       .birth-trigger .date-main strong { display: block; font-size: 17px; font-weight: 900; line-height: 1.2; color: var(--ink); }
       .birth-trigger .date-main span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
-      .birth-trigger .chev { flex: none; font-size: 13px; font-weight: 900; color: var(--mango-deep); background: var(--mango-soft); border-radius: 999px; padding: 6px 10px; }
+      .birth-trigger .chev { flex: none; font-size: 13px; font-weight: 900; color: var(--link); background: var(--mango-soft); border-radius: 999px; padding: 6px 10px; }
       .birth-hidden { position: absolute !important; opacity: 0 !important; pointer-events: none !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; }
       .birth-cal {
         position: relative; z-index: 2; margin-top: 12px; background: #fff; border: 2px solid #fde68a;
@@ -347,7 +347,7 @@
       .doc .icon svg { width: 23px; height: 23px; stroke: var(--mango-deep); }
       .doc h3 { margin: 0 0 5px; font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .doc p { margin: 0; color: var(--ink-2); font-size: 14px; }
-      .tag { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; flex: none; }
+      .tag { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 9px; flex: none; }
       .tag.must { background: var(--danger-soft); color: var(--danger-deep); }
       .tag.rec { background: var(--leaf-soft); color: var(--leaf-deep); }
       .doc-links { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -363,7 +363,7 @@
       }
       .steps .when { flex: none; width: 118px; }
       .steps .when .d { font-size: 16px; font-weight: 800; }
-      .steps .when .dd { font-size: 12px; font-weight: 800; color: var(--mango-deep); }
+      .steps .when .dd { font-size: 12px; font-weight: 800; color: var(--link); }
       .steps .what .t { font-weight: 800; font-size: 15.5px; }
       .steps .what .p { color: var(--ink-2); font-size: 13.5px; }
       @media (max-width: 520px) {
@@ -960,20 +960,20 @@
           if (!calView) calView = { y: b.getFullYear(), m: b.getMonth() };
         }
         function renderCal() {
+          var focusDate = null;
+          var ae = document.activeElement;
+          if (ae && ae.classList && ae.classList.contains("cal-day")) focusDate = ae.getAttribute("data-date");
           if (!calView) {
             var init = parseDate(birthEl.value) || new Date();
             calView = { y: init.getFullYear(), m: init.getMonth() };
           }
           $("calTitle").textContent = calView.y + "년 " + (calView.m + 1) + "월";
           var ySel = $("calYear");
-          if (!ySel.options.length) {
-            var cy = new Date().getFullYear();
-            for (var yy = cy; yy >= cy - 20; yy--) {
-              var opt = document.createElement("option");
-              opt.value = yy; opt.textContent = yy + "년";
-              ySel.appendChild(opt);
-            }
-          }
+          var cy = new Date().getFullYear();
+          var yMax = Math.max(cy, calView.y), yMin = Math.min(cy - 20, calView.y);
+          var yhtml = "";
+          for (var yy = yMax; yy >= yMin; yy--) yhtml += '<option value="' + yy + '">' + yy + "년</option>";
+          ySel.innerHTML = yhtml;
           ySel.value = String(calView.y);
           $("calMonth").value = String(calView.m);
           var first = new Date(calView.y, calView.m, 1);
@@ -1002,6 +1002,10 @@
               syncBirthUI(); renderCal(); compute();
             });
           });
+          if (focusDate) {
+            var nb = $("calGrid").querySelector('.cal-day[data-date="' + focusDate + '"]');
+            if (nb) nb.focus();
+          }
         }
         function setCalOpen(open) {
           birthCal.hidden = !open;
@@ -1015,7 +1019,7 @@
           $("calNext").addEventListener("click", function () { calView.m++; if (calView.m > 11) { calView.m = 0; calView.y++; } renderCal(); });
           $("calYear").addEventListener("change", function () { calView.y = parseInt(this.value, 10); renderCal(); });
           $("calMonth").addEventListener("change", function () { calView.m = parseInt(this.value, 10); renderCal(); });
-          $("calDone").addEventListener("click", function () { setCalOpen(false); });
+          $("calDone").addEventListener("click", function () { setCalOpen(false); birthTrigger.focus(); });
           $("calToday").addEventListener("click", function () { var n = new Date(); calView = { y: n.getFullYear(), m: n.getMonth() }; renderCal(); });
           document.addEventListener("click", function (ev) {
             if (!birthCal.hidden && !$("birthCard").contains(ev.target)) setCalOpen(false);
@@ -1044,6 +1048,12 @@
         }
         function renderTripCal(key) {
           var t = tripEls[key];
+          var focusSel = null;
+          var ae = document.activeElement;
+          if (ae && t.cal.contains(ae)) {
+            if (ae.hasAttribute("data-nav")) focusSel = '[data-nav="' + ae.getAttribute("data-nav") + '"]';
+            else if (ae.hasAttribute("data-date")) focusSel = '[data-date="' + ae.getAttribute("data-date") + '"]';
+          }
           if (!tripView[key]) {
             var init = parseDate(t.input.value) || new Date();
             tripView[key] = { y: init.getFullYear(), m: init.getMonth() };
@@ -1089,9 +1099,14 @@
               var nd = parseDate(t.input.value);
               if (nd) tripView[key] = { y: nd.getFullYear(), m: nd.getMonth() };
               setTripOpen(key, false);
+              t.trigger.focus();
               compute();
             });
           });
+          if (focusSel) {
+            var nb = t.cal.querySelector(focusSel);
+            if (nb) nb.focus();
+          }
         }
         function setTripOpen(key, open) {
           var t = tripEls[key];
@@ -1112,6 +1127,14 @@
           ["entry", "exit"].forEach(function (key) {
             var t = tripEls[key];
             if (!t.cal.hidden && !t.field.contains(ev.target)) setTripOpen(key, false);
+          });
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Escape") return;
+          if (!birthCal.hidden) { setCalOpen(false); birthTrigger.focus(); }
+          ["entry", "exit"].forEach(function (key) {
+            var t = tripEls[key];
+            if (!t.cal.hidden) { setTripOpen(key, false); t.trigger.focus(); }
           });
         });
 
@@ -1146,7 +1169,10 @@
         /* 준비 중 나라 탭 */
         Array.prototype.forEach.call(document.querySelectorAll(".ctab.soon"), function (btn) {
           btn.addEventListener("click", function () {
-            toast(btn.getAttribute("data-soon") + "은 준비 중이에요. 지금은 필리핀부터 완성했어요.");
+            var nm = btn.getAttribute("data-soon");
+            var code = nm.charCodeAt(nm.length - 1);
+            var hasBatchim = code >= 0xAC00 && code <= 0xD7A3 && (code - 0xAC00) % 28 !== 0;
+            toast(nm + (hasBatchim ? "은" : "는") + " 준비 중이에요. 지금은 필리핀부터 완성했어요.");
           });
         });
 
@@ -1264,6 +1290,8 @@
             $("dday").hidden = true;
             $("journeyTrack").innerHTML = "";
             $("docs").innerHTML = "";
+            $("docsTitle").textContent = "챙길 서류";
+            $("docsSub").textContent = "동반 형태에 따라 필요한 것만 골라 보여드려요.";
             $("steps").innerHTML = "";
             lastSummary = "";
             return;
@@ -1345,7 +1373,9 @@
             ? "부모 둘 다 함께 가면 이 " + docs.length + "개면 충분해요."
             : companion === "one"
               ? "부모 한 명만 가면 가족관계증명서가 꼭 필요하고, 동의서는 챙겨두면 좋아요."
-              : "부모 없이 가면 WEG까지 챙겨야 해요.";
+              : (age !== null && age >= RULE.wegAge)
+                ? "만 " + RULE.wegAge + "세 이상은 WEG 대상이 아니에요. 부모 동의서만 챙기면 돼요."
+                : "부모 없이 가면 WEG까지 챙겨야 해요.";
 
           /* 일정 */
           var steps = [
