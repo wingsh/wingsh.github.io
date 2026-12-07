@@ -260,7 +260,7 @@
       }
       .acts .src { color: var(--link); background: var(--mango-soft); }
       .acts .src:hover { background: #ffe1b3; }
-      .acts .map { color: var(--ink-2); border: 1.5px solid var(--line); background: var(--bg-soft); }
+      .acts .map { color: var(--ink-2); border: 1.5px solid var(--line); background: var(--bg-soft); min-width: 44px; min-height: 44px; padding: 0; justify-content: center; font-size: 15px; }
       .acts .map:hover { border-color: var(--mango); color: var(--link); }
       .acts .gmap::before { content: "G"; font-weight: 900; color: #1a73e8; }
       .acts .naver::before { content: "N"; font-weight: 900; color: #03c75a; }
@@ -2048,21 +2048,24 @@
         src.appendChild(ext);
         acts.appendChild(src);
 
-        const g = el("a", "map gmap", "구글");
+        const g = el("a", "map gmap");
         g.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name + " " + p.region);
         g.target = "_blank"; g.rel = "noopener";
+        g.title = "구글 지도";
         g.setAttribute("aria-label", p.name + " 구글 지도에서 보기");
         acts.appendChild(g);
         if (p.naver) {
-          const nv = el("a", "map naver", "네이버");
+          const nv = el("a", "map naver");
           nv.href = "https://map.naver.com/p/search/" + encodeURIComponent(p.name + " " + p.region);
           nv.target = "_blank"; nv.rel = "noopener";
+          nv.title = "네이버지도";
           nv.setAttribute("aria-label", p.name + " 네이버지도에서 보기");
           acts.appendChild(nv);
         }
         if (p.kakao) {
-          const kk = el("a", "map kakao", "카카오");
+          const kk = el("a", "map kakao");
           kk.href = p.kakao; kk.target = "_blank"; kk.rel = "noopener";
+          kk.title = "카카오맵";
           kk.setAttribute("aria-label", p.name + " 카카오맵에서 보기");
           acts.appendChild(kk);
         }
