@@ -270,7 +270,8 @@
         color: var(--ink-2); font-size: 13px;
       }
       footer p { margin: 0 0 8px; max-width: 72em; }
-      footer .credits { font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+      footer .credits { font-size: 12px; color: var(--ink-3); line-height: 1.9; }
+      footer .credits a { font-weight: 700; }
       footer .fback { margin: 12px 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
       footer a { color: var(--link); font-weight: 700; }
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
@@ -406,7 +407,9 @@
       "role": "가수 · 성시경의 먹을텐데",
       "category": "creator",
       "avatar": "avatars/sung-sikyung.jpg",
-      "credit": "월아조운 · CC BY 2.0 KR · 위키미디어 커먼즈"
+      "credit": "월아조운 · CC BY 2.0 KR",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Sung_Si-kyung_on_May_30,_2014_(cropped).jpg",
+      "licUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en"
     },
     {
       "id": "choiza",
@@ -414,7 +417,9 @@
       "role": "래퍼 · 최자로드",
       "category": "creator",
       "avatar": "avatars/choiza.jpg",
-      "credit": "Explicit · CC BY-SA 4.0 · 위키미디어 커먼즈"
+      "credit": "Explicit · CC BY-SA 4.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:181013_%EC%9D%B4%ED%83%9C%EC%9B%90_%EC%A7%80%EA%B5%AC%EC%B4%8C_%EC%B6%95%EC%A0%9C_%EC%B0%A9%ED%95%9C%EC%BD%98%EC%84%9C%ED%8A%B8_%EC%B5%9C%EC%9E%90.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
       "id": "pungja",
@@ -430,7 +435,9 @@
       "role": "SK그룹 회장",
       "category": "business",
       "avatar": "avatars/chey-taewon.jpg",
-      "credit": "대한민국 국회 · 공공누리 제1유형 · 위키미디어 커먼즈"
+      "credit": "대한민국 국회 · 공공누리 제1유형",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Chey_Tae-won_20241217.jpg",
+      "licUrl": "http://www.kogl.or.kr/info/licenseType1.do"
     },
     {
       "id": "chung",
@@ -438,7 +445,9 @@
       "role": "신세계그룹 회장",
       "category": "business",
       "avatar": "avatars/chung-yongjin.jpg",
-      "credit": "SSG BLOG · CC BY 4.0 · 위키미디어 커먼즈"
+      "credit": "SSG BLOG · CC BY 4.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:%EC%A0%95%EC%9A%A9%EC%A7%84-%EC%8B%A0%EC%84%B8%EA%B3%84%EA%B7%B8%EB%A3%B9-%EB%B6%80%ED%9A%8C%EC%9E%A5_Chung_Yong-jin.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     {
       "id": "na",
@@ -446,7 +455,9 @@
       "role": "국민의힘 · 서울 동작구을",
       "category": "politics",
       "avatar": "avatars/na-kyungwon.jpg",
-      "credit": "acrofan.com · CC BY-SA 3.0 · 위키미디어 커먼즈"
+      "credit": "acrofan.com · CC BY-SA 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Na_Kyung-won_from_acrofan.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     },
     {
       "id": "jung",
@@ -454,7 +465,9 @@
       "role": "더불어민주당 · 서울 마포구을",
       "category": "politics",
       "avatar": "avatars/jung-chungrae.jpg",
-      "credit": "델리민주(더불어민주당) · CC BY 3.0 · 위키미디어 커먼즈"
+      "credit": "델리민주(더불어민주당) · CC BY 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Jung_Chung-rae%27s_Portrait_(2025.7).png",
+      "licUrl": "https://creativecommons.org/licenses/by/3.0"
     }
   ],
   "places": [
@@ -716,12 +729,33 @@
         return box;
       };
 
+      function renderCredits() {
+        const box = $("#credits");
+        box.innerHTML = "";
+        DATA.people.forEach((p, i) => {
+          if (i) box.appendChild(document.createTextNode(" · "));
+          box.appendChild(document.createTextNode(p.name + " — "));
+          if (p.creditUrl) {
+            const a = el("a", null, p.credit);
+            a.href = p.creditUrl; a.target = "_blank"; a.rel = "noopener";
+            box.appendChild(a);
+            if (p.licUrl) {
+              const b = el("a", null, " (라이선스)");
+              b.href = p.licUrl; b.target = "_blank"; b.rel = "noopener";
+              box.appendChild(b);
+            }
+          } else {
+            box.appendChild(document.createTextNode(p.credit));
+          }
+        });
+      }
+
       function renderStats() {
         $("#statPeople").textContent = DATA.people.length;
         $("#statPlaces").textContent = DATA.places.length;
         $("#statSources").textContent = DATA.places.filter(p => p.source && p.source.url).length;
         $("#statDate").textContent = DATA.updated.replace(/-/g, ".");
-        $("#credits").textContent = DATA.people.map(p => p.name + " — " + p.credit).join(" · ");
+        renderCredits();
       }
 
       function renderCats() {
