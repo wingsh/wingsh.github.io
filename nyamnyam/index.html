@@ -124,8 +124,6 @@
         .hero-art { width: 104px; }
       }
 
-      .stats { margin: 0 0 11px; font-size: 13.5px; font-weight: 700; color: var(--ink-3); }
-      .stats b { font-size: 15.5px; font-weight: 800; color: var(--ink); }
 
       /* ── 필터 판 ─────────────────────────── */
       .panel {
@@ -329,8 +327,6 @@
           </svg>
         </div>
       </header>
-
-      <p class="stats" aria-label="수집 현황">인물 <b id="statPeople">0</b>명 · 맛집 <b id="statPlaces">0</b>곳</p>
 
       <section class="panel" aria-label="맛집 필터">
         <div class="row">
@@ -1867,11 +1863,6 @@
         return box;
       };
 
-      function renderStats() {
-        $("#statPeople").textContent = DATA.people.length;
-        $("#statPlaces").textContent = DATA.places.length;
-      }
-
       function renderCats() {
         const wrap = $("#catChips");
         wrap.innerHTML = "";
@@ -2098,7 +2089,6 @@
         render();
       });
 
-      renderStats();
       renderCats();
       renderRegion();
       renderPeople();
