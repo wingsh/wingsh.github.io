@@ -289,6 +289,28 @@
       .suica-key svg { width: 28px; height: 28px; flex: none; stroke: var(--mango-deep); }
       .suica-key b { color: var(--ink); display: block; }
 
+
+      /* ── 2차: 칩·ⓘ ─────────────────────── */
+      .res-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+      .res-chips .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 800; line-height: 1.35; background: var(--mango-soft); color: var(--link); }
+      .res-chips .chip svg { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .res-chips .chip.ok { background: var(--leaf-soft); color: var(--leaf-deep); }
+      .res-chips .chip.warn { background: var(--danger-soft); color: var(--danger-deep); }
+      .res-chips .chip.pick { background: var(--mango-soft); color: var(--link); }
+      .bignum .n.ok { color: var(--leaf-deep); }
+      .bignum .n.warn { color: var(--danger-deep); }
+      .bignum .n { font-size: clamp(44px, 12vw, 58px); }
+      details.info { margin: 6px 0 0; }
+      details.info > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 12.5px; font-weight: 800; color: var(--link); }
+      details.info > summary::-webkit-details-marker { display: none; }
+      details.info > summary::before { content: "ⓘ"; font-size: 14px; }
+      details.info > p { margin: 2px 0 4px; font-size: 12.5px; color: var(--ink-3); font-weight: 600; line-height: 1.55; }
+      .stamp { flex-wrap: wrap; row-gap: 2px; border-radius: 16px; line-height: 1.5; }
+      .stamp > span { white-space: nowrap; }
+      @media (max-width: 400px) { .stamp { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; max-width: 100%; } .stamp > span:nth-child(2) { display: none; } }
+      details.fold .sum-body > p { margin-top: 12px; }
+      details.fold .sum-body > p:first-child { margin-top: 10px; }
+
       /* ── FAQ ────────────────────────────── */
       .faq details {
         background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
@@ -415,7 +437,7 @@
       <header class="hero">
         <div class="hero-text">
           <h1 class="display">일본 교통패스,<br /><span class="hl">살까 말까?</span></h1>
-          <p>도시랑 하루 탑승 횟수만 넣으면, 패스가 이득인지 교통카드가 나은지 바로 계산해 드려요.</p>
+          <p>도시와 탑승 횟수만 넣으면 바로 계산해요.</p>
         </div>
         <div class="hero-mango">
           <div class="bubble" id="bubble">패스가 이득인지 계산해볼까요?</div>
@@ -427,7 +449,6 @@
         <!-- 입력 -->
         <section class="card" aria-label="여행 조건 입력">
           <h2 class="display">우리 일정</h2>
-          <p class="sub">바꿀 때마다 결과가 바로 바뀌어요.</p>
 
           <div class="field">
             <span class="flabel">어디로 가요?</span>
@@ -455,7 +476,7 @@
               <div class="val" id="ridesVal"><b>4</b><small>회</small></div>
               <button type="button" id="ridesInc" aria-label="탑승 횟수 늘리기">+</button>
             </div>
-            <p class="hint">한 번 타는 걸 1회로 세요. 왕복이면 2회예요.</p>
+            <p class="hint">탈 때마다 1회예요. 왕복이면 2회로 넣어요.</p>
             <p class="cap-note" id="ridesCap" hidden>하루 8회까지만 입력할 수 있어요. 8회보다 많이 타면 패스가 더 유리해져요.</p>
           </div>
 
@@ -475,14 +496,15 @@
               <button type="button" data-dist="209" aria-pressed="true"><span class="t">보통</span><span class="d">7~11km · ¥209</span></button>
               <button type="button" data-dist="252" aria-pressed="false"><span class="t">멀리</span><span class="d">12~19km · ¥252</span></button>
             </div>
-            <p class="hint">교통카드(IC) 요금이에요. 시내 관광 위주면 보통, 숙소와 가까운 곳만 오가면 짧게를 고르세요.</p>
+            <p class="hint">교통카드(IC) 요금 기준이에요.</p>
+            <details class="info"><summary>어떤 걸 고를까요?</summary><p>시내 관광 위주면 보통, 숙소와 가까운 곳만 오가면 짧게를 고르세요.</p></details>
             <div class="checks" style="margin-top:10px">
               <label class="check" id="metroOnlyLabel">
                 <input type="checkbox" id="metroOnly" />
                 <span class="txt"><span class="t">도쿄 메트로 노선만 탄다</span><span class="p">JR·도에이는 안 타요. 체크하면 메트로 24시간권(¥700)도 같이 비교해요.</span></span>
               </label>
             </div>
-            <p class="hint">도쿄는 패스에 무료입장 관광지가 없어서 <b>교통만</b> 비교해요. 요금표는 아래에 있어요.</p>
+            <p class="hint">도쿄 패스는 무료입장이 없어서 <b>교통만</b> 비교해요. 요금표는 아래에 있어요.</p>
           </div>
 
           <div class="field" id="osakaField" hidden>
@@ -493,8 +515,10 @@
               <button type="button" data-eco="0" aria-pressed="true"><span class="t">평일</span><span class="d">1일 ¥820</span></button>
               <button type="button" data-eco="1" aria-pressed="false"><span class="t">토·일·공휴일</span><span class="d">1일 ¥620</span></button>
             </div>
-            <p class="hint">일정이 전부 평일이거나 전부 주말일 때의 값이에요. 섞이면 평균 정도로 보세요.</p>
-            <p class="hint" id="osakaHint">갈 곳을 고르면 계산해요. 고른 곳은 입장료를 따로 안 내는 걸로 보고, 주유패스는 시설마다 1회예요.</p>
+            <p class="hint">전부 평일 또는 전부 주말일 때의 값이에요.</p>
+            <details class="info"><summary>섞이면?</summary><p>평일과 주말이 섞이면 평균 정도로 보세요.</p></details>
+            <p class="hint" id="osakaHint">갈 곳을 고르면 계산해요.</p>
+            <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료를 따로 안 내는 걸로 보고, 주유패스는 시설마다 1회예요.</p></details>
           </div>
 
           <div class="field" id="fukuokaField" hidden>
@@ -504,7 +528,7 @@
               <div class="val" id="trainVal"><b>0</b><small>회</small></div>
               <button type="button" id="trainInc" aria-label="왕복 횟수 늘리기">+</button>
             </div>
-            <p class="hint">유후인·나가사키 같은 근교에 기차로 다녀오는 왕복 횟수예요. 1회 약 ¥11,000으로 봐요.</p>
+            <p class="hint">유후인·나가사키 같은 근교 기차 왕복 횟수예요. 1회 약 ¥11,000으로 봐요.</p>
             <p class="cap-note" id="trainCap" hidden>근교 왕복은 3회까지만 계산해요.</p>
           </div>
         </section>
@@ -525,8 +549,7 @@
             </div>
           </div>
 
-          <p class="status-msg" id="statusMsg"></p>
-          <p class="break-even" id="breakEven"></p>
+          <div class="res-chips" id="resChips"></div>
 
           <div class="facts">
             <div class="fact">
@@ -538,7 +561,6 @@
               <div class="v" id="factCard">–</div>
             </div>
           </div>
-          <p class="air-note" id="airNote"></p>
 
           <div class="share">
             <button type="button" class="primary" id="shareBtn">친구에게 공유 (카톡 등)</button>
@@ -549,6 +571,11 @@
           <details class="fold" id="calcFold">
             <summary>계산 근거 · 사기 전 확인할 것</summary>
             <div class="fold-body">
+              <div class="sum-body">
+                <p class="status-msg" id="statusMsg"></p>
+                <p class="break-even" id="breakEven"></p>
+                <p class="air-note" id="airNote"></p>
+              </div>
           <div class="plans">
             <div class="plans-title">이렇게 계산했어요</div>
             <div id="planList"></div>
@@ -572,7 +599,7 @@
       <section class="block" id="fares" aria-label="요금 기준">
         <h2 class="display">이 요금으로 계산했어요</h2>
         <p class="sub">2026년 12월 7일에 각 사 공식 홈페이지에서 확인한 값이에요. 요금은 바뀔 수 있으니 출발 전에 한 번 더 확인하세요.</p>
-        <div class="stamp">확인일 <b>2026-12-07</b> · 환율 <b>100엔 = 820원</b> (참고용)</div>
+        <div class="stamp"><span>확인일 <b>2026-12-07</b></span><span>·</span><span>환율 <b>100엔 = 820원</b> (참고용)</span></div>
 
         <div class="fare-tabs" role="tablist" aria-label="도시별 요금표" id="fareTabs">
           <button type="button" role="tab" id="ftab-tokyo" data-city="tokyo" aria-controls="fpanel-tokyo" aria-selected="true" tabindex="0">도쿄</button>
@@ -1138,6 +1165,19 @@
           $("airNote").textContent = state.airport
             ? AIR[state.city].label + " " + yen(r.air) + " 포함 · " + AIR[state.city].note
             : "공항↔시내 이동은 빼고 시내 교통만 비교했어요.";
+
+          $("bigNum").className = "n " + v.cls;
+          var CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+          var c1 = v.cls === "ok" ? '<span class="chip ok">' + CK + r.bestPass.name + ' 추천</span>'
+            : v.cls === "warn" ? '<span class="chip warn">교통카드로 다니는 게 나아요</span>'
+            : '<span class="chip">거의 본전이에요</span>';
+          var be = $("breakEven").textContent;
+          var mm = be.match(/하루\s*(\d+)회 이상/);
+          var c2 = (state.city === "osaka" && r.attrCount === 0) ? '<span class="chip pick">갈 곳을 고르면 계산해요 · 지금은 교통만 비교</span>'
+            : mm ? '<span class="chip">하루 ' + mm[1] + '회 이상이면 패스 이득</span>'
+            : /1회만/.test(be) ? '<span class="chip">1회만 타도 패스 이득</span>'
+            : /20회/.test(be) ? '<span class="chip">하루 20회까지도 패스는 손해</span>' : "";
+          $("resChips").innerHTML = c1 + c2;
 
           $("planList").innerHTML = r.plans.map(function (p) {
             var isBest = (p === r.best);
