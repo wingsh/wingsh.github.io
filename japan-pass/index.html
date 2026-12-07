@@ -309,6 +309,35 @@
       }
       footer .fback a:hover { border-color: var(--mango); }
 
+      /* ── 모바일 하단 요약 바 ─────────────── */
+      .sticky-bar {
+        display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: var(--card); border-top: 1.5px solid var(--line);
+        box-shadow: 0 -8px 24px rgba(180, 110, 20, .14);
+      }
+      .sticky-bar[hidden] { display: none; }
+      .sticky-bar button {
+        appearance: none; width: 100%; border: 0; background: transparent; font: inherit; color: var(--ink);
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+        min-height: 48px; padding: 0; text-align: left;
+      }
+      .sticky-bar .s-main { font-size: 15px; font-weight: 900; line-height: 1.35; }
+      .sticky-bar .s-main.ok { color: var(--leaf-deep); }
+      .sticky-bar .s-main.warn { color: var(--danger-deep); }
+      .sticky-bar .s-main.idle { color: var(--link); }
+      .sticky-bar .s-go {
+        flex: none; font-size: 13px; font-weight: 800; color: var(--link);
+        background: var(--mango-soft); border-radius: 999px; padding: 8px 13px;
+      }
+      .sticky-bar button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+      @media (max-width: 860px) {
+        .sticky-bar { display: block; }
+        .wrap { padding-bottom: 96px; }
+      }
+      .break-even { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--ink-2); line-height: 1.55; }
+      .need-pick { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--link); background: var(--mango-soft); border-radius: 12px; padding: 9px 12px; }
+
       @media (prefers-reduced-motion: no-preference) {
         .seg button, .stepper button, .check, .back { transition: background .14s ease, border-color .14s ease, color .14s ease; }
       }
@@ -343,7 +372,7 @@
             <span class="flabel">어디로 가요?</span>
             <div class="seg city" role="group" aria-label="도시 선택">
               <button type="button" data-city="tokyo" aria-pressed="true"><span class="t">도쿄</span><span class="d">나리타·하네다</span></button>
-              <button type="button" data-city="osaka" aria-pressed="false"><span class="t">오사카·교토</span><span class="d">간사이공항</span></button>
+              <button type="button" data-city="osaka" aria-pressed="false"><span class="t">오사카</span><span class="d">간사이공항</span></button>
               <button type="button" data-city="fukuoka" aria-pressed="false"><span class="t">후쿠오카</span><span class="d">후쿠오카공항</span></button>
             </div>
           </div>
@@ -376,14 +405,27 @@
             <p class="hint" id="airHint">나리타↔시내 스카이라이너 왕복 ¥4,500으로 계산해요.</p>
           </div>
 
-          <div class="field" id="tokyoNote">
-            <p class="hint" style="margin:0">도쿄는 패스에 무료입장 관광지가 없어서 <b>교통만</b> 비교해요. 요금표는 아래에 있어요.</p>
+          <div class="field" id="tokyoField">
+            <span class="flabel">한 번 탈 때 평균 거리</span>
+            <div class="seg dist" role="group" aria-label="한 번 탈 때 평균 거리">
+              <button type="button" data-dist="178" aria-pressed="false"><span class="t">짧게</span><span class="d">1~6km · ¥178</span></button>
+              <button type="button" data-dist="209" aria-pressed="true"><span class="t">보통</span><span class="d">7~11km · ¥209</span></button>
+              <button type="button" data-dist="252" aria-pressed="false"><span class="t">멀리</span><span class="d">12~19km · ¥252</span></button>
+            </div>
+            <p class="hint">교통카드(IC) 요금이에요. 시내 관광 위주면 보통, 숙소와 가까운 곳만 오가면 짧게를 고르세요.</p>
+            <div class="checks" style="margin-top:10px">
+              <label class="check" id="metroOnlyLabel">
+                <input type="checkbox" id="metroOnly" />
+                <span class="txt"><span class="t">도쿄 메트로 노선만 탄다</span><span class="p">JR·도에이는 안 타요. 체크하면 메트로 24시간권(¥700)도 같이 비교해요.</span></span>
+              </label>
+            </div>
+            <p class="hint">도쿄는 패스에 무료입장 관광지가 없어서 <b>교통만</b> 비교해요. 요금표는 아래에 있어요.</p>
           </div>
 
           <div class="field" id="osakaField" hidden>
             <span class="flabel">주유패스로 무료입장할 곳</span>
             <div class="checks" id="attrList"></div>
-            <p class="hint">고른 곳은 입장료를 따로 안 내는 걸로 계산해요. 주유패스는 시설마다 1회예요.</p>
+            <p class="hint" id="osakaHint">갈 곳을 고르면 계산해요. 고른 곳은 입장료를 따로 안 내는 걸로 보고, 주유패스는 시설마다 1회예요.</p>
           </div>
 
           <div class="field" id="fukuokaField" hidden>
@@ -413,6 +455,7 @@
           </div>
 
           <p class="status-msg" id="statusMsg"></p>
+          <p class="break-even" id="breakEven"></p>
 
           <div class="facts">
             <div class="fact">
@@ -453,11 +496,11 @@
                 <tr><td>Tokyo Subway Ticket 24시간</td><td class="num">¥1,000</td><td class="memo">2026-03-14 인상 (800→1,000)</td></tr>
                 <tr><td>Tokyo Subway Ticket 48시간</td><td class="num">¥1,500</td><td class="memo">2026-03-14 인상 (1,200→1,500)</td></tr>
                 <tr><td>Tokyo Subway Ticket 72시간</td><td class="num">¥2,000</td><td class="memo">2026-03-14 인상 (1,500→2,000)</td></tr>
-                <tr><td>도쿄 메트로 24시간권</td><td class="num">¥700</td><td class="memo">2025-03-15 인상 (600→700) · 메트로만, 도에이 제외</td></tr>
+                <tr><td>도쿄 메트로 24시간권</td><td class="num">¥700</td><td class="memo">메트로만, 도에이·JR 제외 · 계산기에서는 ‘메트로 노선만 탄다’를 체크할 때만 비교해요 · <a href="https://www.tokyometro.jp/ticket/value/1day/index.html" target="_blank" rel="noopener">출처</a></td></tr>
                 <tr><td>스카이라이너 (나리타↔니시닛포리·게이세이우에노)</td><td class="num">¥2,580</td><td class="memo">IC ¥2,567 · 온라인 ¥2,310 · 온라인 왕복 ¥4,500</td></tr>
                 <tr><td>N'EX (나리타↔도쿄)</td><td class="num">¥3,140</td><td class="memo">신주쿠·시부야 ¥3,330 · 외국 여권 왕복 ¥5,200</td></tr>
-                <tr><td>지하철 기본운임</td><td class="num">¥180</td><td class="memo">IC ¥178 · 7~11km ¥210 (IC ¥209)</td></tr>
-                <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥210</b></td><td class="memo">관광 중 흔한 7~11km 구간(IC ¥209) 기준 · 짧게만 타면 실제로는 더 싸요</td></tr>
+                <tr><td>도쿄 메트로 IC 운임</td><td class="num">¥178 / ¥209 / ¥252</td><td class="memo">1~6km / 7~11km / 12~19km · 종이 승차권은 ¥180 / ¥210 / ¥260 · <a href="https://www.tokyometro.jp/ticket/types/pasmo/index.html" target="_blank" rel="noopener">출처</a></td></tr>
+                <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥209</b></td><td class="memo">처음 값은 ‘보통’(7~11km, IC ¥209)이에요 · 위 계산기에서 짧게(¥178)·멀리(¥252)로 바꿀 수 있어요</td></tr>
               </tbody>
             </table>
           </div>
@@ -493,9 +536,10 @@
             </table>
           </div>
           <div class="fare-src">
-            1회 요금은 관광 중 흔한 구간으로 잡았어요. 실제로 짧은 구간만 탄다면 교통카드 쪽이 더 유리해질 수 있어요.<br />
+            오사카·후쿠오카의 1회 요금은 흔한 구간으로 잡았어요. 도쿄는 거리를 고를 수 있어요. 실제로 짧은 구간만 탄다면 교통카드 쪽이 더 유리해질 수 있어요.<br />
             출처:
             <a href="https://www.tokyometro.jp/ticket/value/travel/index.html" target="_blank" rel="noopener">도쿄메트로</a> ·
+            <a href="https://www.tokyometro.jp/ticket/types/pasmo/index.html" target="_blank" rel="noopener">메트로 IC 운임</a> ·
             <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/index.php" target="_blank" rel="noopener">게이세이</a> ·
             <a href="https://osaka-amazing-pass.com/howto_about_1day.html" target="_blank" rel="noopener">오사카 주유패스</a> ·
             <a href="https://subway.osakametro.co.jp/guide/page/enjoy-eco.php" target="_blank" rel="noopener">Osaka Metro</a> ·
@@ -516,7 +560,7 @@
         </details>
         <details>
           <summary>도쿄 지하철 패스는 몇 시간권이 이득인가요?</summary>
-          <p>하루에 3회 이상 지하철을 탄다면 Tokyo Subway Ticket이 이득이에요. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고, 72시간권이 하루 667엔으로 제일 쌉니다. 이틀 이하면 48시간권이 낫고, 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 게 계산상 제일 싸요.</p>
+          <p>보통 거리(7~11km, IC 209엔)를 하루 4회 이상 탄다면 Tokyo Subway Ticket이 이득이에요. 짧은 구간(178엔)이면 4회, 먼 구간(252엔)이면 3회부터예요. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고, 72시간권이 하루 667엔으로 제일 쌉니다. 이틀 이하면 48시간권이 낫고, 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 게 계산상 제일 싸요. 도쿄 메트로만 탄다면 24시간권(700엔)도 있지만 도에이·JR은 탈 수 없어서, 계산기에서는 ‘메트로 노선만 탄다’를 체크했을 때만 비교해요.</p>
         </details>
         <details>
           <summary>패스 없이 교통카드만 써도 되나요?</summary>
@@ -539,11 +583,11 @@
       <!-- 준비물 (쿠팡 파트너스) -->
       <section class="block" aria-label="여행 준비물">
         <h2 class="display">일본 가기 전에 이건 챙겨요</h2>
-        <p class="sub">필리핀 갈 때랑 똑같이 쓰는 것들이에요. 일본 콘센트도 110V라 어댑터가 필요해요.</p>
+        <p class="sub">일본은 100V에 납작한 2구 콘센트(A형)예요. 한국 돼지코는 안 맞아서 어댑터가 필요해요. 폰·노트북 충전기는 보통 100~240V 겸용이라 어댑터만 있으면 돼요.</p>
         <div class="shop">
           <a class="shop-item" href="https://link.coupang.com/a/jhd8BygPO8" target="_blank" rel="noopener sponsored">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg></span>
-            <span class="body"><span class="name">해외여행 멀티어댑터 (GaN 45W PD)</span><span class="desc" style="display:block">일본 110V 콘센트에 바로 꽂고, 폰·태블릿을 빠르게 충전해요.</span></span>
+            <span class="body"><span class="name">해외여행 멀티어댑터 (GaN 45W PD)</span><span class="desc" style="display:block">일본 A형 콘센트에 맞춰 꽂고, 폰·태블릿을 빠르게 충전해요.</span></span>
             <span class="go">보기 →</span>
           </a>
           <a class="shop-item" href="https://link.coupang.com/a/jhd9AnKvNk" target="_blank" rel="noopener sponsored">
@@ -580,6 +624,13 @@
       </footer>
     </div>
 
+    <div class="sticky-bar" id="stickyBar">
+      <button type="button" id="stickyBtn" aria-label="계산 결과 자세히 보기">
+        <span class="s-main idle" id="stickyMain">결과를 계산하고 있어요</span>
+        <span class="s-go">자세히 ↓</span>
+      </button>
+    </div>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -598,7 +649,7 @@
             "name": "도쿄 지하철 패스는 몇 시간권이 이득인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "하루에 3회 이상 지하철을 탄다면 Tokyo Subway Ticket이 이득입니다. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고 72시간권이 하루 667엔으로 가장 쌉니다. 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 것이 계산상 가장 싸요."
+              "text": "보통 거리(IC 209엔)를 하루 4회 이상 탄다면 Tokyo Subway Ticket이 이득입니다. 짧은 구간이면 4회, 먼 구간이면 3회부터입니다. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고 72시간권이 하루 667엔으로 가장 쌉니다. 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 것이 계산상 가장 싸요."
             }
           },
           {
@@ -644,7 +695,7 @@
         var RATE = 820; /* 원/100엔, 2026-12-07 참고 환율 */
         var JR_TRIP = 11000; /* 하카타↔유후인 왕복 약 ¥11,000 */
 
-        var CITY_NAME = { tokyo: "도쿄", osaka: "오사카·교토", fukuoka: "후쿠오카" };
+        var CITY_NAME = { tokyo: "도쿄", osaka: "오사카", fukuoka: "후쿠오카" };
         var AIR = {
           tokyo: { round: 4500, one: 2580, label: "스카이라이너 왕복", note: "나리타↔시내 스카이라이너 온라인 왕복 ¥4,500으로 계산했어요. 편도는 ¥2,580, N'EX 도쿄는 ¥3,140이에요." },
           osaka: { round: 3340, one: 1670, label: "라피트 왕복", note: "간사이공항↔난바 라피트 편도 ¥1,670, 왕복 ¥3,340으로 계산했어요. 공항급행(¥970)이나 하루카(오사카 ¥2,910)도 있어요." },
@@ -653,9 +704,9 @@
 
         var ATTR = [
           { key: "castle", name: "오사카성 천수각", price: 1200, note: "입장료 ¥1,200" },
-          { key: "umeda", name: "우메다 스카이빌딩 공중정원", price: 2000, note: "입장료 ¥2,000 · 패스 무료는 15시까지" },
-          { key: "cruise", name: "도톤보리 리버크루즈", price: 2000, note: "승선료 ¥2,000 · 약 20분" },
-          { key: "tsutenkaku", name: "츠텐카쿠 전망대", price: 1500, note: "입장료 ¥1,500" }
+          { key: "umeda", name: "우메다 스카이빌딩 공중정원", price: 2000, note: "입장료 ¥2,000 · 패스 무료는 15시 입장까지 (이후는 10% 할인)" },
+          { key: "cruise", name: "도톤보리 리버크루즈", price: 2000, note: "승선료 ¥2,000 · 현장에서 시간 지정 승선권으로 교환해야 해요 · 저녁 배는 일찍 마감" },
+          { key: "tsutenkaku", name: "츠텐카쿠 전망대", price: 1500, note: "입장료 ¥1,500 · 시설에서 시간 예약이 필요해요" }
         ];
 
         var state = {
@@ -663,7 +714,9 @@
           days: 3,
           rides: 4,
           airport: true,
-          attr: { castle: true, umeda: true, cruise: true, tsutenkaku: false },
+          attr: { castle: false, umeda: false, cruise: false, tsutenkaku: false },
+          dist: 209,
+          metroOnly: false,
           trainTrips: 0
         };
 
@@ -676,9 +729,9 @@
         function yen(y) { return "¥" + Math.round(y).toLocaleString("ko-KR"); }
 
         /* ── 계산 ───────────────────────────── */
-        function calc() {
-          var s = state;
-          var unit = (s.city === "osaka") ? 190 : 210;
+        function calc(sIn) {
+          var s = sIn || state;
+          var unit = (s.city === "osaka") ? 190 : (s.city === "tokyo" ? s.dist : 210);
           var cardPerDay = unit * s.rides;
           var cardTransit = cardPerDay * s.days;
 
@@ -710,12 +763,14 @@
                 : "도쿄 메트로·도에이 전 노선 무제한",
               cost: ticket + (s.days - cov) * cardPerDay
             });
-            add({
-              key: "metro24",
-              name: s.days === 1 ? "도쿄 메트로 24시간권" : "도쿄 메트로 24시간권 × " + s.days + "일",
-              desc: "메트로만(도에이·JR 제외) · 하루 ¥700",
-              cost: s.days * 700
-            });
+            if (s.metroOnly) {
+              add({
+                key: "metro24",
+                name: s.days === 1 ? "도쿄 메트로 24시간권" : "도쿄 메트로 24시간권 × " + s.days + "일",
+                desc: "메트로 노선만 탈 때 · 도에이·JR은 따로 내요 · 하루 ¥700",
+                cost: s.days * 700
+              });
+            }
             add({
               key: "card",
               name: "스이카·PASMO 교통카드만",
@@ -842,11 +897,26 @@
           };
         }
 
+        function breakEven() {
+          var s = state;
+          for (var r = 1; r <= 20; r++) {
+            var c = {};
+            for (var k in s) c[k] = s[k];
+            c.rides = r;
+            if (calc(c).delta > 100) {
+              if (r === 1) return "하루 1회만 타도 패스가 이득이에요.";
+              return "하루 <b>" + r + "회 이상</b> 타면 패스가 이득이에요. 지금은 하루 " + s.rides + "회로 계산했어요.";
+            }
+          }
+          return "하루 20회까지 타도 이 조건에서는 패스가 이득이 안 돼요.";
+        }
+
         function tipsFor(r) {
           var t = [];
           if (state.city === "tokyo") {
             t.push("나리타에서 바로 지하철을 탄다면 ‘스카이라이너 & Tokyo Subway Ticket’ 세트가 따로 사는 것보다 싸요.");
             t.push("Tokyo Subway Ticket은 메트로·도에이만 돼요. JR 야마노테선은 따로 내야 해요.");
+            if (state.metroOnly) t.push("메트로 24시간권은 도에이·JR이 안 돼요. 아사쿠사·신주쿠·오에도선(도에이)을 타면 따로 내야 해요.");
             t.push("하루 2회 이하로 탄다면 패스보다 스이카가 낫습니다. 위 횟수를 낮춰서 확인해 보세요.");
           } else if (state.city === "osaka") {
             if (state.attr.umeda) t.push("우메다 스카이빌딩은 주유패스로 15시까지만 무료예요. 야경 보러 갈 거면 입장료를 따로 내야 해요.");
@@ -872,6 +942,19 @@
           $("bigNum").textContent = won(Math.abs(r.delta));
           $("bigYen").textContent = "약 " + yen(Math.abs(r.delta));
           $("statusMsg").innerHTML = v.msg;
+          $("breakEven").innerHTML = (state.city === "osaka" && r.attrCount === 0)
+            ? "" : breakEven();
+          $("osakaHint").className = (state.city === "osaka" && r.attrCount === 0) ? "need-pick" : "hint";
+          var pickLine = (state.city === "osaka" && r.attrCount === 0)
+            ? "갈 곳을 고르면 계산해요. 지금은 교통만 비교한 결과예요."
+            : "";
+          if (pickLine) $("breakEven").innerHTML = '<span class="need-pick" style="display:block">' + pickLine + '</span>';
+
+          var sm = $("stickyMain");
+          sm.className = "s-main " + v.cls;
+          sm.textContent = v.cls === "ok" ? "패스가 " + won(Math.abs(r.delta)) + " 이득"
+            : v.cls === "warn" ? "패스는 " + won(Math.abs(r.delta)) + " 손해"
+            : "거의 본전이에요";
           $("bubble").textContent = v.bubble;
 
           $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + r.bestPass.name + "</small>";
@@ -916,7 +999,10 @@
 
           $("osakaField").hidden = state.city !== "osaka";
           $("fukuokaField").hidden = state.city !== "fukuoka";
-          $("tokyoNote").hidden = state.city !== "tokyo";
+          $("tokyoField").hidden = state.city !== "tokyo";
+          all(".seg.dist button").forEach(function (b) {
+            b.setAttribute("aria-pressed", Number(b.getAttribute("data-dist")) === state.dist ? "true" : "false");
+          });
 
           paint();
         }
@@ -934,6 +1020,28 @@
             render();
           });
         });
+
+        all(".seg.dist button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.dist = Number(b.getAttribute("data-dist"));
+            render();
+          });
+        });
+        $("metroOnly").addEventListener("change", function () {
+          state.metroOnly = this.checked;
+          $("metroOnlyLabel").classList.toggle("is-on", this.checked);
+          paint();
+        });
+        $("stickyBtn").addEventListener("click", function () {
+          var rc = $("resultCard");
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          rc.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        });
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (es) {
+            $("stickyBar").hidden = es[0].intersectionRatio > 0.5;
+          }, { threshold: [0, 0.5, 1] }).observe($("resultCard"));
+        }
 
         $("daysDec").addEventListener("click", function () { if (state.days > 1) { state.days--; render(); } });
         $("daysInc").addEventListener("click", function () { if (state.days < 7) { state.days++; render(); } });
