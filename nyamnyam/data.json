@@ -91,15 +91,33 @@
       "district": "서울 동작을"
     },
     {
-      "id": "jung",
-      "name": "정청래",
-      "role": "더불어민주당 · 마포을",
+      "id": "baek",
+      "name": "백종원",
+      "role": "요리연구가 · 백종원 유튜브",
+      "category": "creator",
+      "avatar": "avatars/baek.jpg",
+      "credit": "밥상위의 국가대표 우리돼지 한돈 · CC BY 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%A2%85%EC%9B%90_%ED%95%9C%EB%8F%88_%EC%B6%94%EC%B6%9C.png",
+      "licUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "lee",
+      "name": "이영자",
+      "role": "코미디언 · 전지적 참견 시점",
+      "category": "creator",
+      "avatar": "avatars/lee.jpg",
+      "credit": "NewsInStar · CC BY 3.0",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:191025_%EC%9D%B4%EC%98%81%EC%9E%90.jpg",
+      "licUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "kwon",
+      "name": "권성동",
+      "role": "국민의힘 · 강원 강릉",
       "category": "politics",
-      "avatar": "avatars/jung-chungrae.jpg",
-      "credit": "델리민주(더불어민주당) · CC BY 3.0",
-      "creditUrl": "https://commons.wikimedia.org/wiki/File:Jung_Chung-rae%27s_Portrait_(2025.7).png",
-      "licUrl": "https://creativecommons.org/licenses/by/3.0",
-      "district": "서울 마포을"
+      "initials": "권",
+      "district": "강원 강릉시",
+      "credit": "재사용이 확인된 공식 사진이 없어 이니셜 아바타로 표시합니다."
     }
   ],
   "places": [
@@ -123,7 +141,9 @@
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Dogani-tang.jpg"
-      }
+      },
+      "price": "도가니탕 25,000원 · 수육 38,000원",
+      "loc": "독립문역 3번 출구 도보 4분"
     },
     {
       "id": "jeonwon",
@@ -167,6 +187,154 @@
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Kkanpunggi_1.jpg"
+      }
+    },
+    {
+      "id": "taehwajang",
+      "name": "태화장",
+      "region": "대전 동구",
+      "menu": "멘보샤 · 탕수육 · 양장피",
+      "memo": "1954년 문 연 대전 대표 노포 중식당. 성시경이 1·2탄 두 번 찾아 멘보샤를 두고 '서울 못 가겠다'고 했어요.",
+      "person": "ssg",
+      "source": {
+        "name": "성시경의 먹을텐데 — 대전 태화장 1탄",
+        "url": "https://www.youtube.com/watch?v=S3EsbtdFe_g"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%83%9C%ED%99%94%EC%9E%A5%20%EB%8C%80%EC%A0%84%20%EB%8F%99%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/10033021",
+      "price": "탕수육 20,000원 · 양장피 38,000원",
+      "loc": "대전 중앙로역 도보 5분, 정동 중앙로203번길",
+      "tip": "첫째·셋째 월요일 휴무 · 대기 2팀 넘으면 테이블링 원격 줄서기",
+      "photo": "photos/taehwajang.jpg",
+      "photoAlt": "멘보샤 사진",
+      "photoCredit": {
+        "author": "Ser Amantio di Nicolao",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:A_plate_of_Tangsuyuk_from_Hunan_Deli.jpg"
+      }
+    },
+    {
+      "id": "gunwi",
+      "name": "군위식당",
+      "region": "대구 중구",
+      "menu": "고기밥(수육백반) · 돼지국밥",
+      "memo": "50년 넘은 대구 포정동 국밥 노포. 성시경은 고기밥에 소주를 곁들이고 '따로국밥이 짱'이라고 했어요.",
+      "person": "ssg",
+      "source": {
+        "name": "성시경의 먹을텐데 — 대구 군위식당",
+        "url": "https://www.youtube.com/watch?v=KEeGBUHnJsc"
+      },
+      "naver": "https://map.naver.com/p/search/%EA%B5%B0%EC%9C%84%EC%8B%9D%EB%8B%B9%20%EB%8C%80%EA%B5%AC%20%EC%A4%91%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/10137426",
+      "price": "고기밥 9,000원대 · 돼지국밥 8,000원대",
+      "loc": "중앙로역 2번 출구 도보 3분, 포정동 경상감영길",
+      "tip": "09시 오픈 · 수요일 휴무 · 점심 피크엔 대기 있음",
+      "photo": "photos/gunwi.jpg",
+      "photoAlt": "고기밥(수육백반) 사진",
+      "photoCredit": {
+        "author": "chomjong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Dwaeji-gukbap_1.jpg"
+      }
+    },
+    {
+      "id": "jungang",
+      "name": "중앙곰탕",
+      "region": "부산 중구",
+      "menu": "곰탕 · 양수백(양·수육 백반)",
+      "memo": "부산 중앙역 골목의 곰탕 노포. 성시경이 '예술이다 진짜!'라며 양수백에 맥주를 곁들였던 집으로, 점심에만 문을 열어요.",
+      "person": "ssg",
+      "source": {
+        "name": "성시경의 먹을텐데 — 부산 중앙역 중앙곰탕",
+        "url": "https://www.youtube.com/watch?v=k9pte2X-4NA"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%A4%91%EC%95%99%EA%B3%B0%ED%83%95%20%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/10795079",
+      "loc": "부산 중앙역 1번 출구 도보 3분, 중앙동4가",
+      "tip": "10:00~15:00 · 월요일 휴무 · 재료 소진 시 조기 마감",
+      "photo": "photos/jungang.jpg",
+      "photoAlt": "곰탕 사진",
+      "photoCredit": {
+        "author": "Aspere",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:250207_%EA%B3%B0%ED%83%95.jpg"
+      }
+    },
+    {
+      "id": "jinmi",
+      "name": "진미언양불고기",
+      "region": "부산 수영구",
+      "menu": "언양불고기 · 등심구이",
+      "memo": "광안리 앞 남천동 불고기 노포. 은은한 불향의 언양식 불고기와 시원한 백김치 조합이 성시경의 픽이에요.",
+      "person": "ssg",
+      "source": {
+        "name": "성시경의 먹을텐데 — 부산 진미 언양불고기",
+        "url": "https://www.youtube.com/watch?v=MvX_vWtm8P0"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%A7%84%EB%AF%B8%EC%96%B8%EC%96%91%EB%B6%88%EA%B3%A0%EA%B8%B0%20%EB%B6%80%EC%82%B0%20%EC%88%98%EC%98%81%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/8093058",
+      "price": "언양불고기(200g) 35,000원 · 등심구이(130g) 43,000원",
+      "loc": "광안리 해변에서 도보 10분, 남천동 남천바다로33번길",
+      "tip": "10:30~22:00 영업 · 연중무휴",
+      "photo": "photos/jinmi.jpg",
+      "photoAlt": "언양불고기 사진",
+      "photoCredit": {
+        "author": "Alpha from Melbourne, Australia",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Beef_Bulgogi_Set_-_Let%27s_Bap_AUD9_(4359189190).jpg"
+      }
+    },
+    {
+      "id": "worldchicken",
+      "name": "월드양념통닭",
+      "region": "부산 사하구",
+      "menu": "양념통닭 · 닭똥집튀김",
+      "memo": "장림시장 골목의 오래된 양념통닭집. 성시경이 '처갓집을 뺨 때리는' 양념 맛이라 했고 닭똥집튀김도 함께 시켰어요.",
+      "person": "ssg",
+      "source": {
+        "name": "성시경의 먹을텐데 — 부산 월드양념통닭",
+        "url": "https://www.youtube.com/watch?v=EMEROo6ZX6E"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%9B%94%EB%93%9C%EC%96%91%EB%85%90%ED%86%B5%EB%8B%AD%20%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/16950175",
+      "loc": "장림시장 안, 장림역에서 도보 7분",
+      "tip": "15시부터 영업 · 일·월 휴무 · 포장은 전화 주문",
+      "photo": "photos/worldchicken.jpg",
+      "photoAlt": "양념통닭 사진",
+      "photoCredit": {
+        "author": "Startandstar",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:BBQ_Yangnyeom_chicken_Korean_fried_chicken.jpg"
+      }
+    },
+    {
+      "id": "chamjoeun",
+      "name": "참조은 생고기",
+      "region": "대구 북구",
+      "menu": "뭉티기(생고기) · 소고기짜글이",
+      "memo": "대구식 생고기 '뭉티기'를 내는 저녁 장사집. 성시경은 '소고기 껌이에요'라며 우둔살 생고기의 결을 칭찬했어요.",
+      "person": "ssg",
+      "source": {
+        "name": "성시경의 먹을텐데 — 대구 참조은 생고기",
+        "url": "https://www.youtube.com/watch?v=8KZrrZWoRDc"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%B0%B8%EC%A1%B0%EC%9D%80%20%EC%83%9D%EA%B3%A0%EA%B8%B0%20%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/16545260",
+      "price": "생고기 1인 25,000원대",
+      "loc": "복현동 복현로, 복현오거리에서 도보 5분",
+      "tip": "평일 저녁만 영업 · 토·일 휴무 · 대기 명단에 적으면 전화로 호출",
+      "photo": "photos/chamjoeun.jpg",
+      "photoAlt": "뭉티기(생고기) 사진",
+      "photoCredit": {
+        "author": "revi",
+        "license": "CC BY-SA 2.0 kr",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:2020-10-20_%EC%9C%A1%ED%9A%8C.jpeg"
       }
     },
     {
@@ -214,6 +382,152 @@
       }
     },
     {
+      "id": "sansugapsan",
+      "name": "산수갑산 을지로점",
+      "region": "서울 중구",
+      "menu": "병천순대 · 순대국 · 수육",
+      "memo": "을지로 골목의 순대 노포. 최자로드에서 을지로를 걸으며 들른 집으로, 찹쌀이 촘촘한 순대와 깔끔한 국물이 특징이에요.",
+      "person": "choiza",
+      "source": {
+        "name": "최자로드8 EP.1 — 을지로 산수갑산 순대국",
+        "url": "https://www.youtube.com/watch?v=NSuwkeG_ro0"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%82%B0%EC%88%98%EA%B0%91%EC%82%B0%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/27072121",
+      "loc": "을지로3가역 도보 3분, 을지로20길",
+      "tip": "점심엔 순대국, 저녁엔 순대·수육에 소주",
+      "photo": "photos/sansugapsan.jpg",
+      "photoAlt": "병천순대 사진",
+      "photoCredit": {
+        "author": "ayustety (a flickr user)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean.food-Sundae-01.jpg"
+      }
+    },
+    {
+      "id": "yasanghae",
+      "name": "야상해",
+      "region": "서울 용산구",
+      "menu": "딤섬 · 새우군만두 · 홍콩식 볶음면",
+      "memo": "이태원 골목의 홍콩식 딤섬집. 최자로드가 이태원 편에서 소개한 곳으로, 새우가 통째로 든 군만두가 대표예요.",
+      "person": "choiza",
+      "source": {
+        "name": "최자로드 출연 맛집 정리 — 이태원 야상해",
+        "url": "https://realkoreaneats.com/show/choeja-road"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%95%BC%EC%83%81%ED%95%B4%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/64685570",
+      "loc": "이태원역 도보 6분, 이태원로23길",
+      "tip": "주말 저녁 대기 있음 · 2인 이상 방문 추천",
+      "photo": "photos/yasanghae.jpg",
+      "photoAlt": "딤섬 사진",
+      "photoCredit": {
+        "author": "Andy Li",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Dim_Sum_-_Little_Thai,_Brighton_2024-03-21.jpg"
+      }
+    },
+    {
+      "id": "munbae",
+      "name": "문배동육칼 본점",
+      "region": "서울 용산구",
+      "menu": "육칼(육개장 칼국수) · 문배동 정식",
+      "memo": "삼각지 골목의 육칼 원조집. 최자로드가 '여기 오면 육칼'이라며 소개했고, 얼큰한 국물에 칼국수를 말아 먹는 방식이에요.",
+      "person": "choiza",
+      "source": {
+        "name": "최자로드5 EP.12 — 삼각지 문배동육칼",
+        "url": "https://www.youtube.com/watch?v=60HACKXWJZk"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%AC%B8%EB%B0%B0%EB%8F%99%EC%9C%A1%EC%B9%BC%20%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/24188406",
+      "price": "육칼 12,000원 · 육개장 12,000원 · 문배동 정식 18,000원",
+      "loc": "삼각지역 도보 4분, 백범로90길",
+      "tip": "점심 웨이팅 있음 · 면 추가는 주문 시에만",
+      "photo": "photos/munbae.jpg",
+      "photoAlt": "육칼(육개장 칼국수) 사진",
+      "photoCredit": {
+        "author": "by jslander",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean.noodle-Kalguksu-01.jpg"
+      }
+    },
+    {
+      "id": "seonchang",
+      "name": "선창횟집",
+      "region": "부산 서구",
+      "menu": "자연산 회 · 해산물 안주",
+      "memo": "부산 등대길 횟집골목의 노포. 최자로드 부산 편에서 소개된 곳으로, 투박한 상에 제철 회를 올려 내는 집이에요.",
+      "person": "choiza",
+      "source": {
+        "name": "최자로드 출연 맛집 정리 — 부산 등대길 선창횟집",
+        "url": "https://realkoreaneats.com/show/choeja-road"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%84%A0%EC%B0%BD%ED%9A%9F%EC%A7%91%20%EB%B6%80%EC%82%B0%20%EC%84%9C%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/16582770",
+      "loc": "부산 서구 등대로, 남포동에서 차로 5분",
+      "tip": "회는 그날 들어온 재료로만 · 저녁 일찍 마감되는 날 있음",
+      "photo": "photos/seonchang.jpg",
+      "photoAlt": "자연산 회 사진",
+      "photoCredit": {
+        "author": "User:Piotrus",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Hoe-deopbap_in_Korea_36.jpg"
+      }
+    },
+    {
+      "id": "samjeong",
+      "name": "삼정면옥",
+      "region": "충북 충주시",
+      "menu": "평양냉면 · 수육 · 만두",
+      "memo": "충주에서 평양냉면을 이어온 노포. 최자로드 충주 편에 나온 집으로, 담백한 동치미 육수와 쫄깃한 면이 특징이에요.",
+      "person": "choiza",
+      "source": {
+        "name": "최자로드9 EP.09 — 충주 삼정면옥",
+        "url": "https://www.youtube.com/watch?v=xeNt5vcHkk4"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%82%BC%EC%A0%95%EB%A9%B4%EC%98%A5%20%EC%B6%A9%EB%B6%81%20%EC%B6%A9%EC%A3%BC%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/9869437",
+      "loc": "충주시 관아3길, 중앙시장 인근",
+      "tip": "면은 주문 후 삶아 오래 걸림 · 주말 대기 있음",
+      "photo": "photos/samjeong.jpg",
+      "photoAlt": "평양냉면 사진",
+      "photoCredit": {
+        "author": "ProjectManhattan",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Cold_Buckwheat_Noodle.jpg"
+      }
+    },
+    {
+      "id": "ilokjo",
+      "name": "일억조",
+      "region": "제주 제주시",
+      "menu": "접짝뼈국 · 할망산적",
+      "memo": "한림의 돼지 뼈국 전문점. 최자로드 제주 편에서 소개된 집으로, 제주식 접짝뼈국에 숭덩숭덩 썬 고기가 들어 있어요.",
+      "person": "choiza",
+      "source": {
+        "name": "최자로드 온더웨이 EP.09 — 제주 일억조",
+        "url": "https://www.youtube.com/watch?v=BNZAE5RDxRQ"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%9D%BC%EC%96%B5%EC%A1%B0%20%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/906178680",
+      "price": "접짝뼈국 12,000원대",
+      "loc": "제주 한림읍 한림상로, 한림항에서 차로 5분",
+      "tip": "뼈를 발라 먹는 국이라 시간 여유 있게",
+      "photo": "photos/ilokjo.jpg",
+      "photoAlt": "접짝뼈국 사진",
+      "photoCredit": {
+        "author": "이문희",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Gamja-tang_4.jpg"
+      }
+    },
+    {
       "id": "wanggeomi",
       "name": "왕거미식당",
       "region": "대구 중구",
@@ -233,7 +547,9 @@
         "license": "CC BY-SA 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Korean_Beef_Tartare.jpg"
-      }
+      },
+      "price": "생고기 50,000원 · 육회 35,000원 · 대창 40,000원",
+      "loc": "중앙로역 2번 출구 도보 6분, 국채보상로"
     },
     {
       "id": "obok",
@@ -258,6 +574,131 @@
       }
     },
     {
+      "id": "seomjip",
+      "name": "섬집",
+      "region": "서울 용산구",
+      "menu": "간장게장 · 돌문어숙회",
+      "memo": "남영동 골목의 게장집. 또간집에서 풍자가 밥 세 그릇을 비웠다는 간장게장과 통돌문어숙회가 대표 메뉴예요.",
+      "person": "pungja",
+      "source": {
+        "name": "또간집 EP.14 — 용산 섬집",
+        "url": "https://www.youtube.com/watch?v=j4JL8Ru8ip4"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%84%AC%EC%A7%91%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/18821272",
+      "price": "간장게장 1인분 43,000원 · 돌문어숙회 65,000원",
+      "loc": "남영역 도보 4분, 한강대로14길",
+      "tip": "게장은 1인분부터 · 저녁엔 예약 권장",
+      "photo": "photos/seomjip.jpg",
+      "photoAlt": "간장게장 사진",
+      "photoCredit": {
+        "author": "Jens Ohlig",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Ganjang-gejang.jpg"
+      }
+    },
+    {
+      "id": "gawon",
+      "name": "가원",
+      "region": "서울 마포구",
+      "menu": "가지칠리소스 · 가원짬뽕 · 탕수육",
+      "memo": "망원동 골목의 중식당. 또간집 망원 편에 나온 집으로, 큼직하게 튀긴 가지에 칠리소스를 입힌 요리가 시그니처예요.",
+      "person": "pungja",
+      "source": {
+        "name": "또간집 EP.91 — 망원동 가원",
+        "url": "https://www.youtube.com/watch?v=fvD36nHVbhs"
+      },
+      "naver": "https://map.naver.com/p/search/%EA%B0%80%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/10119922",
+      "price": "탕수육(S) 19,000원 · 가원짬뽕 10,000원 · 마파두부면 10,000원",
+      "loc": "망원역 도보 3분, 월드컵로",
+      "tip": "점심 웨이팅 있음 · 2인 이상이면 가지칠리소스 추천",
+      "photo": "photos/gawon.jpg",
+      "photoAlt": "가지칠리소스 사진",
+      "photoCredit": {
+        "author": "Hyeon-Jeong Suk",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Gaji-bokkeum.jpg"
+      }
+    },
+    {
+      "id": "geumseonggwan",
+      "name": "금성관 나주곰탕",
+      "region": "서울 구로구",
+      "menu": "나주곰탕 · 한우수육",
+      "memo": "구로디지털단지 직장인들이 아침부터 찾는 나주곰탕집. 또간집에 나온 집으로, 진한 국물에 밥을 말아 먹는 나주식 곰탕이에요.",
+      "person": "pungja",
+      "source": {
+        "name": "또간집 EP.40 — 구로 금성관 나주곰탕",
+        "url": "https://www.youtube.com/watch?v=nkmV8WuKKY8"
+      },
+      "naver": "https://map.naver.com/p/search/%EA%B8%88%EC%84%B1%EA%B4%80%20%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95%20%EC%84%9C%EC%9A%B8%20%EA%B5%AC%EB%A1%9C%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/1386103900",
+      "price": "나주곰탕 12,000원 · 수육(반판) 32,000원 · 나주갈비탕 17,000원",
+      "loc": "구로디지털단지역 3번 출구 도보 5분, 디지털로32길",
+      "tip": "점심 회전 빠름 · 수육은 반판부터",
+      "photo": "photos/geumseonggwan.jpg",
+      "photoAlt": "나주곰탕 사진",
+      "photoCredit": {
+        "author": "Aspere",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:250207_%EA%B3%B0%ED%83%95.jpg"
+      }
+    },
+    {
+      "id": "yeowon",
+      "name": "여원찜갈비",
+      "region": "대구 북구",
+      "menu": "동인동 찜갈비 · 간장 돼지찜갈비",
+      "memo": "대구 복현동의 찜갈비집. 또간집 대구 편에서 풍자가 '찜갈비엔 밥'이라며 국물에 밥을 비벼 먹은 곳이에요.",
+      "person": "pungja",
+      "source": {
+        "name": "또간집 EP.8 — 대구 여원찜갈비",
+        "url": "https://www.youtube.com/watch?v=imAj43bW5xk"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%97%AC%EC%9B%90%EC%B0%9C%EA%B0%88%EB%B9%84%20%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/1922232972",
+      "price": "돼지 찜갈비 10,000원 · 소 찜갈비(1인) 24,000원",
+      "loc": "복현로, 대구 북구 복현동",
+      "tip": "매운맛 조절 요청 가능 · 2인 이상 주문 권장",
+      "photo": "photos/yeowon.jpg",
+      "photoAlt": "동인동 찜갈비 사진",
+      "photoCredit": {
+        "author": "대구광역시",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:4%EB%AF%B8-%EB%8F%99%EC%9D%B8%EB%8F%99%EC%B0%9C%EA%B0%88%EB%B9%84.jpg"
+      }
+    },
+    {
+      "id": "donwoo",
+      "name": "돈우마을",
+      "region": "강원 속초시",
+      "menu": "양념돈우갈비 · 흑돼지 오겹살",
+      "memo": "속초 청초호 근처 갈비집. 또간집에서 풍자가 '사랑에 빠진 양념돈우갈비'를 극찬한 곳으로, 달짝지근한 양념 소갈비가 대표예요.",
+      "person": "pungja",
+      "source": {
+        "name": "또간집 EP.23 — 속초 돈우마을",
+        "url": "https://www.youtube.com/watch?v=RUlVG0A5nqY"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%8F%88%EC%9A%B0%EB%A7%88%EC%9D%84%20%EA%B0%95%EC%9B%90%20%EC%86%8D%EC%B4%88%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/24069103",
+      "price": "양념돈우갈비 20,000원 · 제주 흑돼지 오겹살 23,000원",
+      "loc": "청초호반로, 속초 청초호 호수 쪽",
+      "tip": "양념갈비는 다 구워져 나옴 · 주말 저녁 예약 권장",
+      "photo": "photos/donwoo.jpg",
+      "photoAlt": "양념돈우갈비 사진",
+      "photoCredit": {
+        "author": "국립국어원",
+        "license": "CC BY-SA 2.0 kr",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Galbi_2.jpg"
+      }
+    },
+    {
       "id": "yujeong",
       "name": "유정식당",
       "region": "서울 강남구",
@@ -277,7 +718,9 @@
         "license": "CC0",
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "filePage": "https://commons.wikimedia.org/wiki/File:Hot_stone_pot_bibimbap_with_beef_%28Bulgogi_dolsot_bibimbap%29_-_Kogi_2023-10-16.jpg"
-      }
+      },
+      "loc": "논현역 6번 출구 도보 5분, 도산대로28길",
+      "tip": "BTS 사진으로 가득한 매장 · 점심 회전 빠름"
     },
     {
       "id": "yeongcheon",
@@ -321,6 +764,78 @@
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Dwaeji-galbi-gui.jpg"
+      }
+    },
+    {
+      "id": "hamgyeong",
+      "name": "함경도찹쌀순대",
+      "region": "서울 송파구",
+      "menu": "순대국 · 수육",
+      "memo": "가락동의 함경도식 순대국집. 진과 정국이 SNS에 올려 알려진 곳으로, 찹쌀 순대와 잡내 없는 사골 국물이 자랑이에요.",
+      "person": "bts",
+      "source": {
+        "name": "서울시 공식 관광정보 — BTS 단골 명소",
+        "url": "https://korean.visitseoul.net/tours/BTS-frequent-place-en/KON022071"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%95%A8%EA%B2%BD%EB%8F%84%EC%B0%B9%EC%8C%80%EC%88%9C%EB%8C%80%20%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/26971014",
+      "loc": "가락시장역 3번 출구 도보 5분, 송파대로28길",
+      "tip": "24시간 영업 · 새벽엔 해장 손님 많음",
+      "photo": "photos/hamgyeong.jpg",
+      "photoAlt": "순대국 사진",
+      "photoCredit": {
+        "author": "pcamp",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean_soup-Sundae_gukbap-01.jpg"
+      }
+    },
+    {
+      "id": "yongmungak",
+      "name": "용문각",
+      "region": "부산 금정구",
+      "menu": "유니짜장 · 탕수육(지민 세트)",
+      "memo": "지민이 초등학생 때부터 다닌 부산 회동동 중국집. 벽면이 BTS 사진과 지민 사인으로 채워져 있고, 단골 메뉴가 '지민 세트'로 메뉴판에 올랐어요.",
+      "person": "bts",
+      "source": {
+        "name": "부산일보 — 부산의 BTS 성지 총정리",
+        "url": "https://www.busan.com/view/busan/view.php?code=2022101116010169227"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%9A%A9%EB%AC%B8%EA%B0%81%20%EB%B6%80%EC%82%B0%20%EA%B8%88%EC%A0%95%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/10707581",
+      "loc": "부산 금정구 회동동 중앙로 일대",
+      "tip": "'지민 세트'는 유니짜장 2그릇+탕수육+군만두 구성",
+      "photo": "photos/yongmungak.jpg",
+      "photoAlt": "유니짜장 사진",
+      "photoCredit": {
+        "author": "최광모",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Jajangmyeon_(mixed).jpg"
+      }
+    },
+    {
+      "id": "munsso",
+      "name": "문쏘",
+      "region": "제주 제주시",
+      "menu": "황게카레 · 쿠로부타동 · 에그인헬",
+      "memo": "지민이 다녀간 뒤 예약이 밀리는 제주 퓨전 식당. 제주 황게 한 마리가 통째로 들어간 황게카레가 지민이 주문한 메뉴예요.",
+      "person": "bts",
+      "source": {
+        "name": "에스콰이어 — BTS 지민이 다녀간 맛집 4",
+        "url": "https://www.esquirekorea.co.kr/article/76598"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%AC%B8%EC%8F%98%20%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/444905118",
+      "loc": "제주 동부권, 차량 방문 권장",
+      "tip": "예약 후 방문 권장 · 반려동물 동반 가능",
+      "photo": "photos/munsso.jpg",
+      "photoAlt": "황게카레 사진",
+      "photoCredit": {
+        "author": "Neil1422",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Crab_Curry.jpg"
       }
     },
     {
@@ -368,6 +883,54 @@
       }
     },
     {
+      "id": "jeil",
+      "name": "제일숯불막창",
+      "region": "대구 수성구",
+      "menu": "돼지막창 · 소막창 · 초벌 목살",
+      "memo": "아이유가 '효리네 민박'에서 이효리와 막창 이야기를 하며 언급한 대구 막창집. 숯불에 초벌해 내는 담백한 막창이 대표예요.",
+      "person": "iu",
+      "source": {
+        "name": "위키푸디 — 아이유가 추천한 맛집 3",
+        "url": "https://www.wikifoodie.co.kr/news/articleView.html?idxno=1923"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%BC%EC%88%AF%EB%B6%88%EB%A7%89%EC%B0%BD%20%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/8580160",
+      "loc": "동대구로29길, 수성구 범어·만촌 방면",
+      "tip": "17시부터 영업 · 막창은 소·돼지 반반 추천",
+      "photo": "photos/jeil.jpg",
+      "photoAlt": "돼지막창 사진",
+      "photoCredit": {
+        "author": "by ~Mers",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean.food-Makchang-04.jpg"
+      }
+    },
+    {
+      "id": "dwaejine",
+      "name": "돼지네 식육식당",
+      "region": "경북 문경시",
+      "menu": "문경 약돌돼지 삼겹살 · 한우",
+      "memo": "문경 약돌돼지를 정육점에서 골라 구워 먹는 식육식당. '바퀴 달린 집'에 성동일 단골집으로 나왔고, 함께 출연한 아이유의 먹방으로 유명해졌어요.",
+      "person": "iu",
+      "source": {
+        "name": "엘르 — 아이유가 먹방한 문경 로컬 맛집 3",
+        "url": "https://www.elle.co.kr/article/68565"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%8F%BC%EC%A7%80%EB%84%A4%20%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%EA%B2%BD%EB%B6%81%20%EB%AC%B8%EA%B2%BD%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/23790672",
+      "loc": "문경읍 문희로, 문경새재 입구 방면",
+      "tip": "옆 정육점에서 고기를 사서 구워 먹는 방식",
+      "photo": "photos/dwaejine.jpg",
+      "photoAlt": "문경 약돌돼지 삼겹살 사진",
+      "photoCredit": {
+        "author": "jinsoo jang",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Samgyeopsal-gui.jpg"
+      }
+    },
+    {
       "id": "kapom",
       "name": "까폼",
       "region": "서울 강남구",
@@ -387,7 +950,10 @@
         "license": "CC BY-SA 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Tom_yum_goong-01.jpg"
-      }
+      },
+      "price": "태국 소고기 쌀국수 12,000원 · 카오카무 13,000원",
+      "loc": "압구정로데오역 5번 출구 도보 5분, 선릉로153길 지하 1층",
+      "tip": "주말은 23시까지 · 라스트오더 30분 전"
     },
     {
       "id": "peterpan1978",
@@ -409,7 +975,10 @@
         "license": "CC BY 2.0 KR",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
         "filePage": "https://commons.wikimedia.org/wiki/File:Cream_bread_2.jpg"
-      }
+      },
+      "price": "아기궁댕이 2,500원 · 깜빠뉴 8,000원",
+      "loc": "연희동 증가로, 연희사거리에서 도보 6분",
+      "tip": "매일 08:00~21:00"
     },
     {
       "id": "mullebang",
@@ -431,6 +1000,33 @@
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Ojingeo-bokkeum_1.jpg"
+      },
+      "price": "병어조림·갈치조림(대) 60,000원",
+      "loc": "광주천변 천변우로, 동구청 인근"
+    },
+    {
+      "id": "oiljang",
+      "name": "오일장떡볶이",
+      "region": "제주 제주시",
+      "menu": "떡볶이 · 튀김 · 순대",
+      "memo": "제주 동문시장 안 분식집. 블랙핑크 멤버들이 다녀간 뒤 줄이 길어진 곳으로, 쌀떡에 매콤달콤 양념이 밴 떡볶이가 대표예요.",
+      "person": "blackpink",
+      "source": {
+        "name": "식신 — 블랙핑크의 핫스팟 4곳",
+        "url": "https://www.siksinhot.com/theme/magazine/5734"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%98%A4%EC%9D%BC%EC%9E%A5%EB%96%A1%EB%B3%B6%EC%9D%B4%20%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/2035445992",
+      "price": "떡볶이 4,000원 · 김밥 2,500원",
+      "loc": "동문시장 안, 동문로4길",
+      "tip": "시장 영업일 기준 · 포장 가능",
+      "photo": "photos/oiljang.jpg",
+      "photoAlt": "떡볶이 사진",
+      "photoCredit": {
+        "author": "Kimseoeun2023079825",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Garaetteok_Tteokbokki.jpg"
       }
     },
     {
@@ -475,7 +1071,10 @@
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Korean_cuisine_hanjeongsik_Damyang_South_Korea.jpg"
-      }
+      },
+      "price": "점심 다담·소담 78,000원 · 저녁 한상차림 160,000원",
+      "loc": "한남동 장문로, SK행복나눔재단 건물",
+      "tip": "일요일 휴무 · 15~18시 브레이크타임 · 예약 권장"
     },
     {
       "id": "lakheeoak",
@@ -497,6 +1096,34 @@
         "license": "CC BY-SA 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:KOCIS_BOSSAM,_napa_wraps_with_pork_(4618280268).jpg"
+      },
+      "price": "9,000원~40,000원대",
+      "loc": "공덕역 10번 출구 도보 3분",
+      "tip": "와인·위스키 콜키지 프리"
+    },
+    {
+      "id": "jeil_jinju",
+      "name": "제일식당",
+      "region": "경남 진주시",
+      "menu": "육회비빔밥 · 육회",
+      "memo": "진주 중앙시장의 육회비빔밥집. 최태원 회장이 이천에서 열린 SK 행사 뒤 들른 곳으로 소개됐고, 고명 위에 고추장 양념 육회를 올려 비벼요.",
+      "person": "chey",
+      "source": {
+        "name": "에스콰이어 — SK 최태원 회장이 다녀간 맛집 4",
+        "url": "https://www.esquirekorea.co.kr/article/80652"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%BC%EC%8B%9D%EB%8B%B9%20%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/8068808",
+      "price": "육회비빔밥 小 10,000원 · 大 12,000원",
+      "loc": "진주 중앙시장 먹자골목 안",
+      "tip": "시장 영업일 기준 · 매운 양념이지만 슴슴한 편",
+      "photo": "photos/jeil_jinju.jpg",
+      "photoAlt": "육회비빔밥 사진",
+      "photoCredit": {
+        "author": "bryan... from Taipei, Taiwan",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Yukhoe-bibimbap_(31896884871).jpg"
       }
     },
     {
@@ -541,7 +1168,9 @@
         "license": "CC0",
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "filePage": "https://commons.wikimedia.org/wiki/File:Jangeo-gui_2.jpg"
-      }
+      },
+      "price": "소금구이 1인 38,000원 · 양념구이 1인 39,000원 · 어죽국수 10,000원",
+      "tip": "1·3번째 화요일 휴무 · 직원이 구워줌"
     },
     {
       "id": "euljiroboseok",
@@ -563,6 +1192,34 @@
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Omakase.jpg"
+      },
+      "price": "코스 5만원대",
+      "loc": "을지로3가역 9번 출구 도보 4분, 마른내로",
+      "tip": "예약제 위주 · 코스는 인원 확인 후 주문"
+    },
+    {
+      "id": "pildong",
+      "name": "필동면옥",
+      "region": "서울 중구",
+      "menu": "평양냉면 · 만두 · 편육",
+      "memo": "정용진 회장이 조선비즈 인터뷰에서 냉면 맛집 투어를 취미로 꼽으며 을지면옥과 함께 언급한 평양냉면집. 담백한 육수와 만두가 대표예요.",
+      "person": "chung",
+      "source": {
+        "name": "뉴스웨이 — 정용진의 최애 서민 음식",
+        "url": "https://www.newsway.co.kr/news/view?ud=2025061815303977252"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%95%84%EB%8F%99%EB%A9%B4%EC%98%A5%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/11231325",
+      "price": "평양냉면 15,000원",
+      "loc": "충무로역 3번 출구 도보 5분, 필동 서애로",
+      "tip": "면은 주문 후 삶아 시간이 걸림 · 만두 함께 주문 추천",
+      "photo": "photos/pildong.jpg",
+      "photoAlt": "평양냉면 사진",
+      "photoCredit": {
+        "author": "chomjong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Mul-naengmyeon_1.jpg"
       }
     },
     {
@@ -585,7 +1242,9 @@
         "license": "CC0",
         "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
         "filePage": "https://commons.wikimedia.org/wiki/File:Makchang.jpg"
-      }
+      },
+      "loc": "부산 남포동·자갈치 사이 등대로",
+      "tip": "특양·대창·곱창·밥창 등 부위별로 주문"
     },
     {
       "id": "buwon",
@@ -610,25 +1269,296 @@
       }
     },
     {
-      "id": "hapjeong",
-      "name": "합정쭈꾸미",
-      "region": "서울 마포구",
-      "menu": "주꾸미 볶음",
-      "memo": "2008년 지역구 맛집 인터뷰에서 정청래 의원이 직접 꼽은 합정동 쭈꾸미집. 오래된 소개라 방문 전 영업 확인을 권해요.",
-      "person": "jung",
+      "id": "gyerim",
+      "name": "계림식당",
+      "region": "서울 종로구",
+      "menu": "닭볶음탕 · 닭도리탕",
+      "memo": "종로 골목의 닭볶음탕 노포. 백종원의 3대천왕 닭볶음탕 편에 나온 집으로, 국물이 걸쭉하고 감자가 큼직하게 들어가요. 지금 지도에는 '종로계림닭도리탕'으로 표기돼 있어요.",
+      "person": "baek",
       "source": {
-        "name": "머니투데이 — 후보가 고른 맛집·명소, 합정동 쭈꾸미",
-        "url": "https://www.mt.co.kr/politics/2008/04/02/2008040116311692533"
+        "name": "백종원의 3대천왕 — 닭볶음탕 편",
+        "url": "https://www.youtube.com/watch?v=H6dvHd5_4Gc"
       },
-      "naver": "https://map.naver.com/p/search/%ED%95%A9%EC%A0%95%EC%AD%88%EA%BE%B8%EB%AF%B8",
-      "kakao": null,
-      "photo": "photos/hapjeong.jpg",
-      "photoAlt": "주꾸미볶음 사진",
+      "naver": "https://map.naver.com/p/search/%EA%B3%84%EB%A6%BC%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/8758064",
+      "loc": "종로3가역 도보 4분, 돈화문로4길",
+      "tip": "2인분부터 주문 · 저녁엔 소주 손님 많음",
+      "photo": "photos/gyerim.jpg",
+      "photoAlt": "닭볶음탕 사진",
       "photoCredit": {
-        "author": "travel oriented",
-        "license": "CC BY-SA 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Jukkumi-samgyeopsal.jpg"
+        "author": "Andy Li",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:DAKDORITANG_-_Shirkhentseg_Restaurant_Asiatique_2025-03-26.jpg"
+      }
+    },
+    {
+      "id": "hanil",
+      "name": "한일식당",
+      "region": "서울 종로구",
+      "menu": "생선구이 · 솥밥 · 황태구이",
+      "memo": "관수동 인쇄골목의 생선구이 백반집. 백종원의 3대천왕 생선구이 편에 나왔고, 조기·삼치·황태를 숯불에 구워 솥밥과 내요.",
+      "person": "baek",
+      "source": {
+        "name": "백종원의 3대천왕 71회 — 종로 생선구이",
+        "url": "https://www.youtube.com/watch?v=NgrrpEQ7Oz0"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%95%9C%EC%9D%BC%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/8136764",
+      "loc": "종로3가역 15번 출구 도보 3분, 관수동",
+      "tip": "아침 7시부터 · 둘째·넷째 일요일 휴무",
+      "photo": "photos/hanil.jpg",
+      "photoAlt": "생선구이 사진",
+      "photoCredit": {
+        "author": "by karendotcom127",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean.cuisine-Saengseon_gui-01.jpg"
+      }
+    },
+    {
+      "id": "pyeongan",
+      "name": "평안도족발집",
+      "region": "서울 중구",
+      "menu": "족발 · 냉채족발 · 막국수",
+      "memo": "장충동 족발골목의 평안도식 족발집. 백종원의 3대천왕 족발 편에 소개된 곳으로, 쫄깃한 족발과 새콤한 냉채족발이 함께 나와요.",
+      "person": "baek",
+      "source": {
+        "name": "백종원의 3대천왕 — 장충동 족발 편",
+        "url": "https://www.youtube.com/watch?v=8-8CoBFrL18"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%8F%89%EC%95%88%EB%8F%84%EC%A1%B1%EB%B0%9C%EC%A7%91%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/11221819",
+      "loc": "동대입구역 6번 출구 도보 5분, 장충동 족발골목",
+      "tip": "족발은 2인분부터 · 냉채족발 함께 주문 추천",
+      "photo": "photos/pyeongan.jpg",
+      "photoAlt": "족발 사진",
+      "photoCredit": {
+        "author": "Kbarends",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Jokbal-namdaemunmarket.jpg"
+      }
+    },
+    {
+      "id": "changpyeong",
+      "name": "창평국밥",
+      "region": "전남 담양군",
+      "menu": "모듬국밥 · 막창전골",
+      "memo": "담양 창평시장의 국밥집. 백종원의 '님아 그 시장을 가오'에 나온 곳으로, 진한 국물에 내장과 고기가 푸짐한 모듬국밥이 대표예요.",
+      "person": "baek",
+      "source": {
+        "name": "백종원 — 님아 그 시장을 가오 (담양 창평)",
+        "url": "https://realkoreaneats.com/show/baekjongwon-nima-geusijangeul-gao"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%B0%BD%ED%8F%89%EA%B5%AD%EB%B0%A5%20%EC%A0%84%EB%82%A8%20%EB%8B%B4%EC%96%91%EA%B5%B0",
+      "kakao": "https://place.map.kakao.com/16208613",
+      "loc": "담양 창평면 사동길, 창평시장 안",
+      "tip": "국밥엔 새우젓·부추 듬뿍 · 점심 이후 재료 소진 시 마감",
+      "photo": "photos/changpyeong.jpg",
+      "photoAlt": "모듬국밥 사진",
+      "photoCredit": {
+        "author": "egg (Hong, Yun Seon)",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean_soup-Gukbap-01.jpg"
+      }
+    },
+    {
+      "id": "abai",
+      "name": "아바이회국수",
+      "region": "강원 속초시",
+      "menu": "회국수 · 아바이순대 · 오징어순대",
+      "memo": "속초 중앙시장의 회국수집. '님아 그 시장을 가오' 속초 편에 나왔고, 시원한 회국수와 함경도식 아바이순대를 함께 내요.",
+      "person": "baek",
+      "source": {
+        "name": "백종원 — 님아 그 시장을 가오 (속초)",
+        "url": "https://www.youtube.com/watch?v=zGsqGy5fZ8s"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%95%84%EB%B0%94%EC%9D%B4%ED%9A%8C%EA%B5%AD%EC%88%98%20%EA%B0%95%EC%9B%90%20%EC%86%8D%EC%B4%88%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/12660132",
+      "loc": "속초 중앙시장 안, 청초호 방면",
+      "tip": "회국수는 새콤한 물회식 · 순대는 포장 가능",
+      "photo": "photos/abai.jpg",
+      "photoAlt": "회국수 사진",
+      "photoCredit": {
+        "author": "littlepepper",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Hoe_(raw_fish).jpg"
+      }
+    },
+    {
+      "id": "cheongung",
+      "name": "청웅식당",
+      "region": "전북 임실군",
+      "menu": "다슬기수제비 · 다슬기양념장",
+      "memo": "임실 청웅면의 다슬기수제비집. '님아 그 시장을 가오'에 나온 곳으로, 다슬기를 갈아 넣은 국물에 수제비를 뜯어 넣어 끓여요.",
+      "person": "baek",
+      "source": {
+        "name": "백종원 — 님아 그 시장을 가오 (임실)",
+        "url": "https://www.youtube.com/watch?v=6VEix9gdfXw"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%B2%AD%EC%9B%85%EC%8B%9D%EB%8B%B9%20%EC%A0%84%EB%B6%81%20%EC%9E%84%EC%8B%A4%EA%B5%B0",
+      "kakao": "https://place.map.kakao.com/16398470",
+      "loc": "임실군 청웅면 일대",
+      "tip": "여름철 성수기엔 대기 길어짐 · 다슬기양념장 별도 판매",
+      "photo": "photos/cheongung.jpg",
+      "photoAlt": "다슬기수제비 사진",
+      "photoCredit": {
+        "author": "Kinkreet",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Kaljebi.jpg"
+      }
+    },
+    {
+      "id": "hongmi",
+      "name": "홍미닭발 신사점",
+      "region": "서울 강남구",
+      "menu": "오돌뼈 · 매운닭발 · 주먹밥",
+      "memo": "이영자가 전참시에서 새벽에 찾아가 눈물을 보인 단골집. 매운 닭발에 계란찜, 오돌뼈에 주먹밥을 비벼 먹는 게 이영자 방식이에요.",
+      "person": "lee",
+      "source": {
+        "name": "서울시 공식 관광정보 — 이영자 맛집 코스",
+        "url": "https://korean.visitseoul.net/tours/%EC%A0%88%EB%8C%80-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%A7%9B%EC%A7%91%EC%9D%84-%EC%9B%90%ED%95%9C%EB%8B%A4%EB%A9%B4-%E2%80%98%EC%9D%B4%EC%98%81%EC%9E%90-%EB%A7%9B%EC%A7%91%E2%80%99-%EC%BD%94%EC%8A%A4/KON026052"
+      },
+      "naver": "https://map.naver.com/p/search/%ED%99%8D%EB%AF%B8%EB%8B%AD%EB%B0%9C%20%EC%8B%A0%EC%82%AC%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/8621048",
+      "loc": "신사역 4번 출구 도보 3분, 강남대로",
+      "tip": "새벽 5시까지 영업 · 오돌뼈+주먹밥 조합 추천",
+      "photo": "photos/hongmi.jpg",
+      "photoAlt": "오돌뼈 사진",
+      "photoCredit": {
+        "author": "HWnais PINGZUAM",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:HK_Admiralty_%E9%87%91%E9%90%98%E9%81%93_Queensway_%E7%B5%B1%E4%B8%80%E4%B8%AD%E5%BF%83_United_Centre_shop_%E5%90%8D%E9%83%BD%E9%85%92%E6%A8%93_Metropol_Restaurant_food_diner_September_2025_N13P_27.jpg"
+      }
+    },
+    {
+      "id": "donkatsu",
+      "name": "돈까스잔치 동빙고점",
+      "region": "서울 용산구",
+      "menu": "돈잔국수 · 돈까스",
+      "memo": "이영자가 '돈잔국수'를 알린 집. 바삭한 돈까스와 멸치국물 잔치국수를 한 번에 먹는 구성이고, 매장에서 구운 단팥빵도 유명해요.",
+      "person": "lee",
+      "source": {
+        "name": "서울시 공식 관광정보 — 이영자 맛집 코스",
+        "url": "https://korean.visitseoul.net/tours/%EC%A0%88%EB%8C%80-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%A7%9B%EC%A7%91%EC%9D%84-%EC%9B%90%ED%95%9C%EB%8B%A4%EB%A9%B4-%E2%80%98%EC%9D%B4%EC%98%81%EC%9E%90-%EB%A7%9B%EC%A7%91%E2%80%99-%EC%BD%94%EC%8A%A4/KON026052"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%8F%88%EA%B9%8C%EC%8A%A4%EC%9E%94%EC%B9%98%20%EB%8F%99%EB%B9%99%EA%B3%A0%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/27280337",
+      "price": "돈잔국수 11,000원대",
+      "loc": "동빙고동, 서빙고로 한남동 방면",
+      "tip": "10:30~21:30 · 계산대 앞 단팥빵 인기",
+      "photo": "photos/donkatsu.jpg",
+      "photoAlt": "돈잔국수 사진",
+      "photoCredit": {
+        "author": "Masahiko OHKUBO",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Miso_tonkatsu_at_Toyota_Automobile_Museum_cafe_2022.jpg"
+      }
+    },
+    {
+      "id": "otongyeong",
+      "name": "오통영 이촌점",
+      "region": "서울 용산구",
+      "menu": "매생이굴국밥 · 굴국밥",
+      "memo": "통영식 굴국밥집. 이영자가 '한 그릇 먹으면 오장육부가 뜨뜻해진다'고 한 매생이굴국밥이 대표로, 땅콩조림 반찬도 함께 나와요.",
+      "person": "lee",
+      "source": {
+        "name": "서울시 공식 관광정보 — 이영자 맛집 코스",
+        "url": "https://korean.visitseoul.net/tours/%EC%A0%88%EB%8C%80-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%A7%9B%EC%A7%91%EC%9D%84-%EC%9B%90%ED%95%9C%EB%8B%A4%EB%A9%B4-%E2%80%98%EC%9D%B4%EC%98%81%EC%9E%90-%EB%A7%9B%EC%A7%91%E2%80%99-%EC%BD%94%EC%8A%A4/KON026052"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%98%A4%ED%86%B5%EC%98%81%20%EC%9D%B4%EC%B4%8C%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/16710165",
+      "price": "매생이굴국밥 13,000원대",
+      "loc": "이촌역 2번 출구 도보 5분, 이촌동 렉스상가",
+      "tip": "11:30~22:00 · 15:30~17:00 브레이크타임",
+      "photo": "photos/otongyeong.jpg",
+      "photoAlt": "매생이굴국밥 사진",
+      "photoCredit": {
+        "author": "by lwy",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Korean_soup-Gulgukbap-01.jpg"
+      }
+    },
+    {
+      "id": "kokkiri",
+      "name": "코끼리만두",
+      "region": "서울 강서구",
+      "menu": "김치만두 · 고기만두",
+      "memo": "이영자가 '김치만두계의 장미'라고 한 등촌동 만두집. 숙성 반죽을 직접 밀어 얇게 빚은 김치만두가 대표이고, 수시로 품절돼요.",
+      "person": "lee",
+      "source": {
+        "name": "서울시 공식 관광정보 — 이영자 맛집 코스",
+        "url": "https://korean.visitseoul.net/tours/%EC%A0%88%EB%8C%80-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EB%8A%94-%EB%A7%9B%EC%A7%91%EC%9D%84-%EC%9B%90%ED%95%9C%EB%8B%A4%EB%A9%B4-%E2%80%98%EC%9D%B4%EC%98%81%EC%9E%90-%EB%A7%9B%EC%A7%91%E2%80%99-%EC%BD%94%EC%8A%A4/KON026052"
+      },
+      "naver": "https://map.naver.com/p/search/%EC%BD%94%EB%81%BC%EB%A6%AC%EB%A7%8C%EB%91%90%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/16851978",
+      "price": "김치만두 1인분 6,000원대",
+      "loc": "등촌동, 공항대로51길",
+      "tip": "일요일 휴무 · 예약제 운영 · 품절 시 조기 마감",
+      "photo": "photos/kokkiri.jpg",
+      "photoAlt": "김치만두 사진",
+      "photoCredit": {
+        "author": "Chloe Lim",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Jjin-mandu_3.jpg"
+      }
+    },
+    {
+      "id": "mongtan",
+      "name": "몽탄",
+      "region": "서울 용산구",
+      "menu": "우대갈비 · 짚불삼겹살 · 몽탄냉면",
+      "memo": "100년 된 적산가옥을 고친 갈비집. 이영자가 전현무를 데려간 곳으로, 볏짚으로 초벌한 고기와 몽탄냉면 조합이 대표예요.",
+      "person": "lee",
+      "source": {
+        "name": "아주경제 — 전참시 이영자 갈비 맛집",
+        "url": "https://www.ajunews.com/view/20200419095718762"
+      },
+      "naver": "https://map.naver.com/p/search/%EB%AA%BD%ED%83%84%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
+      "kakao": "https://place.map.kakao.com/220597413",
+      "price": "우대갈비 25,000원 · 짚불삼겹살 15,000원 · 몽탄냉면 7,000원",
+      "loc": "삼각지역 1번 출구 도보 7분, 백범로99길",
+      "tip": "16시 오픈 · 웨이팅 필수 · 주중 예약은 6인 이상만",
+      "photo": "photos/mongtan.jpg",
+      "photoAlt": "우대갈비 사진",
+      "photoCredit": {
+        "author": "Neil Conway from Oakland, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "filePage": "https://commons.wikimedia.org/wiki/File:Beef_Shortribs_(4658342795).jpg"
+      }
+    },
+    {
+      "id": "gamjabau",
+      "name": "감자바우",
+      "region": "강원 강릉시",
+      "menu": "감자전 · 감자옹심이",
+      "memo": "권성동 의원이 '제 단골 음식점'이라고 직접 소개한 강릉 감자 요리집. 정식 상호는 '옹심이장칼국수 감자바우'로, 감자전과 감자옹심이로 강릉 향토 음식을 내요.",
+      "person": "kwon",
+      "source": {
+        "name": "이데일리 — 권성동 의원 페이스북 소개",
+        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02683046629083032"
+      },
+      "naver": "https://map.naver.com/p/search/%EA%B0%90%EC%9E%90%EB%B0%94%EC%9A%B0%20%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C",
+      "kakao": "https://place.map.kakao.com/11395119",
+      "price": "감자전 15,000원대 · 감자옹심이 10,000원대",
+      "loc": "강릉 금성로35번길, 강릉 시내",
+      "tip": "주말 대기 있음 · 감자전과 옹심이 반반 주문 추천",
+      "photo": "photos/gamjabau.jpg",
+      "photoAlt": "감자전 사진",
+      "photoCredit": {
+        "author": "최광모 (Choe Kwangmo)",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "filePage": "https://commons.wikimedia.org/wiki/File:2014-04-21_IMG_7223_%EC%B5%9C%EA%B4%91%EB%AA%A8.JPG"
       }
     }
   ]
