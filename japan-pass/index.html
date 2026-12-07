@@ -151,7 +151,7 @@
       .seg.two { grid-template-columns: repeat(2, 1fr); }
       .seg button { border-radius: 4px;
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink-2);
-        border-radius: 14px; padding: 10px 6px; font: inherit; cursor: pointer; min-height: 58px;
+        border-radius: 4px; padding: 10px 6px; font: inherit; cursor: pointer; min-height: 58px;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       }
       .seg button .t { font-size: 14.5px; font-weight: 800; }
@@ -314,7 +314,7 @@
       .bignum .n.warn { color: var(--danger-deep); }
       .bignum .n { font-size: clamp(44px, 12vw, 58px); }
       details.info { margin: 6px 0 0; }
-      details.info > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 12.5px; font-weight: 800; color: var(--link); }
+      details.info > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 12.5px; font-weight: 800; color: var(--link); }
       details.info > summary::-webkit-details-marker { display: none; }
       details.info > summary::before { content: "ⓘ"; font-size: 14px; }
       details.info > p { margin: 2px 0 4px; font-size: 12.5px; color: var(--ink-3); font-weight: 600; line-height: 1.7; }
@@ -357,7 +357,8 @@
       .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
       .share button {
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink);
-        font: inherit; font-weight: 800; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 4px; cursor: pointer;
+        font: inherit; font-weight: 800; font-size: 14px; min-height: 48px; padding: 0 16px; border-radius: 4px; cursor: pointer;
+        flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; text-align: center;
       }
       .share button.primary { background: var(--gold-soft); border-color: var(--gold); }
       .share button:hover { border-color: var(--gold); }
@@ -376,8 +377,9 @@
       footer .fback a {
         display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
         font-weight: 800; border: 1.5px solid var(--line); background: var(--card);
-        border-radius: 999px; padding: 8px 14px; min-height: 40px;
+        border-radius: 6px; padding: 8px 14px; min-height: 44px;
       }
+      footer p a { display: inline-flex; align-items: center; min-height: 44px; }
       footer .fback a:hover { border-color: var(--gold); }
 
       /* ── 모바일 하단 요약 바 ─────────────── */
@@ -526,9 +528,10 @@
             <span class="flabel">주유패스로 무료입장할 곳</span>
             <div class="checks" id="attrList"></div>
             <span class="flabel" style="margin-top:16px">엔조이 에코 카드 요일</span>
-            <div class="seg two eco" role="group" aria-label="엔조이 에코 카드 요일">
+            <div class="seg eco" role="group" aria-label="엔조이 에코 카드 요일">
               <button type="button" data-eco="0" aria-pressed="true"><span class="t">평일</span><span class="d">1일 ¥820</span></button>
               <button type="button" data-eco="1" aria-pressed="false"><span class="t">토·일·공휴일</span><span class="d">1일 ¥620</span></button>
+              <button type="button" data-eco="2" aria-pressed="false"><span class="t">섞임</span><span class="d">1일 ¥720</span></button>
             </div>
             <p class="hint">평일·주말 중 하나로 계산해요.</p>
             <details class="info"><summary>섞이면?</summary><p>섞이면 평균으로 보세요.</p></details>
@@ -902,7 +905,7 @@
           state.rides = num("r", 1, 8, state.rides);
           state.trainTrips = num("t", 0, 3, state.trainTrips);
           if (q.a === "0" || q.a === "1") state.airport = q.a === "1";
-          if (q.w === "0" || q.w === "1") state.weekend = q.w === "1";
+          if (q.w === "0" || q.w === "1" || q.w === "2") state.weekend = q.w === "2" ? "mix" : q.w === "1";
           if (q.m === "0" || q.m === "1") state.metroOnly = q.m === "1";
           if ([178, 209, 252].indexOf(parseInt(q.s, 10)) >= 0) state.dist = parseInt(q.s, 10);
           if (q.x !== undefined) {
@@ -913,7 +916,7 @@
         function stateQuery() {
           var x = ATTR.filter(function (a) { return state.attr[a.key]; }).map(function (a) { return a.key; }).join(",");
           return "c=" + state.city + "&d=" + state.days + "&r=" + state.rides + "&a=" + (state.airport ? 1 : 0)
-            + "&s=" + state.dist + "&w=" + (state.weekend ? 1 : 0) + "&m=" + (state.metroOnly ? 1 : 0)
+            + "&s=" + state.dist + "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&m=" + (state.metroOnly ? 1 : 0)
             + "&t=" + state.trainTrips + "&x=" + x;
         }
         function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
@@ -946,7 +949,7 @@
           var plans = [];
 
           function add(p) {
-            p.total = p.cost + (p.entry || 0) + (p.jr || 0) + (p.coversAirport ? 0 : air);
+            p.total = p.cost + (p.entry || 0) + (p.jr || 0) + (p.coversAirport ? 0 : air) - (p.airSave || 0);
             plans.push(p);
           }
 
@@ -996,10 +999,17 @@
               });
             }
             add({
+              key: "ap28",
+              name: "오사카 주유패스 28시간권",
+              desc: "간사이공항판 · 난바행 난카이 1회 포함 · 관광지 " + attrCount + "곳 무료" + (s.days > 1 ? " (나머지 " + (s.days - 1) + "일은 교통카드)" : ""),
+              cost: 5300 + (s.days - 1) * cardPerDay,
+              airSave: s.airport ? 1670 : 0
+            });
+            add({
               key: "eco",
               name: "엔조이 에코 카드 × " + s.days + "일",
-              desc: "Osaka Metro·시버스 하루 " + yen(s.weekend ? 620 : 820) + (s.weekend ? "(토·일·공휴일)" : "(평일)") + " + 관광지 입장료 따로",
-              cost: s.days * (s.weekend ? 620 : 820),
+              desc: "Osaka Metro·시버스 하루 " + yen(s.weekend === "mix" ? 720 : s.weekend ? 620 : 820) + (s.weekend === "mix" ? "(평일·주말 섞임, 평균)" : s.weekend ? "(토·일·공휴일)" : "(평일)") + " + 관광지 입장료 따로",
+              cost: s.days * (s.weekend === "mix" ? 720 : s.weekend ? 620 : 820),
               entry: attrValue
             });
             add({
@@ -1143,7 +1153,7 @@
             t.push("나리타에서 바로 지하철을 탄다면 ‘스카이라이너 & Tokyo Subway Ticket’ 세트가 따로 사는 것보다 싸요.");
             t.push("Tokyo Subway Ticket은 메트로·도에이만 돼요. JR 야마노테선은 따로 내야 해요.");
             if (state.metroOnly) t.push("메트로 24시간권은 도에이·JR이 안 돼요. 아사쿠사·신주쿠·오에도선(도에이)을 타면 따로 내야 해요.");
-            t.push("하루 2회 이하로 탄다면 패스보다 스이카가 낫습니다. 위 횟수를 낮춰서 확인해 보세요.");
+            t.push("하루 2회 이하로 타면 스이카가 나아요. 위 횟수를 낮춰서 확인해 보세요.");
           } else if (state.city === "osaka") {
             if (state.attr.umeda) t.push("우메다 스카이빌딩은 주유패스로 15시까지만 무료예요. 야경 보러 갈 거면 입장료를 따로 내야 해요.");
             if (state.attr.cruise) t.push("도톤보리 리버크루즈는 당일 현장에서 시간 지정 승선권으로 바꿔야 해요. 저녁 배는 일찍 마감돼요.");
@@ -1204,10 +1214,7 @@
             : '<span class="chip">거의 본전이에요</span>';
           var be = $("breakEven").textContent;
           var mm = be.match(/하루\s*(\d+)회 이상/);
-          var c2 = (state.city === "osaka" && r.attrCount === 0) ? '<span class="chip pick">갈 곳을 고르면 계산해요 · 지금은 교통만 비교</span>'
-            : mm ? '<span class="chip">하루 ' + mm[1] + '회 이상이면 패스 이득</span>'
-            : /1회만/.test(be) ? '<span class="chip">1회만 타도 패스 이득</span>'
-            : /20회/.test(be) ? '<span class="chip">하루 20회까지도 패스는 손해</span>' : "";
+          var c2 = (state.city === "osaka" && r.attrCount === 0) ? '<span class="chip pick">갈 곳을 고르면 계산해요 · 지금은 교통만 비교</span>' : "";
           $("resChips").innerHTML = c1 + c2;
 
           $("planList").innerHTML = r.plans.map(function (p) {
@@ -1255,7 +1262,7 @@
           $("trainInc").disabled = state.trainTrips >= 3;
 
           all(".seg.eco button").forEach(function (b) {
-            b.setAttribute("aria-pressed", (b.getAttribute("data-eco") === "1") === state.weekend ? "true" : "false");
+            b.setAttribute("aria-pressed", ((b.getAttribute("data-eco") === "0" && state.weekend === false) || (b.getAttribute("data-eco") === "1" && state.weekend === true) || (b.getAttribute("data-eco") === "2" && state.weekend === "mix")) ? "true" : "false");
           });
           $("daysCap").hidden = state.days < 7;
           $("ridesCap").hidden = state.rides < 8;
@@ -1336,7 +1343,7 @@
 
         all(".seg.eco button").forEach(function (b) {
           b.addEventListener("click", function () {
-            state.weekend = b.getAttribute("data-eco") === "1";
+            state.weekend = b.getAttribute("data-eco") === "2" ? "mix" : b.getAttribute("data-eco") === "1";
             render();
           });
         });
