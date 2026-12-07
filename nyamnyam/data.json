@@ -818,7 +818,7 @@
       },
       "naver": "https://map.naver.com/p/search/%EB%AC%B8%EC%8F%98%20%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C",
       "kakao": "https://place.map.kakao.com/444905118",
-      "loc": "제주 동부권, 차량 방문 권장",
+      "loc": "제주 서부 협재 · 한림읍 한림상로 15-5, 차량 방문 권장",
       "photo": "photos/munsso.jpg",
       "photoAlt": "황게카레 사진",
       "photoCredit": {
@@ -877,7 +877,7 @@
       "name": "제일숯불막창",
       "region": "대구 수성구",
       "menu": "돼지막창 · 소막창 · 초벌 목살",
-      "memo": "아이유가 '효리네 민박'에서 이효리와 막창 이야기를 하며 언급한 대구 막창집. 숯불에 초벌해 내는 담백한 막창이 대표예요.",
+      "memo": "아이유가 추천한 대구 막창집(위키푸디 2025). 숯불에 초벌해 내는 담백한 막창이 대표예요.",
       "person": "iu",
       "source": {
         "name": "위키푸디 — 아이유가 추천한 맛집 3",
@@ -886,7 +886,7 @@
       "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%BC%EC%88%AF%EB%B6%88%EB%A7%89%EC%B0%BD%20%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/8580160",
       "loc": "동대구로29길, 수성구 범어·만촌 방면",
-      "tip": "17:00~24:00 영업",
+      "tip": "매일 17:00~24:00 (일부 출처는 ~02:30)",
       "photo": "photos/jeil.jpg",
       "photoAlt": "돼지막창 사진",
       "photoCredit": {
@@ -941,7 +941,7 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Tom_yum_goong-01.jpg"
       },
-      "price": "태국 소고기 쌀국수 12,000원 · 카오카무 13,000원",
+      "price": "랭쌥 38,000원 · 똠얌꿍 24,000원 · 팟타이 14,000원",
       "loc": "압구정로데오역 5번 출구 도보 5분, 선릉로153길 지하 1층",
       "tip": "주말은 23시까지 · 라스트오더 30분 전"
     },
@@ -999,7 +999,7 @@
       "name": "오일장떡볶이",
       "region": "제주 제주시",
       "menu": "떡볶이 · 튀김 · 순대",
-      "memo": "제주 동문시장 안 분식집. 블랙핑크 멤버들이 다녀간 뒤 줄이 길어진 곳으로, 쌀떡에 매콤달콤 양념이 밴 떡볶이가 대표예요.",
+      "memo": "제주 동문시장 안 분식집. 제니가 다녀간 뒤 줄이 길어진 곳으로, 쌀떡에 매콤달콤 양념이 밴 떡볶이가 대표예요.",
       "person": "blackpink",
       "source": {
         "name": "식신 — 블랙핑크의 핫스팟 4곳",
