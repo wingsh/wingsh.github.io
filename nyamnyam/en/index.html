@@ -39,7 +39,9 @@ a{color:var(--link)}
 .hero p{margin:0 0 8px;color:var(--ink2);max-width:62ch;font-size:15px}
 .fbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
 .arow{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
-.achip img.aava{width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:-7px;margin-right:6px}
+.achip .aini{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:800;vertical-align:-7px;margin-right:6px}
+.achip .aini.aini3{font-size:9px}
+.ai-bts{background:#6c4bb0}.ai-bp{background:#e6498a}.ai-svt{background:#0fa3a3}.ai-iu{background:#58a06f}.ai-aespa{background:#3a7bd5}.ai-skz{background:#d33d3d}.ai-ssg{background:#e0872a}
 .achip{flex:none;scroll-snap-align:start;min-height:46px;border-radius:999px;border:2px solid #fcc2d7;background:#fff;font-weight:800;font-size:15px;padding:8px 16px;color:var(--pink);cursor:pointer;font-family:inherit}
 .achip b{font-weight:800;opacity:.6;font-size:13px;margin-left:2px}
 .achip.on{background:var(--pink);border-color:var(--pink);color:#fff}
@@ -116,7 +118,7 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
     <p>Real restaurants where BTS, BLACKPINK, IU and more K-pop stars have eaten, plus Michelin and historic Korean classics. Pick a star, copy the Korean name, show it at the door or paste it into a map.</p>
   </div>
   <div class="arow" role="group" aria-label="Filter by star">
-      <button class="achip neutral on" data-artist="">All</button><button class="achip" data-artist="bts"><img class="aava" src="../avatars/bts.jpg" alt="BTS" width="24" height="24">BTS</button><button class="achip" data-artist="blackpink">BLACKPINK</button><button class="achip" data-artist="seventeen">SEVENTEEN</button><button class="achip" data-artist="iu">IU</button><button class="achip" data-artist="aespa">aespa</button><button class="achip" data-artist="skz">Stray Kids</button><button class="achip" data-artist="ssg">Sung Si-kyung</button><button class="achip" data-artist="chef">Chef stars (Culinary Class Wars)</button><button class="achip" data-artist="other">Other K-pop stars</button><button class="achip neutral" data-artist="classic">Michelin &amp; Classics</button>
+      <button class="achip neutral on" data-artist="">All</button><button class="achip" data-artist="bts"><span class="aini aini3 ai-bts" aria-hidden="true">BTS</span>BTS</button><button class="achip" data-artist="blackpink"><span class="aini ai-bp" aria-hidden="true">BP</span>BLACKPINK</button><button class="achip" data-artist="seventeen"><span class="aini aini3 ai-svt" aria-hidden="true">SVT</span>SEVENTEEN</button><button class="achip" data-artist="iu"><span class="aini ai-iu" aria-hidden="true">IU</span>IU</button><button class="achip" data-artist="aespa"><span class="aini ai-aespa" aria-hidden="true">AE</span>aespa</button><button class="achip" data-artist="skz"><span class="aini ai-skz" aria-hidden="true">SK</span>Stray Kids</button><button class="achip" data-artist="ssg"><span class="aini aini3 ai-ssg" aria-hidden="true">SSK</span>Sung Si-kyung</button><button class="achip" data-artist="chef">Chef stars (Culinary Class Wars)</button><button class="achip" data-artist="other">Other K-pop stars</button><button class="achip neutral" data-artist="classic">Michelin &amp; Classics</button>
     </div>
   <div class="fbar" id="filters">
     <div class="tools">
