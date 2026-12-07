@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "people": [
     {
       "id": "ssg",
@@ -80,17 +80,6 @@
       "licUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     {
-      "id": "na",
-      "name": "나경원",
-      "role": "국민의힘 · 동작을",
-      "category": "politics",
-      "avatar": "avatars/na-kyungwon.jpg",
-      "credit": "acrofan.com · CC BY-SA 3.0",
-      "creditUrl": "https://commons.wikimedia.org/wiki/File:Na_Kyung-won_from_acrofan.jpg",
-      "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "district": "서울 동작을"
-    },
-    {
       "id": "baek",
       "name": "백종원",
       "role": "요리연구가 · 백종원 유튜브",
@@ -109,15 +98,6 @@
       "credit": "NewsInStar · CC BY 3.0",
       "creditUrl": "https://commons.wikimedia.org/wiki/File:191025_%EC%9D%B4%EC%98%81%EC%9E%90.jpg",
       "licUrl": "https://creativecommons.org/licenses/by/3.0"
-    },
-    {
-      "id": "kwon",
-      "name": "권성동",
-      "role": "국민의힘 · 강원 강릉",
-      "category": "politics",
-      "initials": "권",
-      "district": "강원 강릉시",
-      "credit": "재사용이 확인된 공식 사진이 없어 이니셜 아바타로 표시합니다."
     }
   ],
   "places": [
@@ -1212,52 +1192,6 @@
       }
     },
     {
-      "id": "yetnalomak",
-      "name": "옛날오막집",
-      "region": "부산 서구",
-      "menu": "특양 · 대창 · 곱창",
-      "memo": "65년 3대 양곱창 노포. 나경원 의원이 부산지법 판사 시절 자주 찾던 단골이고, 백반기행 209회에 나왔어요.",
-      "person": "na",
-      "source": {
-        "name": "TV조선 백반기행 209회 — 나경원과 부산 복달임 밥상",
-        "url": "https://www.tvchosun.com/pressroom/pressroom_004/659635/detail.cstv"
-      },
-      "naver": "https://map.naver.com/p/search/%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91",
-      "kakao": "https://place.map.kakao.com/25050154",
-      "photo": "photos/yetnalomak.jpg",
-      "photoAlt": "곱창구이 사진",
-      "photoCredit": {
-        "author": "채지형",
-        "license": "CC0",
-        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Makchang.jpg"
-      },
-      "loc": "부산 남포동·자갈치 사이 등대로",
-      "tip": "특양·대창·곱창·밥창 등 부위별로 주문"
-    },
-    {
-      "id": "buwon",
-      "name": "부원면옥",
-      "region": "서울 중구",
-      "menu": "평양냉면 · 녹두전",
-      "memo": "남대문시장 부원상가 2층 평양냉면집. 나경원 의원이 '좋아하는 냉면'이라며 SNS에 올린 집이에요.",
-      "person": "na",
-      "source": {
-        "name": "헤럴드경제 — 나경원 인스타그램 냉면 인증 사진",
-        "url": "https://biz.heraldcorp.com/article/1677565"
-      },
-      "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%9B%90%EB%A9%B4%EC%98%A5",
-      "kakao": "https://place.map.kakao.com/7914330",
-      "photo": "photos/buwon.jpg",
-      "photoAlt": "물냉면 사진",
-      "photoCredit": {
-        "author": "chomjong",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-        "filePage": "https://commons.wikimedia.org/wiki/File:Mul-naengmyeon_2.jpg"
-      }
-    },
-    {
       "id": "gyerim",
       "name": "계림식당",
       "region": "서울 종로구",
@@ -1518,30 +1452,6 @@
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
         "filePage": "https://commons.wikimedia.org/wiki/File:Beef_Shortribs_(4658342795).jpg"
-      }
-    },
-    {
-      "id": "gamjabau",
-      "name": "감자바우",
-      "region": "강원 강릉시",
-      "menu": "감자전 · 감자옹심이",
-      "memo": "권성동 의원이 '제 단골 음식점'이라고 직접 소개한 강릉 감자 요리집. 정식 상호는 '옹심이장칼국수 감자바우'로, 감자전과 감자옹심이로 강릉 향토 음식을 내요.",
-      "person": "kwon",
-      "source": {
-        "name": "이데일리 — 권성동 의원 페이스북 소개",
-        "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02683046629083032"
-      },
-      "naver": "https://map.naver.com/p/search/%EA%B0%90%EC%9E%90%EB%B0%94%EC%9A%B0%20%EA%B0%95%EC%9B%90%20%EA%B0%95%EB%A6%89%EC%8B%9C",
-      "kakao": "https://place.map.kakao.com/11395119",
-      "price": "감자전 15,000원대 · 감자옹심이 10,000원대",
-      "loc": "강릉 금성로35번길, 강릉 시내",
-      "photo": "photos/gamjabau.jpg",
-      "photoAlt": "감자전 사진",
-      "photoCredit": {
-        "author": "최광모 (Choe Kwangmo)",
-        "license": "CC0",
-        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-        "filePage": "https://commons.wikimedia.org/wiki/File:2014-04-21_IMG_7223_%EC%B5%9C%EA%B4%91%EB%AA%A8.JPG"
       }
     }
   ]
