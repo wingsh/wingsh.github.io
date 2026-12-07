@@ -29,30 +29,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
 
       :root {
-        --bg: #fff6e9;
-        --bg-soft: #fffdf8;
+        --bg: #f4efe4;
+        --bg-soft: #faf7ee;
         --card: #ffffff;
-        --ink: #33241a;
-        --ink-2: #6b513f;
-        --ink-3: #75573f;
-        --line: #f0dfc6;
-        --mango: #f59e0b;
-        --mango-deep: #c77400;
-        --link: #8a4b00;
-        --mango-soft: #ffedd0;
-        --leaf: #22863a;
-        --leaf-deep: #1a6b2e;
-        --leaf-soft: #e4f6e8;
+        --ink: #14213d;
+        --ink-2: #3d4a63;
+        --ink-3: #6b768e;
+        --line: #e2d9c2;
+        --gold: #c9a86a;
+        --gold-deep: #8a6d1f;
+        --link: #8a6d1f;
+        --gold-soft: #f5efe0;
+        --leaf: #2c6b4a;
+        --leaf-deep: #1e4d36;
+        --leaf-soft: #e6f0e9;
         --danger: #d6336c;
         --danger-deep: #b02556;
         --danger-soft: #fdeef3;
-        --navy: #274268;
-        --shadow: 0 10px 30px rgba(180, 110, 20, .10);
-        --radius: 20px;
+        --navy: #14213d;
+        --shadow: 0 12px 32px rgba(20, 33, 61, .10);
+        --radius: 16px;
         color-scheme: light;
       }
       * { box-sizing: border-box; }
@@ -66,7 +67,7 @@
         line-height: 1.55;
         word-break: keep-all;
       }
-      .display { font-family: "Gowun Dodum", "Pretendard Variable", sans-serif; }
+      .display { font-family: "Shippori Mincho B1", "Gowun Dodum", "Pretendard Variable", serif; }
 
       .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 20px 56px; }
 
@@ -77,12 +78,12 @@
       }
       .brand {
         display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink);
-        font-family: "Gowun Dodum", "Pretendard Variable", sans-serif; font-size: 20px; font-weight: 400;
+        font-family: "Shippori Mincho B1", "Gowun Dodum", "Pretendard Variable", serif; font-size: 20px; font-weight: 800; letter-spacing: .02em;
       }
       .brand img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--bg-soft); }
       .brand .jp {
         font-family: "Pretendard Variable", sans-serif; font-size: 11.5px; font-weight: 900;
-        background: var(--mango-soft); color: var(--link); border-radius: 999px; padding: 3px 9px;
+        background: var(--gold-soft); color: var(--link); border-radius: 999px; padding: 3px 9px;
       }
       .back {
         display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
@@ -90,16 +91,18 @@
         border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
         padding: 8px 14px; min-height: 40px;
       }
-      .back:hover { border-color: var(--mango); color: var(--link); }
+      .back:hover { border-color: var(--gold); color: var(--link); }
 
       /* ── 히어로 ─────────────────────────── */
-      .hero { display: flex; gap: 28px; align-items: center; margin-bottom: 30px; }
+      .hero { display: flex; gap: 28px; align-items: center; margin-bottom: 30px; background: var(--navy); border-radius: 24px; padding: 32px 32px 28px; color: #f5efe0; }
+      .hero::before { content: ""; display: block; }
       .hero-text { flex: 1; min-width: 0; }
-      .hero h1 { font-size: clamp(29px, 5.2vw, 44px); line-height: 1.22; margin: 0 0 10px; font-weight: 400; letter-spacing: -.01em; }
-      .hero h1 .hl { color: var(--mango-deep); }
-      .hero p { margin: 0; color: var(--ink-2); font-size: clamp(15px, 2.4vw, 17.5px); max-width: 30em; }
-      .hero-mango { flex: none; width: clamp(120px, 22vw, 176px); position: relative; }
-      .hero-mango img { width: 100%; height: auto; display: block; border-radius: 28px; }
+      .hero h1 { font-size: clamp(29px, 5.2vw, 44px); line-height: 1.28; margin: 0 0 10px; font-weight: 800; letter-spacing: .01em; color: #f5efe0; }
+      .hero h1 .hl { color: var(--gold); }
+      .hero h1::after { content: ""; display: block; width: 56px; height: 2px; background: var(--gold); margin-top: 14px; }
+      .hero p { margin: 0; color: #cbd5e1; font-size: clamp(15px, 2.4vw, 17.5px); max-width: 30em; }
+      .hero-neko { flex: none; width: clamp(120px, 22vw, 176px); position: relative; }
+      .hero-neko img { width: 100%; height: auto; display: block; border-radius: 20px; border: 2px solid var(--gold); }
       .bubble {
         position: absolute; top: -14px; left: -66px; max-width: 196px;
         background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
@@ -117,7 +120,7 @@
       }
       @media (max-width: 480px) {
         .bubble { display: none; }
-        .hero-mango { width: 100px; }
+        .hero-neko { width: 100px; }
       }
 
       /* ── 메인 그리드 ─────────────────────── */
@@ -125,8 +128,8 @@
       @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 
       .card {
-        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
-        padding: 26px; box-shadow: var(--shadow);
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 28px; box-shadow: var(--shadow);
       }
       .card h2 { font-size: 19px; margin: 0 0 4px; font-weight: 400; }
       .card .sub { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; }
@@ -147,10 +150,10 @@
       }
       .seg button .t { font-size: 14.5px; font-weight: 800; }
       .seg button .d { font-size: 11.5px; font-weight: 600; color: var(--ink-3); line-height: 1.3; text-align: center; }
-      .seg button[aria-pressed="true"] { background: var(--mango-soft); border-color: var(--mango); color: var(--ink); }
+      .seg button[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
       .seg button[aria-pressed="true"] .d { color: var(--link); }
       .seg button:focus-visible, .stepper button:focus-visible, .check:focus-within {
-        outline: 3px solid var(--mango); outline-offset: 2px;
+        outline: 3px solid var(--gold); outline-offset: 2px;
       }
 
       /* ── 스테퍼 ─────────────────────────── */
@@ -161,7 +164,7 @@
         font: inherit; font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer;
         display: flex; align-items: center; justify-content: center;
       }
-      .stepper button:hover:not(:disabled) { border-color: var(--mango); background: var(--mango-soft); color: var(--mango-deep); }
+      .stepper button:hover:not(:disabled) { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-deep); }
       .stepper button:disabled { opacity: .38; cursor: default; }
       .stepper .val {
         flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 5px;
@@ -178,15 +181,15 @@
         background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 14px;
         padding: 12px 14px; min-height: 54px;
       }
-      .check:hover { border-color: var(--mango); }
-      .check.is-on { background: var(--mango-soft); border-color: var(--mango); }
+      .check:hover { border-color: var(--gold); }
+      .check.is-on { background: var(--gold-soft); border-color: var(--gold); }
       .check input {
         appearance: none; -webkit-appearance: none; flex: none;
         width: 22px; height: 22px; min-height: 22px; margin: 1px 0 0; padding: 0;
         border: 2px solid #e8cfa8; border-radius: 7px; background: #fff; cursor: pointer;
         position: relative;
       }
-      .check input:checked { background: var(--mango); border-color: var(--mango); }
+      .check input:checked { background: var(--gold); border-color: var(--gold); }
       .check input:checked::after {
         content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
         color: #fff; font-size: 14px; font-weight: 900; line-height: 1;
@@ -200,7 +203,7 @@
       .status { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; border-radius: 999px; padding: 7px 14px; }
       .status.ok { background: var(--leaf-soft); color: var(--leaf-deep); }
       .status.warn { background: var(--danger-soft); color: var(--danger-deep); }
-      .status.idle { background: var(--mango-soft); color: var(--link); }
+      .status.idle { background: var(--gold-soft); color: var(--link); }
 
       .bignum { margin: 14px 0 2px; }
       .bignum .lab { font-size: 12.5px; font-weight: 800; color: var(--ink-3); margin-bottom: 2px; }
@@ -238,14 +241,15 @@
 
       /* ── 기준 요금표 ─────────────────────── */
       section.block { margin-top: 40px; }
-      section.block > h2 { font-size: clamp(21px, 3.4vw, 26px); font-weight: 400; margin: 0 0 6px; }
+      section.block > h2 { font-size: clamp(21px, 3.4vw, 26px); font-weight: 800; margin: 0 0 6px; }
+      section.block > h2::after { content: ""; display: block; width: 36px; height: 2px; background: var(--gold); margin-top: 8px; }
       section.block > .sub { color: var(--ink-2); margin: 0 0 18px; font-size: 14.5px; }
       .stamp {
         display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 800;
         background: var(--card); border: 1.5px dashed #fcd34d; border-radius: 999px;
         padding: 7px 13px; color: var(--ink-2); margin-bottom: 16px;
       }
-      .stamp b { color: var(--mango-deep); }
+      .stamp b { color: var(--gold-deep); }
       .fare-wrap {
         background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
         box-shadow: var(--shadow); overflow: hidden;
@@ -281,22 +285,22 @@
       details.fold.flat { border: 0; background: transparent; border-top: 1.5px dashed var(--line); border-radius: 0; margin-top: 0; }
       .fare-tabs { display: flex; gap: 6px; margin: 0 0 12px; }
       .fare-tabs button { flex: 1; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-weight: 800; font-size: 14px; color: var(--ink-2); cursor: pointer; padding: 0 4px; }
-      .fare-tabs button[aria-selected="true"] { background: var(--mango-soft); border-color: var(--mango); color: var(--ink); }
-      .fare-tabs button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+      .fare-tabs button[aria-selected="true"] { background: var(--gold-soft); border-color: var(--gold); color: var(--ink); }
+      .fare-tabs button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .fare-scroll[hidden] { display: none; }
       .fare-wrap details.fold { margin: 0; border: 0; border-top: 1.5px solid var(--line); border-radius: 0; }
       .suica-key { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
-      .suica-key svg { width: 28px; height: 28px; flex: none; stroke: var(--mango-deep); }
+      .suica-key svg { width: 28px; height: 28px; flex: none; stroke: var(--gold-deep); }
       .suica-key b { color: var(--ink); display: block; }
 
 
       /* ── 2차: 칩·ⓘ ─────────────────────── */
       .res-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-      .res-chips .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 800; line-height: 1.35; background: var(--mango-soft); color: var(--link); }
+      .res-chips .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 800; line-height: 1.35; background: var(--gold-soft); color: var(--link); }
       .res-chips .chip svg { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
       .res-chips .chip.ok { background: var(--leaf-soft); color: var(--leaf-deep); }
       .res-chips .chip.warn { background: var(--danger-soft); color: var(--danger-deep); }
-      .res-chips .chip.pick { background: var(--mango-soft); color: var(--link); }
+      .res-chips .chip.pick { background: var(--gold-soft); color: var(--link); }
       .bignum .n.ok { color: var(--leaf-deep); }
       .bignum .n.warn { color: var(--danger-deep); }
       .bignum .n { font-size: clamp(44px, 12vw, 58px); }
@@ -318,7 +322,7 @@
       }
       .faq summary { cursor: pointer; font-weight: 800; font-size: 15.5px; padding: 13px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; }
       .faq summary::-webkit-details-marker { display: none; }
-      .faq summary::after { content: "+"; font-size: 22px; color: var(--mango-deep); font-weight: 400; flex: none; }
+      .faq summary::after { content: "+"; font-size: 22px; color: var(--gold-deep); font-weight: 400; flex: none; }
       .faq details[open] summary::after { content: "−"; }
       .faq details p { margin: 0 0 16px; color: var(--ink-2); font-size: 14.5px; max-width: 64em; }
       .faq a, footer a { color: var(--link); font-weight: 700; }
@@ -331,12 +335,12 @@
         background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
         padding: 18px 20px; box-shadow: var(--shadow);
       }
-      .shop-item:hover { border-color: var(--mango); }
+      .shop-item:hover { border-color: var(--gold); }
       .shop-item .icon {
-        flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--mango-soft);
+        flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--gold-soft);
         display: flex; align-items: center; justify-content: center;
       }
-      .shop-item .icon svg { width: 24px; height: 24px; stroke: var(--mango-deep); }
+      .shop-item .icon svg { width: 24px; height: 24px; stroke: var(--gold-deep); }
       .shop-item .body { flex: 1; min-width: 0; }
       .shop-item .name { font-weight: 800; font-size: 15.5px; line-height: 1.4; }
       .shop-item .desc { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; }
@@ -346,9 +350,9 @@
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink);
         font: inherit; font-weight: 800; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
       }
-      .share button.primary { background: var(--mango-soft); border-color: var(--mango); }
-      .share button:hover { border-color: var(--mango); }
-      .share button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+      .share button.primary { background: var(--gold-soft); border-color: var(--gold); }
+      .share button:hover { border-color: var(--gold); }
+      .share button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .share-msg { font-size: 13px; font-weight: 800; color: var(--link); }
       .suica ul { margin: 10px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 14.5px; line-height: 1.7; }
       .suica li + li { margin-top: 4px; }
@@ -365,7 +369,7 @@
         font-weight: 800; border: 1.5px solid var(--line); background: var(--card);
         border-radius: 999px; padding: 8px 14px; min-height: 40px;
       }
-      footer .fback a:hover { border-color: var(--mango); }
+      footer .fback a:hover { border-color: var(--gold); }
 
       /* ── 모바일 하단 요약 바 ─────────────── */
       .sticky-bar {
@@ -386,9 +390,9 @@
       .sticky-bar .s-main.idle { color: var(--link); }
       .sticky-bar .s-go {
         flex: none; font-size: 13px; font-weight: 800; color: var(--link);
-        background: var(--mango-soft); border-radius: 999px; padding: 8px 13px;
+        background: var(--gold-soft); border-radius: 999px; padding: 8px 13px;
       }
-      .sticky-bar button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+      .sticky-bar button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       @media (max-width: 860px) {
         .sticky-bar { display: block; }
         .wrap { padding-bottom: 96px; }
@@ -396,7 +400,7 @@
       .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
       .cap-note { font-size: 12.5px; font-weight: 800; color: var(--danger-deep); margin: 6px 0 0; }
       .cap-note[hidden] { display: none; }
-      .tip.pre { background: var(--mango-soft); }
+      .tip.pre { background: var(--gold-soft); }
       .tip.pre .h { color: var(--link); }
       .tip.pre li { color: var(--ink); }
       .fare-src a, footer p a:not(.back) {
@@ -419,7 +423,7 @@
         table.fare td.memo { grid-column: 1 / -1; font-size: 12.5px; margin-top: 4px; }
       }
       .break-even { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--ink-2); line-height: 1.55; }
-      .need-pick { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--link); background: var(--mango-soft); border-radius: 12px; padding: 9px 12px; }
+      .need-pick { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--link); background: var(--gold-soft); border-radius: 12px; padding: 9px 12px; }
 
       @media (prefers-reduced-motion: no-preference) {
         .seg button, .stepper button, .check, .back { transition: background .14s ease, border-color .14s ease, color .14s ease; }
@@ -436,10 +440,11 @@
 
       <header class="hero">
         <div class="hero-text">
+          <div style="font-size:11.5px;letter-spacing:3px;font-weight:900;color:var(--gold);margin-bottom:10px">NEKO CHECK · JAPAN</div>
           <h1 class="display">일본 교통패스,<br /><span class="hl">살까 말까?</span></h1>
           <p>도시와 탑승 횟수만 넣으면 바로 계산해요.</p>
         </div>
-        <div class="hero-mango">
+        <div class="hero-neko">
           <div class="bubble" id="bubble">패스가 이득인지 계산해볼까요?</div>
           <img src="neko-mascot.webp" alt="여권을 들고 있는 마네키네코 마스코트" width="417" height="540" />
         </div>
