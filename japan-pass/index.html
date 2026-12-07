@@ -1179,7 +1179,7 @@
           $("statusPill").className = "status " + v.cls;
           $("statusPill").textContent = v.pill;
           $("bigLabel").textContent = v.label;
-          $("condNote").textContent = "지금 조건(" + CITY_NAME[state.city] + " · " + state.days + "일 · 하루 " + state.rides + "회)으로 계산했어요. 아래에서 바꾸면 바로 다시 계산해요.";
+          $("condNote").textContent = CITY_NAME[state.city] + " · " + state.days + "일 · 하루 " + state.rides + "회 기준";
           if (state.city === "osaka" && r.attrCount === 0) {
             $("bigNum").textContent = "–";
             $("bigYen").textContent = "관광지를 골라주세요";
@@ -1338,7 +1338,7 @@
           var typing = document.activeElement && document.activeElement.closest && document.activeElement.closest(".card");
           $("stickyBar").hidden = resultVisible || !!typing;
           var rect = $("resultCard").getBoundingClientRect();
-          var above = rect.bottom < 0;
+          var above = rect.top < 0;
           $("stickyGo").textContent = above ? "결과 보기 ↑" : "결과 보기 ↓";
           $("stickyBtn").setAttribute("aria-label", above ? "계산 결과로 올라가기" : "계산 결과 보기");
         }
@@ -1348,6 +1348,8 @@
             updateSticky();
           }, { threshold: [0, 0.5, 1] }).observe($("resultCard"));
         }
+        window.addEventListener("scroll", updateSticky, { passive: true });
+        window.addEventListener("resize", updateSticky);
         document.addEventListener("focusin", updateSticky);
         document.addEventListener("focusout", function () { setTimeout(updateSticky, 0); });
 
