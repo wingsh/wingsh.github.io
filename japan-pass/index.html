@@ -132,13 +132,14 @@
       /* ── 메인 그리드 ─────────────────────── */
       .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
       @media (max-width: 860px) {
-        .grid { display: flex; flex-direction: column; }
+        .grid { display: flex; flex-direction: column; align-items: stretch; }
+        .grid > .card { width: 100%; min-width: 0; box-sizing: border-box; }
         #resultCard { order: -1; }
       }
 
       .card {
         background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius);
-        padding: 32px; box-shadow: var(--shadow);
+        padding: 32px; box-shadow: var(--shadow); min-width: 0; box-sizing: border-box;
       }
       .card h2 { font-size: 19px; margin: 0 0 4px; font-weight: 400; }
       .card .sub { margin: 0 0 20px; color: var(--ink-2); font-size: 14px; }
