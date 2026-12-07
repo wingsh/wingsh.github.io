@@ -119,6 +119,45 @@
         padding: 10px 12px; min-height: 48px;
       }
 
+      /* ── 입국·출국 — 심플한 미니 달력 ── */
+      .trip-field { position: relative; min-width: 0; }
+      .trip-label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
+      .date-trigger {
+        width: 100%; appearance: none; cursor: pointer; text-align: left; font: inherit;
+        background: #fff; border: 2px solid #fde68a; border-radius: 16px; padding: 10px 12px;
+        display: flex; align-items: center; gap: 10px; min-height: 58px;
+        box-shadow: 0 4px 12px rgba(245,158,11,.10);
+      }
+      .date-trigger:hover { border-color: var(--mango); }
+      .date-trigger[aria-expanded="true"] { border-color: var(--mango); box-shadow: 0 0 0 4px var(--mango-soft); }
+      .date-trigger .plane {
+        width: 36px; height: 36px; border-radius: 50%; background: var(--mango-soft); flex: none;
+        display: flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1;
+      }
+      .date-trigger .date-text { flex: 1; min-width: 0; }
+      .date-trigger .date-text strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+      .date-trigger .date-text span { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-top: 1px; white-space: nowrap; }
+      .date-trigger .chev { flex: none; font-size: 12px; font-weight: 900; color: var(--mango-deep); background: var(--mango-soft); border-radius: 999px; padding: 5px 9px; }
+      .mini-cal {
+        position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; width: 302px; max-width: calc(100vw - 48px);
+        background: #fff; border: 2px solid #fde68a; border-radius: 18px; padding: 12px;
+        box-shadow: 0 14px 30px rgba(180,110,20,.16);
+      }
+      .mini-cal.cal-right { left: auto; right: 0; }
+      .mini-cal[hidden] { display: none; }
+      .mini-cal .cal-title strong { font-size: 15px; }
+      .mini-cal .cal-day { height: 36px; min-height: 36px; font-size: 13.5px; }
+      .mini-cal .cal-day.is-in-range { background: var(--mango-soft); }
+      .mini-cal .cal-day.is-in-range.is-selected { background: var(--mango); }
+      .mini-cal .cal-hint { margin: 8px 0 0; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+      @media (max-width: 420px) {
+        .mini-cal, .mini-cal.cal-right { left: 0; right: auto; width: 100%; max-width: 100%; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .date-trigger { transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+        .date-trigger:active { transform: scale(.99); }
+      }
+
       /* ── 아이 생년월일 — 생일 카드 캘린더 ── */
       .birth-card {
         position: relative; overflow: visible;
@@ -395,13 +434,31 @@
 
           <div class="field">
             <div class="date-row">
-              <div>
-                <label for="entry">입국일</label>
-                <input type="date" id="entry" />
+              <div class="trip-field" id="entryField">
+                <span class="trip-label" id="entryLabel">입국일</span>
+                <button type="button" class="date-trigger" id="entryTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="entryCal" aria-labelledby="entryLabel entryDisplayMain">
+                  <span class="plane" aria-hidden="true">🛬</span>
+                  <span class="date-text">
+                    <strong id="entryDisplayMain">날짜 고르기</strong>
+                    <span id="entryDisplaySub">입국하는 날</span>
+                  </span>
+                  <span class="chev" id="entryChev">열기</span>
+                </button>
+                <div class="mini-cal" id="entryCal" role="dialog" aria-label="입국일 달력" hidden></div>
+                <input type="date" id="entry" class="birth-hidden" tabindex="-1" aria-hidden="true" />
               </div>
-              <div>
-                <label for="exit">출국일</label>
-                <input type="date" id="exit" />
+              <div class="trip-field" id="exitField">
+                <span class="trip-label" id="exitLabel">출국일</span>
+                <button type="button" class="date-trigger" id="exitTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="exitCal" aria-labelledby="exitLabel exitDisplayMain">
+                  <span class="plane" aria-hidden="true">🛫</span>
+                  <span class="date-text">
+                    <strong id="exitDisplayMain">날짜 고르기</strong>
+                    <span id="exitDisplaySub">집으로 오는 날</span>
+                  </span>
+                  <span class="chev" id="exitChev">열기</span>
+                </button>
+                <div class="mini-cal cal-right" id="exitCal" role="dialog" aria-label="출국일 달력" hidden></div>
+                <input type="date" id="exit" class="birth-hidden" tabindex="-1" aria-hidden="true" />
               </div>
             </div>
             <div class="presets" aria-label="기간 빠른 선택">
@@ -741,6 +798,99 @@
           });
         }
 
+        /* ── 입국·출국 심플 미니 달력 ── */
+        var tripView = { entry: null, exit: null };
+        var tripEls = {
+          entry: { input: entryEl, trigger: $("entryTrigger"), cal: $("entryCal"), main: $("entryDisplayMain"), sub: $("entryDisplaySub"), chev: $("entryChev"), field: $("entryField"), subText: "입국하는 날" },
+          exit: { input: exitEl, trigger: $("exitTrigger"), cal: $("exitCal"), main: $("exitDisplayMain"), sub: $("exitDisplaySub"), chev: $("exitChev"), field: $("exitField"), subText: "집으로 오는 날" }
+        };
+        function syncTripUI() {
+          ["entry", "exit"].forEach(function (key) {
+            var t = tripEls[key];
+            var d = parseDate(t.input.value);
+            if (!d) {
+              t.main.textContent = "날짜 고르기";
+              t.sub.textContent = t.subText;
+              return;
+            }
+            t.main.textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEK[d.getDay()] + ")";
+            t.sub.textContent = d.getFullYear() + "년 · " + t.subText;
+            if (!tripView[key]) tripView[key] = { y: d.getFullYear(), m: d.getMonth() };
+          });
+        }
+        function renderTripCal(key) {
+          var t = tripEls[key];
+          if (!tripView[key]) {
+            var init = parseDate(t.input.value) || new Date();
+            tripView[key] = { y: init.getFullYear(), m: init.getMonth() };
+          }
+          var v = tripView[key];
+          var entryD = parseDate(entryEl.value), exitD = parseDate(exitEl.value);
+          var rangeStart = entryD && exitD && exitD >= entryD ? entryD : null;
+          var rangeEnd = rangeStart ? exitD : null;
+          var first = new Date(v.y, v.m, 1);
+          var start = addDays(first, -first.getDay());
+          var todayStr = toISO(new Date());
+          var html = '<div class="cal-top">' +
+            '<button type="button" class="cal-nav" data-nav="-1" aria-label="이전 달">‹</button>' +
+            '<div class="cal-title"><strong>' + v.y + "년 " + (v.m + 1) + '월</strong></div>' +
+            '<button type="button" class="cal-nav" data-nav="1" aria-label="다음 달">›</button></div>' +
+            '<div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>' +
+            '<div class="cal-grid">';
+          for (var i = 0; i < 42; i++) {
+            var d = addDays(start, i);
+            var iso = toISO(d);
+            var cls = "cal-day";
+            if (d.getMonth() !== v.m) cls += " is-other";
+            if (d.getDay() === 0) cls += " is-sun";
+            if (d.getDay() === 6) cls += " is-sat";
+            if (rangeStart && d >= rangeStart && d <= rangeEnd) cls += " is-in-range";
+            if (parseDate(t.input.value) && iso === t.input.value) cls += " is-selected";
+            if (iso === todayStr) cls += " is-today";
+            html += '<button type="button" class="' + cls + '" data-date="' + iso + '" aria-label="' + d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + '일">' + d.getDate() + "</button>";
+          }
+          html += '</div><p class="cal-hint">날짜를 톡 누르면 바로 골라져요</p>';
+          t.cal.innerHTML = html;
+          Array.prototype.forEach.call(t.cal.querySelectorAll("[data-nav]"), function (btn) {
+            btn.addEventListener("click", function () {
+              v.m += parseInt(btn.getAttribute("data-nav"), 10);
+              if (v.m < 0) { v.m = 11; v.y--; }
+              if (v.m > 11) { v.m = 0; v.y++; }
+              renderTripCal(key);
+            });
+          });
+          Array.prototype.forEach.call(t.cal.querySelectorAll(".cal-day"), function (btn) {
+            btn.addEventListener("click", function () {
+              t.input.value = btn.getAttribute("data-date");
+              var nd = parseDate(t.input.value);
+              if (nd) tripView[key] = { y: nd.getFullYear(), m: nd.getMonth() };
+              setTripOpen(key, false);
+              compute();
+            });
+          });
+        }
+        function setTripOpen(key, open) {
+          var t = tripEls[key];
+          t.cal.hidden = !open;
+          t.trigger.setAttribute("aria-expanded", open ? "true" : "false");
+          t.chev.textContent = open ? "닫기" : "열기";
+          if (open) renderTripCal(key);
+        }
+        ["entry", "exit"].forEach(function (key) {
+          var t = tripEls[key];
+          t.trigger.addEventListener("click", function () {
+            var willOpen = t.cal.hidden;
+            ["entry", "exit"].forEach(function (k) { if (k !== key) setTripOpen(k, false); });
+            setTripOpen(key, willOpen);
+          });
+        });
+        document.addEventListener("click", function (ev) {
+          ["entry", "exit"].forEach(function (key) {
+            var t = tripEls[key];
+            if (!t.cal.hidden && !t.field.contains(ev.target)) setTripOpen(key, false);
+          });
+        });
+
         /* 기본값: 오늘 +30일 입국, 3주 체류, 만 6세 아이 */
         var today = new Date(); today.setHours(12, 0, 0, 0);
         var defEntry = addDays(today, 30);
@@ -752,7 +902,7 @@
         Array.prototype.forEach.call(document.querySelectorAll(".preset"), function (btn) {
           btn.addEventListener("click", function () {
             var e = parseDate(entryEl.value);
-            if (!e) { toast("입국일을 먼저 골라주세요."); entryEl.focus(); return; }
+            if (!e) { toast("입국일을 먼저 골라주세요."); $("entryTrigger").focus(); return; }
             exitEl.value = toISO(addDays(e, parseInt(btn.getAttribute("data-days"), 10) - 1));
             compute();
           });
@@ -822,6 +972,7 @@
 
         function compute() {
           if (typeof syncBirthUI === "function") syncBirthUI();
+          if (typeof syncTripUI === "function") syncTripUI();
           var entry = parseDate(entryEl.value);
           var exit = parseDate(exitEl.value);
           var birth = parseDate(birthEl.value);
