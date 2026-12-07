@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="apple-touch-icon" href="favicon.png" />
-    <title>냠냠체크 — 유명인이 진짜 찾는 단골 맛집 | 망고체크</title>
+    <title>냠냠체크 — 유명인이 진짜 찾는 단골 맛집</title>
     <meta name="description" content="성시경·최자·풍자가 방송에서 찾은 집부터 최태원·정용진 회장의 단골, 나경원·정청래 의원의 지역 맛집까지. 출처 링크로 직접 확인하는 단골 맛집 16곳." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://wingsh.github.io/nyamnyam/" />
@@ -171,11 +171,15 @@
       select.region:focus { outline: 3px solid var(--mango); outline-offset: 1px; }
 
       /* ── 인물 바 ─────────────────────────── */
-      .people { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+      .people { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #e8cfa8 transparent; }
+      .people::-webkit-scrollbar { height: 6px; }
+      .people::-webkit-scrollbar-track { background: transparent; }
+      .people::-webkit-scrollbar-thumb { background: #e8cfa8; border-radius: 999px; }
+      .people::-webkit-scrollbar-thumb:hover { background: #d9b98b; }
       .person {
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); cursor: pointer;
-        border-radius: 16px; padding: 10px 13px; font: inherit; color: var(--ink);
-        display: flex; align-items: center; gap: 10px; min-width: 176px; text-align: left;
+        border-radius: 16px; padding: 10px 12px; font: inherit; color: var(--ink);
+        display: flex; align-items: center; gap: 9px; min-width: 166px; text-align: left;
         scroll-snap-align: start; flex: none;
       }
       .person:hover { border-color: var(--mango); }
@@ -763,7 +767,7 @@
         bar.innerHTML = "";
         const allBtn = el("button", "person all");
         allBtn.type = "button";
-        allBtn.setAttribute("aria-pressed", String(state.person === null));
+        allBtn.setAttribute("aria-pressed", String(state.person === null && state.cat === "all" && state.region === "all"));
         const mark = el("span", "allmark", "🍽");
         allBtn.appendChild(mark);
         const allWho = el("span", "who");
@@ -831,16 +835,17 @@
         const src = el("a", "src");
         src.href = p.source.url; src.target = "_blank"; src.rel = "noopener";
         src.title = p.source.name;
-        src.appendChild(document.createTextNode("출처 " + person.name + " · " + (p.source.name.split("—")[0].trim())));
+        let short = p.source.name.split("—")[0].trim().replace(new RegExp("^" + person.name + "의\\s*"), "");
+        src.appendChild(document.createTextNode("출처 · " + short));
         const ext = el("span", null, "↗");
         ext.setAttribute("aria-hidden", "true");
         src.appendChild(ext);
         acts.appendChild(src);
 
-        [["naver", "네이버지도", p.naver], ["kakao", "카카오맵", p.kakao]].forEach(([k, label, url]) => {
+        [["naver", "네이버", p.naver, "네이버지도"], ["kakao", "카카오", p.kakao, "카카오맵"]].forEach(([k, label, url, full]) => {
           const a = el("a", "map " + k, label);
           a.href = url; a.target = "_blank"; a.rel = "noopener";
-          a.setAttribute("aria-label", p.name + " " + label + "에서 보기");
+          a.setAttribute("aria-label", p.name + " " + full + "에서 보기");
           acts.appendChild(a);
         });
         art.appendChild(acts);
@@ -859,7 +864,10 @@
 
         document.querySelectorAll("#catChips .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === state.cat)));
         document.querySelectorAll("#peopleBar .person").forEach((b, i) => {
-          b.setAttribute("aria-pressed", String(i === 0 ? state.person === null : DATA.people[i - 1].id === state.person));
+          const on = i === 0
+            ? (state.person === null && state.cat === "all" && state.region === "all")
+            : DATA.people[i - 1].id === state.person;
+          b.setAttribute("aria-pressed", String(on));
         });
         $("#region").value = state.region;
       }
