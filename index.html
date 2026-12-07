@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필리핀 30일 무비자 체류일수 계산기 · LCC 수하물 비교 | 트립체크</title>
+<meta name="description" content="필리핀 여행 전 30일 무비자 체류일수를 입국일·귀국일로 자동 계산하고, 만 15세 미만 자녀 동반 여부에 따른 WEG·서류를 자가진단합니다. 진에어·세부퍼시픽·제주항공·트리니티(티웨이)·에어부산 기내·위탁 수하물 규정도 한 번에 비교하세요.">
+<meta name="keywords" content="필리핀 무비자, 30일 체류 계산, WEG, eTravel, 필리핀 입국서류, LCC 수하물, 진에어 수하물, 세부퍼시픽 수하물, 제주항공 수하물, 트리웨이, 에어부산 수하물">
+<meta name="author" content="트립체크">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wingsh.github.io/">
+<meta name="theme-color" content="#0f6e8c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1a20" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="트립체크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://wingsh.github.io/">
+<meta property="og:title" content="필리핀 30일 무비자 체류일수 계산기 · LCC 수하물 비교">
+<meta property="og:description" content="입국일·귀국일만 넣으면 무비자 30일 초과 여부와 필요 서류를 바로 확인. 진에어·세부퍼시픽·제주항공·트리니티·에어부산 수하물 규정 비교까지.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="필리핀 30일 무비자 체류일수 계산기 · LCC 수하물 비교">
+<meta name="twitter:description" content="무비자 체류일수 자동 계산 + 자녀 동반 서류 자가진단 + LCC 수하물 비교.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f6e8c'/%3E%3Cpath d='M28 38h44a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V44a6 6 0 0 1 6-6z' fill='%23fff'/%3E%3Cpath d='M40 38v-6a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v6' stroke='%23fff' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6f8; --bg2:#eaeff3; --surface:#ffffff; --surface2:#f8fafb;
+  --text:#132126; --muted:#5c6b70; --line:#dfe6ea;
+  --brand:#0f6e8c; --brand-dark:#0a4f64; --brand-soft:#e5f2f6;
+  --ok:#0f7a4f; --ok-soft:#e6f6ee; --warn:#9a5b00; --warn-soft:#fdf3e2;
+  --bad:#a02a20; --bad-soft:#fdeceb;
+  --radius:16px; --shadow:0 1px 2px rgba(15,32,40,.04), 0 8px 24px -12px rgba(15,32,40,.18);
+  --maxw:940px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1a20; --bg2:#0e242c; --surface:#122a33; --surface2:#15323d;
+    --text:#e8f1f4; --muted:#9db3bb; --line:#24424e;
+    --brand:#5cc6e3; --brand-dark:#8ad8ee; --brand-soft:#12333f;
+    --ok:#5ed3a0; --ok-soft:#11342a; --warn:#f0bf74; --warn-soft:#33280f;
+    --bad:#f09a92; --bad-soft:#3a1c1a;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -16px rgba(0,0,0,.7);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px; line-height:1.65; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:var(--brand); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--brand) 35%, transparent)}
+a:hover{border-bottom-color:var(--brand)}
+h1,h2,h3,h4{line-height:1.3; letter-spacing:-.02em; margin:0}
+p{margin:0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+
+/* ---------- header ---------- */
+.site-header{
+  background:linear-gradient(160deg,#0b5e78 0%, #0f6e8c 45%, #12809f 100%);
+  color:#fff; padding:30px 0 0; position:relative; overflow:hidden;
+}
+.site-header::after{
+  content:""; position:absolute; inset:auto -10% -60% 40%; height:220px;
+  background:radial-gradient(closest-side, rgba(255,255,255,.14), transparent 70%);
+}
+.brand{display:flex; align-items:center; gap:12px; position:relative; z-index:1}
+.brand-mark{
+  width:40px; height:40px; border-radius:12px; background:rgba(255,255,255,.16);
+  display:grid; place-items:center; flex:none; backdrop-filter:blur(4px);
+}
+.brand-mark svg{width:22px; height:22px}
+.brand-name{font-size:1.05rem; font-weight:800; letter-spacing:.02em}
+.brand-sub{font-size:.78rem; opacity:.8; font-weight:500}
+.hero{padding:20px 0 26px; position:relative; z-index:1}
+.hero h1{font-size:clamp(1.5rem, 4.6vw, 2.1rem); font-weight:800; letter-spacing:-.03em}
+.hero p{margin-top:10px; font-size:.95rem; max-width:52ch; color:rgba(255,255,255,.86)}
+.hero-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.hero-badges span{
+  font-size:.75rem; font-weight:600; padding:5px 11px; border-radius:999px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2);
+}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex; gap:6px; position:relative; z-index:2; margin-top:6px}
+.tab{
+  appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:.92rem;
+  color:rgba(255,255,255,.82); background:rgba(255,255,255,.10);
+  padding:13px 18px; border-radius:14px 14px 0 0; display:flex; align-items:center; gap:8px;
+  transition:background .15s, color .15s;
+}
+.tab:hover{background:rgba(255,255,255,.18); color:#fff}
+.tab[aria-selected="true"]{background:var(--bg); color:var(--text); box-shadow:0 -1px 0 rgba(0,0,0,.04)}
+.tab .tab-ico{font-size:1rem; line-height:1}
+.tab:focus-visible{outline:3px solid #fff; outline-offset:-3px}
+
+main{padding:26px 0 0}
+.panel[hidden]{display:none}
+.panel:focus{outline:none}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:22px;
+}
+.card + .card{margin-top:16px}
+.card-head{display:flex; align-items:flex-start; gap:12px; margin-bottom:4px}
+.card-head h2{font-size:1.13rem; font-weight:800}
+.card-head .step{
+  flex:none; width:26px; height:26px; border-radius:9px; background:var(--brand-soft); color:var(--brand);
+  font-size:.8rem; font-weight:800; display:grid; place-items:center; margin-top:2px;
+}
+.card-desc{color:var(--muted); font-size:.88rem; margin:6px 0 0}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:620px){ .grid2{grid-template-columns:1fr} }
+
+/* ---------- form ---------- */
+.field{display:flex; flex-direction:column; gap:7px; min-width:0}
+.field label{font-size:.82rem; font-weight:700; color:var(--muted); letter-spacing:0}
+.field .hint{font-size:.76rem; color:var(--muted); font-weight:500}
+input[type=date], select{
+  appearance:none; font:inherit; color:var(--text); background:var(--surface2);
+  border:1px solid var(--line); border-radius:11px; padding:11px 12px; width:100%;
+  min-height:46px;
+}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c6b70' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
+}
+input[type=date]:focus-visible, select:focus-visible{outline:2px solid var(--brand); outline-offset:1px; border-color:var(--brand)}
+.field.err input{border-color:var(--bad)}
+.field-msg{font-size:.78rem; color:var(--bad); font-weight:600; min-height:1.1em}
+
+/* ---------- result ---------- */
+.result{
+  margin-top:18px; border-radius:14px; border:1px solid var(--line); background:var(--surface2);
+  padding:18px; display:none;
+}
+.result.show{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.verdict{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.badge{
+  display:inline-flex; align-items:center; gap:7px; font-size:.88rem; font-weight:800;
+  padding:9px 14px; border-radius:999px; border:1px solid transparent;
+}
+.badge.ok{background:var(--ok-soft); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 22%, transparent)}
+.badge.warn{background:var(--warn-soft); color:var(--warn); border-color:color-mix(in srgb, var(--warn) 24%, transparent)}
+.badge.bad{background:var(--bad-soft); color:var(--bad); border-color:color-mix(in srgb, var(--bad) 24%, transparent)}
+.verdict-note{font-size:.86rem; color:var(--muted); flex:1 1 240px}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px}
+@media (max-width:560px){ .stats{grid-template-columns:1fr 1fr} .stats .stat:first-child{grid-column:1/-1} }
+.stat{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.stat dt{font-size:.74rem; font-weight:700; color:var(--muted); letter-spacing:.01em}
+.stat dd{margin:3px 0 0; font-size:1.02rem; font-weight:800; letter-spacing:-.02em}
+.stat dd small{font-size:.78rem; font-weight:600; color:var(--muted); margin-left:4px}
+.result-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.btn{
+  appearance:none; font:inherit; font-weight:700; font-size:.84rem; cursor:pointer;
+  border-radius:10px; padding:9px 14px; border:1px solid var(--line);
+  background:var(--surface); color:var(--text);
+}
+.btn:hover{border-color:var(--brand); color:var(--brand)}
+.btn.primary{background:var(--brand); border-color:var(--brand); color:#fff}
+.btn.primary:hover{background:var(--brand-dark); border-color:var(--brand-dark); color:#fff}
+.btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translate(-50%, 12px); opacity:0;
+  background:#132126; color:#fff; font-size:.84rem; font-weight:600; padding:10px 16px;
+  border-radius:10px; pointer-events:none; transition:opacity .2s, transform .2s; z-index:50;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* ---------- checklist ---------- */
+.checklist-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:26px; flex-wrap:wrap}
+.checklist-head h2{font-size:1.06rem; font-weight:800}
+.checklist-head .count{font-size:.8rem; color:var(--muted); font-weight:600}
+.clist{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:9px}
+.clist li{
+  display:flex; gap:11px; align-items:flex-start; padding:13px 14px; border-radius:12px;
+  border:1px solid var(--line); background:var(--surface2);
+}
+.clist li.req{border-left:3px solid var(--bad)}
+.clist li.cond{border-left:3px solid var(--warn)}
+.clist li.rec{border-left:3px solid var(--brand)}
+.clist .tag{
+  flex:none; font-size:.68rem; font-weight:800; letter-spacing:.02em; padding:3px 7px;
+  border-radius:6px; margin-top:3px;
+}
+.clist li.req .tag{background:var(--bad-soft); color:var(--bad)}
+.clist li.cond .tag{background:var(--warn-soft); color:var(--warn)}
+.clist li.rec .tag{background:var(--brand-soft); color:var(--brand)}
+.clist h3{font-size:.93rem; font-weight:750}
+.clist p{font-size:.84rem; color:var(--muted); margin-top:3px}
+.clist p a{font-weight:600}
+
+/* ---------- notes ---------- */
+.note{
+  display:flex; gap:10px; padding:13px 15px; border-radius:12px; font-size:.83rem;
+  background:var(--brand-soft); color:var(--text); border:1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+  margin-top:16px;
+}
+.note .ico{flex:none}
+.note strong{font-weight:800}
+.note.caution{background:var(--warn-soft); border-color:color-mix(in srgb, var(--warn) 22%, transparent)}
+
+/* ---------- comparison table ---------- */
+.legend{display:flex; flex-wrap:wrap; gap:14px; margin:14px 0 0; font-size:.78rem; color:var(--muted)}
+.legend b{color:var(--text)}
+.tbl-wrap{margin-top:16px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface)}
+table.cmp{width:100%; border-collapse:collapse; font-size:.84rem}
+table.cmp th, table.cmp td{padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+table.cmp thead th{
+  background:var(--surface2); font-size:.76rem; font-weight:800; color:var(--muted);
+  letter-spacing:.01em; white-space:nowrap;
+}
+table.cmp tbody th{font-weight:750; white-space:nowrap}
+table.cmp tbody tr:last-child th, table.cmp tbody tr:last-child td{border-bottom:0}
+table.cmp td .sub{display:block; color:var(--muted); font-size:.78rem; margin-top:2px}
+.cm-chip{display:inline-block; font-weight:800; font-size:.78rem; padding:2px 8px; border-radius:6px}
+.cm-chip.no{background:var(--bad-soft); color:var(--bad)}
+.cm-chip.yes{background:var(--ok-soft); color:var(--ok)}
+.cm-chip.mid{background:var(--warn-soft); color:var(--warn)}
+@media (max-width:720px){
+  .tbl-wrap{border:0; background:transparent; overflow:visible}
+  table.cmp, table.cmp thead, table.cmp tbody, table.cmp tr, table.cmp th, table.cmp td{display:block}
+  table.cmp thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  table.cmp tr{
+    background:var(--surface); border:1px solid var(--line); border-radius:13px;
+    padding:14px 15px; margin-bottom:10px; box-shadow:var(--shadow);
+  }
+  table.cmp tbody th{
+    font-size:.95rem; padding:0 0 8px; border-bottom:1px solid var(--line); margin-bottom:8px;
+    white-space:normal;
+  }
+  table.cmp td{padding:5px 0 5px; border:0; display:flex; gap:12px; justify-content:space-between; align-items:baseline}
+  table.cmp td::before{
+    content:attr(data-label); flex:none; width:37%; font-size:.75rem; font-weight:700; color:var(--muted);
+  }
+  table.cmp td > span{text-align:right}
+  table.cmp td .sub{text-align:right}
+}
+
+/* ---------- tips ---------- */
+.tips{margin-top:26px; display:grid; gap:12px}
+@media (min-width:700px){ .tips{grid-template-columns:1fr 1fr} }
+.tip{background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:15px 16px}
+.tip h3{font-size:.9rem; font-weight:800; display:flex; gap:8px; align-items:baseline}
+.tip h3 .n{color:var(--brand); font-size:.78rem; font-weight:800}
+.tip p{font-size:.83rem; color:var(--muted); margin-top:5px}
+.tip p + p{margin-top:7px}
+
+/* ---------- FAQ ---------- */
+details.faq{
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0;
+  margin-top:10px; overflow:hidden;
+}
+details.faq summary{
+  cursor:pointer; padding:14px 16px; font-weight:750; font-size:.9rem; list-style:none;
+  display:flex; justify-content:space-between; gap:12px; align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋"; color:var(--brand); font-weight:800; flex:none}
+details.faq[open] summary::after{content:"－"}
+details.faq .faq-body{padding:0 16px 15px; font-size:.85rem; color:var(--muted)}
+details.faq .faq-body a{font-weight:600}
+
+/* ---------- sponsor slots (예약된 여백) ---------- */
+.slot{
+  margin:26px 0; border:1px dashed var(--line); border-radius:14px;
+  min-height:0; display:none; align-items:center; justify-content:center;
+  color:var(--muted); font-size:.8rem; padding:18px;
+}
+.slot.active{display:flex; min-height:96px; background:var(--surface)}
+
+/* ---------- footer ---------- */
+footer{margin-top:44px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:.8rem}
+footer .frow{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+footer p + p{margin-top:8px}
+footer a{border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--brand)}
+.src-list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:5px; font-size:.78rem}
+@media print{
+  .site-header{background:#fff; color:#000}
+  .tabs,.result-actions,.slot{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">트립체크</div>
+        <div class="brand-sub">필리핀 여행 준비 도구</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>필리핀 무비자 체류일수 계산기 &amp; LCC 수하물 비교</h1>
+      <p>입국일과 귀국일만 넣으면 30일 무비자 초과 여부와 필요한 서류를 바로 확인할 수 있습니다. 저가항공 수하물 규정도 같은 화면에서 비교하세요.</p>
+      <div class="hero-badges">
+        <span>회원가입 없음</span>
+        <span>입력값 서버 전송 없음</span>
+        <span>무료</span>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="도구 선택">
+      <button class="tab" role="tab" id="tab-visa" aria-controls="panel-visa" aria-selected="true" tabindex="0">
+        <span class="tab-ico" aria-hidden="true">🛂</span> 무비자 체류일수 · 서류
+      </button>
+      <button class="tab" role="tab" id="tab-bag" aria-controls="panel-bag" aria-selected="false" tabindex="-1">
+        <span class="tab-ico" aria-hidden="true">🧳</span> LCC 수하물 비교
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ============================================================
+         TAB 1 — 무비자 체류일수 계산기 & 입국 서류 자가진단
+         ============================================================ -->
+    <section class="panel" id="panel-visa" role="tabpanel" aria-labelledby="tab-visa" tabindex="0">
+
+      <!-- AD SLOT 1 (상단 가로형, 향후 삽입 예정) : class="slot" 에 active 를 붙이면 표시됩니다 -->
+      <div class="slot" id="slot-top" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="step" aria-hidden="true">1</span>
+          <div>
+            <h2>여행 날짜 입력</h2>
+            <p class="card-desc">체류일수는 <strong>입국일 다음 날을 1일차</strong>로 셉니다. 대한민국 여권 소지자는 관광 목적 30일까지 무비자 체류가 가능합니다.</p>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:16px">
+          <div class="field" id="f-arrive">
+            <label for="arrive">필리핀 입국일</label>
+            <input type="date" id="arrive" autocomplete="off">
+            <span class="field-msg" id="msg-arrive"></span>
+          </div>
+          <div class="field" id="f-leave">
+            <label for="leave">필리핀 출국일 <span class="hint">(한국 도착일 기준)</span></label>
+            <input type="date" id="leave" autocomplete="off">
+            <span class="field-msg" id="msg-leave"></span>
+          </div>
+        </div>
+
+        <div class="field" id="f-passport" style="margin-top:6px">
+          <label for="passport">여권 만료일 <span class="hint">(선택 · 입력하면 유효기간을 함께 확인합니다)</span></label>
+          <input type="date" id="passport" autocomplete="off">
+          <span class="field-msg" id="msg-passport"></span>
+        </div>
+
+        <div class="result" id="result" aria-live="polite">
+          <div class="verdict">
+            <span class="badge ok" id="verdict-badge">무비자 체류 가능</span>
+            <span class="verdict-note" id="verdict-note"></span>
+          </div>
+          <dl class="stats">
+            <div class="stat"><dt>체류일수</dt><dd id="st-days">–</dd></div>
+            <div class="stat"><dt>무비자 마지막 날</dt><dd id="st-limit">–</dd></div>
+            <div class="stat"><dt>여권 유효기간</dt><dd id="st-passport">–</dd></div>
+          </dl>
+          <div class="result-actions">
+            <button class="btn primary" type="button" id="btn-copy">결과 복사</button>
+            <button class="btn" type="button" id="btn-reset">입력 초기화</button>
+          </div>
+        </div>
+
+        <div class="note caution" style="margin-top:14px">
+          <span class="ico" aria-hidden="true">⚠️</span>
+          <div><strong>입국 심사에서 찍히는 ‘ADMITTED UNTIL’(체류 만료일)이 가장 정확합니다.</strong> 계산 기준은 자료마다 하루 차이가 날 수 있으니, 입국 직후 여권 스탬프의 날짜를 사진으로 남기고 그 날짜를 기준으로 일정을 잡으세요. 체류 기간을 넘기면 하루만 지나도 과태료가 붙습니다.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="step" aria-hidden="true">2</span>
+          <div>
+            <h2>입국 서류 자가진단</h2>
+            <p class="card-desc">동반 형태와 자녀 나이를 고르면 필요한 서류만 골라서 보여드립니다. 만 15세 미만은 필리핀 입국일 기준 나이입니다.</p>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:16px">
+          <div class="field">
+            <label for="minor">함께 가는 만 15세 미만 자녀가 있나요?</label>
+            <select id="minor">
+              <option value="none">없음 (성인만 여행) / 만 15세 이상</option>
+              <option value="under15">있음 (만 15세 미만)</option>
+            </select>
+          </div>
+          <div class="field" id="f-group" hidden>
+            <label for="group">자녀와 누가 동반하나요?</label>
+            <select id="group">
+              <option value="both">부모 모두</option>
+              <option value="one">부모 중 한 명</option>
+              <option value="other">부모가 아닌 보호자·인솔자</option>
+              <option value="solo">동반자 없이 단독</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2" id="row-surname" style="margin-top:14px" hidden>
+          <div class="field">
+            <label for="surname">부모와 자녀의 여권상 영문 성(Family Name)이 같나요?</label>
+            <select id="surname">
+              <option value="same">같음</option>
+              <option value="diff">다름 (예: 자녀가 어머니 성을 쓰는 경우)</option>
+            </select>
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="field">
+            <label for="school">어학원·캠프·학교에 등록하나요?</label>
+            <select id="school">
+              <option value="no">아니오 (관광·방문)</option>
+              <option value="yes">예 (어학연수·캠프 등록)</option>
+            </select>
+          </div>
+          <div class="field"></div>
+        </div>
+
+        <div class="checklist-head">
+          <h2>필요 서류 체크리스트</h2>
+          <span class="count" id="clist-count"></span>
+        </div>
+        <ul class="clist" id="clist"></ul>
+
+        <div class="note" style="margin-top:16px">
+          <span class="ico" aria-hidden="true">ℹ️</span>
+          <div>이 체크리스트는 일반적인 관광·단기 연수 기준의 안내입니다. 서류 요건은 수시로 바뀌고 심사관 재량이 적용되므로, 출발 전 <a href="https://www.philippinetourism.co.kr/travel/kids" target="_blank" rel="noopener">필리핀 관광부 안내</a>와 <a href="https://philembassy-seoul.com/visa" target="_blank" rel="noopener">주한 필리핀 대사관</a> 공지를 한 번 더 확인하세요.</div>
+        </div>
+      </div>
+
+      <!-- AD SLOT 2 (본문 하단, 제휴 배너 예약 위치) -->
+      <div class="slot" id="slot-visa-bottom" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>자주 헷갈리는 것들</h2>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <details class="faq">
+            <summary>30일은 입국일부터인가요, 다음 날부터인가요?</summary>
+            <div class="faq-body">자료마다 설명이 갈립니다. 이 계산기는 필리핀 관광부 안내 사례와 실제 입국 스탬프 표기를 따라 <strong>입국일 다음 날을 1일차</strong>로 셉니다(1월 5일 입국 → 2월 4일이 30일째, 2월 4일 출국까지 무비자). 다만 심사관이 찍는 <strong>ADMITTED UNTIL</strong> 날짜가 최종 기준이므로, 하루라도 애매하면 스탬프를 확인하세요.</div>
+          </details>
+          <details class="faq">
+            <summary>31일이 되면 어떻게 하나요?</summary>
+            <div class="faq-body">입국 후 필리핀 이민국(BI)에서 체류 연장을 신청합니다. 무비자 30일에 29일을 더하는 1차 연장이 일반적이며, 만료 최소 1주일 전에 신청하는 것이 원칙입니다. 59일을 넘기면 ACR I-Card(외국인 등록증) 대상이 됩니다. 출발 전 주한 필리핀 대사관에서 59일 비자를 받고 들어가는 방법도 있습니다.</div>
+          </details>
+          <details class="faq">
+            <summary>엄마만 아이와 함께 갈 때 WEG(면제허가)가 필요한가요?</summary>
+            <div class="faq-body">아니요. 부모 중 한 명이라도 동반하면 WEG 대상이 아닙니다. 다만 부모임을 증명할 수 있어야 하므로, <strong>여권상 성이 다르면 영문 가족관계증명서(또는 영문 주민등록등본)</strong>를 준비하세요. 성이 같아도 심사관 재량으로 요구할 수 있어 지참을 권합니다. WEG와 수수료(3,120페소)는 부모가 동반하지 않은 만 15세 미만 아동에게만 해당합니다.</div>
+          </details>
+          <details class="faq">
+            <summary>eTravel은 유료인가요?</summary>
+            <div class="faq-body">100% 무료입니다. 도착 예정 시각 기준 72시간(3일) 이내에 <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a> 공식 사이트에서만 등록하세요. 등록·QR 발급에 돈을 요구하는 사이트는 사칭입니다. 발급된 QR은 탑승 전 항공사 직원이 확인하므로 캡처해 두세요.</div>
+          </details>
+          <details class="faq">
+            <summary>어학원에 다니면 SSP가 꼭 필요한가요?</summary>
+            <div class="faq-body">필리핀에서 공부(어학연수 포함)를 하려면 기간과 상관없이 SSP(특별학업허가서)가 필요합니다. 이민국에 정식 등록된 교육기관만 신청할 수 있고, 보통 학원이 대행합니다. 등록 전에 “BI 인증 기관인지, SSP 비용이 등록비에 포함인지”를 확인하세요. SSP를 받아도 체류 기간이 늘어나지는 않습니다.</div>
+          </details>
+          <details class="faq">
+            <summary>여권 유효기간은 얼마나 남아야 하나요?</summary>
+            <div class="faq-body">필리핀 입국 요건은 <strong>체류 예정 기간을 넘겨 6개월 이상</strong> 남은 여권입니다. 즉 ‘귀국일 + 6개월’까지 유효해야 합니다. 3월 31일까지 머문다면 9월 30일 이후까지 유효한 여권이어야 합니다. 위 입력란에 여권 만료일을 넣으면 자동으로 확인해 드립니다.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2 — LCC 수하물 규정 비교
+         ============================================================ -->
+    <section class="panel" id="panel-bag" role="tabpanel" aria-labelledby="tab-bag" tabindex="0" hidden>
+
+      <div class="slot" id="slot-bag-top" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="step" aria-hidden="true">1</span>
+          <div>
+            <h2>항공사별 수하물 한눈에 보기</h2>
+            <p class="card-desc">국제선 일반 노선(일본·동남아 등) 성인 기준, 2026년 12월 항공사 공식 안내 확인 내용입니다. 요금과 허용량은 노선·운임·시점에 따라 달라지므로 결제 전 예약 내역과 항공사 홈페이지를 꼭 대조하세요.</p>
+          </div>
+        </div>
+
+        <div class="legend" aria-hidden="true">
+          <span><b>기내</b> = 무료 휴대 수하물</span>
+          <span><b>최저 운임</b> = 가장 싼 운임의 무료 위탁</span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="cmp">
+            <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">저가항공사별 기내·위탁 수하물 규정 비교표</caption>
+            <thead>
+              <tr>
+                <th scope="col">항공사</th>
+                <th scope="col">기내 수하물</th>
+                <th scope="col">최저 운임 위탁</th>
+                <th scope="col">위탁 포함 운임</th>
+                <th scope="col">위탁 1개 한도</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">진에어<br><span class="sub">LJ</span></th>
+                <td data-label="기내 수하물"><span>10kg 1개 <span class="sub">115cm · 일부 노선 12kg</span></span></td>
+                <td data-label="최저 운임 위탁"><span><span class="cm-chip yes">15kg</span><span class="sub">동남아·일본 등 기본 포함</span></span></td>
+                <td data-label="위탁 포함 운임"><span>전 운임 15kg<span class="sub">괌은 23kg 2개</span></span></td>
+                <td data-label="위탁 1개 한도"><span>3면 합 203cm<br>32kg</span></td>
+              </tr>
+              <tr>
+                <th scope="row">세부퍼시픽<br><span class="sub">5J</span></th>
+                <td data-label="기내 수하물"><span>7kg <span class="sub">가방 1 + 소지품 1 합산 · 56×36×23cm</span></span></td>
+                <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">GO Basic</span></span></td>
+                <td data-label="위탁 포함 운임"><span>GO Easy·Flexi 20kg<span class="sub">+4·8·12kg 단위 추가</span></span></td>
+                <td data-label="위탁 1개 한도"><span>32kg<br>한 변 99cm 초과 시 추가 요금</span></td>
+              </tr>
+              <tr>
+                <th scope="row">제주항공<br><span class="sub">7C</span></th>
+                <td data-label="기내 수하물"><span>10kg <span class="sub">캐리어 1 + 소지품 1 합산 · 115cm</span></span></td>
+                <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">베이직</span></span></td>
+                <td data-label="위탁 포함 운임"><span>스탠다드 15kg<br>BIZ LITE 30kg</span></td>
+                <td data-label="위탁 1개 한도"><span>3면 합 158cm<br>32kg</span></td>
+              </tr>
+              <tr>
+                <th scope="row">트리니티항공<br><span class="sub">옛 티웨이 · TW</span></th>
+                <td data-label="기내 수하물"><span>10kg <span class="sub">가방 1 + 소지품 1 합산 · 115cm</span></span></td>
+                <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">이벤트 운임</span></span></td>
+                <td data-label="위탁 포함 운임"><span>스마트 15kg<br>일반 20kg</span></td>
+                <td data-label="위탁 1개 한도"><span>3면 합 203cm<br>32kg</span></td>
+              </tr>
+              <tr>
+                <th scope="row">에어부산<br><span class="sub">BX</span></th>
+                <td data-label="기내 수하물"><span>10kg 1개 <span class="sub">+ 노트북·핸드백 1개 · 115cm</span></span></td>
+                <td data-label="최저 운임 위탁"><span><span class="cm-chip no">0kg</span><span class="sub">특가·이벤트</span></span></td>
+                <td data-label="위탁 포함 운임"><span>실속·일반 15kg</span></td>
+                <td data-label="위탁 1개 한도"><span>3면 합 203cm<br>32kg</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note" style="margin-top:16px">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div><strong>2026~2027년 항공사 재편이 진행 중입니다.</strong> 티웨이항공은 2026년 9월 10일부터 <strong>트리니티항공</strong>으로 이름을 바꿔 운항하며(항공사 코드 TW·편명·예약 조건 동일), 진에어·에어부산·에어서울은 2027년 3월 17일 <strong>통합 진에어</strong>로 출범할 예정입니다. 예약 확인서에 옛 이름이 남아 있어도 탑승에는 문제가 없지만, 통합 이후 탑승분은 수하물 기준이 달라질 수 있습니다.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="step" aria-hidden="true">2</span>
+          <div>
+            <h2>수하물 요금 아끼는 순서</h2>
+            <p class="card-desc">같은 짐이라도 어디서 사느냐로 값이 크게 갈립니다. 아래 순서대로 확인하면 대부분의 경우 가장 싸게 끝납니다.</p>
+          </div>
+        </div>
+
+        <div class="tips">
+          <div class="tip">
+            <h3><span class="n">01</span> 운임 이름부터 확인</h3>
+            <p>가장 싼 운임은 위탁이 <strong>0kg</strong>인 경우가 많습니다. 예약 화면에서 운임명 옆 수하물 표시를 캡처해 두면 공항에서 근거가 됩니다.</p>
+            <p>15kg·20kg은 ‘가방 1개’가 아니라 <strong>합계 무게</strong>입니다. 캐리어 1개가 15kg을 넘으면 초과 요금이 붙습니다.</p>
+          </div>
+          <div class="tip">
+            <h3><span class="n">02</span> 온라인 사전 구매 &gt; 공항 현장</h3>
+            <p>항공사 공홈·앱에서 미리 사는 편이 공항 카운터에서 사는 것보다 대체로 20~50% 쌉니다. 마감은 보통 <strong>출발 24시간 전</strong>이고, 세부퍼시픽은 출발 2시간 전까지 온라인 추가가 가능합니다.</p>
+            <p>일단 사면 취소·변경이 어려운 경우가 많으니 짐 무게를 재고 나서 결제하세요.</p>
+          </div>
+          <div class="tip">
+            <h3><span class="n">03</span> 대행사 발권이면 공홈 ‘예약 관리’에서</h3>
+            <p>트립닷컴·야놀자 등에서 산 항공권도 항공사 홈페이지의 <strong>나의 예약 / Manage Booking</strong>에 예약번호(6자리)와 영문 성을 넣으면 수하물을 추가할 수 있습니다.</p>
+            <p>대행사 전용 특가 운임은 일부 서비스가 잠겨 있을 수 있고, 이때는 대행사 앱에서 추가해야 합니다.</p>
+          </div>
+          <div class="tip">
+            <h3><span class="n">04</span> 기내 무게에 면세품도 들어갑니다</h3>
+            <p>출국장 면세점에서 산 물건도 기내 허용량에 포함됩니다. 기내 가방은 규정보다 1kg 정도 여유를 두세요. 초과하면 탑승구에서 위탁 처리되며 수수료가 붙습니다.</p>
+          </div>
+          <div class="tip">
+            <h3><span class="n">05</span> 보조배터리·전자담배는 기내만</h3>
+            <p>보조배터리, 전자담배, 귀중품은 위탁 수하물로 부칠 수 없습니다. 보조배터리는 100Wh 이하 2개까지 기내 반입이 일반적이며, 선반 보관이 제한되는 경우가 있으니 몸에 소지하세요.</p>
+          </div>
+          <div class="tip">
+            <h3><span class="n">06</span> 32kg 초과는 분리 포장</h3>
+            <p>위탁 가방 1개는 32kg을 넘을 수 없습니다. 넘으면 가방을 나눠야 하고, 개수가 늘면 요금도 따로 붙습니다. 큰 캐리어는 3면 합 기준(제주항공 158cm, 나머지 203cm)도 함께 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>수하물 자주 묻는 질문</h2>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <details class="faq">
+            <summary>기내 7kg과 10kg은 체감이 많이 다른가요?</summary>
+            <div class="faq-body">네. 세부퍼시픽은 가방과 소지품을 합쳐 7kg이라 20인치 캐리어를 채우면 쉽게 넘습니다. 국내 LCC(10kg)와 왕복을 섞어 타는 경우, 가는 편과 오는 편의 기준이 다르다는 점을 기억하세요.</div>
+          </details>
+          <details class="faq">
+            <summary>가족끼리 수하물 무게를 합칠 수 있나요?</summary>
+            <div class="faq-body">항공사마다 다릅니다. 트리니티항공은 함께 탑승하는 가족·일행 간 합산을 공식 안내하고 있고, 세부퍼시픽은 탑승객 간 합산이 되지 않습니다. 진에어·제주항공 등도 대체로 합산이 가능하지만 괌·사이판 등 일부 노선은 예외입니다. 예약 시 항공사 안내를 확인하세요.</div>
+          </details>
+          <details class="faq">
+            <summary>공항에서 사면 얼마나 더 비싼가요?</summary>
+            <div class="faq-body">노선과 무게에 따라 다르지만, 온라인 사전 구매 대비 1.5~2배 수준으로 붙는 경우가 많습니다. 특히 성수기·만석편은 현장 판매가 아예 막히기도 하니, 짐이 확실하면 출발 24시간 전까지 미리 결제하세요.</div>
+          </details>
+          <details class="faq">
+            <summary>세부퍼시픽 GO Easy에 20kg이 포함되어 있으면 따로 살 필요가 없나요?</summary>
+            <div class="faq-body">맞습니다. GO Easy·GO Flexi에는 20kg 위탁 1개가 포함됩니다. 짐이 20kg을 넘을 것 같으면 +4kg·+8kg·+12kg 단위로 예약 관리에서 미리 늘릴 수 있습니다. 반대로 GO Basic은 위탁이 없으니, 캐리어를 부칠 생각이면 처음부터 GO Easy 총액과 비교하는 편이 낫습니다.</div>
+          </details>
+          <details class="faq">
+            <summary>항공사가 이름이 바뀌면 예약이 취소되나요?</summary>
+            <div class="faq-body">아니요. 티웨이항공의 트리니티항공 전환은 사명·브랜드 변경으로, 항공사 코드(TW)와 편명, 기존 예약과 항공권 조건이 그대로 유지됩니다. 2027년 3월 진에어 통합도 예약 승계 방식으로 진행될 예정이지만, 탑승 전 수하물 규정은 다시 확인하는 것이 안전합니다.</div>
+          </details>
+        </div>
+      </div>
+
+      <div class="slot" id="slot-bag-bottom" aria-hidden="true"><!-- 광고·제휴 슬롯 예약 위치 --></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div>
+        <p><strong style="color:var(--text)">트립체크</strong> — 필리핀 여행 준비에 필요한 계산과 비교를 한 화면에.</p>
+        <p>모든 계산은 브라우저 안에서만 이루어지며, 입력한 날짜는 어디에도 저장·전송되지 않습니다.</p>
+      </div>
+      <p>최종 확인 2026-12-07</p>
+    </div>
+    <ul class="src-list">
+      <li>· 무비자·입국 요건: <a href="https://philembassy-seoul.com/visa" target="_blank" rel="noopener">주한 필리핀 대사관</a>, <a href="https://www.philippinetourism.co.kr/travel/kids" target="_blank" rel="noopener">필리핀 관광부(15세 미만 입국)</a></li>
+      <li>· eTravel: <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a> (공식·무료) · SSP: <a href="https://www.philippinetourism.co.kr/ssp" target="_blank" rel="noopener">필리핀 관광부</a></li>
+      <li>· 수하물: <a href="https://www.jinair.com" target="_blank" rel="noopener">진에어</a> · <a href="https://www.cebupacificair.com" target="_blank" rel="noopener">세부퍼시픽</a> · <a href="https://www.jejuair.net/ko/linkService/boardingProcessGuide/trustBaggage.do" target="_blank" rel="noopener">제주항공</a> · <a href="https://www.trinityairways.com" target="_blank" rel="noopener">트리니티항공</a> · <a href="https://www.airbusan.com/content/common/service/baggage/free" target="_blank" rel="noopener">에어부산</a></li>
+    </ul>
+    <p style="margin-top:14px">이 사이트의 내용은 일반적인 정보 안내이며 법적·행정적 효력이 없습니다. 규정은 예고 없이 바뀔 수 있으므로 출발 전 공식 기관과 항공사 안내를 우선하세요. © 2026 트립체크</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wingsh.github.io/#website",
+      "url": "https://wingsh.github.io/",
+      "name": "트립체크",
+      "inLanguage": "ko",
+      "description": "필리핀 30일 무비자 체류일수 계산기와 입국 서류 자가진단, 저가항공 수하물 규정 비교 도구."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "필리핀 무비자 체류일수 계산기",
+      "url": "https://wingsh.github.io/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "입국일과 출국일로 필리핀 30일 무비자 체류 가능 여부를 계산하고, 만 15세 미만 자녀 동반 시 필요한 WEG·eTravel·가족증명서 등 서류를 안내합니다."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "필리핀 30일 무비자는 입국일부터 세나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "자료마다 하루 차이가 있습니다. 이 계산기는 입국일 다음 날을 1일차로 셉니다. 필리핀 입국 심사에서 여권에 찍는 ADMITTED UNTIL(체류 만료일)이 최종 기준이므로 입국 직후 스탬프를 확인하는 것이 가장 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "필리핀 체류가 31일이 되면 어떻게 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "입국 후 필리핀 이민국(BI)에서 체류 연장을 신청합니다. 30일에 29일을 더하는 1차 연장이 일반적이며 만료 최소 1주일 전에 신청하는 것이 원칙입니다. 59일을 넘기면 ACR I-Card 발급 대상이 되고, 출발 전 주한 필리핀 대사관에서 59일 비자를 받는 방법도 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "엄마만 만 15세 미만 자녀와 필리핀에 입국할 때 WEG가 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "부모 중 한 명이라도 동반하면 WEG(면제허가) 대상이 아닙니다. 다만 부모임을 증명해야 하며, 여권상 성이 다르면 영문 가족관계증명서나 영문 주민등록등본을 준비해야 합니다. WEG와 3,120페소 수수료는 부모가 동반하지 않은 만 15세 미만 아동에게 해당합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "필리핀 eTravel 등록은 유료인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무료입니다. 도착 예정 시각 기준 72시간 이내에 etravel.gov.ph 공식 사이트에서 등록하며, 등록과 QR 발급에 비용을 요구하는 사이트는 사칭입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "저가항공 기내 수하물 7kg과 10kg은 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "국내 LCC(진에어·제주항공·트리니티항공·에어부산)는 기내 10kg이 기준이고, 세부퍼시픽은 가방과 소지품을 합쳐 7kg입니다. 면세품도 기내 무게에 포함되므로 여유를 두는 것이 좋습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- tabs ---------------- */
+  var tabs = [document.getElementById("tab-visa"), document.getElementById("tab-bag")];
+  var panels = [document.getElementById("panel-visa"), document.getElementById("panel-bag")];
+
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, idx) {
+      var on = idx === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[idx].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    if (history.replaceState) {
+      history.replaceState(null, "", i === 1 ? "#baggage" : "#visa");
+    }
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(i); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        var next = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        selectTab(next, true);
+      } else if (e.key === "Home") { e.preventDefault(); selectTab(0, true); }
+      else if (e.key === "End") { e.preventDefault(); selectTab(tabs.length - 1, true); }
+    });
+  });
+
+  if (location.hash === "#baggage") selectTab(1);
+  else if (location.hash === "#visa") selectTab(0);
+
+  /* ---------------- date helpers (all UTC, no timezone drift) ---------------- */
+  var DAY = 86400000;
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function parseDate(v) {
+    if (!v) return null;
+    var p = v.split("-");
+    if (p.length !== 3) return null;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!y || !m || !d) return null;
+    var t = Date.UTC(y, m - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return t;
+  }
+
+  function fmtDate(t) {
+    var d = new Date(t);
+    return d.getUTCFullYear() + "년 " + (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일 (" + WEEK[d.getUTCDay()] + ")";
+  }
+
+  function fmtShort(t) {
+    var d = new Date(t);
+    return d.getUTCFullYear() + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + "." + String(d.getUTCDate()).padStart(2, "0");
+  }
+
+  function addMonths(ts, n) {
+    var d = new Date(ts);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    var lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return Date.UTC(y, m, Math.min(day, lastDay));
+  }
+
+  /* ---------------- elements ---------------- */
+  var el = {
+    arrive: document.getElementById("arrive"),
+    leave: document.getElementById("leave"),
+    passport: document.getElementById("passport"),
+    msgArrive: document.getElementById("msg-arrive"),
+    msgLeave: document.getElementById("msg-leave"),
+    msgPassport: document.getElementById("msg-passport"),
+    fArrive: document.getElementById("f-arrive"),
+    fLeave: document.getElementById("f-leave"),
+    fPassport: document.getElementById("f-passport"),
+    result: document.getElementById("result"),
+    badge: document.getElementById("verdict-badge"),
+    vnote: document.getElementById("verdict-note"),
+    days: document.getElementById("st-days"),
+    limit: document.getElementById("st-limit"),
+    passportOut: document.getElementById("st-passport"),
+    minor: document.getElementById("minor"),
+    group: document.getElementById("group"),
+    fGroup: document.getElementById("f-group"),
+    rowSurname: document.getElementById("row-surname"),
+    surname: document.getElementById("surname"),
+    school: document.getElementById("school"),
+    clist: document.getElementById("clist"),
+    clistCount: document.getElementById("clist-count"),
+    toast: document.getElementById("toast")
+  };
+
+  var state = { days: null, valid: false };
+
+  /* ---------------- calculation ---------------- */
+  function calc() {
+    var a = parseDate(el.arrive.value);
+    var l = parseDate(el.leave.value);
+    var p = parseDate(el.passport.value);
+
+    el.fArrive.classList.remove("err");
+    el.fLeave.classList.remove("err");
+    el.fPassport.classList.remove("err");
+    el.msgArrive.textContent = "";
+    el.msgLeave.textContent = "";
+    el.msgPassport.textContent = "";
+    state.days = null;
+    state.valid = false;
+
+    if (!a && !l) { el.result.classList.remove("show"); buildChecklist(); return; }
+
+    if (!a || !l) {
+      el.result.classList.remove("show");
+      if (!a) { el.fArrive.classList.add("err"); el.msgArrive.textContent = "입국일을 선택해 주세요."; }
+      if (!l) { el.fLeave.classList.add("err"); el.msgLeave.textContent = "출국일을 선택해 주세요."; }
+      buildChecklist();
+      return;
+    }
+
+    var diff = Math.round((l - a) / DAY);
+    if (diff <= 0) {
+      el.fLeave.classList.add("err");
+      el.msgLeave.textContent = "출국일이 입국일보다 뒤여야 합니다.";
+      el.result.classList.remove("show");
+      buildChecklist();
+      return;
+    }
+    if (diff > 400) {
+      el.fLeave.classList.add("err");
+      el.msgLeave.textContent = "체류 기간이 너무 깁니다. 날짜를 확인해 주세요.";
+      el.result.classList.remove("show");
+      buildChecklist();
+      return;
+    }
+
+    state.days = diff;
+    state.valid = true;
+
+    var limit = a + 30 * DAY;          // 입국일 다음 날이 1일차 → 마지막 날 = 입국일 + 30일
+    var limit59 = a + 59 * DAY;
+
+    /* verdict */
+    var cls, label, note;
+    if (diff <= 30) {
+      cls = "ok"; label = "30일 무비자로 충분";
+      note = "무비자로 체류 가능합니다. 무비자 마지막 날까지 " + (30 - diff) + "일 여유가 있습니다.";
+    } else if (diff <= 59) {
+      cls = "warn"; label = "비자 연장 1회 필요";
+      note = "30일을 " + (diff - 30) + "일 초과합니다. 입국 후 이민국에서 29일 연장(총 59일)을 신청하거나, 출발 전 59일 비자를 받아야 합니다.";
+    } else {
+      cls = "bad"; label = "연장 + ACR I-Card";
+      note = "59일을 " + (diff - 59) + "일 초과합니다. 체류 연장과 함께 ACR I-Card(외국인 등록증) 절차가 필요합니다.";
+    }
+
+    el.badge.className = "badge " + cls;
+    el.badge.textContent = label;
+    el.vnote.textContent = note;
+
+    el.days.innerHTML = diff + "일<small>" + fmtShort(a) + " → " + fmtShort(l) + "</small>";
+    el.limit.innerHTML = fmtShort(limit) + "<small>입국일 + 30일</small>";
+
+    /* passport */
+    if (p !== null) {
+      var need = addMonths(l, 6);
+      if (p >= need) {
+        el.passportOut.innerHTML = "충분<small>귀국일 + 6개월 충족</small>";
+        el.passportOut.style.color = "";
+      } else {
+        el.passportOut.innerHTML = "부족<small>" + fmtShort(need) + " 이후까지 필요</small>";
+        el.passportOut.style.color = "var(--bad)";
+      }
+    } else {
+      el.passportOut.innerHTML = "미입력<small>귀국일 + 6개월 필요</small>";
+      el.passportOut.style.color = "";
+    }
+
+    el.result.classList.add("show");
+    buildChecklist();
+  }
+
+  /* ---------------- checklist ---------------- */
+  function add(list, level, title, desc) {
+    list.push({ level: level, title: title, desc: desc });
+  }
+
+  function buildChecklist() {
+    var list = [];
+    var minor = el.minor.value;              // none | under15
+    var group = el.group.value;              // both | one | other | solo
+    var surname = el.surname.value;          // same | diff
+    var school = el.school.value;            // yes | no
+    var days = state.days;
+
+    /* 기본 */
+    add(list, "필수", "여권 (귀국일 + 6개월 이상 유효)",
+      "필리핀 입국 요건은 체류 예정 기간을 넘겨 6개월 이상 남은 여권입니다. 항공권·숙소 예약과 영문 철자가 같아야 하며, 6개월이 모자라면 탑승이 거절될 수 있습니다.");
+
+    add(list, "필수", "왕복 또는 제3국행 항공권",
+      "무비자 입국의 전제 조건입니다. 편도 항공권만 있으면 입국 심사에서 거절될 수 있고, 항공사도 탑승을 막을 수 있습니다.");
+
+    add(list, "필수", "eTravel QR 등록 (도착 72시간 이내 · 무료)",
+      '도착 예정 시각 기준 72시간 이내에 <a href="https://etravel.gov.ph/kr" target="_blank" rel="noopener">etravel.gov.ph</a>에서 등록하고 QR을 캡처해 두세요. 종이 입국신고서·세관신고서를 대신하며, 비용을 요구하는 사이트는 사칭입니다.');
+
+    if (minor === "under15") {
+      if (group === "both") {
+        add(list, "필수", "WEG(면제허가) 불필요",
+          "부모 모두 동반하면 만 15세 미만 아동도 WEG 대상이 아닙니다. 부모 동반 사실은 여권상 성으로 확인합니다.");
+        if (surname === "diff") {
+          add(list, "필수", "영문 가족관계증명서 (자녀 명의)",
+            "부모와 자녀의 여권상 성이 다르면 친자관계를 증명해야 합니다. 자녀 이름으로 발급해야 부모 정보가 표기되며, 여권 영문 철자와 일치해야 합니다. 정부24 영문 주민등록등본으로 대체할 수 있는 경우도 있습니다.");
+        } else {
+          add(list, "권장", "영문 가족관계증명서 또는 영문 주민등록등본",
+            "성이 같아도 심사관 재량으로 요구할 수 있습니다. 1부 출력해 두면 안전합니다.");
+        }
+      } else if (group === "one") {
+        add(list, "필수", "WEG 불필요 · 부모임 증명 서류는 필수",
+          "부모 중 한 명만 동반해도 WEG 대상은 아닙니다. 다만 부모임을 증명할 수 있어야 하므로 영문 가족관계증명서(또는 영문 주민등록등본)를 준비하세요.");
+        if (surname === "diff") {
+          add(list, "필수", "영문 가족관계증명서 (자녀 명의)",
+            "성(姓)이 다르면 이 서류가 없을 경우 입국이 거절될 수 있습니다. 자녀 이름으로 발급하고 여권 철자와 맞추세요.");
+        }
+      } else if (group === "other") {
+        add(list, "필수", "WEG(면제허가) · 수수료 3,120페소",
+          "부모가 동반하지 않는 만 15세 미만 아동은 입국 공항에서 WEG를 신청하고 수수료를 냅니다(페소 권장). 도착 72시간 이내 온라인 사전 신청도 가능하며, 영수증은 출국 때까지 보관하세요.");
+        add(list, "필수", "공증된 부모동의서·재정보증서 (Affidavit of Support and Consent)",
+          "영문으로 작성해 공증받고, 아포스티유까지 받아 두는 것이 안전합니다(입국심사에서 요구된 사례가 있습니다). 주한 필리핀 대사관 레드리본은 필수가 아닙니다.");
+        add(list, "필수", "영문 가족증명서 · 여권 사본 3종 · 왕복 항공권 사본",
+          "아동·부모(동의서 서명자)·동행 보호자의 여권 사본과 아동의 왕복 항공권 사본, 친자관계를 보여주는 영문 가족관계증명서를 준비하세요.");
+      } else {
+        add(list, "필수", "WEG + 항공사 비동반 소아(UM) 서비스",
+          "만 15세 미만은 부모 없이 단독 입국할 수 없습니다. WEG(부모동의서 공증·수수료 3,120페소)와 항공사 UM 서비스를 함께 준비하고, 항공사에 필요 서류를 확인하세요.");
+        add(list, "필수", "공증된 부모동의서 + 영문 가족증명서 + 여권 사본",
+          "WEG 신청 시 함께 제출합니다. 인솔자·보호자 정보와 체류지 주소를 영문으로 기재하세요.");
+      }
+    } else {
+      add(list, "필수", "WEG(면제허가) 불필요",
+        "만 15세 이상이거나 자녀 없이 여행하는 경우 WEG 대상이 아닙니다. 만 15세 이상은 보호자 없이 단독 입국도 가능합니다.");
+    }
+
+    if (school === "yes") {
+      add(list, "필수", "SSP (특별학업허가서)",
+        '필리핀에서 공부(어학연수 포함)에는 기간과 무관하게 SSP가 필요합니다. 이민국에 등록된 인증 기관만 신청할 수 있고 보통 학원이 대행하므로, 등록 전 "<a href="https://www.philippinetourism.co.kr/ssp" target="_blank" rel="noopener">BI 인증 기관 여부</a>와 SSP 비용 포함 여부"를 확인하세요.');
+      add(list, "권장", "여행자보험 · 유학생보험",
+        "연수 중 병원비와 휴대품 손해를 보장하는 상품을 준비하세요. 학교가 지정 보험을 요구하는 경우도 있습니다.");
+    }
+
+    if (days !== null) {
+      if (days > 30 && days <= 59) {
+        add(list, "필수", "체류 연장 1회 (29일)",
+          "무비자 30일을 넘으므로 입국 후 이민국에서 29일 연장을 신청해 총 59일을 확보합니다. 만료 최소 1주일 전에 접수하는 것이 원칙입니다.");
+      } else if (days > 59) {
+        add(list, "필수", "체류 연장 2회 이상 + ACR I-Card",
+          "59일을 넘기면 외국인 등록증(ACR I-Card) 발급 대상입니다. 지문 등록이 필요해 이민국 방문 일정을 비워 두세요. 학교가 대행하는 범위를 미리 확인하세요.");
+      }
+    } else {
+      add(list, "권장", "체류일수 먼저 확인하기",
+        "위에서 입국일·출국일을 입력하면 30일 초과 여부에 따라 연장·ACR I-Card 필요 여부가 자동으로 표시됩니다.");
+    }
+
+    add(list, "권장", "숙소 주소와 연락처 (영문)",
+      "입국심사에서 체류지를 물을 수 있습니다. 호텔·기숙사·학원 주소를 영문으로 메모해 두세요.");
+
+    add(list, "권장", "체류 목적 소명 자료",
+      "관광·연수 목적과 일치하는 자료(항공권, 숙소, 학원 등록증)를 한 폴더에 모아 두면 심사가 빨라집니다.");
+
+    /* render */
+    var order = { "필수": 0, "조건부": 1, "권장": 2 };
+    list.sort(function (x, y) { return order[x.level] - order[y.level]; });
+
+    var labelMap = { "필수": "필수", "조건부": "조건부", "권장": "권장" };
+    var clsMap = { "필수": "req", "조건부": "cond", "권장": "rec" };
+
+    el.clist.innerHTML = "";
+    list.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = clsMap[item.level] || "rec";
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = labelMap[item.level] || "권장";
+      var body = document.createElement("div");
+      var h = document.createElement("h3");
+      h.textContent = item.title;
+      var p = document.createElement("p");
+      p.innerHTML = item.desc;
+      body.appendChild(h);
+      body.appendChild(p);
+      li.appendChild(tag);
+      li.appendChild(body);
+      el.clist.appendChild(li);
+    });
+
+    var reqCount = list.filter(function (i) { return i.level === "필수"; }).length;
+    el.clistCount.textContent = "필수 " + reqCount + "개 · 전체 " + list.length + "개 항목";
+  }
+
+  /* ---------------- events ---------------- */
+  [el.arrive, el.leave, el.passport].forEach(function (input) {
+    input.addEventListener("input", calc);
+    input.addEventListener("change", calc);
+  });
+
+  el.minor.addEventListener("change", function () {
+    var isMinor = el.minor.value === "under15";
+    el.fGroup.hidden = !isMinor;
+    updateSurnameRow();
+    buildChecklist();
+  });
+
+  el.group.addEventListener("change", function () {
+    updateSurnameRow();
+    buildChecklist();
+  });
+
+  function updateSurnameRow() {
+    var show = el.minor.value === "under15" && (el.group.value === "both" || el.group.value === "one");
+    el.rowSurname.hidden = !show;
+  }
+
+  el.surname.addEventListener("change", buildChecklist);
+  el.school.addEventListener("change", buildChecklist);
+
+  /* copy */
+  document.getElementById("btn-copy").addEventListener("click", function () {
+    var textParts = [];
+    textParts.push("[필리핀 체류일수 계산]");
+    if (state.days !== null) {
+      textParts.push("입국 " + fmtShort(parseDate(el.arrive.value)) + " / 출국 " + fmtShort(parseDate(el.leave.value)));
+      textParts.push("체류 " + state.days + "일 · " + el.badge.textContent);
+      textParts.push(el.vnote.textContent);
+      textParts.push("무비자 마지막 날: " + el.limit.textContent.replace(/\s*입국일 \+ 30일/, ""));
+    }
+    textParts.push("");
+    textParts.push("[필수 서류]");
+    Array.prototype.forEach.call(el.clist.querySelectorAll("li"), function (li) {
+      var tag = li.querySelector(".tag");
+      var h = li.querySelector("h3");
+      if (tag && h && tag.textContent === "필수") textParts.push("· " + h.textContent);
+    });
+    var text = textParts.join("\n");
+
+    function done() { showToast("결과를 복사했습니다"); }
+    function fail() { showToast("복사가 막혔습니다. 화면에서 직접 선택해 주세요"); }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch (e) { fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    el.arrive.value = "";
+    el.leave.value = "";
+    el.passport.value = "";
+    el.result.classList.remove("show");
+    el.msgArrive.textContent = "";
+    el.msgLeave.textContent = "";
+    el.msgPassport.textContent = "";
+    el.fArrive.classList.remove("err");
+    el.fLeave.classList.remove("err");
+    el.fPassport.classList.remove("err");
+    state.days = null;
+    state.valid = false;
+    buildChecklist();
+    el.arrive.focus();
+  });
+
+  var toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------------- init ---------------- */
+  updateSurnameRow();
+  buildChecklist();
+})();
+</script>
+</body>
+</html>

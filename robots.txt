@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 검색엔진 색인용 사이트맵
+Sitemap: https://wingsh.github.io/sitemap.xml
