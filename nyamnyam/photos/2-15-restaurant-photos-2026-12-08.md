@@ -14,5 +14,5 @@ Added 2026-12-08 (resized to 1000x563 JPEG, same label "Photo: restaurant"). Mos
 - Card `#oilje` / 오일제: `photos/10-oilje.jpg` (storefront). Source listing: https://naver.me/xQNyEcov
 - Card `#halmaejip` / 할매집: `photos/11-halmaejip.jpg` (storefront). Source listing: https://naver.me/Gbysy9cI
 - Card `#janggagu` / 장가구: `photos/12-janggagu.jpg` (cold noodle plate). Source listing: https://naver.me/FqIYIstj
-- Card `#jinjin` / 진진: `photos/15-jinjin.jpg` (storefront photo supplied by the site owner; replaces the text-heavy intro poster). Source listing: https://naver.me/5fdfduHO
+- Card `#jinjin` / 진진: `photos/1-15-jinjin.jpg` (storefront photo supplied by the site owner; replaces the text-heavy intro poster). Source listing: https://naver.me/5fdfduHO
 - Card `#hallim` / 학림다방 (Naver capture reads 학림, 2층 학림카페): `photos/14-hallim.jpg` (interior). Source listing: https://naver.me/GNJaJEE9
