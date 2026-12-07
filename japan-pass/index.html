@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch.png" />
     <title>일본 교통패스 계산기 — 오사카 주유패스·도쿄 지하철패스, 살까? | 망고체크</title>
     <meta name="description" content="도쿄·오사카·후쿠오카 여행, 교통패스가 이득인지 3초 만에 계산해요. 오사카 주유패스 1일권 3,500엔, Tokyo Subway Ticket 24시간권 1,000엔 등 2026년 12월 최신 요금으로 패스와 교통카드를 비교합니다." />
     <meta name="robots" content="index, follow" />
@@ -17,11 +17,13 @@
     <meta property="og:description" content="여행 일수랑 하루 탑승 횟수만 넣으면 패스가 이득인지 바로 알려드려요. 2026년 12월 최신 요금 반영." />
     <meta property="og:url" content="https://wingsh.github.io/japan-pass/" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:image" content="https://wingsh.github.io/japan-pass/mango-mascot.webp" />
+    <meta property="og:image" content="https://wingsh.github.io/japan-pass/neko-og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="일본 교통패스 계산기 — 오사카 주유패스·도쿄 지하철패스, 살까?" />
     <meta name="twitter:description" content="여행 일수랑 하루 탑승 횟수만 넣으면 패스가 이득인지 바로 알려드려요. 2026년 12월 최신 요금 반영." />
-    <meta name="twitter:image" content="https://wingsh.github.io/japan-pass/mango-mascot.webp" />
+    <meta name="twitter:image" content="https://wingsh.github.io/japan-pass/neko-og.jpg" />
     <meta name="naver-site-verification" content="a780655b3a1f5be27f114659e4536d031b1f656d" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -297,6 +299,20 @@
       .shop-item .name { font-weight: 800; font-size: 15.5px; line-height: 1.4; }
       .shop-item .desc { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; }
       .shop-item .go { flex: none; font-size: 13px; font-weight: 800; color: var(--link); white-space: nowrap; }
+      .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
+      .share button {
+        appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink);
+        font: inherit; font-weight: 800; font-size: 14px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+      }
+      .share button.primary { background: var(--mango-soft); border-color: var(--mango); }
+      .share button:hover { border-color: var(--mango); }
+      .share button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+      .share-msg { font-size: 13px; font-weight: 800; color: var(--link); }
+      .suica ul { margin: 10px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 14.5px; line-height: 1.7; }
+      .suica li + li { margin-top: 4px; }
+      .suica .unk { color: var(--ink); font-weight: 700; }
+      .suica .src { margin: 12px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+
       .aff-note { margin: 14px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
 
       footer { margin-top: 44px; border-top: 1.5px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 13px; }
@@ -372,7 +388,7 @@
     <div class="wrap">
 
       <div class="topbar">
-        <a class="brand" href="./"><img src="mango-mascot.webp" alt="" width="30" height="30" />망고체크<span class="jp">일본</span></a>
+        <a class="brand" href="./"><img src="neko-logo.webp" alt="" width="30" height="30" />망고체크<span class="jp">일본</span></a>
         <a class="back" href="../">← 필리핀 무비자·수하물</a>
       </div>
 
@@ -383,7 +399,7 @@
         </div>
         <div class="hero-mango">
           <div class="bubble" id="bubble">패스가 이득인지 계산해볼까요?</div>
-          <img src="mango-mascot.webp" alt="여권을 들고 있는 망고 마스코트" width="360" height="360" />
+          <img src="neko-mascot.webp" alt="여권을 들고 있는 마네키네코 마스코트" width="417" height="540" />
         </div>
       </header>
 
@@ -504,6 +520,12 @@
           </div>
           <p class="air-note" id="airNote"></p>
 
+          <div class="share">
+            <button type="button" class="primary" id="shareBtn">친구에게 공유 (카톡 등)</button>
+            <button type="button" id="copyBtn">결과 복사</button>
+            <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
+          </div>
+
           <div class="plans">
             <div class="plans-title">이렇게 계산했어요</div>
             <div id="planList"></div>
@@ -515,7 +537,7 @@
           </div>
 
           <div class="tip" id="tipBox">
-            <div class="h">망고 한마디</div>
+            <div class="h">네코 한마디</div>
             <ul id="tipList"></ul>
           </div>
         </section>
@@ -618,6 +640,21 @@
           <summary>이 계산기 요금은 언제 기준인가요?</summary>
           <p>2026년 12월 7일에 도쿄메트로·게이세이·오사카 주유패스·난카이·교토시·후쿠오카시·JR 규슈 공식 홈페이지에서 확인한 값입니다. 환율은 100엔 820원으로 계산했어요. 요금과 환율은 바뀔 수 있으니 출발 전에 공식 안내를 다시 확인해 주세요.</p>
         </details>
+      </section>
+
+      <!-- 모바일 스이카 -->
+      <section class="block suica" aria-label="아이폰 모바일 스이카">
+        <h2 class="display">아이폰이면 모바일 스이카도 돼요</h2>
+        <p class="sub">교통카드를 따로 사지 않고 아이폰에 스이카(Suica)를 넣을 수 있어요.</p>
+        <ul>
+          <li>JR 동일본의 공식 앱 <b>Welcome Suica Mobile</b>로 발급해요. 아이폰·애플워치용이라 안드로이드는 이 앱을 쓸 수 없어요.</li>
+          <li>출국 전에 한국에서 발급할 수 있는 나라 목록에 한국이 들어 있어요. 다만 이 안내는 2025년 3월에 갱신된 글이라, 앱 설치 후 발급이 되는지 출발 전에 한 번 확인하세요.</li>
+          <li>보증금은 없어요. 대신 발급 후 180일 안에 써야 하고, 남은 잔액은 환불이 안 돼요. 필요한 만큼만 충전하세요.</li>
+          <li>충전은 Apple Pay에 등록한 신용·체크·선불카드로 해요.</li>
+          <li class="unk">공식 자료에서 못 확인한 것: 내 한국 카드로 충전이 되는지(카드사마다 다를 수 있어요). 출발 전에 소액으로 한 번 충전해 보세요.</li>
+          <li>위 계산기의 ‘교통카드’ 쪽 금액은 IC카드 운임 기준이에요.</li>
+        </ul>
+        <p class="src">출처: <a href="https://www.jreast.co.jp/multi/wsmlp/" target="_blank" rel="noopener">JR 동일본 Welcome Suica Mobile</a> · <a href="https://apfaq.mobilesuica.com/category/show/116?site_domain=wsm" target="_blank" rel="noopener">공식 FAQ</a> · <a href="https://www.jreast.co.jp/en/multi/welcomesuicamobile/kiyaku/suica_terms.html" target="_blank" rel="noopener">이용약관(보증금)</a> · 확인일 2026-12-07</p>
       </section>
 
       <!-- 준비물 (쿠팡 파트너스) -->
@@ -762,6 +799,44 @@
         };
 
         function $(id) { return document.getElementById(id); }
+
+        /* ── 주소로 공유: 도시·일수·횟수 등을 주소(?c=...)에 담아요 ── */
+        function readUrl() {
+          var q = {};
+          try {
+            location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
+              if (!kv) return;
+              var i = kv.indexOf("=");
+              q[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = decodeURIComponent(i < 0 ? "" : kv.slice(i + 1));
+            });
+          } catch (e) { return; }
+          function num(k, lo, hi, cur) {
+            var n = parseInt(q[k], 10);
+            return (isFinite(n) && n >= lo && n <= hi) ? n : cur;
+          }
+          if (CITY_NAME[q.c]) state.city = q.c;
+          state.days = num("d", 1, 7, state.days);
+          state.rides = num("r", 1, 8, state.rides);
+          state.trainTrips = num("t", 0, 3, state.trainTrips);
+          if (q.a === "0" || q.a === "1") state.airport = q.a === "1";
+          if (q.w === "0" || q.w === "1") state.weekend = q.w === "1";
+          if (q.m === "0" || q.m === "1") state.metroOnly = q.m === "1";
+          if ([178, 209, 252].indexOf(parseInt(q.s, 10)) >= 0) state.dist = parseInt(q.s, 10);
+          if (q.x !== undefined) {
+            var keys = q.x.split(",");
+            ATTR.forEach(function (a) { state.attr[a.key] = keys.indexOf(a.key) >= 0; });
+          }
+        }
+        function stateQuery() {
+          var x = ATTR.filter(function (a) { return state.attr[a.key]; }).map(function (a) { return a.key; }).join(",");
+          return "c=" + state.city + "&d=" + state.days + "&r=" + state.rides + "&a=" + (state.airport ? 1 : 0)
+            + "&s=" + state.dist + "&w=" + (state.weekend ? 1 : 0) + "&m=" + (state.metroOnly ? 1 : 0)
+            + "&t=" + state.trainTrips + "&x=" + x;
+        }
+        function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
+        function syncUrl() {
+          try { history.replaceState(null, "", "?" + stateQuery()); } catch (e) {}
+        }
         function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
         function won(y) {
           var w = y * RATE / 100;
@@ -1037,6 +1112,7 @@
           $("tipList").innerHTML = tipsFor(r).map(function (x) { return "<li>" + x + "</li>"; }).join("");
 
           $("airHint").textContent = AIR[state.city].label + " " + yen(AIR[state.city].round) + "으로 계산해요.";
+          syncUrl();
         }
 
         function render() {
@@ -1123,6 +1199,48 @@
         $("ridesInc").addEventListener("click", function () { if (state.rides < 8) { state.rides++; render(); } });
         $("trainDec").addEventListener("click", function () { if (state.trainTrips > 0) { state.trainTrips--; render(); } });
         $("trainInc").addEventListener("click", function () { if (state.trainTrips < 3) { state.trainTrips++; render(); } });
+
+        /* 공유 주소 읽기 + 공유·복사 버튼 */
+        readUrl();
+        $("metroOnly").checked = state.metroOnly;
+        $("metroOnlyLabel").classList.toggle("is-on", state.metroOnly);
+
+        function shareText() {
+          return "일본 교통패스 계산기 · " + CITY_NAME[state.city] + " " + state.days + "일, 하루 " + state.rides + "회 → " + $("stickyMain").textContent;
+        }
+        function shareMsg(t) {
+          var m = $("shareMsg");
+          m.textContent = t;
+          clearTimeout(shareMsg.tm);
+          shareMsg.tm = setTimeout(function () { m.textContent = ""; }, 3000);
+        }
+        function copyText(t, done) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done(ok);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+          } else { fallback(); }
+        }
+        function doCopy() {
+          copyText(shareText() + "\n" + shareUrl(), function (ok) {
+            shareMsg(ok ? "복사했어요. 카톡에 붙여 넣으세요." : "복사가 안 됐어요. 주소창의 주소를 직접 복사해 주세요.");
+          });
+        }
+        $("copyBtn").addEventListener("click", doCopy);
+        $("shareBtn").addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: "일본 교통패스 계산기", text: shareText(), url: shareUrl() }).catch(function (e) {
+              if (!e || e.name !== "AbortError") doCopy();
+            });
+          } else { doCopy(); }
+        });
 
         /* 관광지 체크박스 */
         $("attrList").innerHTML = ATTR.map(function (a) {
