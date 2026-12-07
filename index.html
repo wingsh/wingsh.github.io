@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>망고체크 — 아이랑 필리핀, 며칠까지 괜찮을까?</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -35,30 +35,6 @@
         --radius: 20px;
         color-scheme: light;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #201711;
-          --bg-soft: #2a1e15;
-          --card: #2e2117;
-          --ink: #f8ecdd;
-          --ink-2: #cdb29e;
-          --ink-3: #a68b7a;
-          --line: #4a3524;
-          --mango: #ffb020;
-          --mango-deep: #ffb020;
-          --mango-soft: #4a3312;
-          --leaf: #51cf66;
-          --leaf-deep: #69db7c;
-          --leaf-soft: #173d20;
-          --danger: #faa2c1;
-          --danger-deep: #fcc2d7;
-          --danger-soft: #47202f;
-          --navy: #a9c6f5;
-          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
-          color-scheme: dark;
-        }
-      }
-
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
@@ -167,7 +143,6 @@
         flex: none; font-size: 12.5px; font-weight: 800; background: var(--navy); color: #fff;
         border-radius: 999px; padding: 5px 12px;
       }
-      @media (prefers-color-scheme: dark) { .dday { background: #274268; } }
       .bignum { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 2px; }
       .bignum .n { font-size: 64px; line-height: 1; font-weight: 400; }
       .bignum .u { font-size: 20px; color: var(--ink-2); font-weight: 700; }
