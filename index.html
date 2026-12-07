@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>필리핀 30일 무비자 체류일수 계산기 · LCC 수하물 비교 | 트립체크</title>
+<title>필리핀 30일 무비자 체류일수 계산기 | 트립체크</title>
 <meta name="description" content="필리핀 여행 전 30일 무비자 체류일수를 입국일·귀국일로 자동 계산하고, 만 15세 미만 자녀와 함께 갈 때 필요한 WEG·서류도 바로 확인할 수 있습니다. 진에어·세부퍼시픽·제주항공·트리니티(티웨이)·에어부산 기내·위탁 수하물 규정도 한 번에 비교하세요.">
 <meta name="keywords" content="필리핀 무비자, 30일 체류 계산, WEG, eTravel, 필리핀 입국서류, LCC 수하물, 진에어 수하물, 세부퍼시픽 수하물, 제주항공 수하물, 트리웨이, 에어부산 수하물">
 <meta name="author" content="트립체크">
@@ -65,7 +65,7 @@ p{margin:0}
 }
 .brand-mark svg{width:15px; height:15px}
 .brand-name{font-size:1rem; font-weight:800; letter-spacing:-.03em}
-.brand-desc{font-size:.76rem; font-weight:500; color:var(--faint); letter-spacing:0; margin-top:2px}
+.brand-desc{display:block; font-size:.76rem; font-weight:500; color:var(--faint); letter-spacing:0; margin-top:2px}
 .hnav{display:flex; align-items:center; gap:26px; flex:1 1 auto}
 .hnav a{
   position:relative; font-size:.9rem; font-weight:500; color:var(--muted);
@@ -393,11 +393,13 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
   .sec-head{margin-bottom:18px}
 }
 @media (max-width:760px){
-  .hdr-in{height:58px; gap:18px}
+  .shell{padding:0 18px}
+  .hdr-in{height:58px; gap:14px}
+  .hnav{gap:14px}
   .hdr-note{display:none}
   .brand-desc{display:none}
   .hnav{gap:18px; justify-content:flex-end}
-  .hnav a{font-size:.84rem; padding:19px 0}
+  .hnav a{font-size:.82rem; padding:19px 0}
   .hero{padding-top:26px}
   .hero .lede{font-size:.9rem}
   .tabs{gap:0; margin-top:18px}
@@ -418,8 +420,28 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
   .sec-head h2{font-size:1.08rem}
   .foot-grid{grid-template-columns:1fr 1fr; gap:26px}
   .foot-brand{grid-column:1/-1}
-  .cmp-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
-  table.cmp{min-width:640px}
+  .chip{padding:9px 16px}
+  /* baggage table → stacked cards, no sideways scroll */
+  .cmp-wrap{overflow:visible}
+  table.cmp{min-width:0; border-top:0}
+  table.cmp thead{display:none}
+  table.cmp tbody, table.cmp tbody tr, table.cmp tbody th, table.cmp td{display:block; width:100%}
+  table.cmp tbody tr{
+    border:1px solid var(--line); border-radius:12px; margin:0 0 12px;
+    padding:2px 16px 8px; background:#fff;
+  }
+  table.cmp tbody th{
+    padding:13px 0 11px; white-space:normal; font-size:.95rem;
+    border-bottom:1px solid var(--line);
+  }
+  table.cmp tbody th .sub{display:inline-block; margin-top:2px; font-weight:500; color:var(--muted)}
+  table.cmp td{padding:11px 0; border-bottom:1px solid var(--line-2)}
+  table.cmp tbody tr td:last-child{border-bottom:0; padding-bottom:6px}
+  table.cmp td::before{
+    content:attr(data-label); display:block; margin-bottom:4px;
+    font-size:.72rem; font-weight:650; color:var(--muted); letter-spacing:.01em;
+  }
+  table.cmp tbody tr:hover td, table.cmp tbody tr:hover th{background:transparent}
 }
 @media print{
   .hdr,.tabs,.chips,.out-actions,.slot,.toast{display:none!important}
@@ -441,22 +463,22 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
       </span>
       <span>
         <span class="brand-name">트립체크</span>
-        <span class="brand-desc" style="display:block">필리핀 여행 준비 도구</span>
+        <span class="brand-desc">필리핀 여행 준비 도구</span>
       </span>
     </a>
     <nav class="hnav" aria-label="주요 메뉴">
       <a href="#visa" data-tab="0" aria-current="page">체류일수·서류</a>
       <a href="#baggage" data-tab="1">LCC 수하물 비교</a>
     </nav>
-    <p class="hdr-note"><b>2026.12</b> 기준 · 개인정보 수집 없음</p>
+    <p class="hdr-note"><b>2026-12-07</b> 확인 · 개인정보 수집 없음</p>
   </div>
 </header>
 
 <div class="shell">
   <section class="hero">
-    <h1>필리핀 무비자 체류일수 계산기</h1>
-    <p class="lede">입국일과 출국일만 넣으면 30일 무비자 초과 여부와 필요한 서류를 바로 확인합니다.</p>
-    <p class="hero-meta"><span class="dot" aria-hidden="true"></span>2026년 12월 기준, 필리핀 관광부와 항공사 공식 안내를 확인해 정리했습니다.</p>
+    <h1 id="hero-title">필리핀 무비자 체류일수 계산기</h1>
+    <p class="lede" id="hero-lede">입국일과 출국일만 넣으면 30일 무비자 초과 여부와 필요한 서류를 바로 확인합니다.</p>
+    <p class="hero-meta"><span class="dot" aria-hidden="true"></span>2026-12-07 기준 · 필리핀 관광부·대사관과 항공사 공식 안내를 확인해 정리했습니다.</p>
     <div class="tabs" role="tablist" aria-label="도구 선택">
       <button class="tab" role="tab" id="tab-visa" aria-controls="panel-visa" aria-selected="true" tabindex="0">무비자 체류일수 · 서류</button>
       <button class="tab" role="tab" id="tab-bag" aria-controls="panel-bag" aria-selected="false" tabindex="-1">LCC 수하물 비교<span class="cnt">5개 항공사</span></button>
@@ -676,7 +698,7 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
         <div class="sec-head">
           <div>
             <h2 id="h-bag-table">항공사별 수하물 한눈에 보기</h2>
-            <p class="desc">2026년 12월 항공사 공식 안내 기준, 국제선 일반 노선 성인 요금입니다. 노선과 운임에 따라 달라질 수 있으니 결제 전에 예약 내역과 항공사 홈페이지를 한 번 더 확인하세요.</p>
+            <p class="desc">2026-12-07 항공사 공식 안내 기준, 국제선 일반 노선 성인 요금입니다. 노선과 운임에 따라 달라질 수 있으니 결제 전에 예약 내역과 항공사 홈페이지를 한 번 더 확인하세요.</p>
           </div>
           <span class="sec-tag">Baggage</span>
         </div>
@@ -995,6 +1017,20 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
   var tabs = [$("tab-visa"), $("tab-bag")];
   var panels = [$("panel-visa"), $("panel-bag")];
   var navLinks = [].slice.call(document.querySelectorAll("[data-tab]"));
+  var heroTitle = $("hero-title");
+  var heroLede = $("hero-lede");
+  var TAB_META = [
+    {
+      h1: "필리핀 무비자 체류일수 계산기",
+      lede: "입국일과 출국일만 넣으면 30일 무비자 초과 여부와 필요한 서류를 바로 확인합니다.",
+      title: "필리핀 30일 무비자 체류일수 계산기 | 트립체크"
+    },
+    {
+      h1: "LCC 수하물 규정 비교",
+      lede: "진에어·세부퍼시픽·제주항공·트리니티항공·에어부산의 기내·위탁 수하물 규정을 한 표로 비교합니다.",
+      title: "LCC 기내·위탁 수하물 비교 (진에어·세부퍼시픽·제주항공·트리니티·에어부산) | 트립체크"
+    }
+  ];
 
   function selectTab(i, focus) {
     tabs.forEach(function (t, idx) {
@@ -1007,6 +1043,9 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
       if (Number(a.getAttribute("data-tab")) === i) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    if (heroTitle) heroTitle.textContent = TAB_META[i].h1;
+    if (heroLede) heroLede.textContent = TAB_META[i].lede;
+    document.title = TAB_META[i].title;
     if (focus) tabs[i].focus();
     if (history.replaceState) {
       history.replaceState(null, "", i === 1 ? "#baggage" : "#visa");
