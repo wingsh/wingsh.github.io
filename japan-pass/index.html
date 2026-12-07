@@ -269,6 +269,26 @@
       .fare-src a { color: var(--link); font-weight: 800; text-decoration: none; }
       .fare-src a:hover { text-decoration: underline; }
 
+
+      /* ── 접기/탭 (1차 개편) ───────────── */
+      details.fold { margin-top: 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg-soft); }
+      details.fold > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; font-weight: 800; font-size: 14.5px; color: var(--link); }
+      details.fold > summary::-webkit-details-marker { display: none; }
+      details.fold > summary::after { content: "▾"; flex: none; }
+      details.fold[open] > summary::after { content: "▴"; }
+      details.fold > .fold-body { padding: 0 14px 14px; }
+      details.fold .plans, details.fold .tip { margin-top: 12px; }
+      details.fold.flat { border: 0; background: transparent; border-top: 1.5px dashed var(--line); border-radius: 0; margin-top: 0; }
+      .fare-tabs { display: flex; gap: 6px; margin: 0 0 12px; }
+      .fare-tabs button { flex: 1; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-weight: 800; font-size: 14px; color: var(--ink-2); cursor: pointer; padding: 0 4px; }
+      .fare-tabs button[aria-selected="true"] { background: var(--mango-soft); border-color: var(--mango); color: var(--ink); }
+      .fare-tabs button:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+      .fare-scroll[hidden] { display: none; }
+      .fare-wrap details.fold { margin: 0; border: 0; border-top: 1.5px solid var(--line); border-radius: 0; }
+      .suica-key { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+      .suica-key svg { width: 28px; height: 28px; flex: none; stroke: var(--mango-deep); }
+      .suica-key b { color: var(--ink); display: block; }
+
       /* ── FAQ ────────────────────────────── */
       .faq details {
         background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
@@ -526,6 +546,9 @@
             <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
           </div>
 
+          <details class="fold" id="calcFold">
+            <summary>계산 근거 · 사기 전 확인할 것</summary>
+            <div class="fold-body">
           <div class="plans">
             <div class="plans-title">이렇게 계산했어요</div>
             <div id="planList"></div>
@@ -540,6 +563,8 @@
             <div class="h">네코 한마디</div>
             <ul id="tipList"></ul>
           </div>
+            </div>
+          </details>
         </section>
       </div>
 
@@ -549,8 +574,13 @@
         <p class="sub">2026년 12월 7일에 각 사 공식 홈페이지에서 확인한 값이에요. 요금은 바뀔 수 있으니 출발 전에 한 번 더 확인하세요.</p>
         <div class="stamp">확인일 <b>2026-12-07</b> · 환율 <b>100엔 = 820원</b> (참고용)</div>
 
+        <div class="fare-tabs" role="tablist" aria-label="도시별 요금표" id="fareTabs">
+          <button type="button" role="tab" id="ftab-tokyo" data-city="tokyo" aria-controls="fpanel-tokyo" aria-selected="true" tabindex="0">도쿄</button>
+          <button type="button" role="tab" id="ftab-osaka" data-city="osaka" aria-controls="fpanel-osaka" aria-selected="false" tabindex="-1">오사카·교토</button>
+          <button type="button" role="tab" id="ftab-fukuoka" data-city="fukuoka" aria-controls="fpanel-fukuoka" aria-selected="false" tabindex="-1">후쿠오카</button>
+        </div>
         <div class="fare-wrap">
-          <div class="fare-scroll">
+          <div class="fare-scroll" role="tabpanel" id="fpanel-tokyo" aria-labelledby="ftab-tokyo">
             <table class="fare">
               <caption>도쿄 <span>Tokyo</span></caption>
               <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
@@ -566,7 +596,7 @@
               </tbody>
             </table>
           </div>
-          <div class="fare-scroll">
+          <div class="fare-scroll" role="tabpanel" id="fpanel-osaka" aria-labelledby="ftab-osaka" hidden>
             <table class="fare">
               <caption>오사카·교토 <span>Osaka / Kyoto</span></caption>
               <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
@@ -583,7 +613,7 @@
               </tbody>
             </table>
           </div>
-          <div class="fare-scroll">
+          <div class="fare-scroll" role="tabpanel" id="fpanel-fukuoka" aria-labelledby="ftab-fukuoka" hidden>
             <table class="fare">
               <caption>후쿠오카·근교 <span>Fukuoka</span></caption>
               <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
@@ -597,6 +627,7 @@
               </tbody>
             </table>
           </div>
+          <details class="fold"><summary>조건 · 출처 보기</summary>
           <div class="fare-src">
             오사카·후쿠오카의 1회 요금은 흔한 구간으로 잡았어요. 도쿄는 거리를 고를 수 있어요. 실제로 짧은 구간만 탄다면 교통카드 쪽이 더 유리해질 수 있어요.<br />
             출처:
@@ -610,13 +641,14 @@
             <a href="https://subway.city.fukuoka.lg.jp/fare/card/oneday.php" target="_blank" rel="noopener">후쿠오카시 지하철</a> ·
             <a href="https://www.jrkyushu.co.jp/english/railpass/railpass.html" target="_blank" rel="noopener">JR 규슈</a>
           </div>
+          </details>
         </div>
       </section>
 
       <!-- FAQ -->
       <section class="block faq" aria-label="자주 묻는 질문">
         <h2 class="display">자주 묻는 것만</h2>
-        <details open>
+        <details>
           <summary>오사카 주유패스는 얼마인가요?</summary>
           <p>2026년 12월 기준 1일권 3,500엔, 2일권 5,000엔이에요. 2024년 1일권이 3,300엔이었는데 2025년 4월에 3,500엔으로 올랐고, 반대로 2일권은 5,500엔에서 5,000엔으로 내렸어요. 교통만 쓸 거면 1일권 금액으로는 거의 손해라서, 무료입장 관광지를 2~3곳 이상 갈 때 이득이 됩니다.</p>
         </details>
@@ -646,6 +678,9 @@
       <section class="block suica" aria-label="아이폰 모바일 스이카">
         <h2 class="display">아이폰이면 모바일 스이카도 돼요</h2>
         <p class="sub">교통카드를 따로 사지 않고 아이폰에 스이카(Suica)를 넣을 수 있어요.</p>
+        <p class="suica-key"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Welcome Suica Mobile 앱 · 아이폰 전용</b>안드로이드 불가 · 한국 카드 충전은 공식 자료에서 미확인</span></p>
+        <details class="fold"><summary>자세히 (발급 · 보증금 · 충전 · 출처)</summary>
+          <div class="fold-body">
         <ul>
           <li>JR 동일본의 공식 앱 <b>Welcome Suica Mobile</b>로 발급해요. 아이폰·애플워치용이라 안드로이드는 이 앱을 쓸 수 없어요.</li>
           <li>출국 전에 한국에서 발급할 수 있는 나라 목록에 한국이 들어 있어요. 다만 이 안내는 2025년 3월에 갱신된 글이라, 앱 설치 후 발급이 되는지 출발 전에 한 번 확인하세요.</li>
@@ -655,6 +690,8 @@
           <li>위 계산기의 ‘교통카드’ 쪽 금액은 IC카드 운임 기준이에요.</li>
         </ul>
         <p class="src">출처: <a href="https://www.jreast.co.jp/multi/wsmlp/" target="_blank" rel="noopener">JR 동일본 Welcome Suica Mobile</a> · <a href="https://apfaq.mobilesuica.com/category/show/116?site_domain=wsm" target="_blank" rel="noopener">공식 FAQ</a> · <a href="https://www.jreast.co.jp/en/multi/welcomesuicamobile/kiyaku/suica_terms.html" target="_blank" rel="noopener">이용약관(보증금)</a> · 확인일 2026-12-07</p>
+          </div>
+        </details>
       </section>
 
       <!-- 준비물 (쿠팡 파트너스) -->
@@ -685,6 +722,8 @@
         <p>이 계산은 성인 1명, 기본운임 기준 참고용 결과예요. 실제로는 이동 거리와 환승에 따라 달라지고, 패스마다 쓸 수 있는 노선이 정해져 있어요. 요금·환율·무료입장 시설은 바뀔 수 있으니 구매 전에 각 사 공식 안내를 확인하세요.</p>
         <p>기준일 2026-12-07 · 참고 환율 100엔 = 820원 · 개인정보를 수집하지 않아요(모든 계산은 브라우저 안에서 끝나요).</p>
         <p class="fback"><a href="../">← 필리핀 무비자·수하물 계산기로 돌아가기</a></p>
+        <details class="fold flat"><summary>공식 확인 링크</summary>
+          <div class="fold-body">
         <p>
           공식 확인:
           <a href="https://www.tokyometro.jp/ticket/value/travel/index.html" target="_blank" rel="noopener">Tokyo Subway Ticket</a> ·
@@ -693,6 +732,8 @@
           <a href="https://subway.city.fukuoka.lg.jp/fare/card/oneday.php" target="_blank" rel="noopener">후쿠오카 지하철 1일권</a> ·
           <a href="https://www.jrkyushu.co.jp/english/railpass/railpass.html" target="_blank" rel="noopener">JR 규슈 레일패스</a>
         </p>
+          </div>
+        </details>
         <p>
           문의:
           <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a>
@@ -1119,6 +1160,12 @@
           all(".seg.city button").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-city") === state.city ? "true" : "false");
           });
+          all("#fareTabs button").forEach(function (b) {
+            var on = b.getAttribute("data-city") === state.city;
+            b.setAttribute("aria-selected", on ? "true" : "false");
+            b.tabIndex = on ? 0 : -1;
+            $("fpanel-" + b.getAttribute("data-city")).hidden = !on;
+          });
           all(".seg.air button").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-air") === "1" ? (state.airport ? "true" : "false") : (state.airport ? "false" : "true"));
           });
@@ -1155,6 +1202,25 @@
           b.addEventListener("click", function () {
             state.city = b.getAttribute("data-city");
             render();
+          });
+        });
+        var fareTabs = all("#fareTabs button");
+        fareTabs.forEach(function (b, idx) {
+          b.addEventListener("click", function () {
+            state.city = b.getAttribute("data-city");
+            render();
+          });
+          b.addEventListener("keydown", function (e) {
+            var n = -1;
+            if (e.key === "ArrowRight") n = (idx + 1) % fareTabs.length;
+            else if (e.key === "ArrowLeft") n = (idx + fareTabs.length - 1) % fareTabs.length;
+            else if (e.key === "Home") n = 0;
+            else if (e.key === "End") n = fareTabs.length - 1;
+            if (n < 0) return;
+            e.preventDefault();
+            state.city = fareTabs[n].getAttribute("data-city");
+            render();
+            fareTabs[n].focus();
           });
         });
         all(".seg.air button").forEach(function (b) {
@@ -1264,3 +1330,4 @@
     </script>
   </body>
 </html>
+
