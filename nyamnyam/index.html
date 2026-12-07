@@ -1995,7 +1995,6 @@
         who.appendChild(avatar(person));
         const wt = el("div", "who-t");
         wt.appendChild(el("b", null, person.name));
-        wt.appendChild(el("small", null, person.role));
         who.appendChild(wt);
         who.appendChild(el("span", "cat " + person.category, CAT_LABEL[person.category]));
         art.appendChild(who);
