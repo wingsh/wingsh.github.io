@@ -6,7 +6,9 @@
 <title>Nyamnyam Check — Restaurants Celebrities Actually Go To</title>
 <meta name="description" content="Find the restaurants Sung Si-kyung, Choi Ja, Pungja, BTS, IU and more actually go to — on a map.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="../shared.css">
+<!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
+     GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
+<link rel="stylesheet" href="../shared.css?v=2">
 </head>
 <body>
 <div id="app">
@@ -55,7 +57,8 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const DATA_URL = "../data.json";
+const ASSET_VERSION = "2"; /* keep in sync with the ?v= in the shared.css link above */
+const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "../";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
 const PAGE_SIZE = 10;
@@ -208,6 +211,7 @@ function initMap() {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
     }).addTo(map);
     map.setView([36.5, 127.9], 7); /* Korea-wide default until pins are placed */
+    map.on("zoomend", declutterPins);
     return true;
   } catch (e) { return false; }
 }
@@ -344,19 +348,12 @@ function renderPins() {
   if (routeLine) { routeLine.remove(); routeLine = null; }
   const list = filteredPlaces().slice(0, visibleCount);
   const bounds = [];
-  const placed = []; /* [lat, lng] of pins already placed, for overlap offset */
   list.forEach((p, i) => {
     if (p.lat == null || p.lng == null) return;
-    /* Offset pins that would land on top of an earlier pin (e.g. BTS course
-       stops 2 and 3 are ~800m apart and collide at course-overview zoom).
-       The route polyline keeps the true coordinates. */
-    let lat = p.lat, lng = p.lng;
-    const near = placed.filter((q) => Math.abs(q[0] - lat) < 0.008 && Math.abs(q[1] - lng) < 0.008).length;
-    if (near > 0) {
-      const step = [[0.0012, 0.0008], [-0.0012, 0.0008], [0.0012, -0.0008], [-0.0012, -0.0008]][(near - 1) % 4];
-      lng += step[0]; lat += step[1];
-    }
-    placed.push([lat, lng]);
+    /* Pins are placed at TRUE coords; screen-space de-cluttering happens in
+       declutterPins() after fitBounds (see below). The route polyline also
+       keeps true coordinates. */
+    const lat = p.lat, lng = p.lng;
     const icon = window.L.divIcon({
       className: "",
       html: '<div class="map-pin' + (p.id === activePlaceId ? " active" : "") +
@@ -364,6 +361,7 @@ function renderPins() {
       iconSize: [28, 28], iconAnchor: [14, 28]
     });
     const mk = window.L.marker([lat, lng], { icon }).addTo(map);
+    mk._trueLatLng = window.L.latLng(lat, lng); /* declutterPins() recomputes from this */
     mk.on("click", () => openDetail(p.id, true));
     markers.push(mk);
     bounds.push([lat, lng]);
@@ -377,6 +375,38 @@ function renderPins() {
     }
   }
   if (bounds.length) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+  declutterPins();
+}
+
+/* Pixel-based pin de-clutter: after fitBounds/zoom settles, any pins closer
+   than one pin width (34px) on screen are spread apart in screen space and
+   moved back via unproject. The route polyline and detail sheet keep the true
+   coordinates. Recomputed from the stored true coords on every zoom change,
+   so repeated runs never drift. */
+const PIN_MIN_GAP_PX = 34;
+function declutterPins() {
+  if (!map || !markers.length) return;
+  const zoom = map.getZoom();
+  const placedPts = [];
+  const offsets = [
+    [0, 0], [34, 0], [-34, 0], [0, 34], [0, -34],
+    [34, 34], [-34, -34], [34, -34], [-34, 34],
+    [68, 0], [0, 68], [-68, 0], [0, -68]
+  ];
+  markers.forEach((mk) => {
+    const base = mk._trueLatLng;
+    if (!base) return;
+    const origin = map.project(base, zoom);
+    let pt = origin;
+    for (let i = 0; i < offsets.length; i++) {
+      const cand = { x: origin.x + offsets[i][0], y: origin.y + offsets[i][1] };
+      const clash = placedPts.some((q) =>
+        Math.abs(q.x - cand.x) < PIN_MIN_GAP_PX && Math.abs(q.y - cand.y) < PIN_MIN_GAP_PX);
+      if (!clash) { pt = cand; break; }
+    }
+    placedPts.push(pt);
+    mk.setLatLng(map.unproject(pt, zoom));
+  });
 }
 
 function renderAll() {
