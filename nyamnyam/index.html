@@ -7,20 +7,20 @@
     <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
     <link rel="apple-touch-icon" href="favicon.png" />
     <title>냠냠체크 — 유명인이 진짜 찾는 단골 맛집</title>
-    <meta name="description" content="성시경·최자·풍자가 방송에서 찾은 집부터 최태원·정용진 회장의 단골, 나경원·정청래 의원의 지역 맛집까지. 출처 링크로 직접 확인하는 단골 맛집 16곳." />
+    <meta name="description" content="성시경·최자·풍자가 방송에서 찾은 집부터 최태원·정용진 회장의 단골, 나경원·정청래 의원의 지역 맛집까지. 지역·인물별로 모은 단골 맛집 16곳." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://wingsh.github.io/nyamnyam/" />
     <!-- 공유 미리보기 (카카오톡·페이스북 등) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="냠냠체크" />
     <meta property="og:title" content="냠냠체크 — 유명인이 진짜 찾는 단골 맛집" />
-    <meta property="og:description" content="방송·인터뷰·SNS에서 직접 확인된 집만 모았어요. 성시경·최자·풍자, 최태원·정용진, 나경원·정청래가 찾은 16곳." />
+    <meta property="og:description" content="방송·인터뷰·SNS에서 직접 꼽은 단골 맛집을 지역·인물별로 모았어요. 성시경·최자·풍자, 최태원·정용진, 나경원·정청래가 찾은 16곳." />
     <meta property="og:url" content="https://wingsh.github.io/nyamnyam/" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:image" content="https://wingsh.github.io/nyamnyam/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="냠냠체크 — 유명인이 진짜 찾는 단골 맛집" />
-    <meta name="twitter:description" content="방송·인터뷰·SNS에서 직접 확인된 집만 모았어요. 성시경·최자·풍자, 최태원·정용진, 나경원·정청래가 찾은 16곳." />
+    <meta name="twitter:description" content="방송·인터뷰·SNS에서 직접 꼽은 단골 맛집을 지역·인물별로 모았어요. 성시경·최자·풍자, 최태원·정용진, 나경원·정청래가 찾은 16곳." />
     <meta name="twitter:image" content="https://wingsh.github.io/nyamnyam/og.png" />
     <meta name="naver-site-verification" content="a780655b3a1f5be27f114659e4536d031b1f656d" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -121,13 +121,8 @@
         .hero-art { width: 104px; }
       }
 
-      .stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
-      .stat {
-        display: inline-flex; align-items: baseline; gap: 5px; background: var(--card);
-        border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 13px; color: var(--ink-2);
-      }
-      .stat b { font-size: 15px; color: var(--ink); }
-      .stat .dot { color: var(--mango); }
+      .stats { margin: 0 0 22px; font-size: 14px; font-weight: 700; color: var(--ink-3); }
+      .stats b { font-size: 15.5px; font-weight: 800; color: var(--ink); }
 
       /* ── 필터 판 ─────────────────────────── */
       .panel {
@@ -257,7 +252,6 @@
       .acts .map:hover { border-color: var(--mango); color: var(--link); }
       .acts .naver::before { content: "N"; font-weight: 900; color: #03c75a; }
       .acts .kakao::before { content: "K"; font-weight: 900; color: #3c1e1e; }
-      .acts .nolink { color: var(--ink-3); border: 1.5px dashed var(--line); background: transparent; cursor: default; }
 
       .empty {
         background: var(--card); border: 1.5px dashed var(--line); border-radius: var(--radius);
@@ -308,7 +302,7 @@
       <header class="hero">
         <div class="hero-text">
           <h1 class="display">유명인이 진짜 찾는<br /><span class="hl">단골 맛집</span></h1>
-          <p>방송·인터뷰·SNS에서 직접 확인된 집만 모았어요. 카드마다 출처를 달아 두었으니, 믿을지는 직접 확인하고 정하세요.</p>
+          <p>방송·인터뷰·SNS에서 직접 꼽은 단골 맛집을 지역·인물별로 모아봤어요.</p>
         </div>
         <div class="hero-art">
           <div class="bubble">오늘은 어디서 냠냠할까요?</div>
@@ -328,12 +322,7 @@
         </div>
       </header>
 
-      <div class="stats" aria-label="수집 현황">
-        <span class="stat"><span class="dot">●</span> 인물 <b id="statPeople">0</b>명</span>
-        <span class="stat"><span class="dot">●</span> 맛집 <b id="statPlaces">0</b>곳</span>
-        <span class="stat"><span class="dot">●</span> 출처 링크 <b id="statSources">0</b>건</span>
-        <span class="stat"><span class="dot">●</span> 기준일 <b id="statDate">—</b></span>
-      </div>
+      <p class="stats" aria-label="수집 현황">인물 <b id="statPeople">0</b>명 · 맛집 <b id="statPlaces">0</b>곳</p>
 
       <section class="panel" aria-label="맛집 필터">
         <div class="row">
@@ -903,8 +892,6 @@
       function renderStats() {
         $("#statPeople").textContent = DATA.people.length;
         $("#statPlaces").textContent = DATA.places.length;
-        $("#statSources").textContent = DATA.places.filter(p => p.source && p.source.url).length;
-        $("#statDate").textContent = DATA.updated.replace(/-/g, ".");
         renderCredits();
         renderPhotoCredits();
       }
@@ -1037,12 +1024,7 @@
         acts.appendChild(src);
 
         [["naver", "네이버", p.naver, "네이버지도"], ["kakao", "카카오", p.kakao, "카카오맵"]].forEach(([k, label, url, full]) => {
-          if (!url) {
-            const s = el("span", "map nolink", "카카오맵 미등록");
-            s.title = "카카오맵에 이 이름으로 등록된 장소가 없어요.";
-            acts.appendChild(s);
-            return;
-          }
+          if (!url) return;
           const a = el("a", "map " + k, label);
           a.href = url; a.target = "_blank"; a.rel = "noopener";
           a.setAttribute("aria-label", p.name + " " + full + "에서 보기");
