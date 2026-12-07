@@ -118,6 +118,97 @@
         background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 12px;
         padding: 10px 12px; min-height: 48px;
       }
+
+      /* ── 아이 생년월일 — 생일 카드 캘린더 ── */
+      .birth-card {
+        position: relative; overflow: visible;
+        background: linear-gradient(180deg, #fff8e6 0%, #fff1f2 100%);
+        border: 2px dashed #fbbf24; border-radius: 20px; padding: 16px 16px 14px;
+      }
+      .birth-card::before, .birth-card::after {
+        content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      }
+      .birth-card::before { width: 52px; height: 52px; background: #fde68a; opacity: .45; right: 14px; top: -10px; }
+      .birth-card::after { width: 28px; height: 28px; background: #fbcfe8; opacity: .7; right: 58px; top: 10px; }
+      .birth-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; position: relative; z-index: 1; }
+      .birth-head .cake {
+        width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1.5px solid #fde68a;
+        display: flex; align-items: center; justify-content: center; flex: none; font-size: 18px; line-height: 1;
+        box-shadow: 0 4px 10px rgba(245,158,11,.18);
+      }
+      .birth-head label { font-size: 15px !important; margin: 0 !important; letter-spacing: -.01em; }
+      .birth-head .sublabel { display: block; font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 1px; }
+      .birth-age-pill {
+        margin-left: auto; flex: none; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800;
+        border-radius: 999px; padding: 5px 10px; white-space: nowrap;
+      }
+      .birth-age-pill:empty { display: none; }
+      .birth-trigger {
+        position: relative; z-index: 1; width: 100%; appearance: none; cursor: pointer; text-align: left;
+        background: #fff; border: 2px solid #fcd34d; border-radius: 16px; padding: 12px 14px;
+        display: flex; align-items: center; gap: 10px; min-height: 56px;
+        font: inherit; box-shadow: 0 6px 16px rgba(245,158,11,.14);
+      }
+      .birth-trigger:hover { border-color: var(--mango); }
+      .birth-trigger[aria-expanded="true"] { border-color: var(--mango); box-shadow: 0 0 0 4px var(--mango-soft); }
+      .birth-trigger .cal-ico {
+        width: 38px; height: 38px; border-radius: 12px; background: var(--mango-soft); flex: none;
+        display: flex; align-items: center; justify-content: center; font-size: 20px;
+      }
+      .birth-trigger .date-main { flex: 1; min-width: 0; }
+      .birth-trigger .date-main strong { display: block; font-size: 17px; font-weight: 900; line-height: 1.2; color: var(--ink); }
+      .birth-trigger .date-main span { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-top: 2px; }
+      .birth-trigger .chev { flex: none; font-size: 13px; font-weight: 900; color: var(--mango-deep); background: var(--mango-soft); border-radius: 999px; padding: 6px 10px; }
+      .birth-hidden { position: absolute !important; opacity: 0 !important; pointer-events: none !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; }
+      .birth-cal {
+        position: relative; z-index: 2; margin-top: 12px; background: #fff; border: 2px solid #fde68a;
+        border-radius: 18px; padding: 14px; box-shadow: 0 12px 28px rgba(180,110,20,.14);
+      }
+      .birth-cal[hidden] { display: none; }
+      .cal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+      .cal-nav {
+        width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg-soft);
+        font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none;
+      }
+      .cal-nav:hover { background: var(--mango-soft); border-color: var(--mango); }
+      .cal-title { text-align: center; flex: 1; }
+      .cal-title strong { font-size: 16px; font-weight: 900; }
+      .cal-title span { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+      .cal-jump { display: flex; gap: 6px; justify-content: center; margin: 8px 0 10px; }
+      .cal-jump select {
+        font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--bg-soft);
+        border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 10px; min-height: 36px;
+      }
+      .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+      .cal-week span { font-size: 11.5px; font-weight: 900; padding: 6px 0 4px; color: var(--ink-3); }
+      .cal-week span:first-child { color: #e11d48; }
+      .cal-week span:last-child { color: #2563eb; }
+      .cal-day {
+        appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit;
+        height: 38px; border-radius: 50%; font-size: 14px; font-weight: 700; color: var(--ink);
+        display: flex; align-items: center; justify-content: center; position: relative; min-height: 38px; padding: 0;
+      }
+      .cal-day:hover { background: var(--mango-soft); }
+      .cal-day.is-sun { color: #e11d48; }
+      .cal-day.is-sat { color: #2563eb; }
+      .cal-day.is-other { opacity: .28; font-weight: 600; }
+      .cal-day.is-selected { background: var(--mango); color: #fff !important; font-weight: 900; box-shadow: 0 6px 14px rgba(245,158,11,.35); }
+      .cal-day.is-selected::after { content: "♥"; position: absolute; top: -4px; right: 0; font-size: 10px; color: #e11d48; background: #fff; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #fde68a; }
+      .cal-day.is-today { box-shadow: inset 0 0 0 2px var(--leaf); }
+      .cal-day.is-selected.is-today { box-shadow: 0 6px 14px rgba(245,158,11,.35), inset 0 0 0 2px #fff; }
+      .cal-foot { display: flex; gap: 8px; margin-top: 12px; }
+      .cal-foot button {
+        flex: 1; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; min-height: 42px;
+      }
+      .cal-foot .cal-done { background: var(--ink); color: #fff; border: 0; }
+      .cal-foot .cal-clear { background: #fff; color: var(--ink-2); border: 1.5px solid var(--line); flex: 0 0 92px; }
+      .birth-card .hint { position: relative; z-index: 1; }
+      @media (prefers-reduced-motion: no-preference) {
+        .birth-trigger { transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+        .birth-trigger:active { transform: scale(.99); }
+        .cal-day { transition: background .12s ease, transform .12s ease; }
+        .cal-day:active { transform: scale(.92); }
+      }
       .presets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
       .preset {
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink-2);
@@ -322,9 +413,47 @@
           </div>
 
           <div class="field">
-            <label for="birth">아이 생년월일</label>
-            <input type="date" id="birth" />
-            <div class="hint" id="ageHint">입국일 기준 만 나이를 계산해요.</div>
+            <div class="birth-card" id="birthCard">
+              <div class="birth-head">
+                <span class="cake" aria-hidden="true">🎂</span>
+                <div>
+                  <label for="birthTrigger">아이 생년월일</label>
+                  <span class="sublabel">생일을 눌러서 골라주세요</span>
+                </div>
+                <span class="birth-age-pill" id="birthAgePill"></span>
+              </div>
+              <button type="button" class="birth-trigger" id="birthTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="birthCal">
+                <span class="cal-ico" aria-hidden="true">📅</span>
+                <span class="date-main">
+                  <strong id="birthDisplayMain">날짜를 골라주세요</strong>
+                  <span id="birthDisplaySub">달력에서 생일을 선택해요</span>
+                </span>
+                <span class="chev" id="birthChev">달력 열기</span>
+              </button>
+              <div class="birth-cal" id="birthCal" role="dialog" aria-label="아이 생년월일 달력" hidden>
+                <div class="cal-top">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+                  <div class="cal-title"><strong id="calTitle">—</strong><span>원하는 날짜를 톡 눌러주세요</span></div>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+                </div>
+                <div class="cal-jump">
+                  <select id="calYear" aria-label="연도 선택"></select>
+                  <select id="calMonth" aria-label="월 선택">
+                    <option value="0">1월</option><option value="1">2월</option><option value="2">3월</option><option value="3">4월</option>
+                    <option value="4">5월</option><option value="5">6월</option><option value="6">7월</option><option value="7">8월</option>
+                    <option value="8">9월</option><option value="9">10월</option><option value="10">11월</option><option value="11">12월</option>
+                  </select>
+                </div>
+                <div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+                <div class="cal-grid" id="calGrid"></div>
+                <div class="cal-foot">
+                  <button type="button" class="cal-clear" id="calToday">오늘</button>
+                  <button type="button" class="cal-done" id="calDone">이 생일로 할래요 ✓</button>
+                </div>
+              </div>
+              <input type="date" id="birth" class="birth-hidden" tabindex="-1" aria-hidden="true" />
+              <div class="hint" id="ageHint">입국일 기준 만 나이를 계산해요.</div>
+            </div>
           </div>
 
           <div class="field">
@@ -530,6 +659,88 @@
           toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
         }
 
+        /* ── 아이 생일 귀여운 캘린더 ── */
+        var birthTrigger = $("birthTrigger"), birthCal = $("birthCal");
+        var calView = null; // {y, m}
+        function syncBirthUI() {
+          var b = parseDate(birthEl.value);
+          var main = $("birthDisplayMain"), sub = $("birthDisplaySub"), pill = $("birthAgePill");
+          if (!b) {
+            main.textContent = "날짜를 골라주세요";
+            sub.textContent = "달력에서 생일을 선택해요";
+            pill.textContent = "";
+            return;
+          }
+          main.textContent = b.getFullYear() + "년 " + (b.getMonth() + 1) + "월 " + b.getDate() + "일";
+          var e = parseDate(entryEl.value);
+          var a = e ? fullAge(b, e) : null;
+          sub.textContent = WEEK[b.getDay()] + "요일에 태어났어요" + (a !== null ? " · 입국일 기준 만 " + a + "세" : "");
+          pill.textContent = a !== null ? "만 " + a + "세 🎈" : "";
+          if (!calView) calView = { y: b.getFullYear(), m: b.getMonth() };
+        }
+        function renderCal() {
+          if (!calView) {
+            var init = parseDate(birthEl.value) || new Date();
+            calView = { y: init.getFullYear(), m: init.getMonth() };
+          }
+          $("calTitle").textContent = calView.y + "년 " + (calView.m + 1) + "월";
+          var ySel = $("calYear");
+          if (!ySel.options.length) {
+            var cy = new Date().getFullYear();
+            for (var yy = cy; yy >= cy - 20; yy--) {
+              var opt = document.createElement("option");
+              opt.value = yy; opt.textContent = yy + "년";
+              ySel.appendChild(opt);
+            }
+          }
+          ySel.value = String(calView.y);
+          $("calMonth").value = String(calView.m);
+          var first = new Date(calView.y, calView.m, 1);
+          var startDay = first.getDay();
+          var start = addDays(first, -startDay);
+          var selected = parseDate(birthEl.value);
+          var todayStr = toISO(new Date());
+          var html = "";
+          for (var i = 0; i < 42; i++) {
+            var d = addDays(start, i);
+            var iso = toISO(d);
+            var cls = "cal-day";
+            if (d.getMonth() !== calView.m) cls += " is-other";
+            if (d.getDay() === 0) cls += " is-sun";
+            if (d.getDay() === 6) cls += " is-sat";
+            if (selected && iso === toISO(selected)) cls += " is-selected";
+            if (iso === todayStr) cls += " is-today";
+            html += '<button type="button" class="' + cls + '" data-date="' + iso + '" aria-label="' + d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일\">" + d.getDate() + "</button>";
+          }
+          $("calGrid").innerHTML = html;
+          Array.prototype.forEach.call($("calGrid").querySelectorAll(".cal-day"), function (btn) {
+            btn.addEventListener("click", function () {
+              birthEl.value = btn.getAttribute("data-date");
+              var nd = parseDate(birthEl.value);
+              if (nd) calView = { y: nd.getFullYear(), m: nd.getMonth() };
+              syncBirthUI(); renderCal(); compute();
+            });
+          });
+        }
+        function setCalOpen(open) {
+          birthCal.hidden = !open;
+          birthTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+          $("birthChev").textContent = open ? "닫기" : "달력 열기";
+          if (open) renderCal();
+        }
+        if (birthTrigger) {
+          birthTrigger.addEventListener("click", function () { setCalOpen(birthCal.hidden); });
+          $("calPrev").addEventListener("click", function () { calView.m--; if (calView.m < 0) { calView.m = 11; calView.y--; } renderCal(); });
+          $("calNext").addEventListener("click", function () { calView.m++; if (calView.m > 11) { calView.m = 0; calView.y++; } renderCal(); });
+          $("calYear").addEventListener("change", function () { calView.y = parseInt(this.value, 10); renderCal(); });
+          $("calMonth").addEventListener("change", function () { calView.m = parseInt(this.value, 10); renderCal(); });
+          $("calDone").addEventListener("click", function () { setCalOpen(false); });
+          $("calToday").addEventListener("click", function () { var n = new Date(); calView = { y: n.getFullYear(), m: n.getMonth() }; renderCal(); });
+          document.addEventListener("click", function (ev) {
+            if (!birthCal.hidden && !$("birthCard").contains(ev.target)) setCalOpen(false);
+          });
+        }
+
         /* 기본값: 오늘 +30일 입국, 3주 체류, 만 6세 아이 */
         var today = new Date(); today.setHours(12, 0, 0, 0);
         var defEntry = addDays(today, 30);
@@ -610,6 +821,7 @@
         var lastSummary = "";
 
         function compute() {
+          if (typeof syncBirthUI === "function") syncBirthUI();
           var entry = parseDate(entryEl.value);
           var exit = parseDate(exitEl.value);
           var birth = parseDate(birthEl.value);
