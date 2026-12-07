@@ -204,7 +204,7 @@ input[type=date]:focus-visible{outline:none; border-color:var(--accent); box-sha
 .badge.bad{background:var(--bad-soft); color:var(--bad)}
 .verdict-note{font-size:.83rem; color:var(--muted); line-height:1.58; flex:1 1 260px}
 .out-facts{
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;
+  display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:0;
   margin:22px 0 0; padding-top:18px; border-top:1px solid #E3E8EF;
 }
 .out-facts > div{padding-right:16px; min-width:0}
@@ -215,6 +215,9 @@ input[type=date]:focus-visible{outline:none; border-color:var(--accent); box-sha
   letter-spacing:-.025em; font-variant-numeric:tabular-nums; line-height:1.35;
 }
 .out-facts dd small{display:block; margin-top:3px; font-size:.71rem; font-weight:500; color:var(--muted); letter-spacing:0; line-height:1.45}
+.out-facts #st-range{font-size:.94rem; letter-spacing:-.035em; white-space:nowrap}
+.out-panel.is-empty .bignum #st-days{font-size:2.1rem; color:var(--faint); letter-spacing:-.02em}
+.out-panel.is-empty .bignum .unit{font-size:1rem; color:var(--faint)}
 .out-actions{display:flex; gap:8px; margin-top:20px; flex-wrap:wrap}
 .btn-line{
   appearance:none; font:inherit; font-size:.79rem; font-weight:650; cursor:pointer;
@@ -541,7 +544,7 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
 
         <!-- 우측: 결과 + 체크리스트 -->
         <div class="ws-out">
-          <div class="out-panel" id="result" aria-live="polite">
+          <div class="out-panel is-empty" id="result" aria-live="polite">
             <p class="out-kicker">체류일수</p>
             <div class="bignum"><span id="st-days">—</span><span class="unit">일</span></div>
             <p class="out-hint" id="out-hint">입국일과 출국일을 입력하면 무비자 30일 초과 여부를 바로 계산합니다.</p>
@@ -1114,6 +1117,7 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
   }
 
   function showEmpty() {
+    el.panel.classList.add("is-empty");
     el.days.textContent = "—";
     el.hint.hidden = false;
     el.badge.hidden = true;
@@ -1184,6 +1188,7 @@ footer{border-top:1px solid var(--line); background:var(--tint); padding:40px 0 
       note = "59일을 " + (diff - 59) + "일 넘습니다. 체류 연장과 함께 ACR I-Card(외국인 등록증) 발급 절차가 필요합니다.";
     }
 
+    el.panel.classList.remove("is-empty");
     el.badge.hidden = false;
     el.badge.className = "badge " + cls;
     el.badge.textContent = label;
