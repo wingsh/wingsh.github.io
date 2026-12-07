@@ -1,0 +1,239 @@
+{
+  "updated": "2026-12-07",
+  "people": [
+    {
+      "id": "ssg",
+      "name": "성시경",
+      "role": "가수 · 성시경의 먹을텐데",
+      "category": "creator",
+      "avatar": "avatars/sung-sikyung.jpg",
+      "credit": "월아조운 · CC BY 2.0 KR · 위키미디어 커먼즈"
+    },
+    {
+      "id": "choiza",
+      "name": "최자",
+      "role": "래퍼 · 최자로드",
+      "category": "creator",
+      "avatar": "avatars/choiza.jpg",
+      "credit": "Explicit · CC BY-SA 4.0 · 위키미디어 커먼즈"
+    },
+    {
+      "id": "pungja",
+      "name": "풍자",
+      "role": "코미디언 · 또간집",
+      "category": "creator",
+      "initials": "풍",
+      "credit": "재사용이 확인된 공식 사진이 없어 이니셜 아바타로 표시합니다."
+    },
+    {
+      "id": "chey",
+      "name": "최태원",
+      "role": "SK그룹 회장",
+      "category": "business",
+      "avatar": "avatars/chey-taewon.jpg",
+      "credit": "대한민국 국회 · 공공누리 제1유형 · 위키미디어 커먼즈"
+    },
+    {
+      "id": "chung",
+      "name": "정용진",
+      "role": "신세계그룹 회장",
+      "category": "business",
+      "avatar": "avatars/chung-yongjin.jpg",
+      "credit": "SSG BLOG · CC BY 4.0 · 위키미디어 커먼즈"
+    },
+    {
+      "id": "na",
+      "name": "나경원",
+      "role": "국민의힘 · 서울 동작구을",
+      "category": "politics",
+      "avatar": "avatars/na-kyungwon.jpg",
+      "credit": "acrofan.com · CC BY-SA 3.0 · 위키미디어 커먼즈"
+    },
+    {
+      "id": "jung",
+      "name": "정청래",
+      "role": "더불어민주당 · 서울 마포구을",
+      "category": "politics",
+      "avatar": "avatars/jung-chungrae.jpg",
+      "credit": "델리민주(더불어민주당) · CC BY 3.0 · 위키미디어 커먼즈"
+    }
+  ],
+  "places": [
+    {
+      "id": "daesungjip",
+      "name": "대성집",
+      "region": "서울 종로구",
+      "menu": "도가니탕 · 수육",
+      "memo": "독립문 골목의 60년 도가니탕 노포. 성시경의 먹을텐데 초창기 편에 소개됐어요.",
+      "person": "ssg",
+      "source": { "name": "성시경의 먹을텐데 — 대성집 도가니탕", "url": "https://www.youtube.com/watch?v=wu1fOmsPEr8" },
+      "naver": "https://map.naver.com/p/search/%EB%8C%80%EC%84%B1%EC%A7%91",
+      "kakao": "https://map.kakao.com/?q=%EB%8C%80%EC%84%B1%EC%A7%91"
+    },
+    {
+      "id": "jeonwon",
+      "name": "전원식당",
+      "region": "강원 속초시",
+      "menu": "김치 두루치기 · 된장찌개",
+      "memo": "속초에서 28년 된 백반집. 성시경이 '올해 먹은 것 중 가장 맛있었다'고 한 두루치기가 나와요.",
+      "person": "ssg",
+      "source": { "name": "성시경의 먹을텐데 — 속초 전원식당", "url": "https://www.youtube.com/watch?v=IJwIJZ3G-pw" },
+      "naver": "https://map.naver.com/p/search/%EC%A0%84%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EC%86%8D%EC%B4%88",
+      "kakao": "https://map.kakao.com/?q=%EC%A0%84%EC%9B%90%EC%8B%9D%EB%8B%B9%20%EC%86%8D%EC%B4%88"
+    },
+    {
+      "id": "manrihyang",
+      "name": "만리향",
+      "region": "부산 중구",
+      "menu": "깐풍기 · 탕수육 · 짬뽕",
+      "memo": "부산 중앙역 곰탕집 옆 화교 중식당. 단골을 걱정해 촬영을 미뤄 달라던 사장님 일화가 담긴 편이에요.",
+      "person": "ssg",
+      "source": { "name": "성시경의 먹을텐데 — 부산 중앙역 만리향", "url": "https://www.youtube.com/watch?v=Wj_7fiFawMQ" },
+      "naver": "https://map.naver.com/p/search/%EB%A7%8C%EB%A6%AC%ED%96%A5%20%EB%B6%80%EC%82%B0",
+      "kakao": "https://map.kakao.com/?q=%EB%A7%8C%EB%A6%AC%ED%96%A5%20%EB%B6%80%EC%82%B0"
+    },
+    {
+      "id": "namyeongdon",
+      "name": "남영돈",
+      "region": "서울 용산구",
+      "menu": "가브리살 · 항정살",
+      "memo": "숯불 향이 진한 서울 3대 돼지고기집. 최자로드2 EP.6이 다룬 남영동 단골이에요.",
+      "person": "choiza",
+      "source": { "name": "최자로드2 EP.6 — 남영동 가브리살·항정살", "url": "https://www.youtube.com/watch?v=l378ZabeaTM" },
+      "naver": "https://map.naver.com/p/search/%EB%82%A8%EC%98%81%EB%8F%88",
+      "kakao": "https://map.kakao.com/?q=%EB%82%A8%EC%98%81%EB%8F%88"
+    },
+    {
+      "id": "odeong",
+      "name": "오뎅식당",
+      "region": "경기 의정부시",
+      "menu": "부대찌개",
+      "memo": "부대찌개 원조로 꼽히는 60년 노포. 최자로드에서 '야 거기는 원조야'라고 소개했어요.",
+      "person": "choiza",
+      "source": { "name": "최자로드 시즌3 — 의정부 오뎅식당 소개 정리", "url": "https://m.blog.naver.com/30s_bucketlist/222250131867" },
+      "naver": "https://map.naver.com/p/search/%EC%98%A4%EB%8E%85%EC%8B%9D%EB%8B%B9%20%EC%9D%98%EC%A0%95%EB%B6%80",
+      "kakao": "https://map.kakao.com/?q=%EC%98%A4%EB%8E%85%EC%8B%9D%EB%8B%B9%20%EC%9D%98%EC%A0%95%EB%B6%80"
+    },
+    {
+      "id": "wanggeomi",
+      "name": "왕거미식당",
+      "region": "대구 중구",
+      "menu": "뭉티기 · 오드레기",
+      "memo": "1975년 문 연 대구 뭉티기 노포. 생고기(뭉티기)는 평일에만 나와요.",
+      "person": "pungja",
+      "source": { "name": "또간집 EP.8 — 대구 맛집", "url": "https://www.youtube.com/watch?v=imAj43bW5xk" },
+      "naver": "https://map.naver.com/p/search/%EC%99%95%EA%B1%B0%EB%AF%B8%EC%8B%9D%EB%8B%B9",
+      "kakao": "https://map.kakao.com/?q=%EC%99%95%EA%B1%B0%EB%AF%B8%EC%8B%9D%EB%8B%B9"
+    },
+    {
+      "id": "obok",
+      "name": "오복순대국",
+      "region": "서울 영등포구",
+      "menu": "순대국 · 수육",
+      "memo": "문래동에서 두 시간 만에 완판되는 순대국집. 또간집 EP.6에서 풍자가 꼽은 집이에요.",
+      "person": "pungja",
+      "source": { "name": "또간집 EP.6 — 문래동 국밥집", "url": "https://www.youtube.com/watch?v=PPpRJPTPAGM" },
+      "naver": "https://map.naver.com/p/search/%EC%98%A4%EB%B3%B5%EC%88%9C%EB%8C%80%EA%B5%AD%20%EB%AC%B8%EB%9E%98",
+      "kakao": "https://map.kakao.com/?q=%EC%98%A4%EB%B3%B5%EC%88%9C%EB%8C%80%EA%B5%AD%20%EB%AC%B8%EB%9E%98"
+    },
+    {
+      "id": "gwanghwamun",
+      "name": "광화문국밥",
+      "region": "서울 중구",
+      "menu": "돼지국밥 · 피순대",
+      "memo": "박찬일 셰프가 차린 돼지국밥집. 최태원 회장이 SK 직원들과 회식차 찾은 곳이에요.",
+      "person": "chey",
+      "source": { "name": "에스콰이어 — SK그룹 최태원 회장이 다녀간 맛집 4", "url": "https://www.esquirekorea.co.kr/article/80652" },
+      "naver": "https://map.naver.com/p/search/%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5",
+      "kakao": "https://map.kakao.com/?q=%EA%B4%91%ED%99%94%EB%AC%B8%EA%B5%AD%EB%B0%A5"
+    },
+    {
+      "id": "oneul",
+      "name": "레스토랑 오늘",
+      "region": "서울 용산구",
+      "menu": "한식 코스 · 한상차림",
+      "memo": "행복에프앤씨재단이 운영하는 한식 다이닝. 동빙고동 자리라 SK 계열 CEO들이 자주 찾았어요.",
+      "person": "chey",
+      "source": { "name": "매경이코노미 — CEO들의 숨겨둔 맛집", "url": "https://www.mk.co.kr/news/economy/5267351" },
+      "naver": "https://map.naver.com/p/search/%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%98%A4%EB%8A%98",
+      "kakao": "https://map.kakao.com/?q=%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EC%98%A4%EB%8A%98"
+    },
+    {
+      "id": "lakheeoak",
+      "name": "락희옥 마포본점",
+      "region": "서울 마포구",
+      "menu": "보쌈 · 김치말이국수",
+      "memo": "공덕역 앞 모던 한식주점. 콜키지 프리로 유명하고, 최태원 회장이 찾은 곳으로 소개됐어요.",
+      "person": "chey",
+      "source": { "name": "에스콰이어 — SK그룹 최태원 회장이 다녀간 맛집 4", "url": "https://www.esquirekorea.co.kr/article/80652" },
+      "naver": "https://map.naver.com/p/search/%EB%9D%BD%ED%9D%AC%EC%98%A5%20%EB%A7%88%ED%8F%AC%EB%B3%B8%EC%A0%90",
+      "kakao": "https://map.kakao.com/?q=%EB%9D%BD%ED%9D%AC%EC%98%A5%20%EB%A7%88%ED%8F%AC%EB%B3%B8%EC%A0%90"
+    },
+    {
+      "id": "geumdwaeji",
+      "name": "금돼지식당",
+      "region": "서울 중구",
+      "menu": "본삼겹 · 눈꽃목살",
+      "memo": "정용진 회장이 '내 생애 최고의 삼겹살'이라 인스타그램에 남긴 집. 그 뒤로 단골이 됐어요.",
+      "person": "chung",
+      "source": { "name": "중앙일보 — 심식당, 정용진 부회장 단골 삼겹살집", "url": "https://www.joongang.co.kr/article/22645860" },
+      "naver": "https://map.naver.com/p/search/%EA%B8%88%EB%8F%BC%EC%A7%80%EC%8B%9D%EB%8B%B9",
+      "kakao": "https://map.kakao.com/?q=%EA%B8%88%EB%8F%BC%EC%A7%80%EC%8B%9D%EB%8B%B9"
+    },
+    {
+      "id": "yeogi",
+      "name": "여기풍천민물장어",
+      "region": "경기 성남시 분당구",
+      "menu": "민물장어 구이 · 어죽국수",
+      "memo": "분당 자택 근처 단골. 가게 입구에 '분당에 사는 큰 즐거움 중 하나'라고 직접 쓴 글씨가 있어요.",
+      "person": "chung",
+      "source": { "name": "에스콰이어 — '맛집 네비게이터' 정용진이 요즘 찾는 맛집 4", "url": "https://www.esquirekorea.co.kr/article/55619" },
+      "naver": "https://map.naver.com/p/search/%EC%97%AC%EA%B8%B0%ED%92%8D%EC%B2%9C%EB%AF%BC%EB%AC%BC%EC%9E%A5%EC%96%B4",
+      "kakao": "https://map.kakao.com/?q=%EC%97%AC%EA%B8%B0%ED%92%8D%EC%B2%9C%EB%AF%BC%EB%AC%BC%EC%9E%A5%EC%96%B4"
+    },
+    {
+      "id": "euljiroboseok",
+      "name": "을지로보석",
+      "region": "서울 중구",
+      "menu": "오마카세 · 제철 안주",
+      "memo": "을지로3가 골목 술집. 정용진 회장이 벽에 '을지로의 보석'이라는 친필을 남겼어요.",
+      "person": "chung",
+      "source": { "name": "에스콰이어 — '맛집 네비게이터' 정용진이 요즘 찾는 맛집 4", "url": "https://www.esquirekorea.co.kr/article/55619" },
+      "naver": "https://map.naver.com/p/search/%EC%9D%84%EC%A7%80%EB%A1%9C%EB%B3%B4%EC%84%9D",
+      "kakao": "https://map.kakao.com/?q=%EC%9D%84%EC%A7%80%EB%A1%9C%EB%B3%B4%EC%84%9D"
+    },
+    {
+      "id": "yetnalomak",
+      "name": "옛날오막집",
+      "region": "부산 서구",
+      "menu": "특양 · 대창 · 곱창",
+      "memo": "65년 3대 양곱창 노포. 나경원 의원이 부산지법 판사 시절 자주 찾던 단골이고, 백반기행 209회에 나왔어요.",
+      "person": "na",
+      "source": { "name": "TV조선 백반기행 209회 — 나경원과 부산 복달임 밥상", "url": "https://www.tvchosun.com/pressroom/pressroom_004/659635/detail.cstv" },
+      "naver": "https://map.naver.com/p/search/%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91",
+      "kakao": "https://map.kakao.com/?q=%EC%98%9B%EB%82%A0%EC%98%A4%EB%A7%89%EC%A7%91"
+    },
+    {
+      "id": "buwon",
+      "name": "부원면옥",
+      "region": "서울 중구",
+      "menu": "평양냉면 · 녹두전",
+      "memo": "남대문시장 부원상가 2층 평양냉면집. 나경원 의원이 '좋아하는 냉면'이라며 SNS에 올린 집이에요.",
+      "person": "na",
+      "source": { "name": "헤럴드경제 — 나경원 인스타그램 냉면 인증 사진", "url": "https://biz.heraldcorp.com/article/1677565" },
+      "naver": "https://map.naver.com/p/search/%EB%B6%80%EC%9B%90%EB%A9%B4%EC%98%A5",
+      "kakao": "https://map.kakao.com/?q=%EB%B6%80%EC%9B%90%EB%A9%B4%EC%98%A5"
+    },
+    {
+      "id": "hapjeong",
+      "name": "합정쭈꾸미",
+      "region": "서울 마포구",
+      "menu": "주꾸미 볶음",
+      "memo": "2008년 지역구 맛집 인터뷰에서 정청래 의원이 직접 꼽은 합정동 쭈꾸미집. 오래된 소개라 방문 전 영업 확인을 권해요.",
+      "person": "jung",
+      "source": { "name": "머니투데이 — 후보가 고른 맛집·명소, 합정동 쭈꾸미", "url": "https://www.mt.co.kr/politics/2008/04/02/2008040116311692533" },
+      "naver": "https://map.naver.com/p/search/%ED%95%A9%EC%A0%95%EC%AD%88%EA%BE%B8%EB%AF%B8",
+      "kakao": "https://map.kakao.com/?q=%ED%95%A9%EC%A0%95%EC%AD%88%EA%BE%B8%EB%AF%B8"
+    }
+  ]
+}

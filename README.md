@@ -15,6 +15,9 @@ GitHub Pages로 `https://wingsh.github.io/` 에 배포됩니다.
 3. **일본 교통패스 계산기** (`/japan-pass/`)
    - 도쿄·오사카·후쿠오카, 여행 일수·탑승 횟수·공항 왕복·관광지 선택으로 패스와 교통카드 손익 비교
    - 오사카 주유패스, Tokyo Subway Ticket, 후쿠오카 지하철 1일권, JR 북큐슈 레일패스 요금 반영(2026-12 기준)
+4. **유명인 단골 맛집** (`/nyamnyam/`)
+   - 크리에이터·연예인, 기업인, 국회의원이 방송·언론·SNS에서 직접 소개한 맛집 16곳
+   - 분야·지역·인물 필터와 검색, 카드마다 출처 링크와 네이버지도·카카오맵 검색 링크
 
 ## 파일
 
@@ -22,6 +25,7 @@ GitHub Pages로 `https://wingsh.github.io/` 에 배포됩니다.
 | --- | --- |
 | `index.html` | 전체 사이트 (CSS·JS 인라인, 외부 의존성 없음) |
 | `japan-pass/index.html` | 일본 교통패스 계산기 (같은 디자인 토큰 공유) |
+| `nyamnyam/` | 유명인 단골 맛집 목록 (index.html·data.json·아바타 이미지) |
 | `robots.txt` | 검색엔진 색인 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 사이트맵 |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 건너뛰기 |
