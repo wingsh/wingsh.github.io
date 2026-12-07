@@ -145,23 +145,35 @@ img { display: block; max-width: 100%; }
 .filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* ---------- Bottom sheet (mobile) / left panel (desktop) ---------- */
+/* Absolute sheet layout (no flex): two WebView rounds showed flex shrinking
+   misbehaving inside this sheet, so every child is placed explicitly.
+   Geometry (all from the values below, so it holds in every browser):
+   - handle: 8px top offset + 4px height = 12px
+   - head: 8px padding-top + ~25px line (16px font x 1.55) + 4px padding-bottom
+     = 37px tall, so the list starts at 12 + 37 + 3px gap = 52px
+   - list bottom: 84px = button ~48px + 16px bottom offset + 20px clearance,
+     so the list's visible area always ends ABOVE the button: no card can sit
+     under it, scrolled or not. The list's own bottom padding is back to 16px.
+   - very short viewports: min-height 200px keeps the list usable
+     (200 - 52 - 84 = 64px of list area at minimum). */
 .sheet {
   position: absolute; z-index: 30; left: 0; right: 0; bottom: 0;
-  max-height: 46dvh; display: flex; flex-direction: column; overflow: hidden;
+  height: 46vh; height: 46dvh; min-height: 200px; display: block; overflow: hidden;
   background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0;
   box-shadow: var(--sh-2);
 }
-.sheet-handle { flex: none; width: 40px; height: 4px; margin: 8px auto 0; border-radius: var(--r-pill); background: var(--line); }
+.sheet-handle {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 40px; height: 4px; margin: 0; border-radius: var(--r-pill); background: var(--line);
+}
 .sheet-head {
-  flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  position: absolute; top: 12px; left: 0; right: 0; height: 37px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
   padding: 8px 16px 4px; font-size: var(--fs-2); color: var(--muted);
 }
 .sheet-head strong { color: var(--ink); font-size: var(--fs-3); }
 .course-progress { color: var(--accent); font-weight: 700; }
-.list { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0; padding: 4px 12px 84px; list-style: none; }
-/* 84px bottom padding: the "more" button is absolutely positioned over the
-   sheet's bottom edge (16px offset + ~48px button height + ~20px clearance),
-   so the last card can scroll fully above it in every browser. */
+.list { position: absolute; top: 52px; bottom: 84px; left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 16px; list-style: none; }
 .card {
   display: flex; gap: 12px; width: 100%; padding: 12px;
   border: 0; border-bottom: 1px solid var(--line); background: transparent;
@@ -193,9 +205,9 @@ img { display: block; max-width: 100%; }
 .card-dist { margin-top: 4px; font-size: var(--fs-2); font-weight: 700; color: var(--accent); }
 .card-visited { margin-top: 4px; font-size: var(--fs-2); font-weight: 700; color: var(--accent); }
 .more-btn {
-  /* Absolutely positioned over the sheet bottom (not a flex item): the
-     in-flow flex layout overlapped the last card in some WebViews, so the
-     button is pinned here and .list carries matching bottom padding. */
+  /* Pinned to the sheet bottom. The whole sheet is absolute layout now, and
+     .list ends 84px above the sheet bottom, so this button can never cover
+     a card — the list's visible area ends 20px above the button's top edge. */
   position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 12px;
   border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg);
   font-size: var(--fs-2); font-weight: 700; color: var(--ink);
@@ -265,7 +277,11 @@ img { display: block; max-width: 100%; }
 }
 
 /* ---------- Load / error states ---------- */
-.loading { padding: 40px 16px; text-align: center; color: var(--muted); font-size: var(--fs-2); }
+.loading {
+  /* Covers the list area while data loads (same box as .list); hidden after load. */
+  position: absolute; top: 52px; bottom: 84px; left: 0; right: 0; background: var(--bg);
+  padding: 40px 16px; text-align: center; color: var(--muted); font-size: var(--fs-2);
+}
 
 /* ---------- Desktop: left panel ---------- */
 @media (min-width: 900px) {
@@ -274,10 +290,15 @@ img { display: block; max-width: 100%; }
   .filters { right: auto; width: var(--panel-w); }
   .sheet {
     top: calc(var(--topbar-h) + 96px); bottom: 16px; left: 12px; right: auto;
-    width: var(--panel-w); max-height: none;
+    width: var(--panel-w); height: auto; max-height: none;
     border-radius: var(--r-lg); box-shadow: var(--sh-2);
   }
   .sheet-handle { display: none; }
+  /* No handle on desktop, so the head starts at the panel top and the list
+     (and the loading box) start right below it: 0 + 37 + 3 = 40px. */
+  .sheet-head { top: 0; }
+  .list { top: 40px; }
+  .loading { top: 40px; }
   .detail {
     top: 12px; bottom: 12px; left: calc(var(--panel-w) + 28px); right: auto;
     width: 440px; max-height: none;
