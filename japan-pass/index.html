@@ -335,6 +335,31 @@
         .sticky-bar { display: block; }
         .wrap { padding-bottom: 96px; }
       }
+      .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+      .cap-note { font-size: 12.5px; font-weight: 800; color: var(--danger-deep); margin: 6px 0 0; }
+      .cap-note[hidden] { display: none; }
+      .tip.pre { background: var(--mango-soft); }
+      .tip.pre .h { color: var(--link); }
+      .tip.pre li { color: var(--ink); }
+      .fare-src a, footer p a:not(.back) {
+        display: inline-flex; align-items: center; min-height: 44px; padding: 0 3px;
+      }
+      table.fare td.memo a { display: inline-block; padding: 12px 4px; margin: -12px 0; color: var(--link); font-weight: 800; }
+      .tip a { color: var(--link); font-weight: 800; padding: 12px 2px; margin: -12px 0; display: inline-block; }
+      footer .fback a { min-height: 44px; }
+      @media (max-width: 640px) {
+        .fare-scroll { overflow-x: visible; }
+        table.fare { min-width: 0; display: block; }
+        table.fare caption { display: block; }
+        table.fare thead { display: none; }
+        table.fare tbody { display: block; }
+        table.fare tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 12px 16px; border-bottom: 1.5px dashed var(--line); }
+        table.fare tr:last-child { border-bottom: 0; }
+        table.fare th, table.fare td { display: block; border: 0; padding: 0; }
+        table.fare td:first-child { font-weight: 800; grid-column: 1; }
+        table.fare td.num { grid-column: 2; grid-row: 1; text-align: right; white-space: normal; }
+        table.fare td.memo { grid-column: 1 / -1; font-size: 12.5px; margin-top: 4px; }
+      }
       .break-even { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--ink-2); line-height: 1.55; }
       .need-pick { margin: 10px 0 0; font-size: 13.5px; font-weight: 800; color: var(--link); background: var(--mango-soft); border-radius: 12px; padding: 9px 12px; }
 
@@ -381,19 +406,21 @@
             <span class="flabel">여행 일수</span>
             <div class="stepper" role="group" aria-label="여행 일수">
               <button type="button" id="daysDec" aria-label="하루 줄이기">−</button>
-              <div class="val" id="daysVal" aria-live="polite"><b>3</b><small>일</small></div>
+              <div class="val" id="daysVal"><b>3</b><small>일</small></div>
               <button type="button" id="daysInc" aria-label="하루 늘리기">+</button>
             </div>
+            <p class="cap-note" id="daysCap" hidden>계산은 7일까지만 해요. 더 길면 패스 조합이 달라질 수 있어요.</p>
           </div>
 
           <div class="field">
             <span class="flabel">하루 평균 지하철·버스</span>
             <div class="stepper" role="group" aria-label="하루 평균 탑승 횟수">
               <button type="button" id="ridesDec" aria-label="탑승 횟수 줄이기">−</button>
-              <div class="val" id="ridesVal" aria-live="polite"><b>4</b><small>회</small></div>
+              <div class="val" id="ridesVal"><b>4</b><small>회</small></div>
               <button type="button" id="ridesInc" aria-label="탑승 횟수 늘리기">+</button>
             </div>
             <p class="hint">한 번 타는 걸 1회로 세요. 왕복이면 2회예요.</p>
+            <p class="cap-note" id="ridesCap" hidden>하루 8회까지만 입력할 수 있어요. 8회보다 많이 타면 패스가 더 유리해져요.</p>
           </div>
 
           <div class="field">
@@ -425,6 +452,12 @@
           <div class="field" id="osakaField" hidden>
             <span class="flabel">주유패스로 무료입장할 곳</span>
             <div class="checks" id="attrList"></div>
+            <span class="flabel" style="margin-top:16px">엔조이 에코 카드 요일</span>
+            <div class="seg two eco" role="group" aria-label="엔조이 에코 카드 요일">
+              <button type="button" data-eco="0" aria-pressed="true"><span class="t">평일</span><span class="d">1일 ¥820</span></button>
+              <button type="button" data-eco="1" aria-pressed="false"><span class="t">토·일·공휴일</span><span class="d">1일 ¥620</span></button>
+            </div>
+            <p class="hint">일정이 전부 평일이거나 전부 주말일 때의 값이에요. 섞이면 평균 정도로 보세요.</p>
             <p class="hint" id="osakaHint">갈 곳을 고르면 계산해요. 고른 곳은 입장료를 따로 안 내는 걸로 보고, 주유패스는 시설마다 1회예요.</p>
           </div>
 
@@ -432,15 +465,17 @@
             <span class="flabel">근교 기차 왕복</span>
             <div class="stepper" role="group" aria-label="근교 기차 왕복 횟수">
               <button type="button" id="trainDec" aria-label="왕복 횟수 줄이기">−</button>
-              <div class="val" id="trainVal" aria-live="polite"><b>0</b><small>회</small></div>
+              <div class="val" id="trainVal"><b>0</b><small>회</small></div>
               <button type="button" id="trainInc" aria-label="왕복 횟수 늘리기">+</button>
             </div>
             <p class="hint">유후인·나가사키 같은 근교에 기차로 다녀오는 왕복 횟수예요. 1회 약 ¥11,000으로 봐요.</p>
+            <p class="cap-note" id="trainCap" hidden>근교 왕복은 3회까지만 계산해요.</p>
           </div>
         </section>
 
         <!-- 결과 -->
-        <section class="card" id="resultCard" aria-label="계산 결과" aria-live="polite">
+        <section class="card" id="resultCard" aria-label="계산 결과">
+          <p class="sr-only" role="status" aria-live="polite" id="liveLine"></p>
           <div class="result-top">
             <h2 class="display">결과</h2>
             <span class="status ok" id="statusPill">패스가 이득이에요</span>
@@ -472,6 +507,11 @@
           <div class="plans">
             <div class="plans-title">이렇게 계산했어요</div>
             <div id="planList"></div>
+          </div>
+
+          <div class="tip pre" id="preBox">
+            <div class="h">사기 전 확인할 것</div>
+            <ul id="preList"></ul>
           </div>
 
           <div class="tip" id="tipBox">
@@ -716,6 +756,7 @@
           airport: true,
           attr: { castle: false, umeda: false, cruise: false, tsutenkaku: false },
           dist: 209,
+          weekend: false,
           metroOnly: false,
           trainTrips: 0
         };
@@ -799,8 +840,8 @@
             add({
               key: "eco",
               name: "엔조이 에코 카드 × " + s.days + "일",
-              desc: "Osaka Metro·시버스 하루 ¥820(주말 ¥620) + 관광지 입장료 따로",
-              cost: s.days * 820,
+              desc: "Osaka Metro·시버스 하루 " + yen(s.weekend ? 620 : 820) + (s.weekend ? "(토·일·공휴일)" : "(평일)") + " + 관광지 입장료 따로",
+              cost: s.days * (s.weekend ? 620 : 820),
               entry: attrValue
             });
             add({
@@ -911,6 +952,24 @@
           return "하루 20회까지 타도 이 조건에서는 패스가 이득이 안 돼요.";
         }
 
+        var PRE = {
+          tokyo: [
+            "Tokyo Subway Ticket은 해외 방문자용이에요. 일본에서 살 때는 여권으로 확인해요. (<a href=\"https://www.tokyometro.jp/ticket/value/travel/pdf/info_ticket_en.pdf\" target=\"_blank\" rel=\"noopener\">공식 안내</a>)",
+            "시간은 종이권이 처음 개찰을 지날 때부터, IC권은 산 시각부터 흘러요. 24·48·72시간이에요.",
+            "도쿄 메트로와 도에이 노선만 돼요. JR·사철은 따로 내야 해요."
+          ],
+          osaka: [
+            "주유패스는 산 날부터 3개월 안에 사용을 시작해야 해요.",
+            "하루는 새벽 3시부터 다음 날 2시 59분까지예요. 24시간·48시간권이 아니라서 ‘사용 시작’은 3시 이후에 누르세요.",
+            "시설마다 1회만 들어가요. 못 써도 환불이 안 돼요."
+          ],
+          fukuoka: [
+            "JR 규슈 레일패스는 단기 체류 외국 여권으로만 살 수 있어요.",
+            "지하철 1일권 ¥640은 공항선까지 포함이에요. 하카타↔공항 편도는 ¥260이에요.",
+            "근교 기차 왕복은 약 ¥11,000(자유석)으로 봤어요. 지정석이면 더 비싸요."
+          ]
+        };
+
         function tipsFor(r) {
           var t = [];
           if (state.city === "tokyo") {
@@ -973,6 +1032,8 @@
               + '<div class="amt">' + yen(p.total) + '</div></div>';
           }).join("");
 
+          $("preList").innerHTML = PRE[state.city].map(function (x) { return "<li>" + x + "</li>"; }).join("");
+          $("liveLine").textContent = CITY_NAME[state.city] + " " + sm.textContent + ". " + $("breakEven").textContent;
           $("tipList").innerHTML = tipsFor(r).map(function (x) { return "<li>" + x + "</li>"; }).join("");
 
           $("airHint").textContent = AIR[state.city].label + " " + yen(AIR[state.city].round) + "으로 계산해요.";
@@ -997,6 +1058,12 @@
           $("trainDec").disabled = state.trainTrips <= 0;
           $("trainInc").disabled = state.trainTrips >= 3;
 
+          all(".seg.eco button").forEach(function (b) {
+            b.setAttribute("aria-pressed", (b.getAttribute("data-eco") === "1") === state.weekend ? "true" : "false");
+          });
+          $("daysCap").hidden = state.days < 7;
+          $("ridesCap").hidden = state.rides < 8;
+          $("trainCap").hidden = state.trainTrips < 3;
           $("osakaField").hidden = state.city !== "osaka";
           $("fukuokaField").hidden = state.city !== "fukuoka";
           $("tokyoField").hidden = state.city !== "tokyo";
@@ -1042,6 +1109,13 @@
             $("stickyBar").hidden = es[0].intersectionRatio > 0.5;
           }, { threshold: [0, 0.5, 1] }).observe($("resultCard"));
         }
+
+        all(".seg.eco button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.weekend = b.getAttribute("data-eco") === "1";
+            render();
+          });
+        });
 
         $("daysDec").addEventListener("click", function () { if (state.days > 1) { state.days--; render(); } });
         $("daysInc").addEventListener("click", function () { if (state.days < 7) { state.days++; render(); } });
