@@ -39,7 +39,7 @@
         --card: #ffffff;
         --ink: #14213d;
         --ink-2: #3d4a63;
-        --ink-3: #6b768e;
+        --ink-3: #525c70;
         --line: #e2d9c2;
         --gold: #c9a86a;
         --gold-deep: #8a6d1f;
@@ -137,7 +137,7 @@
       .field { margin-bottom: 20px; }
       .field:last-child { margin-bottom: 0; }
       .field > label, .field > .flabel { display: block; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
-      .field .hint { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; font-weight: 600; }
+      .field .hint { font-size: 13px; color: var(--ink-3); margin-top: 6px; font-weight: 600; }
       .field[hidden] { display: none; }
 
       /* ── 세그먼트 ───────────────────────── */
@@ -481,7 +481,7 @@
               <div class="val" id="ridesVal"><b>4</b><small>회</small></div>
               <button type="button" id="ridesInc" aria-label="탑승 횟수 늘리기">+</button>
             </div>
-            <p class="hint">탈 때마다 1회예요. 왕복이면 2회로 넣어요.</p>
+            <p class="hint">왕복은 2회예요.</p>
             <p class="cap-note" id="ridesCap" hidden>하루 8회까지만 입력할 수 있어요. 8회보다 많이 타면 패스가 더 유리해져요.</p>
           </div>
 
@@ -501,15 +501,14 @@
               <button type="button" data-dist="209" aria-pressed="true"><span class="t">보통</span><span class="d">7~11km · ¥209</span></button>
               <button type="button" data-dist="252" aria-pressed="false"><span class="t">멀리</span><span class="d">12~19km · ¥252</span></button>
             </div>
-            <p class="hint">교통카드(IC) 요금 기준이에요.</p>
-            <details class="info"><summary>어떤 걸 고를까요?</summary><p>시내 관광 위주면 보통, 숙소와 가까운 곳만 오가면 짧게를 고르세요.</p></details>
+            <details class="info"><summary>어떤 걸 고를까요?</summary><p>시내 관광이면 보통, 숙소 근처만 다니면 짧게.</p></details>
             <div class="checks" style="margin-top:10px">
               <label class="check" id="metroOnlyLabel">
                 <input type="checkbox" id="metroOnly" />
                 <span class="txt"><span class="t">도쿄 메트로 노선만 탄다</span><span class="p">JR·도에이는 안 타요. 체크하면 메트로 24시간권(¥700)도 같이 비교해요.</span></span>
               </label>
             </div>
-            <p class="hint">도쿄 패스는 무료입장이 없어서 <b>교통만</b> 비교해요. 요금표는 아래에 있어요.</p>
+            <p class="hint">교통만 비교해요.</p>
           </div>
 
           <div class="field" id="osakaField" hidden>
@@ -520,10 +519,10 @@
               <button type="button" data-eco="0" aria-pressed="true"><span class="t">평일</span><span class="d">1일 ¥820</span></button>
               <button type="button" data-eco="1" aria-pressed="false"><span class="t">토·일·공휴일</span><span class="d">1일 ¥620</span></button>
             </div>
-            <p class="hint">전부 평일 또는 전부 주말일 때의 값이에요.</p>
-            <details class="info"><summary>섞이면?</summary><p>평일과 주말이 섞이면 평균 정도로 보세요.</p></details>
-            <p class="hint" id="osakaHint">갈 곳을 고르면 계산해요.</p>
-            <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료를 따로 안 내는 걸로 보고, 주유패스는 시설마다 1회예요.</p></details>
+            <p class="hint">평일·주말 중 하나로 계산해요.</p>
+            <details class="info"><summary>섞이면?</summary><p>섞이면 평균으로 보세요.</p></details>
+            <p class="hint" id="osakaHint">갈 곳을 골라주세요.</p>
+            <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료 0원, 시설마다 1회예요.</p></details>
           </div>
 
           <div class="field" id="fukuokaField" hidden>
@@ -533,7 +532,7 @@
               <div class="val" id="trainVal"><b>0</b><small>회</small></div>
               <button type="button" id="trainInc" aria-label="왕복 횟수 늘리기">+</button>
             </div>
-            <p class="hint">유후인·나가사키 같은 근교 기차 왕복 횟수예요. 1회 약 ¥11,000으로 봐요.</p>
+            <p class="hint">1회 약 ¥11,000이에요.</p>
             <p class="cap-note" id="trainCap" hidden>근교 왕복은 3회까지만 계산해요.</p>
           </div>
         </section>
@@ -603,7 +602,7 @@
       <!-- 기준 요금 -->
       <section class="block" id="fares" aria-label="요금 기준">
         <h2 class="display">이 요금으로 계산했어요</h2>
-        <p class="sub">2026년 12월 7일에 각 사 공식 홈페이지에서 확인한 값이에요. 요금은 바뀔 수 있으니 출발 전에 한 번 더 확인하세요.</p>
+        <p class="sub">2026-12-07 공식 홈페이지 확인 값이에요. 출발 전 다시 확인하세요.</p>
         <div class="stamp"><span>확인일 <b>2026-12-07</b></span><span>·</span><span>환율 <b>100엔 = 820원</b> (참고용)</span></div>
 
         <div class="fare-tabs" role="tablist" aria-label="도시별 요금표" id="fareTabs">
@@ -620,11 +619,11 @@
                 <tr><td>Tokyo Subway Ticket 24시간</td><td class="num">¥1,000</td><td class="memo">2026-03-14 인상 (800→1,000)</td></tr>
                 <tr><td>Tokyo Subway Ticket 48시간</td><td class="num">¥1,500</td><td class="memo">2026-03-14 인상 (1,200→1,500)</td></tr>
                 <tr><td>Tokyo Subway Ticket 72시간</td><td class="num">¥2,000</td><td class="memo">2026-03-14 인상 (1,500→2,000)</td></tr>
-                <tr><td>도쿄 메트로 24시간권</td><td class="num">¥700</td><td class="memo">메트로만, 도에이·JR 제외 · 계산기에서는 ‘메트로 노선만 탄다’를 체크할 때만 비교해요 · <a href="https://www.tokyometro.jp/ticket/value/1day/index.html" target="_blank" rel="noopener">출처</a></td></tr>
+                <tr><td>도쿄 메트로 24시간권</td><td class="num">¥700</td><td class="memo">메트로만 · ‘메트로 노선만 탄다’ 체크 시 비교 · <a href="https://www.tokyometro.jp/ticket/value/1day/index.html" target="_blank" rel="noopener">출처</a></td></tr>
                 <tr><td>스카이라이너 (나리타↔니시닛포리·게이세이우에노)</td><td class="num">¥2,580</td><td class="memo">IC ¥2,567 · 온라인 ¥2,310 · 온라인 왕복 ¥4,500</td></tr>
                 <tr><td>N'EX (나리타↔도쿄)</td><td class="num">¥3,140</td><td class="memo">신주쿠·시부야 ¥3,330 · 외국 여권 왕복 ¥5,200</td></tr>
                 <tr><td>도쿄 메트로 IC 운임</td><td class="num">¥178 / ¥209 / ¥252</td><td class="memo">1~6km / 7~11km / 12~19km · 종이 승차권은 ¥180 / ¥210 / ¥260 · <a href="https://www.tokyometro.jp/ticket/types/pasmo/index.html" target="_blank" rel="noopener">출처</a></td></tr>
-                <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥209</b></td><td class="memo">처음 값은 ‘보통’(7~11km, IC ¥209)이에요 · 위 계산기에서 짧게(¥178)·멀리(¥252)로 바꿀 수 있어요</td></tr>
+                <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥209</b></td><td class="memo">처음 값은 ‘보통’(¥209)이에요</td></tr>
               </tbody>
             </table>
           </div>
@@ -638,7 +637,7 @@
                 <tr><td>오사카 주유패스 28시간권 (간사이공항판)</td><td class="num">¥5,300</td><td class="memo">난바행 난카이 1회 포함 · 2026-10 판매 시작</td></tr>
                 <tr><td>엔조이 에코 카드 (Osaka Metro·시버스 1일)</td><td class="num">¥820</td><td class="memo">평일 기준 · 토·일·공휴일 ¥620</td></tr>
                 <tr><td>난카이 라피트 (간사이공항↔난바)</td><td class="num">¥1,670</td><td class="memo">운임 970 + 특급 700 · 디지털 티켓 ¥1,410 · 공항급행은 ¥970</td></tr>
-                <tr><td>하루카 (간사이공항↔오사카·교토)</td><td class="num">¥2,910</td><td class="memo">오사카 기준 · 교토 ¥3,590 · 외국 여권 할인 오사카 ¥1,800, 교토 ¥2,700(2026-11-01부터)</td></tr>
+                <tr><td>하루카 (간사이공항↔오사카·교토)</td><td class="num">¥2,910</td><td class="memo">오사카 기준 · 교토 ¥3,590 · 외국 여권 할인 있음</td></tr>
                 <tr><td>교토 지하철·버스 1일권</td><td class="num">¥1,100</td><td class="memo">교토시 버스·지하철 전 노선</td></tr>
                 <tr><td>오사카 메트로 기본운임</td><td class="num">¥190</td><td class="memo">3km까지 · 3~7km ¥240</td></tr>
                 <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥190</b></td><td class="memo">3km까지(1구간) 기준 · 난바↔우메다처럼 길게 타면 ¥240</td></tr>
@@ -661,7 +660,7 @@
           </div>
           <details class="fold"><summary>조건 · 출처 보기</summary>
           <div class="fare-src">
-            오사카·후쿠오카의 1회 요금은 흔한 구간으로 잡았어요. 도쿄는 거리를 고를 수 있어요. 실제로 짧은 구간만 탄다면 교통카드 쪽이 더 유리해질 수 있어요.<br />
+            1회 요금은 흔한 구간 기준이에요. 짧은 구간만 타면 교통카드가 유리할 수 있어요.<br />
             출처:
             <a href="https://www.tokyometro.jp/ticket/value/travel/index.html" target="_blank" rel="noopener">도쿄메트로</a> ·
             <a href="https://www.tokyometro.jp/ticket/types/pasmo/index.html" target="_blank" rel="noopener">메트로 IC 운임</a> ·
@@ -682,40 +681,40 @@
         <h2 class="display">자주 묻는 것만</h2>
         <details>
           <summary>오사카 주유패스는 얼마인가요?</summary>
-          <p>2026년 12월 기준 1일권 3,500엔, 2일권 5,000엔이에요. 2024년 1일권이 3,300엔이었는데 2025년 4월에 3,500엔으로 올랐고, 반대로 2일권은 5,500엔에서 5,000엔으로 내렸어요. 교통만 쓸 거면 1일권 금액으로는 거의 손해라서, 무료입장 관광지를 2~3곳 이상 갈 때 이득이 됩니다.</p>
+          <p>1일권 3,500엔, 2일권 5,000엔이에요(2026년 12월 기준). 교통만 쓰면 거의 손해예요. 무료입장 관광지 2~3곳 이상 갈 때 이득이에요.</p>
         </details>
         <details>
           <summary>도쿄 지하철 패스는 몇 시간권이 이득인가요?</summary>
-          <p>보통 거리(7~11km, IC 209엔)를 하루 4회 이상 탄다면 Tokyo Subway Ticket이 이득이에요. 짧은 구간(178엔)이면 4회, 먼 구간(252엔)이면 3회부터예요. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고, 72시간권이 하루 667엔으로 제일 쌉니다. 이틀 이하면 48시간권이 낫고, 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 게 계산상 제일 싸요. 도쿄 메트로만 탄다면 24시간권(700엔)도 있지만 도에이·JR은 탈 수 없어서, 계산기에서는 ‘메트로 노선만 탄다’를 체크했을 때만 비교해요.</p>
+          <p>보통 거리(209엔)를 하루 4회 이상 타면 이득이에요. 짧은 구간(178엔)은 4회, 먼 구간(252엔)은 3회부터예요. 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔(2026년 3월 기준). 72시간권이 하루 667엔으로 제일 싸요.</p>
         </details>
         <details>
           <summary>패스 없이 교통카드만 써도 되나요?</summary>
-          <p>네. 하루 2회 정도만 타거나 짧은 거리 위주라면 교통카드가 낫습니다. 위 계산기에서 탑승 횟수를 2회로 낮춰 보면 바로 확인할 수 있어요. 스이카·이코카·하야카켄 모두 기본운임에 1~6km 구간이면 178~210엔 정도예요.</p>
+          <p>네. 하루 2회 정도만 타거나 짧은 거리 위주라면 교통카드가 나아요. 탑승 횟수를 2회로 낮춰 보면 바로 확인할 수 있어요.</p>
         </details>
         <details>
           <summary>JR 북큐슈 레일패스는 언제 이득인가요?</summary>
-          <p>북큐슈 3일권이 15,000엔이에요. 하카타↔유후인 왕복이 약 11,000엔이니, 근교 기차 왕복을 두 번 가까이 타야 본전입니다. 하카타 안에서만 움직인다면 지하철 1일권 640엔 쪽이 훨씬 싸요. 레일패스는 외국 여권(단기 체류)만 살 수 있습니다.</p>
+          <p>북큐슈 3일권 15,000엔이에요. 하카타↔유후인 왕복 약 11,000엔이라, 근교 왕복을 두 번 가까이 타야 본전이에요. 하카타 안에서만 움직이면 지하철 1일권 640엔이 훨씬 싸요. 외국 여권(단기 체류)만 살 수 있어요.</p>
         </details>
         <details>
           <summary>나리타공항에서 도쿄 시내까지 뭐가 싸요?</summary>
-          <p>빠르고 저렴한 건 게이세이 스카이라이너(2,580엔, 온라인 2,310엔)예요. 도쿄역·신주쿠·시부야로 바로 가려면 N'EX(도쿄 3,140엔)가 편하고, 외국 여권이면 왕복 5,200엔짜리도 있어요. 지하철 패스와 묶은 '스카이라이너 & Tokyo Subway Ticket' 세트도 따로 사는 것보다 쌉니다.</p>
+          <p>스카이라이너가 2,580엔(온라인 2,310엔)으로 빠르고 저렴해요. 도쿄역·신주쿠·시부야로 바로 가려면 N'EX(도쿄 3,140엔)가 편하고, 외국 여권 왕복 5,200엔도 있어요.</p>
         </details>
         <details>
           <summary>이 계산기 요금은 언제 기준인가요?</summary>
-          <p>2026년 12월 7일에 도쿄메트로·게이세이·오사카 주유패스·난카이·교토시·후쿠오카시·JR 규슈 공식 홈페이지에서 확인한 값입니다. 환율은 100엔 820원으로 계산했어요. 요금과 환율은 바뀔 수 있으니 출발 전에 공식 안내를 다시 확인해 주세요.</p>
+          <p>2026년 12월 7일에 도쿄메트로·게이세이·오사카 주유패스·난카이·교토시·후쿠오카시·JR 규슈 공식 홈페이지에서 확인했어요. 환율 100엔=820원 기준이에요. 출발 전에 공식 안내를 다시 확인하세요.</p>
         </details>
       </section>
 
       <!-- 모바일 스이카 -->
       <section class="block suica" aria-label="아이폰 모바일 스이카">
         <h2 class="display">아이폰이면 모바일 스이카도 돼요</h2>
-        <p class="sub">교통카드를 따로 사지 않고 아이폰에 스이카(Suica)를 넣을 수 있어요.</p>
+        <p class="sub">아이폰에 스이카를 넣으면 카드가 따로 필요 없어요.</p>
         <p class="suica-key"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Welcome Suica Mobile 앱 · 아이폰 전용</b>안드로이드 불가 · 한국 카드 충전은 공식 자료에서 미확인</span></p>
         <details class="fold"><summary>자세히 (발급 · 보증금 · 충전 · 출처)</summary>
           <div class="fold-body">
         <ul>
           <li>JR 동일본의 공식 앱 <b>Welcome Suica Mobile</b>로 발급해요. 아이폰·애플워치용이라 안드로이드는 이 앱을 쓸 수 없어요.</li>
-          <li>출국 전에 한국에서 발급할 수 있는 나라 목록에 한국이 들어 있어요. 다만 이 안내는 2025년 3월에 갱신된 글이라, 앱 설치 후 발급이 되는지 출발 전에 한 번 확인하세요.</li>
+          <li>출국 전 한국에서 발급할 수 있어요. 다만 2025년 3월 안내라, 앱 설치 후 발급되는지 출발 전에 확인하세요.</li>
           <li>보증금은 없어요. 대신 발급 후 180일 안에 써야 하고, 남은 잔액은 환불이 안 돼요. 필요한 만큼만 충전하세요.</li>
           <li>충전은 Apple Pay에 등록한 신용·체크·선불카드로 해요.</li>
           <li class="unk">공식 자료에서 못 확인한 것: 내 한국 카드로 충전이 되는지(카드사마다 다를 수 있어요). 출발 전에 소액으로 한 번 충전해 보세요.</li>
@@ -729,21 +728,21 @@
       <!-- 준비물 (쿠팡 파트너스) -->
       <section class="block" aria-label="여행 준비물">
         <h2 class="display">일본 가기 전에 이건 챙겨요</h2>
-        <p class="sub">일본은 100V에 납작한 2구 콘센트(A형)예요. 한국 돼지코는 안 맞아서 어댑터가 필요해요. 폰·노트북 충전기는 보통 100~240V 겸용이라 어댑터만 있으면 돼요.</p>
+        <p class="sub">일본은 100V, 납작한 2구 콘센트(A형)예요. 한국 돼지코는 안 맞아요.</p>
         <div class="shop">
           <a class="shop-item" href="https://link.coupang.com/a/jhd8BygPO8" target="_blank" rel="noopener sponsored">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg></span>
-            <span class="body"><span class="name">해외여행 멀티어댑터 (GaN 45W PD)</span><span class="desc" style="display:block">일본 A형 콘센트에 맞춰 꽂고, 폰·태블릿을 빠르게 충전해요.</span></span>
+            <span class="body"><span class="name">해외여행 멀티어댑터 (GaN 45W PD)</span><span class="desc" style="display:block">일본 콘센트에 꽂아 폰·태블릿을 빠르게 충전해요.</span></span>
             <span class="go">보기 →</span>
           </a>
           <a class="shop-item" href="https://link.coupang.com/a/jhd9AnKvNk" target="_blank" rel="noopener sponsored">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
-            <span class="body"><span class="name">휴대용 수하물 전자저울</span><span class="desc" style="display:block">캐리어 무게부터 재두면 공항 초과 요금을 피할 수 있어요.</span></span>
+            <span class="body"><span class="name">휴대용 수하물 전자저울</span><span class="desc" style="display:block">캐리어 무게를 재서 초과 요금을 피하세요.</span></span>
             <span class="go">보기 →</span>
           </a>
           <a class="shop-item" href="https://link.coupang.com/a/jheavDFpsW" target="_blank" rel="noopener sponsored">
             <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
-            <span class="body"><span class="name">여행용 압축 파우치 4종 세트</span><span class="desc" style="display:block">며칠 치 옷을 부피 줄여 캐리어에 쏙 넣을 수 있어요.</span></span>
+            <span class="body"><span class="name">여행용 압축 파우치 4종 세트</span><span class="desc" style="display:block">옷 부피를 줄여 캐리어에 쏙 넣어요.</span></span>
             <span class="go">보기 →</span>
           </a>
         </div>
@@ -751,7 +750,7 @@
       </section>
 
       <footer>
-        <p>이 계산은 성인 1명, 기본운임 기준 참고용 결과예요. 실제로는 이동 거리와 환승에 따라 달라지고, 패스마다 쓸 수 있는 노선이 정해져 있어요. 요금·환율·무료입장 시설은 바뀔 수 있으니 구매 전에 각 사 공식 안내를 확인하세요.</p>
+        <p>성인 1명, 기본운임 기준 참고용이에요. 이동 거리·환승·패스 노선에 따라 달라져요. 구매 전 공식 안내를 확인하세요.</p>
         <p>기준일 2026-12-07 · 참고 환율 100엔 = 820원 · 개인정보를 수집하지 않아요(모든 계산은 브라우저 안에서 끝나요).</p>
         <p class="fback"><a href="../">← 필리핀 무비자·수하물 계산기로 돌아가기</a></p>
         <details class="fold flat"><summary>공식 확인 링크</summary>
@@ -1153,7 +1152,7 @@
             ? "" : breakEven();
           $("osakaHint").className = (state.city === "osaka" && r.attrCount === 0) ? "need-pick" : "hint";
           var pickLine = (state.city === "osaka" && r.attrCount === 0)
-            ? "갈 곳을 고르면 계산해요. 지금은 교통만 비교한 결과예요."
+            ? "갈 곳을 골라주세요. 지금은 교통만 비교한 결과예요."
             : "";
           if (pickLine) $("breakEven").innerHTML = '<span class="need-pick" style="display:block">' + pickLine + '</span>';
 
