@@ -178,9 +178,9 @@
         padding: 10px 8px; min-height: 50px;
       }
       .stepper .val b { font-size: 21px; font-weight: 900; line-height: 1.1; }
-      .val-input { width: 2.6em; min-height: 44px; text-align: center; font-size: 21px; font-weight: 900; line-height: 1.1; border: 1.5px solid var(--line); border-radius: 6px; background: var(--card); color: inherit; padding: 4px 2px; }
-      .val-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
-      .val-input[aria-invalid="true"] { border-color: var(--danger-deep); }
+      .stepper .val input.val-input { width: 2.6em; min-height: 44px; text-align: center; font-size: 21px; font-weight: 900; line-height: 1.1; border: 1.5px solid var(--line); border-radius: 6px; background: var(--card); color: inherit; padding: 4px 2px; }
+      .stepper .val input.val-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
+      .stepper .val input.val-input[aria-invalid="true"] { border-color: var(--danger-deep); }
       .stepper .val small { font-size: 13px; font-weight: 700; color: var(--ink-2); }
 
       /* ── 체크리스트 ─────────────────────── */
@@ -533,7 +533,7 @@
               <button type="button" data-eco="1" aria-pressed="false"><span class="t">토·일·공휴일</span><span class="d">1일 ¥620</span></button>
               <button type="button" data-eco="2" aria-pressed="false"><span class="t">섞임</span><span class="d">1일 ¥720</span></button>
             </div>
-            <p class="hint">평일·주말 중 하나로 계산해요.</p>
+            <p class="hint" id="ecoHint">평일·주말 중 하나로 계산해요.</p>
             <details class="info"><summary>섞이면?</summary><p>섞이면 평균으로 보세요.</p></details>
             <p class="hint" id="osakaHint">갈 곳을 골라주세요.</p>
             <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료 0원, 시설마다 1회예요.</p></details>
@@ -788,9 +788,9 @@
     </div>
 
     <div class="sticky-bar" id="stickyBar">
-      <button type="button" id="stickyBtn" aria-label="계산 결과 자세히 보기">
+      <button type="button" id="stickyBtn" aria-label="계산 결과 보기">
         <span class="s-main idle" id="stickyMain">결과를 계산하고 있어요</span>
-        <span class="s-go">자세히 ↓</span>
+        <span class="s-go" id="stickyGo">결과 보기 ↓</span>
       </button>
     </div>
 
@@ -1264,6 +1264,7 @@
           all(".seg.eco button").forEach(function (b) {
             b.setAttribute("aria-pressed", ((b.getAttribute("data-eco") === "0" && state.weekend === false) || (b.getAttribute("data-eco") === "1" && state.weekend === true) || (b.getAttribute("data-eco") === "2" && state.weekend === "mix")) ? "true" : "false");
           });
+          $("ecoHint").textContent = state.weekend === "mix" ? "평일·주말 섞인 일정은 하루 ¥720 평균으로 계산해요." : "평일·주말 중 하나로 계산해요.";
           $("daysCap").hidden = state.days < 7;
           $("ridesCap").hidden = state.rides < 8;
           $("trainCap").hidden = state.trainTrips < 3;
@@ -1331,6 +1332,10 @@
         function updateSticky() {
           var typing = document.activeElement && document.activeElement.closest && document.activeElement.closest(".card");
           $("stickyBar").hidden = resultVisible || !!typing;
+          var rect = $("resultCard").getBoundingClientRect();
+          var above = rect.bottom < 0;
+          $("stickyGo").textContent = above ? "결과 보기 ↑" : "결과 보기 ↓";
+          $("stickyBtn").setAttribute("aria-label", above ? "계산 결과로 올라가기" : "계산 결과 보기");
         }
         if ("IntersectionObserver" in window) {
           new IntersectionObserver(function (es) {
