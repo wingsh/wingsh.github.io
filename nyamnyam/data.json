@@ -395,7 +395,6 @@
       "naver": "https://map.naver.com/p/search/%EC%82%B0%EC%88%98%EA%B0%91%EC%82%B0%20%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/27072121",
       "loc": "을지로3가역 도보 3분, 을지로20길",
-      "tip": "점심엔 순대국, 저녁엔 순대·수육에 소주",
       "photo": "photos/sansugapsan.jpg",
       "photoAlt": "병천순대 사진",
       "photoCredit": {
@@ -410,7 +409,7 @@
       "name": "야상해",
       "region": "서울 용산구",
       "menu": "딤섬 · 새우군만두 · 홍콩식 볶음면",
-      "memo": "이태원 골목의 홍콩식 딤섬집. 최자로드가 이태원 편에서 소개한 곳으로, 새우가 통째로 든 군만두가 대표예요.",
+      "memo": "최자로드에 소개된 이태원 골목의 홍콩식 딤섬집. 새우가 통째로 든 군만두와 홍콩식 볶음면이 대표예요.",
       "person": "choiza",
       "source": {
         "name": "최자로드 출연 맛집 정리 — 이태원 야상해",
@@ -419,7 +418,6 @@
       "naver": "https://map.naver.com/p/search/%EC%95%BC%EC%83%81%ED%95%B4%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/64685570",
       "loc": "이태원역 도보 6분, 이태원로23길",
-      "tip": "주말 저녁 대기 있음 · 2인 이상 방문 추천",
       "photo": "photos/yasanghae.jpg",
       "photoAlt": "딤섬 사진",
       "photoCredit": {
@@ -444,7 +442,6 @@
       "kakao": "https://place.map.kakao.com/24188406",
       "price": "육칼 12,000원 · 육개장 12,000원 · 문배동 정식 18,000원",
       "loc": "삼각지역 도보 4분, 백범로90길",
-      "tip": "점심 웨이팅 있음 · 면 추가는 주문 시에만",
       "photo": "photos/munbae.jpg",
       "photoAlt": "육칼(육개장 칼국수) 사진",
       "photoCredit": {
@@ -468,7 +465,6 @@
       "naver": "https://map.naver.com/p/search/%EC%84%A0%EC%B0%BD%ED%9A%9F%EC%A7%91%20%EB%B6%80%EC%82%B0%20%EC%84%9C%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/16582770",
       "loc": "부산 서구 등대로, 남포동에서 차로 5분",
-      "tip": "회는 그날 들어온 재료로만 · 저녁 일찍 마감되는 날 있음",
       "photo": "photos/seonchang.jpg",
       "photoAlt": "자연산 회 사진",
       "photoCredit": {
@@ -492,7 +488,6 @@
       "naver": "https://map.naver.com/p/search/%EC%82%BC%EC%A0%95%EB%A9%B4%EC%98%A5%20%EC%B6%A9%EB%B6%81%20%EC%B6%A9%EC%A3%BC%EC%8B%9C",
       "kakao": "https://place.map.kakao.com/9869437",
       "loc": "충주시 관아3길, 중앙시장 인근",
-      "tip": "면은 주문 후 삶아 오래 걸림 · 주말 대기 있음",
       "photo": "photos/samjeong.jpg",
       "photoAlt": "평양냉면 사진",
       "photoCredit": {
@@ -517,7 +512,6 @@
       "kakao": "https://place.map.kakao.com/906178680",
       "price": "접짝뼈국 12,000원대",
       "loc": "제주 한림읍 한림상로, 한림항에서 차로 5분",
-      "tip": "뼈를 발라 먹는 국이라 시간 여유 있게",
       "photo": "photos/ilokjo.jpg",
       "photoAlt": "접짝뼈국 사진",
       "photoCredit": {
@@ -588,7 +582,7 @@
       "kakao": "https://place.map.kakao.com/18821272",
       "price": "간장게장 1인분 43,000원 · 돌문어숙회 65,000원",
       "loc": "남영역 도보 4분, 한강대로14길",
-      "tip": "게장은 1인분부터 · 저녁엔 예약 권장",
+      "tip": "간장게장은 1인분 단위 주문",
       "photo": "photos/seomjip.jpg",
       "photoAlt": "간장게장 사진",
       "photoCredit": {
@@ -613,7 +607,6 @@
       "kakao": "https://place.map.kakao.com/10119922",
       "price": "탕수육(S) 19,000원 · 가원짬뽕 10,000원 · 마파두부면 10,000원",
       "loc": "망원역 도보 3분, 월드컵로",
-      "tip": "점심 웨이팅 있음 · 2인 이상이면 가지칠리소스 추천",
       "photo": "photos/gawon.jpg",
       "photoAlt": "가지칠리소스 사진",
       "photoCredit": {
@@ -638,7 +631,7 @@
       "kakao": "https://place.map.kakao.com/1386103900",
       "price": "나주곰탕 12,000원 · 수육(반판) 32,000원 · 나주갈비탕 17,000원",
       "loc": "구로디지털단지역 3번 출구 도보 5분, 디지털로32길",
-      "tip": "점심 회전 빠름 · 수육은 반판부터",
+      "tip": "수육은 반판부터 주문",
       "photo": "photos/geumseonggwan.jpg",
       "photoAlt": "나주곰탕 사진",
       "photoCredit": {
@@ -663,7 +656,6 @@
       "kakao": "https://place.map.kakao.com/1922232972",
       "price": "돼지 찜갈비 10,000원 · 소 찜갈비(1인) 24,000원",
       "loc": "복현로, 대구 북구 복현동",
-      "tip": "매운맛 조절 요청 가능 · 2인 이상 주문 권장",
       "photo": "photos/yeowon.jpg",
       "photoAlt": "동인동 찜갈비 사진",
       "photoCredit": {
@@ -688,7 +680,6 @@
       "kakao": "https://place.map.kakao.com/24069103",
       "price": "양념돈우갈비 20,000원 · 제주 흑돼지 오겹살 23,000원",
       "loc": "청초호반로, 속초 청초호 호수 쪽",
-      "tip": "양념갈비는 다 구워져 나옴 · 주말 저녁 예약 권장",
       "photo": "photos/donwoo.jpg",
       "photoAlt": "양념돈우갈비 사진",
       "photoCredit": {
@@ -828,7 +819,6 @@
       "naver": "https://map.naver.com/p/search/%EB%AC%B8%EC%8F%98%20%EC%A0%9C%EC%A3%BC%20%EC%A0%9C%EC%A3%BC%EC%8B%9C",
       "kakao": "https://place.map.kakao.com/444905118",
       "loc": "제주 동부권, 차량 방문 권장",
-      "tip": "예약 후 방문 권장 · 반려동물 동반 가능",
       "photo": "photos/munsso.jpg",
       "photoAlt": "황게카레 사진",
       "photoCredit": {
@@ -896,7 +886,7 @@
       "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%9D%BC%EC%88%AF%EB%B6%88%EB%A7%89%EC%B0%BD%20%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/8580160",
       "loc": "동대구로29길, 수성구 범어·만촌 방면",
-      "tip": "17시부터 영업 · 막창은 소·돼지 반반 추천",
+      "tip": "17:00~24:00 영업",
       "photo": "photos/jeil.jpg",
       "photoAlt": "돼지막창 사진",
       "photoCredit": {
@@ -1019,7 +1009,6 @@
       "kakao": "https://place.map.kakao.com/2035445992",
       "price": "떡볶이 4,000원 · 김밥 2,500원",
       "loc": "동문시장 안, 동문로4길",
-      "tip": "시장 영업일 기준 · 포장 가능",
       "photo": "photos/oiljang.jpg",
       "photoAlt": "떡볶이 사진",
       "photoCredit": {
@@ -1116,7 +1105,7 @@
       "kakao": "https://place.map.kakao.com/8068808",
       "price": "육회비빔밥 小 10,000원 · 大 12,000원",
       "loc": "진주 중앙시장 먹자골목 안",
-      "tip": "시장 영업일 기준 · 매운 양념이지만 슴슴한 편",
+      "tip": "매운 양념이지만 의외로 슴슴한 편",
       "photo": "photos/jeil_jinju.jpg",
       "photoAlt": "육회비빔밥 사진",
       "photoCredit": {
@@ -1212,7 +1201,7 @@
       "kakao": "https://place.map.kakao.com/11231325",
       "price": "평양냉면 15,000원",
       "loc": "충무로역 3번 출구 도보 5분, 필동 서애로",
-      "tip": "면은 주문 후 삶아 시간이 걸림 · 만두 함께 주문 추천",
+      "tip": "만두·편육 함께 주문",
       "photo": "photos/pildong.jpg",
       "photoAlt": "평양냉면 사진",
       "photoCredit": {
@@ -1282,7 +1271,6 @@
       "naver": "https://map.naver.com/p/search/%EA%B3%84%EB%A6%BC%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/8758064",
       "loc": "종로3가역 도보 4분, 돈화문로4길",
-      "tip": "2인분부터 주문 · 저녁엔 소주 손님 많음",
       "photo": "photos/gyerim.jpg",
       "photoAlt": "닭볶음탕 사진",
       "photoCredit": {
@@ -1330,7 +1318,6 @@
       "naver": "https://map.naver.com/p/search/%ED%8F%89%EC%95%88%EB%8F%84%EC%A1%B1%EB%B0%9C%EC%A7%91%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC",
       "kakao": "https://place.map.kakao.com/11221819",
       "loc": "동대입구역 6번 출구 도보 5분, 장충동 족발골목",
-      "tip": "족발은 2인분부터 · 냉채족발 함께 주문 추천",
       "photo": "photos/pyeongan.jpg",
       "photoAlt": "족발 사진",
       "photoCredit": {
@@ -1354,7 +1341,6 @@
       "naver": "https://map.naver.com/p/search/%EC%B0%BD%ED%8F%89%EA%B5%AD%EB%B0%A5%20%EC%A0%84%EB%82%A8%20%EB%8B%B4%EC%96%91%EA%B5%B0",
       "kakao": "https://place.map.kakao.com/16208613",
       "loc": "담양 창평면 사동길, 창평시장 안",
-      "tip": "국밥엔 새우젓·부추 듬뿍 · 점심 이후 재료 소진 시 마감",
       "photo": "photos/changpyeong.jpg",
       "photoAlt": "모듬국밥 사진",
       "photoCredit": {
@@ -1378,7 +1364,6 @@
       "naver": "https://map.naver.com/p/search/%EC%95%84%EB%B0%94%EC%9D%B4%ED%9A%8C%EA%B5%AD%EC%88%98%20%EA%B0%95%EC%9B%90%20%EC%86%8D%EC%B4%88%EC%8B%9C",
       "kakao": "https://place.map.kakao.com/12660132",
       "loc": "속초 중앙시장 안, 청초호 방면",
-      "tip": "회국수는 새콤한 물회식 · 순대는 포장 가능",
       "photo": "photos/abai.jpg",
       "photoAlt": "회국수 사진",
       "photoCredit": {
@@ -1402,7 +1387,6 @@
       "naver": "https://map.naver.com/p/search/%EC%B2%AD%EC%9B%85%EC%8B%9D%EB%8B%B9%20%EC%A0%84%EB%B6%81%20%EC%9E%84%EC%8B%A4%EA%B5%B0",
       "kakao": "https://place.map.kakao.com/16398470",
       "loc": "임실군 청웅면 일대",
-      "tip": "여름철 성수기엔 대기 길어짐 · 다슬기양념장 별도 판매",
       "photo": "photos/cheongung.jpg",
       "photoAlt": "다슬기수제비 사진",
       "photoCredit": {
@@ -1551,7 +1535,6 @@
       "kakao": "https://place.map.kakao.com/11395119",
       "price": "감자전 15,000원대 · 감자옹심이 10,000원대",
       "loc": "강릉 금성로35번길, 강릉 시내",
-      "tip": "주말 대기 있음 · 감자전과 옹심이 반반 주문 추천",
       "photo": "photos/gamjabau.jpg",
       "photoAlt": "감자전 사진",
       "photoCredit": {
