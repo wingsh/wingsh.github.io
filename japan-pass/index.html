@@ -131,7 +131,10 @@
 
       /* ── 메인 그리드 ─────────────────────── */
       .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-      @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+      @media (max-width: 860px) {
+        .grid { display: flex; flex-direction: column; }
+        #resultCard { order: -1; }
+      }
 
       .card {
         background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--radius);
@@ -559,6 +562,7 @@
             <h2 class="display">결과</h2>
             <span class="status ok" id="statusPill">패스가 이득이에요</span>
           </div>
+          <p class="hint" id="condNote" style="margin:10px 0 0"></p>
 
           <div class="bignum">
             <div class="lab" id="bigLabel">패스로 아끼는 돈</div>
@@ -1175,6 +1179,7 @@
           $("statusPill").className = "status " + v.cls;
           $("statusPill").textContent = v.pill;
           $("bigLabel").textContent = v.label;
+          $("condNote").textContent = "지금 조건(" + CITY_NAME[state.city] + " · " + state.days + "일 · 하루 " + state.rides + "회)으로 계산했어요. 아래에서 바꾸면 바로 다시 계산해요.";
           if (state.city === "osaka" && r.attrCount === 0) {
             $("bigNum").textContent = "–";
             $("bigYen").textContent = "관광지를 골라주세요";
