@@ -233,6 +233,26 @@
       .road .r .c { font-weight: 800; font-size: 16px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
       .road .r p { margin: 5px 0 0; font-size: 13.5px; }
 
+      /* ── 준비물 (제휴) ─────────────────── */
+      .shop { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 640px) { .shop { grid-template-columns: 1fr; } }
+      .shop-item {
+        display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .shop-item:hover { border-color: var(--mango); }
+      .shop-item .icon {
+        flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--mango-soft);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .shop-item .icon svg { width: 24px; height: 24px; stroke: var(--mango-deep); }
+      .shop-item .body { flex: 1; min-width: 0; }
+      .shop-item .name { font-weight: 800; font-size: 15.5px; line-height: 1.4; }
+      .shop-item .desc { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; }
+      .shop-item .go { flex: none; font-size: 13px; font-weight: 800; color: var(--mango-deep); white-space: nowrap; }
+      .aff-note { margin: 14px 0 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
       footer { margin-top: 44px; border-top: 1.5px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 13px; }
       footer p { margin: 0 0 8px; max-width: 68em; }
 
@@ -414,6 +434,35 @@
             <p>무비자 90일 · 단기 캠프와 가족 여행 겸용으로 많이 가요.</p>
           </div>
         </div>
+      </section>
+
+      <!-- 준비물 (쿠팡 파트너스) -->
+      <section class="block" aria-label="여행 준비물">
+        <h2 class="display">망고가 챙겨주는 준비물</h2>
+        <p class="sub">아이랑 가는 필리핀 여행에서 실제로 자주 빠뜨리는 것들이에요.</p>
+        <div class="shop">
+          <a class="shop-item" href="https://link.coupang.com/a/jhd7HoekTs" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+            <span class="body"><span class="name">필리핀 유심</span><span class="desc" style="display:block">도착하자마자 데이터부터 — eTravel QR 확인에도 필요해요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+          <a class="shop-item" href="https://link.coupang.com/a/jhd8BygPO8" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg></span>
+            <span class="body"><span class="name">해외여행 멀티어댑터 (GaN 45W PD)</span><span class="desc" style="display:block">필리핀 콘센트에 바로 꽂고, 폰·태블릿을 빠르게 충전해요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+          <a class="shop-item" href="https://link.coupang.com/a/jhd9AnKvNk" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+            <span class="body"><span class="name">휴대용 수하물 전자저울</span><span class="desc" style="display:block">공항 가기 전에 무게부터 재면 초과 요금을 피할 수 있어요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+          <a class="shop-item" href="https://link.coupang.com/a/jheavDFpsW" target="_blank" rel="noopener sponsored">
+            <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+            <span class="body"><span class="name">여행용 압축 파우치 4종 세트</span><span class="desc" style="display:block">아이 옷이랑 기저귀까지 부피를 줄여 캐리어에 쏙 들어가요.</span></span>
+            <span class="go">보기 →</span>
+          </a>
+        </div>
+        <p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </section>
 
       <footer>
