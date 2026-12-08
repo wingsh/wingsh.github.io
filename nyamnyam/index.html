@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="./shared.css?v=12">
+<link rel="stylesheet" href="./shared.css?v=13">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=10">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -61,7 +61,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "ko";
-const ASSET_VERSION = "12"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "13"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "credits.html";
@@ -306,6 +306,12 @@ function renderChips() {
     visibleCount = PAGE_SIZE;
     syncUrl(); renderAll();
   }));
+  syncChipsFade();
+}
+/* Chips fade: hide the right-edge fade once scrolled to the end. */
+function syncChipsFade() {
+  const nav = $("#chips");
+  nav.classList.toggle("at-end", nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
 }
 function renderRegionFilter() {
   const regions = [...new Set(DATA.places.map((p) => p.region).filter(Boolean))].sort();
@@ -605,6 +611,8 @@ $("#q-clear").addEventListener("click", () => {
   $("#q").value = ""; query = ""; $("#q-clear").hidden = true;
   visibleCount = PAGE_SIZE; renderList(); renderPins();
 });
+$("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
+window.addEventListener("resize", syncChipsFade);
 $("#region").addEventListener("change", (e) => {
   filterRegion = e.target.value;
   /* A region pick exits course mode, mirroring how a course pick clears the
