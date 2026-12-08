@@ -103,6 +103,10 @@
       .hero p { margin: 0; color: #cbd5e1; font-size: clamp(15px, 2.4vw, 17.5px); max-width: 30em; }
       .hero-neko { flex: none; width: clamp(96px, 16vw, 132px); position: relative; }
       .hero-neko img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--gold); outline: 1px solid rgba(185, 151, 91, .35); outline-offset: 4px; }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-neko img { animation: neko-wave 1.8s ease-in-out infinite; transform-origin: 50% 88%; }
+        @keyframes neko-wave { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+      }
       .bubble {
         position: absolute; top: -14px; left: -66px; max-width: 196px;
         background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
@@ -511,6 +515,15 @@
             <p class="hint" id="airHint">나리타↔시내 스카이라이너 왕복 ¥4,500으로 계산해요.</p>
           </div>
 
+          <div class="field" id="kobeField" hidden>
+            <span class="flabel">어느 공항으로 와요?</span>
+            <div class="seg two ap" role="group" aria-label="오사카 공항 선택">
+              <button type="button" data-ap="kix" aria-pressed="true"><span class="t">간사이공항</span><span class="d">라피트 왕복 ¥3,340</span></button>
+              <button type="button" data-ap="kobe" aria-pressed="false"><span class="t">고베공항</span><span class="d">포트라이너+JR 왕복 ¥1,520</span></button>
+            </div>
+            <p class="hint" id="apHint">고베공항은 2025년 4월부터 인천 직항이 있어요. 산노미야까지 포트라이너 18분이에요.</p>
+          </div>
+
           <div class="field" id="tokyoField">
             <span class="flabel">한 번 탈 때 평균 거리</span>
             <div class="seg dist" role="group" aria-label="한 번 탈 때 평균 거리">
@@ -657,6 +670,7 @@
                 <tr><td>오사카 주유패스 28시간권 (간사이공항판)</td><td class="num">¥5,300</td><td class="memo">난바행 난카이 1회 포함 · 2026-10 판매 시작</td></tr>
                 <tr><td>엔조이 에코 카드 (Osaka Metro·시버스 1일)</td><td class="num">¥820</td><td class="memo">평일 기준 · 토·일·공휴일 ¥620</td></tr>
                 <tr><td>난카이 라피트 (간사이공항↔난바)</td><td class="num">¥1,670</td><td class="memo">운임 970 + 특급 700 · 디지털 티켓 ¥1,410 · 공항급행은 ¥970</td></tr>
+                <tr><td>고베공항↔오사카 (포트라이너+JR)</td><td class="num">¥760</td><td class="memo">포트라이너 ¥340 + JR 산노미야↔오사카 ¥420 · 왕복 ¥1,520</td></tr>
                 <tr><td>하루카 (간사이공항↔오사카·교토)</td><td class="num">¥2,910</td><td class="memo">오사카 기준 · 교토 ¥3,590 · 외국 여권 할인 있음</td></tr>
                 <tr><td>교토 지하철·버스 1일권</td><td class="num">¥1,100</td><td class="memo">교토시 버스·지하철 전 노선</td></tr>
                 <tr><td>오사카 메트로 기본운임</td><td class="num">¥190</td><td class="memo">3km까지 · 3~7km ¥240</td></tr>
@@ -867,6 +881,7 @@
         var AIR = {
           tokyo: { round: 4500, one: 2580, label: "스카이라이너 왕복", note: "나리타↔시내 스카이라이너 온라인 왕복 ¥4,500으로 계산했어요. 편도는 ¥2,580, N'EX 도쿄는 ¥3,140이에요." },
           osaka: { round: 3340, one: 1670, label: "라피트 왕복", note: "간사이공항↔난바 라피트 편도 ¥1,670, 왕복 ¥3,340으로 계산했어요. 공항급행(¥970)이나 하루카(오사카 ¥2,910)도 있어요." },
+          kobe: { round: 1520, one: 760, label: "고베공항 왕복", note: "고베공항↔산노미야 포트라이너 ¥340 + JR 산노미야↔오사카 ¥420, 편도 ¥760 · 왕복 ¥1,520으로 계산했어요." },
           fukuoka: { round: 520, one: 260, label: "지하철 공항 왕복", note: "하카타↔공항 지하철 편도 ¥260, 왕복 ¥520이에요. 1일권을 쓰는 날이면 이 구간도 무료예요." }
         };
 
@@ -879,6 +894,7 @@
 
         var state = {
           city: "tokyo",
+          airportFrom: "kix",
           days: 3,
           rides: 4,
           airport: true,
@@ -911,6 +927,7 @@
           state.trainTrips = num("t", 0, 3, state.trainTrips);
           if (q.a === "0" || q.a === "1") state.airport = q.a === "1";
           if (q.w === "0" || q.w === "1" || q.w === "2") state.weekend = q.w === "2" ? "mix" : q.w === "1";
+          if (q.ap === "kobe" || q.ap === "kix") state.airportFrom = q.ap;
           if (q.m === "0" || q.m === "1") state.metroOnly = q.m === "1";
           if ([178, 209, 252].indexOf(parseInt(q.s, 10)) >= 0) state.dist = parseInt(q.s, 10);
           if (q.x !== undefined) {
@@ -922,7 +939,7 @@
           var x = ATTR.filter(function (a) { return state.attr[a.key]; }).map(function (a) { return a.key; }).join(",");
           return "c=" + state.city + "&d=" + state.days + "&r=" + state.rides + "&a=" + (state.airport ? 1 : 0)
             + "&s=" + state.dist + "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&m=" + (state.metroOnly ? 1 : 0)
-            + "&t=" + state.trainTrips + "&x=" + x;
+            + "&t=" + state.trainTrips + "&x=" + x + "&ap=" + state.airportFrom;
         }
         function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
         function syncUrl() {
@@ -934,6 +951,11 @@
           return "₩" + (Math.round(w / 10) * 10).toLocaleString("ko-KR");
         }
         function yen(y) { return "¥" + Math.round(y).toLocaleString("ko-KR"); }
+
+        function airInfo(s) {
+          if (s.city === "osaka" && s.airportFrom === "kobe") return AIR.kobe;
+          return AIR[s.city];
+        }
 
         /* ── 계산 ───────────────────────────── */
         function calc(sIn) {
@@ -950,7 +972,7 @@
           }
 
           var jrValue = (s.city === "fukuoka") ? s.trainTrips * JR_TRIP : 0;
-          var air = s.airport ? AIR[s.city].round : 0;
+          var air = s.airport ? airInfo(s).round : 0;
           var plans = [];
 
           function add(p) {
@@ -1008,7 +1030,7 @@
               name: "오사카 주유패스 28시간권",
               desc: "간사이공항판 · 난바행 난카이 1회 포함 · 관광지 " + attrCount + "곳 무료" + (s.days > 1 ? " (나머지 " + (s.days - 1) + "일은 교통카드)" : ""),
               cost: 5300 + (s.days - 1) * cardPerDay,
-              airSave: s.airport ? 1670 : 0
+              airSave: s.airport ? (s.airportFrom === "kobe" ? 0 : 1670) : 0
             });
             add({
               key: "eco",
@@ -1164,6 +1186,7 @@
             if (state.attr.cruise) t.push("도톤보리 리버크루즈는 당일 현장에서 시간 지정 승선권으로 바꿔야 해요. 저녁 배는 일찍 마감돼요.");
             if (state.airport) t.push("공항 도착 당일부터 바로 움직인다면 28시간권(¥5,300, 난바행 공항열차 1회 포함)도 비교해 보세요.");
             if (r.attrCount === 0) t.push("관광지를 하나도 안 고르면 주유패스는 거의 항상 손해예요. 교통만 비교하면 돼요.");
+            if (state.airportFrom === "kobe") t.push("고베공항으로 오면 공항 왕복이 ¥1,520이라 간사이공항(¥3,340)보다 ¥1,820 싸요.");
           } else {
             t.push("JR 북큐슈 3일권 ¥15,000은 하카타↔유후인 왕복(약 ¥11,000)을 두 번 가까이 타야 본전이에요.");
             t.push("지하철 1일권 ¥640은 공항선까지 커버해요. 공항 오가는 날에 특히 이득이에요.");
@@ -1210,7 +1233,7 @@
           $("factCard").innerHTML = yen(r.baseline.total) + "<small>교통카드 + 입장료 합계</small>";
 
           $("airNote").textContent = state.airport
-            ? AIR[state.city].label + " " + yen(r.air) + " 포함 · " + AIR[state.city].note
+            ? airInfo(state).label + " " + yen(r.air) + " 포함 · " + airInfo(state).note
             : "공항↔시내 이동은 빼고 시내 교통만 비교했어요.";
 
           $("bigNum").className = "n " + v.cls;
@@ -1236,7 +1259,7 @@
           $("liveLine").textContent = CITY_NAME[state.city] + " " + sm.textContent + ". " + $("breakEven").textContent;
           $("tipList").innerHTML = tipsFor(r).map(function (x) { return "<li>" + x + "</li>"; }).join("");
 
-          $("airHint").textContent = AIR[state.city].label + " " + yen(AIR[state.city].round) + "으로 계산해요.";
+          $("airHint").textContent = airInfo(state).label + " " + yen(airInfo(state).round) + "으로 계산해요.";
           syncUrl();
         }
 
@@ -1275,6 +1298,10 @@
           $("ridesCap").hidden = state.rides < 8;
           $("trainCap").hidden = state.trainTrips < 3;
           $("osakaField").hidden = state.city !== "osaka";
+          $("kobeField").hidden = !(state.city === "osaka" && state.airport);
+          all(".seg.ap button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-ap") === state.airportFrom ? "true" : "false");
+          });
           $("fukuokaField").hidden = state.city !== "fukuoka";
           $("tokyoField").hidden = state.city !== "tokyo";
           all(".seg.dist button").forEach(function (b) {
@@ -1289,6 +1316,12 @@
           b.addEventListener("click", function () {
             state.city = b.getAttribute("data-city");
             fareCity = state.city;
+            render();
+          });
+        });
+        all(".seg.ap button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.airportFrom = b.getAttribute("data-ap");
             render();
           });
         });
