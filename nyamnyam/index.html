@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="./shared.css?v=16">
+<link rel="stylesheet" href="./shared.css?v=17">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=10">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -62,7 +62,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "ko";
-const ASSET_VERSION = "16"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "17"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "credits.html";
@@ -528,6 +528,7 @@ function openDetail(id, pan) {
       ' · <a href="' + esc(CREDITS_URL) + '">' + esc(STR.allCredits) + "</a></div>" : "") +
     "</div>";
   el.hidden = false;
+  $("#app").classList.add("has-detail"); /* v17: clear the map strip for the pin */
   $("#detail-close").addEventListener("click", closeDetail);
   $("#btn-copy").addEventListener("click", () => copyText(p.name + (p.loc ? " — " + p.loc : " — " + (p.region || "")), STR.copied));
   $("#btn-share").addEventListener("click", () => {
@@ -557,7 +558,9 @@ function openDetail(id, pan) {
     let target = null;
     if (centerPt.x >= d.left && centerPt.x <= d.right && centerPt.y >= d.top && centerPt.y <= d.bottom) {
       if (window.innerWidth < 900) {
-        target = window.L.point(centerPt.x, d.top - 60);
+        /* Strip above the sheet is clear now (top overlays hidden), so aim
+           for its vertical centre instead of just above the sheet. */
+        target = window.L.point(centerPt.x, d.top / 2);
       } else {
         target = window.L.point(d.right + (size.x - d.right) / 2, centerPt.y);
       }
@@ -574,6 +577,7 @@ function openDetail(id, pan) {
 function closeDetail() {
   activePlaceId = null;
   $("#detail").hidden = true;
+  $("#app").classList.remove("has-detail");
   renderList(); renderPins();
   syncUrl();
 }

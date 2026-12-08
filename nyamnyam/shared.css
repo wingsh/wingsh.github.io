@@ -326,6 +326,16 @@ img { display: block; max-width: 100%; }
   padding: 40px 16px; text-align: center; color: var(--muted); font-size: var(--fs-2);
 }
 
+/* While a detail is open on a phone, hide the top overlays (topbar, chips,
+   filters): they sit over the thin map strip above the bottom sheet and the
+   search pill covers the full width there, so a pin placed in the strip
+   would be hidden behind them. The strip is then clear map. (v17) */
+@media (max-width: 899px) {
+  #app.has-detail .topbar,
+  #app.has-detail .chips,
+  #app.has-detail .filters { display: none; }
+}
+
 /* ---------- Desktop: left panel ---------- */
 @media (min-width: 900px) {
   :root { --topbar-h: 108px; } /* two rows: brand+actions, then full-width search */
