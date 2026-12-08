@@ -174,14 +174,18 @@ img { display: block; max-width: 100%; }
    - handle: 8px top offset + 4px height = 12px
    - head: 8px padding-top + ~25px line (16px font x 1.55) + 4px padding-bottom
      = 37px tall, so the list starts at 12 + 37 + 3px gap = 52px
-   - list bottom: 84px = button ~48px + 16px bottom offset + 20px clearance,
+   - list bottom: 72px = button ~48px + 16px bottom offset + 8px clearance,
      so the list's visible area always ends ABOVE the button: no card can sit
-     under it, scrolled or not. The list's own bottom padding is back to 16px.
+     under it, scrolled or not. The list's own bottom padding is 8px.
+   - sheet is 55dvh (raised from 52dvh in v6 so the English 3rd card's
+     2-line menu fits: English menus wrap to 2 lines where Korean fits 1,
+     and the live device viewport runs ~850-890px, not the nominal 960px.
+     55dvh is the cap — the map still keeps 45% of the viewport.
    - very short viewports: min-height 200px keeps the list usable
-     (200 - 52 - 84 = 64px of list area at minimum). */
+     (200 - 52 - 72 = 76px of list area at minimum). */
 .sheet {
   position: absolute; z-index: 30; left: 0; right: 0; bottom: 0;
-  height: 52vh; height: 52dvh; min-height: 200px; display: block; overflow: hidden;
+  height: 55vh; height: 55dvh; min-height: 200px; display: block; overflow: hidden;
   background: var(--bg); border-radius: var(--r-lg) var(--r-lg) 0 0;
   box-shadow: var(--sh-2);
 }
@@ -196,9 +200,9 @@ img { display: block; max-width: 100%; }
 }
 .sheet-head strong { color: var(--ink); font-size: var(--fs-3); }
 .course-progress { color: var(--accent); font-weight: 700; }
-.list { position: absolute; top: 52px; bottom: 84px; left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 12px; list-style: none; }
+.list { position: absolute; top: 52px; bottom: 72px; left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 8px; list-style: none; }
 .card {
-  display: flex; gap: 12px; width: 100%; padding: 10px 12px;
+  display: flex; gap: 12px; width: 100%; padding: 8px 12px;
   border: 0; border-bottom: 1px solid var(--line); background: transparent;
   text-align: left; color: var(--ink);
 }
@@ -229,8 +233,8 @@ img { display: block; max-width: 100%; }
 .card-visited { margin-top: 2px; font-size: var(--fs-2); font-weight: 700; color: var(--accent); }
 .more-btn {
   /* Pinned to the sheet bottom. The whole sheet is absolute layout now, and
-     .list ends 84px above the sheet bottom, so this button can never cover
-     a card — the list's visible area ends 20px above the button's top edge. */
+     .list ends 72px above the sheet bottom, so this button can never cover
+     a card — the list's visible area ends ~8px above the button's top edge. */
   position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; padding: 12px;
   border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg);
   font-size: var(--fs-2); font-weight: 700; color: var(--ink);
@@ -302,7 +306,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Load / error states ---------- */
 .loading {
   /* Covers the list area while data loads (same box as .list); hidden after load. */
-  position: absolute; top: 52px; bottom: 84px; left: 0; right: 0; background: var(--bg);
+  position: absolute; top: 52px; bottom: 72px; left: 0; right: 0; background: var(--bg);
   padding: 40px 16px; text-align: center; color: var(--muted); font-size: var(--fs-2);
 }
 
