@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="./shared.css?v=13">
+<link rel="stylesheet" href="./shared.css?v=14">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=10">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -36,6 +36,7 @@
   <div class="filters">
     <select id="region" aria-label="지역 필터"></select>
     <select id="course" aria-label="성지순례 코스"></select>
+    <button class="filter-btn" id="btn-reset" type="button" hidden>필터 초기화</button>
     <button class="filter-btn" id="sort-distance" type="button" aria-pressed="false" hidden>거리순</button>
   </div>
 
@@ -61,7 +62,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "ko";
-const ASSET_VERSION = "13"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "14"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "credits.html";
@@ -75,6 +76,7 @@ const STR = {
   allCourses: "코스 선택",
   courseSuffix: " 코스",
   distanceSort: "거리순",
+  resetFilters: "필터 초기화",
   locate: "내 위치",
   random: "오늘 뭐 먹지?",
   locating: "위치 확인 중…",
@@ -106,7 +108,7 @@ const STR = {
   progress: "방문",
   naverMap: "네이버 지도",
   kakaoMap: "카카오맵",
-  directions: "길찾기",
+  directions: "Google 지도",
   copyInfo: "이름·주소 복사",
   share: "공유하기",
   close: "닫기",
@@ -385,6 +387,7 @@ function renderList() {
   const more = $("#more");
   more.hidden = list.length <= visibleCount;
   more.textContent = STR.more + " (" + Math.min(visibleCount, list.length) + "/" + list.length + ")";
+  syncResetBtn();
 }
 
 function renderPins() {
@@ -470,6 +473,14 @@ function renderAll() {
   renderList();
   renderPins();
 }
+/* The reset button is shown only while some filter is active (person,
+   region, course, search or distance sort), so a 0-result combination
+   always has an obvious way out. */
+function syncResetBtn() {
+  const dirty = filterStar != null || filterRegion !== "" || filterCourse != null || query !== "" || sortByDistance;
+  $("#btn-reset").hidden = !dirty;
+}
+
 
 /* ===== Detail sheet ===== */
 function openDetail(id, pan) {
@@ -480,7 +491,9 @@ function openDetail(id, pan) {
   const vid = youtubeId(p.source && p.source.url);
   const d = placeDist(p);
   const inCourse = filterCourse && courseStops(filterCourse).some((s) => s.id === id);
-  const dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + " " + (p.region || ""));
+  /* Google Maps link: use the place's own Google Maps URL when the data has
+     one (126 places), otherwise fall back to a Google directions search. */
+  const gmapUrl = p.gmap || ("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + " " + (p.region || "")));
   const el = $("#detail");
   el.innerHTML =
     '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">✕</button>' +
@@ -488,6 +501,15 @@ function openDetail(id, pan) {
     '<div class="detail-body">' +
     "<h2>" + esc(L(p, "name")) + "</h2>" +
     '<div class="detail-sub">' + esc(detailSub(p, person)) + "</div>" +
+    '<div class="detail-actions">' +
+      (p.naver ? '<a class="btn btn-naver" href="' + esc(p.naver) + '" target="_blank" rel="noopener">' + esc(STR.naverMap) + "</a>" : "") +
+      (p.kakao ? '<a class="btn btn-kakao" href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + esc(STR.kakaoMap) + "</a>" : "") +
+      '<a class="btn" href="' + esc(gmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.directions) + "</a>" +
+      '<button type="button" class="btn" id="btn-copy">' + esc(STR.copyInfo) + "</button>" +
+      '<button type="button" class="btn" id="btn-share">' + esc(STR.share) + "</button>" +
+      (inCourse ? '<button type="button" class="btn btn-primary" id="btn-visit" aria-pressed="' + visited.has(id) + '">' +
+        (visited.has(id) ? "✓ " + esc(STR.visited) : esc(STR.visit)) + "</button>" : "") +
+    "</div>" +
     (p.lat != null && p.geo_precise === false ? '<div class="approx-note">' + esc(STR.approxLocation) + "</div>" : "") +
     (d != null ? '<div class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + fmtDist(d) + "</dd></div>" : "") +
     (has(L(p, "menu")) ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(L(p, "menu")) + "</dd></dl>" : "") +
@@ -497,15 +519,6 @@ function openDetail(id, pan) {
     (has(L(p, "memo")) ? '<p class="detail-memo">' + esc(L(p, "memo")) + "</p>" : "") +
     (vid ? '<div class="detail-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid +
       '" title="' + esc(STR.watchVideo) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "") +
-    '<div class="detail-actions">' +
-      (p.naver ? '<a class="btn btn-naver" href="' + esc(p.naver) + '" target="_blank" rel="noopener">' + esc(STR.naverMap) + "</a>" : "") +
-      (p.kakao ? '<a class="btn btn-kakao" href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + esc(STR.kakaoMap) + "</a>" : "") +
-      '<a class="btn" href="' + esc(dirUrl) + '" target="_blank" rel="noopener">' + esc(STR.directions) + "</a>" +
-      '<button type="button" class="btn" id="btn-copy">' + esc(STR.copyInfo) + "</button>" +
-      '<button type="button" class="btn" id="btn-share">' + esc(STR.share) + "</button>" +
-      (inCourse ? '<button type="button" class="btn btn-primary" id="btn-visit" aria-pressed="' + visited.has(id) + '">' +
-        (visited.has(id) ? "✓ " + esc(STR.visited) : esc(STR.visit)) + "</button>" : "") +
-    "</div>" +
     (p.source && p.source.url ? '<div class="detail-source">' + esc(STR.source) + ': <a href="' + esc(p.source.url) +
       '" target="_blank" rel="noopener">' + esc(p.source.name || p.source.url) + "</a></div>" : "") +
     (p.photoCredit ? '<div class="detail-credit">' + esc(STR.photoCredit) + ": " +
@@ -530,7 +543,14 @@ function openDetail(id, pan) {
   });
   renderList(); /* refresh aria-current */
   renderPins();
-  if (pan && map && p.lat != null && p.lng != null) map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14), { animate: true });
+  if (pan && map && p.lat != null && p.lng != null) {
+    map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14), { animate: true });
+    /* The detail panel covers the map centre, so shift the pin into the
+       visible part of the map once the pan finishes (with a timeout
+       fallback in case moveend does not fire). */
+    map.once("moveend", () => offsetPinForDetail(p));
+    setTimeout(() => offsetPinForDetail(p), 800);
+  }
   syncUrl();
 }
 function closeDetail() {
@@ -539,6 +559,29 @@ function closeDetail() {
   renderList(); renderPins();
   syncUrl();
 }
+/* When a place is opened, its pin is centred — but the detail panel covers
+   the centre (bottom sheet on phones, left panel on desktop). If the pin
+   lands behind the panel, pan the map just enough to bring it into the
+   visible part of the map. Idempotent: a second call is a no-op once the
+   pin is visible. */
+function offsetPinForDetail(p) {
+  if (!map || p.lat == null || p.lng == null) return;
+  const pt = map.latLngToContainerPoint([p.lat, p.lng]);
+  const d = $("#detail").getBoundingClientRect();
+  const m = $("#map").getBoundingClientRect();
+  if (pt.x < d.left || pt.x > d.right || pt.y < d.top || pt.y > d.bottom) return;
+  let dx = 0, dy = 0;
+  if (d.top > m.top + m.height / 2) {
+    /* Bottom sheet (phone): move the pin above the sheet. */
+    dy = pt.y - (d.top - 60);
+  } else {
+    /* Side panel (desktop): move the pin right of the panel. */
+    const targetX = d.right + (m.right - d.right) / 2;
+    dx = pt.x - targetX;
+  }
+  if (dx || dy) map.panBy([dx, dy], { animate: true });
+}
+
 
 /* ===== Share / deep-link URL ===== */
 function syncUrl() {
@@ -637,6 +680,15 @@ $("#sort-distance").addEventListener("click", (e) => {
   e.currentTarget.setAttribute("aria-pressed", String(sortByDistance));
   renderList(); renderPins();
 });
+$("#btn-reset").addEventListener("click", () => {
+  filterStar = null; filterRegion = ""; filterCourse = null;
+  query = ""; sortByDistance = false;
+  $("#q").value = ""; $("#q-clear").hidden = true;
+  $("#region").value = ""; $("#course").value = "";
+  $("#sort-distance").setAttribute("aria-pressed", "false");
+  visibleCount = PAGE_SIZE;
+  renderAll(); syncUrl();
+});
 $("#more").addEventListener("click", () => {
   visibleCount += PAGE_SIZE;
   renderList(); renderPins();
@@ -647,6 +699,7 @@ $("#btn-random").addEventListener("click", randomPick);
    The locate button is icon-only; its name comes from aria-label. */
 $("#btn-random").textContent = STR.random;
 $("#sort-distance").textContent = STR.distanceSort;
+$("#btn-reset").textContent = STR.resetFilters;
 $("#sheet-toggle").addEventListener("click", toggleSheet);
 const _sheetHandle = $("#sheet-handle");
 _sheetHandle.addEventListener("click", toggleSheet);

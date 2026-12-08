@@ -285,7 +285,16 @@ img { display: block; max-width: 100%; }
 .detail-memo { margin-top: 12px; font-size: var(--fs-3); }
 .detail-video { margin-top: 16px; }
 .detail-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-md); background: var(--surface); }
-.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* Map buttons sit right under the name and stay visible while scrolling the
+   detail (sticky), so they are reachable without scrolling past the photo,
+   description and video. The right padding keeps the buttons clear of the
+   sticky close button at the top-right. */
+.detail-actions {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 12px; padding: 10px 44px 10px 0;
+  background: var(--bg); box-shadow: 0 1px 0 var(--line);
+}
 .btn {
   padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
   background: var(--bg); font-size: var(--fs-2); font-weight: 700; color: var(--ink);
@@ -319,7 +328,9 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Desktop: left panel ---------- */
 @media (min-width: 900px) {
-  .topbar { right: auto; width: var(--panel-w); }
+  :root { --topbar-h: 108px; } /* two rows: brand+actions, then full-width search */
+  .topbar { right: auto; width: var(--panel-w); flex-wrap: wrap; gap: 6px; }
+  .search { flex: 1 1 100%; order: 3; } /* search gets the full panel width (1280px fix) */
   .chips { right: auto; width: var(--panel-w); }
   .filters { right: auto; width: var(--panel-w); }
   .sheet {
