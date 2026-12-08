@@ -26,6 +26,7 @@ GitHub Pages로 `https://wingsh.github.io/` 에 배포됩니다.
 | `index.html` | 전체 사이트 (CSS·JS 인라인, 외부 의존성 없음) |
 | `japan-pass/index.html` | 일본 교통패스 계산기 (같은 디자인 토큰 공유) |
 | `nyamnyam/` | 유명인 단골 맛집 목록 (index.html·data.json·아바타 이미지) |
+| `privacy/` | 개인정보처리방침 (광고 쿠키·쿠팡 파트너스 제휴 고지·문의처, 영문 요약 포함) |
 | `robots.txt` | 검색엔진 색인 허용 + 사이트맵 위치 |
 | `sitemap.xml` | 사이트맵 |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 건너뛰기 |

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="./shared.css?v=20">
+<link rel="stylesheet" href="./shared.css?v=21">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=10">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -59,6 +59,8 @@
     <ul class="list" id="list"></ul>
     <div class="loading" id="loading">목록을 불러오는 중…</div>
     <button class="more-btn" id="more" type="button" hidden>더보기</button>
+    <!-- 개인정보처리방침: 지도 앱이라 페이지 푸터가 없어, 목록 패널 맨 아래에 작은 링크로 둡니다. -->
+    <div class="site-foot"><a href="/privacy/">개인정보처리방침</a></div>
   </section>
 
   <article class="detail" id="detail" hidden aria-label="맛집 상세"></article>
@@ -71,7 +73,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "ko";
-const ASSET_VERSION = "20"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "21"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "credits.html";
