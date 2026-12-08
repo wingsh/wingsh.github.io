@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!--
+    Nyamnyam Check — app icon / favicon (2026-12-08, user-approved v5)
+    Taegeuk Star in a Bowl: bowl = food, star = celebrity,
+    taegeuk fill = Korea. "한국의 별을 담았다."
+    Tile: site accent #0e7a5f (shared.css accent), rx 54.
+    Bowl: half-ellipse rim y=108, rx=78, ry=64, small foot.
+    Star: centre (120,92), R=34, r=14; bottom points dip below the rim.
+    Taegeuk: R=33 at star centre, S-curve of two r=16.5 semicircles,
+    clipped to the star polygon (1px inset so the fill never fringes).
+    Vector source of record: workspace/nyamnyam-build/icons/taegeuk-star-bowl.svg
+    Raster (JPG 1024): workspace/nyamnyam-build/icons/nyamnyam-icon-v5-1024.jpg
+    (JPG is binary and cannot be pushed via the text-only snapshot push;
+    the site uses this SVG, which is the same mark.)
+  -->
+  <rect width="240" height="240" rx="54" fill="#0e7a5f"/>
+  <defs>
+    <clipPath id="starclip"><polygon points="120.0,58.0 128.2,80.7 152.3,81.5 133.3,96.3 140.0,119.5 120.0,106.0 100.0,119.5 106.7,96.3 87.7,81.5 111.8,80.7"/></clipPath>
+  </defs>
+  <path fill="#ffffff" d="M42 108 A78 64 0 0 0 198 108 Z"/>
+  <polygon fill="#ffffff" points="106,172 134,172 130,182 110,182"/>
+  <g clip-path="url(#starclip)">
+    <path fill="#CD2E3A" d="M87 92 A33 33 0 0 1 153 92 A16.5 16.5 0 0 1 120 92 A16.5 16.5 0 0 0 87 92 Z"/>
+    <path fill="#0047A0" d="M87 92 A33 33 0 0 0 153 92 A16.5 16.5 0 0 0 120 92 A16.5 16.5 0 0 1 87 92 Z"/>
+  </g>
+</svg>
