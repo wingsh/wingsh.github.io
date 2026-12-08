@@ -82,6 +82,9 @@ img { display: block; max-width: 100%; }
   font-size: var(--fs-3); font-weight: 800;
   box-shadow: 0 0 0 2px var(--accent-soft), var(--sh-1);
 }
+/* Header brand mark is now the Taegeuk Star in a Bowl (v5 icon), inline SVG
+   on the accent disc — replaces the "냠" text badge. */
+.brand-mark svg { display: block; width: 22px; height: 22px; }
 /* First word/syllable of the wordmark in brand color; the rest stays ink.
    Rename-safe: the name is plain text inside .brand-text, only the wrapped
    first part carries .brand-first. */

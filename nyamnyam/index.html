@@ -8,7 +8,10 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="./shared.css?v=6">
+<link rel="stylesheet" href="./shared.css?v=7">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0e7a5f">
 </head>
 <body>
 <div id="app">
@@ -16,7 +19,7 @@
   <div id="map-fallback" hidden></div>
 
   <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark">냠</span><span class="brand-text"><span class="brand-first">냠</span>냠체크</span></a>
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><defs><clipPath id="brand-starclip"><polygon points="120.0,58.0 128.2,80.7 152.3,81.5 133.3,96.3 140.0,119.5 120.0,106.0 100.0,119.5 106.7,96.3 87.7,81.5 111.8,80.7"/></clipPath></defs><path fill="#ffffff" d="M42 108 A78 64 0 0 0 198 108 Z"/><polygon fill="#ffffff" points="106,172 134,172 130,182 110,182"/><g clip-path="url(#brand-starclip)"><path fill="#CD2E3A" d="M87 92 A33 33 0 0 1 153 92 A16.5 16.5 0 0 1 120 92 A16.5 16.5 0 0 0 87 92 Z"/><path fill="#0047A0" d="M87 92 A33 33 0 0 0 153 92 A16.5 16.5 0 0 0 120 92 A16.5 16.5 0 0 1 87 92 Z"/></g></svg></span><span class="brand-text"><span class="brand-first">냠</span>냠체크</span></a>
     <label class="search">
       <input id="q" type="search" autocomplete="off" placeholder="식당 이름, 메뉴 검색" aria-label="식당 이름, 메뉴 검색">
       <button class="search-clear" id="q-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
@@ -57,7 +60,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "ko";
-const ASSET_VERSION = "6"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "7"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "credits.html";
