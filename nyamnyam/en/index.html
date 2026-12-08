@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=10">
+<link rel="stylesheet" href="../shared.css?v=11">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=10">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -61,7 +61,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "10"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "11"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "../";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -282,7 +282,7 @@ const BIGBANG_AVATAR = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0
 const VIRTUAL_CHIPS = [{ id: "bigbang", label: "BIGBANG", initials: "BB", after: "blackpink", avatar: BIGBANG_AVATAR,
   credit: "KBS VIEW · CC BY 3.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Big_Bang_2016_%27MADE%27_Press_Conference_%28cropped%29.png", licUrl: "https://creativecommons.org/licenses/by/3.0" }];
 /* Avatar paths are local (ASSET-prefixed) except absolute http(s) URLs. */
-function avatarSrc(a) { return a && a.indexOf("http") === 0 ? a : ASSET + a; }
+function avatarSrc(a) { return a && (a.indexOf("http") === 0 || a.indexOf("data:") === 0) ? a : ASSET + a; }
 function renderChips() {
   const nav = $("#chips");
   const chips = [{ id: null, label: STR.allPeople, avatar: null, initials: null }]
