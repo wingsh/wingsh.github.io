@@ -181,11 +181,13 @@ img { display: block; max-width: 100%; }
    - handle: 8px top offset + 4px height = 12px
    - head: 8px padding-top + ~25px line (16px font x 1.55) + 4px padding-bottom
      = 37px tall, so the list starts at 12 + 37 + 3px gap = 52px
-   - list bottom: 84px = more button ~43px + 32px bottom offset + 9px clearance,
-     so the list's visible area always ends ABOVE the button: no card can sit
-     under it, scrolled or not. The list's own bottom padding is 8px.
-     The bottom 28px strip below the button holds the small privacy link
-     (.site-foot); it is a plain text link, never a card.
+   - list bottom: calc(88px + safe-area) = more button ~43px + 36px bottom offset
+     + 9px clearance, so the list's visible area always ends ABOVE the button:
+     no card can sit under it, scrolled or not. The list's own bottom padding
+     is 8px. The 28px strip below the button holds the small privacy link
+     (.site-foot); it is a plain text link, never a card. The button and the
+     link are lifted by env(safe-area-inset-bottom) so the iPhone home
+     indicator (viewport-fit=cover) never sits on top of them.
    - sheet is 55dvh (raised from 52dvh in v6 so the English 3rd card's
      2-line menu fits: English menus wrap to 2 lines where Korean fits 1,
      and the live device viewport runs ~850-890px, not the nominal 960px.
@@ -209,7 +211,7 @@ img { display: block; max-width: 100%; }
 }
 .sheet-head strong { color: var(--ink); font-size: var(--fs-3); }
 .course-progress { color: var(--accent); font-weight: 700; }
-.list { position: absolute; top: 52px; bottom: 84px; left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 8px; list-style: none; }
+.list { position: absolute; top: 52px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 8px; list-style: none; }
 .card {
   display: flex; gap: 12px; width: 100%; padding: 8px 12px;
   border: 0; border-bottom: 1px solid var(--line); background: transparent;
@@ -244,7 +246,7 @@ img { display: block; max-width: 100%; }
   /* Pinned to the sheet bottom. The whole sheet is absolute layout now, and
      .list ends 72px above the sheet bottom, so this button can never cover
      a card — the list's visible area ends ~8px above the button's top edge. */
-  position: absolute; left: 16px; right: 16px; bottom: 32px; margin: 0; padding: 12px;
+  position: absolute; left: 16px; right: 16px; bottom: calc(36px + env(safe-area-inset-bottom, 0px)); margin: 0; padding: 12px;
   border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg);
   font-size: var(--fs-2); font-weight: 700; color: var(--ink);
 }
@@ -331,15 +333,15 @@ img { display: block; max-width: 100%; }
 /* ---------- Load / error states ---------- */
 .loading {
   /* Covers the list area while data loads (same box as .list); hidden after load. */
-  position: absolute; top: 52px; bottom: 84px; left: 0; right: 0; background: var(--bg);
+  position: absolute; top: 52px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; background: var(--bg);
   padding: 40px 16px; text-align: center; color: var(--muted); font-size: var(--fs-2);
 }
 
 /* Small legal link at the bottom of the sheet. Kept to a 28px strip so it never
    takes room from a card and never overlaps the more button above it. */
 .site-foot {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 31;
-  height: 28px; display: flex; align-items: center; justify-content: center;
+  position: absolute; left: 0; right: 0; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); z-index: 31;
+  height: 24px; display: flex; align-items: center; justify-content: center;
 }
 .site-foot a {
   display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px;
