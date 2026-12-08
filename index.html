@@ -1254,8 +1254,9 @@
           /* 부모 없이 */
           if (age !== null && age >= RULE.wegAge) {
             return [passport, ticket,
-              { icon: "pen", title: "부모 여행동의서 (영문)", tag: "필수", cls: "must",
-                desc: "만 15세 이상은 WEG 대상이 아니에요. 부모 동의서와 인솔자 연락처만 챙기면 돼요." },
+              { icon: "pen", title: "부모 여행동의서 (영문)", tag: "권장 · 확인", cls: "rec",
+                desc: "만 15세 이상은 보호자 없이 입국할 수 있어요. 동의서는 필수가 아니지만, 항공사나 입국 심사관이 확인할 수 있으니 영문 동의서와 인솔자 연락처를 챙겨두면 안전해요.",
+                links: [{ url: "https://www.philippinetourism.co.kr/travel/kids", text: "필리핀 관광부 미성년자 입국 안내 보기 →" }] },
               etravel];
           }
           return [passport, ticket,
@@ -1376,7 +1377,7 @@
             : companion === "one"
               ? "부모 한 명만 가면 가족관계증명서가 꼭 필요하고, 동의서는 챙겨두면 좋아요."
               : (age !== null && age >= RULE.wegAge)
-                ? "만 " + RULE.wegAge + "세 이상은 WEG 대상이 아니에요. 부모 동의서만 챙기면 돼요."
+                ? "만 " + RULE.wegAge + "세 이상은 보호자 없이 입국할 수 있어요. 동의서는 확인용으로 챙겨두면 안전해요."
                 : "부모 없이 가면 WEG까지 챙겨야 해요.";
 
           /* 일정 */
