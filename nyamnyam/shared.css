@@ -140,7 +140,7 @@ img { display: block; max-width: 100%; }
 }
 .chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: var(--surface); }
 /* Initials badge: same 30px circle as avatar photos, for people/groups with no
-   usable free-license photo (Pungja, BIGBANG). No new colors: accent-soft bg. */
+   usable free-license photo (Pungja). No new colors: accent-soft bg. */
 .chip-initial {
   flex: none; width: 30px; height: 30px; border-radius: 50%;
   background: var(--accent-soft); color: var(--accent);
