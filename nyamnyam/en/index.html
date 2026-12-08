@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=15">
+<link rel="stylesheet" href="../shared.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=10">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -62,7 +62,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "15"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "16"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "../";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -544,12 +544,30 @@ function openDetail(id, pan) {
   renderList(); /* refresh aria-current */
   renderPins();
   if (pan && map && p.lat != null && p.lng != null) {
-    map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14), { animate: true });
-    /* The detail panel covers the map centre, so shift the pin into the
-       visible part of the map once the pan finishes (with a timeout
-       fallback in case moveend does not fire). */
-    map.once("moveend", () => offsetPinForDetail(p));
-    setTimeout(() => offsetPinForDetail(p), 800);
+    /* Aim the view so the pin lands in the visible part of the map, not
+       behind the detail panel (bottom sheet on phones, left panel on
+       desktop). A single setView to a computed centre: the pin's projected
+       point plus the centre-to-target shift, unprojected at the target
+       zoom. One step only — a second pan after setView gets swallowed by
+       the fitBounds animation that renderPins leaves in flight. */
+    const Z = Math.max(map.getZoom(), 14);
+    const size = map.getSize();
+    const centerPt = size.divideBy(2);
+    const d = $("#detail").getBoundingClientRect();
+    let target = null;
+    if (centerPt.x >= d.left && centerPt.x <= d.right && centerPt.y >= d.top && centerPt.y <= d.bottom) {
+      if (window.innerWidth < 900) {
+        target = window.L.point(centerPt.x, d.top - 60);
+      } else {
+        target = window.L.point(d.right + (size.x - d.right) / 2, centerPt.y);
+      }
+    }
+    let centerLatLng = [p.lat, p.lng];
+    if (target) {
+      const projC = map.project([p.lat, p.lng], Z).add(centerPt).subtract(target);
+      centerLatLng = map.unproject(projC, Z);
+    }
+    map.setView(centerLatLng, Z, { animate: true });
   }
   syncUrl();
 }
@@ -558,29 +576,6 @@ function closeDetail() {
   $("#detail").hidden = true;
   renderList(); renderPins();
   syncUrl();
-}
-/* When a place is opened, its pin is centred — but the detail panel covers
-   the centre (bottom sheet on phones, left panel on desktop). If the pin
-   lands behind the panel, pan the map just enough to bring it into the
-   visible part of the map. Idempotent: a second call is a no-op once the
-   pin is visible. */
-function offsetPinForDetail(p) {
-  if (!map || p.lat == null || p.lng == null) return;
-  const pt = map.latLngToContainerPoint([p.lat, p.lng]);
-  const d = $("#detail").getBoundingClientRect();
-  const m = $("#map").getBoundingClientRect();
-  if (pt.x < d.left || pt.x > d.right || pt.y < d.top || pt.y > d.bottom) return;
-  let dx = 0, dy = 0;
-  if (window.innerWidth < 900) {
-    /* Bottom sheet (phone): move the pin above the sheet. (Do not test
-       d.top against the midpoint: a tall sheet starts above it.) */
-    dy = pt.y - (d.top - 60);
-  } else {
-    /* Side panel (desktop): move the pin right of the panel. */
-    const targetX = d.right + (m.right - d.right) / 2;
-    dx = pt.x - targetX;
-  }
-  if (dx || dy) map.panBy([dx, dy], { animate: true });
 }
 
 
