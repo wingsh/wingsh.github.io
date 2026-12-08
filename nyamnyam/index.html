@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="./shared.css?v=18">
+<link rel="stylesheet" href="./shared.css?v=19">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=10">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -62,7 +62,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "ko";
-const ASSET_VERSION = "18"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "19"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "credits.html";
@@ -528,6 +528,8 @@ function openDetail(id, pan) {
       (p.naver ? '<a class="btn btn-naver" href="' + esc(p.naver) + '" target="_blank" rel="noopener">' + esc(STR.naverMap) + "</a>" : "") +
       (p.kakao ? '<a class="btn btn-kakao" href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + esc(STR.kakaoMap) + "</a>" : "") +
       '<a class="btn" href="' + esc(gmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.directions) + "</a>" +
+    "</div>" +
+    '<div class="detail-tools">' +
       '<button type="button" class="btn" id="btn-copy">' + esc(STR.copyInfo) + "</button>" +
       '<button type="button" class="btn" id="btn-share">' + esc(STR.share) + "</button>" +
       (inCourse ? '<button type="button" class="btn btn-primary" id="btn-visit" aria-pressed="' + visited.has(id) + '">' +
@@ -620,7 +622,16 @@ function applyDeepLink() {
   const star = params.get("star");
   const place = params.get("place");
   if (star && (peopleById[star] || star === "bigbang")) { filterStar = star; renderAll(); }
-  if (place) openDetail(place, true);
+  if (place) {
+    /* Deep link: the map is still animating its initial fitBounds when the
+       page loads, and opening the detail mid-animation lets that move cover
+       the pin (phone only; card taps happen after the map settles). Wait for
+       the move to end, with a timeout fallback if no moveend fires. */
+    let opened = false;
+    const open = () => { if (!opened) { opened = true; openDetail(place, true); } };
+    if (map) { map.once("moveend", open); setTimeout(open, 600); }
+    else open();
+  }
 }
 
 /* ===== Clipboard ===== */

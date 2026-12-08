@@ -291,9 +291,16 @@ img { display: block; max-width: 100%; }
    sticky close button at the top-right. */
 .detail-actions {
   position: sticky; top: 0; z-index: 1;
-  display: flex; flex-wrap: wrap; gap: 8px;
+  display: flex; flex-wrap: nowrap; gap: 8px;
   margin-top: 12px; padding: 10px 44px 10px 0;
   background: var(--bg); box-shadow: 0 1px 0 var(--line);
+}
+/* The three map buttons share the sticky row on one line (equal width). */
+.detail-actions .btn { flex: 1 1 0; min-width: 0; justify-content: center; white-space: nowrap; }
+/* Copy/share/visit sit below the sticky map row and scroll away. */
+.detail-tools {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 10px;
 }
 .btn {
   padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
