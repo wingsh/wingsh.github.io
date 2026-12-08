@@ -120,9 +120,9 @@ const STR = {
   visit: "I visited",
   visited: "Visited",
   progress: "Visited",
-  naverMap: "Naver Map",
-  kakaoMap: "KakaoMap",
-  directions: "Google Maps",
+  naverMap: "Naver",
+  kakaoMap: "Kakao",
+  directions: "Google",
   copyInfo: "Copy name & address",
   share: "Share",
   close: "Close",
@@ -408,7 +408,7 @@ function renderList() {
       const d = placeDist(p);
       return '<li><button type="button" class="card" data-id="' + esc(p.id) + '"' +
         ' aria-current="' + (p.id === activePlaceId) + '">' +
-        '<span class="card-thumb"><img src="' + esc(ASSET + p.photo) + '" alt="' + esc(p.photoAlt || p.name) + '" loading="lazy">' +
+        '<span class="card-thumb"><img src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '" loading="lazy">' +
         '<span class="pin-num">' + (i + 1) + "</span></span>" +
         '<span class="card-body">' +
         '<span class="card-name">' + esc(L(p, "name")) + "</span>" +
@@ -534,7 +534,7 @@ function openDetail(id, pan) {
   const el = $("#detail");
   el.innerHTML =
     '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">✕</button>' +
-    (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(p.photoAlt || p.name) + '">' : "") +
+    (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '">' : "") +
     '<div class="detail-body">' +
     "<h2>" + esc(L(p, "name")) + "</h2>" +
     '<div class="detail-sub">' + esc(detailSub(p, person)) + "</div>" +
