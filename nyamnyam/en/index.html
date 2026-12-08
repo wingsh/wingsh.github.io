@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=7">
+<link rel="stylesheet" href="../shared.css?v=8">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -40,10 +40,11 @@
   </div>
 
   <section class="sheet" id="sheet" aria-label="Restaurant list">
-    <div class="sheet-handle"></div>
+    <div class="sheet-handle" id="sheet-handle" role="button" tabindex="0"></div>
     <div class="sheet-head">
       <span id="count"></span>
       <span class="course-progress" id="course-progress" hidden></span>
+      <button class="sheet-toggle" id="sheet-toggle" type="button" aria-expanded="true" aria-controls="list">Collapse list ▾</button>
     </div>
     <ul class="list" id="list"></ul>
     <div class="loading" id="loading">Loading the list…</div>
@@ -60,7 +61,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "7"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "8"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "../";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -82,6 +83,8 @@ const STR = {
   noLocationYet: "Location to be confirmed",
   approxLocation: "The map pin shows an approximate location.",
   more: "Show more",
+  collapseList: "Collapse list ▾",
+  expandList: "Expand list ▴",
   countUnit: "places",
   empty: "No restaurants match these filters.",
   loading: "Loading the list…",
@@ -135,6 +138,21 @@ let activePlaceId = null;
 
 try { visited = new Set(JSON.parse(localStorage.getItem("nyamnyam-visited-v1") || "[]")); }
 catch (e) { visited = new Set(); }
+/* Sheet collapse: remembered, so the map stays visible when the user wants it.
+   The toggle button in the sheet head is the accessible control; the handle
+   pill toggles too (standard bottom-sheet affordance). */
+let sheetCollapsed = false;
+try { sheetCollapsed = localStorage.getItem("nyamnyam-sheet-collapsed-v1") === "1"; } catch (e) {}
+function applySheetCollapsed() {
+  $("#sheet").classList.toggle("collapsed", sheetCollapsed);
+  const btn = $("#sheet-toggle");
+  btn.textContent = sheetCollapsed ? STR.expandList : STR.collapseList;
+  btn.setAttribute("aria-expanded", String(!sheetCollapsed));
+  $("#sheet-handle").setAttribute("aria-label", sheetCollapsed ? STR.expandList : STR.collapseList);
+  try { localStorage.setItem("nyamnyam-sheet-collapsed-v1", sheetCollapsed ? "1" : "0"); } catch (e) {}
+}
+function toggleSheet() { sheetCollapsed = !sheetCollapsed; applySheetCollapsed(); }
+
 
 /* ===== Helpers ===== */
 const $ = (s) => document.querySelector(s);
@@ -611,6 +629,14 @@ $("#btn-random").addEventListener("click", randomPick);
    The locate button is icon-only; its name comes from aria-label. */
 $("#btn-random").textContent = STR.random;
 $("#sort-distance").textContent = STR.distanceSort;
+$("#sheet-toggle").addEventListener("click", toggleSheet);
+const _sheetHandle = $("#sheet-handle");
+_sheetHandle.addEventListener("click", toggleSheet);
+_sheetHandle.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSheet(); }
+});
+applySheetCollapsed();
+
 
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
 

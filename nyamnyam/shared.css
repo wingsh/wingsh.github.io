@@ -350,3 +350,25 @@ img { display: block; max-width: 100%; }
 }
 
 .approx-note{margin:6px 0 0;font-size:12px;color:var(--muted);}
+
+/* ---------- Collapsible sheet (v8): hide the list, keep the map visible ---------- */
+/* The sheet's children are absolutely positioned, so the collapsed sheet gets an
+   explicit short height: handle (12px) + head (37px) + 8px bottom = 57px.
+   The list, loading box and more button are display:none; the head (count +
+   toggle button) stays, so one tap re-opens it. The map container never
+   resizes (the sheet overlays it), so no Leaflet resize is needed.
+   State is remembered in localStorage ("nyamnyam-sheet-collapsed-v1"). */
+.sheet.collapsed { height: 57px; min-height: 0; }
+.sheet.collapsed .list,
+.sheet.collapsed .loading,
+.sheet.collapsed .more-btn { display: none; }
+.sheet-toggle {
+  flex: none; padding: 4px 10px; border: 1px solid var(--line);
+  border-radius: var(--r-pill); background: var(--surface); color: var(--muted);
+  font-size: var(--fs-2); font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.sheet-handle { cursor: pointer; }
+@media (min-width: 900px) {
+  /* Desktop panel: no handle, head at top 0, so the collapsed bar is 45px. */
+  .sheet.collapsed { bottom: auto; height: 45px; }
+}
