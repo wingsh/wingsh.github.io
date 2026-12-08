@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>냠냠체크 — 유명인이 진짜 찾는 단골 맛집</title>
 <meta name="description" content="성시경, 최자, 풍자, BTS, 아이유 등 유명인이 진짜 찾는 단골 맛집을 지도에서 찾아보세요.">
+<link rel="canonical" href="https://wingsh.github.io/nyamnyam/">
+<link rel="alternate" hreflang="ko" href="https://wingsh.github.io/nyamnyam/">
+<link rel="alternate" hreflang="en" href="https://wingsh.github.io/nyamnyam/en/">
+<link rel="alternate" hreflang="x-default" href="https://wingsh.github.io/nyamnyam/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="냠냠체크">
 <meta property="og:title" content="냠냠체크 — 유명인이 진짜 찾는 단골 맛집">
 <meta property="og:description" content="성시경, 최자, 풍자, BTS, 아이유 등 유명인이 진짜 찾는 단골 맛집을 지도에서 찾아보세요.">
 <meta property="og:url" content="https://wingsh.github.io/nyamnyam/">
-<meta property="og:image" content="https://wingsh.github.io/nyamnyam/icon.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wingsh.github.io/nyamnyam/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="냠냠체크 — 유명인이 진짜 찾는 단골 맛집">
+<meta name="twitter:image" content="https://wingsh.github.io/nyamnyam/og.png">
 <meta name="twitter:description" content="성시경, 최자, 풍자, BTS, 아이유 등 유명인이 진짜 찾는 단골 맛집을 지도에서 찾아보세요.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
@@ -623,6 +631,11 @@ function closeDetail() {
 
 
 /* ===== Share / deep-link URL ===== */
+function syncLangLink() {
+  /* Keep the selected place when switching language */
+  const a = document.querySelector(".lang-switch");
+  if (a) a.href = (LANG === "en" ? "../" : "en/") + location.search;
+}
 function syncUrl() {
   const params = new URLSearchParams();
   if (activePlaceId) params.set("place", activePlaceId);
@@ -630,8 +643,10 @@ function syncUrl() {
   const qs = params.toString();
   const url = location.pathname + (qs ? "?" + qs : "");
   history.replaceState(null, "", url);
+  syncLangLink();
 }
 function applyDeepLink() {
+  syncLangLink();
   const params = new URLSearchParams(location.search);
   const star = params.get("star");
   const place = params.get("place");
