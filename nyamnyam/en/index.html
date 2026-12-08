@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=17">
+<link rel="stylesheet" href="../shared.css?v=18">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=10">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -62,7 +62,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "17"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "18"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "../";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -317,9 +317,32 @@ function syncChipsFade() {
 }
 function renderRegionFilter() {
   const regions = [...new Set(DATA.places.map((p) => p.region).filter(Boolean))].sort();
-  $("#region").innerHTML = '<option value="">' + esc(STR.allRegions) + "</option>" +
-    regions.map((r) => '<option value="' + esc(r) + '"' + (filterRegion === r ? " selected" : "") + ">" +
-      esc(LANG === "en" ? (regionEn(r)) : r) + "</option>").join("");
+  /* Group the dropdown by city (first token, e.g. "서울" in "서울 종로구").
+     Option values stay the full region string, so filtering is unchanged —
+     only the dropdown is grouped. The group label is the city; in English
+     it is the part before " · " in the region's English string. */
+  const groups = [];
+  regions.forEach((r) => {
+    const city = r.split(" ")[0];
+    const last = groups[groups.length - 1];
+    if (!last || last.city !== city) groups.push({ city, items: [r] });
+    else last.items.push(r);
+  });
+  let html = '<option value="">' + esc(STR.allRegions) + "</option>";
+  groups.forEach((g) => {
+    let label = g.city;
+    if (LANG === "en") {
+      const en = regionEn(g.items[0]);
+      label = en.indexOf(" · ") >= 0 ? en.split(" · ")[0] : g.city;
+    }
+    html += '<optgroup label="' + esc(label) + '">';
+    g.items.forEach((r) => {
+      html += '<option value="' + esc(r) + '"' + (filterRegion === r ? " selected" : "") + ">" +
+        esc(LANG === "en" ? regionEn(r) : r) + "</option>";
+    });
+    html += "</optgroup>";
+  });
+  $("#region").innerHTML = html;
 }
 /* Regions with no region_en anywhere in data: standard romanization */
 const REGION_EN = {
