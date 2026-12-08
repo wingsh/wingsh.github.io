@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nyamnyam Check — Restaurants Celebrities Actually Go To</title>
 <meta name="description" content="Find the restaurants Sung Si-kyung, Choi Ja, Pungja, BTS, IU and more actually go to — on a map.">
+<link rel="canonical" href="https://wingsh.github.io/nyamnyam/en/">
+<link rel="alternate" hreflang="ko" href="https://wingsh.github.io/nyamnyam/">
+<link rel="alternate" hreflang="en" href="https://wingsh.github.io/nyamnyam/en/">
+<link rel="alternate" hreflang="x-default" href="https://wingsh.github.io/nyamnyam/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NyamNyam Check">
 <meta property="og:title" content="NyamNyam Check — Restaurants Celebrities Actually Go To">
 <meta property="og:description" content="Find the restaurants Sung Si-kyung, Choi Ja, Pungja, BTS, IU and more actually go to — on a map.">
 <meta property="og:url" content="https://wingsh.github.io/nyamnyam/en/">
-<meta property="og:image" content="https://wingsh.github.io/nyamnyam/icon.svg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://wingsh.github.io/nyamnyam/og-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NyamNyam Check — Restaurants Celebrities Actually Go To">
+<meta name="twitter:image" content="https://wingsh.github.io/nyamnyam/og-en.png">
 <meta name="twitter:description" content="Find the restaurants Sung Si-kyung, Choi Ja, Pungja, BTS, IU and more actually go to — on a map.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
@@ -360,23 +368,31 @@ function renderRegionFilter() {
 }
 /* Regions with no region_en anywhere in data: standard romanization */
 const REGION_EN = {
-  "경기 성남시 분당구": "Gyeonggi · Seongnam",
+  "경기 성남시 분당구": "Gyeonggi · Seongnam Bundang-gu",
   "경기 의정부시": "Gyeonggi · Uijeongbu",
   "경남 진주시": "Gyeongnam · Jinju",
   "경북 문경시": "Gyeongbuk · Mungyeong",
-  "광주 동구": "Gwangju · Dong",
-  "부산 서구": "Busan · Seo",
-  "서울 강서구": "Seoul · Gangseo",
-  "서울 구로구": "Seoul · Guro",
-  "전남 담양군": "Jeonnam · Damyang",
-  "전북 임실군": "Jeonbuk · Imsil",
+  "광주 동구": "Gwangju · Dong-gu",
+  "부산 서구": "Busan · Seo-gu",
+  "서울 강서구": "Seoul · Gangseo-gu",
+  "서울 구로구": "Seoul · Guro-gu",
+  "전남 담양군": "Jeonnam · Damyang-gun",
+  "전북 임실군": "Jeonbuk · Imsil-gun",
   "충북 충주시": "Chungbuk · Chungju"
 };
 function regionEn(r) {
   /* region_en lives on places; take the first NON-EMPTY one for the region,
      else the fallback map above (some regions have no region_en in data). */
   const p = DATA.places.find((x) => x.region === r && x.region_en);
-  return (p && p.region_en) || REGION_EN[r] || r;
+  if (REGION_EN[r]) return REGION_EN[r];
+  let en = (p && p.region_en) || r;
+  /* data region_en omits the district suffix: add -gu / -gun */
+  if (p && p.region_en) {
+    if (r === "전주 완산구") return en + " Wansan-gu";
+    if (/구$/.test(r) && !/-gu$/.test(en)) en += "-gu";
+    else if (/군$/.test(r) && !/-gun$/.test(en)) en += "-gun";
+  }
+  return en;
 }
 function renderCourseFilter() {
   const sel = $("#course");
@@ -623,6 +639,11 @@ function closeDetail() {
 
 
 /* ===== Share / deep-link URL ===== */
+function syncLangLink() {
+  /* Keep the selected place when switching language */
+  const a = document.querySelector(".lang-switch");
+  if (a) a.href = (LANG === "en" ? "../" : "en/") + location.search;
+}
 function syncUrl() {
   const params = new URLSearchParams();
   if (activePlaceId) params.set("place", activePlaceId);
@@ -630,8 +651,10 @@ function syncUrl() {
   const qs = params.toString();
   const url = location.pathname + (qs ? "?" + qs : "");
   history.replaceState(null, "", url);
+  syncLangLink();
 }
 function applyDeepLink() {
+  syncLangLink();
   const params = new URLSearchParams(location.search);
   const star = params.get("star");
   const place = params.get("place");
