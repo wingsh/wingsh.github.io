@@ -152,6 +152,7 @@
 
       /* ── 세그먼트 ───────────────────────── */
       .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .seg[hidden] { display: none; }
       .seg.two { grid-template-columns: repeat(2, 1fr); }
       .seg button { border-radius: 4px;
         appearance: none; border: 1.5px solid var(--line); background: var(--bg-soft); color: var(--ink-2);
