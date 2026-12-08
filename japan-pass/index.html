@@ -125,10 +125,15 @@
       }
       @media (max-width: 480px) {
         .bubble { display: none; }
-        .hero { flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 20px; }
-        .hero h1 { font-size: 26px; }
-        .hero p { font-size: 15px; }
-        .hero-neko { width: 84px; }
+        .hero { flex-direction: row; align-items: center; gap: 14px; padding: 22px 18px; }
+        .hero h1 { font-size: 24px; }
+        .hero p { font-size: 14px; }
+        .hero-neko { width: 76px; }
+      }
+      @media (max-width: 360px) {
+        .hero { gap: 12px; padding: 20px 16px; }
+        .hero h1 { font-size: 22px; }
+        .hero-neko { width: 66px; }
       }
 
       /* ── 메인 그리드 ─────────────────────── */
