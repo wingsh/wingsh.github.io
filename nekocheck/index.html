@@ -172,15 +172,13 @@
       .bar-row .k { width: 78px; flex: none; }
       .bar-track { flex: 1; min-width: 0; }
       .bar-fill {
-        min-height: 32px; border: 3px solid var(--ink); border-radius: 10px;
-        display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3px 10px; font-size: 14px; line-height: 1.3; overflow: hidden;
-        min-width: 92px; transition: width .35s ease;
+        height: 32px; border: 3px solid var(--ink); border-radius: 10px;
+        display: flex; align-items: center; padding: 0 10px; font-size: 14px; white-space: nowrap; overflow: hidden;
+        min-width: max-content; max-width: 100%; transition: width .35s ease;
       }
       .bar-fill.pass { background: var(--mint); }
       .bar-fill.card { background: var(--pink); }
-      .bar-fill small { display: block; max-width: 100%; font-weight: 500; color: var(--mut); margin-left: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .bar-fill > span { min-width: 0; max-width: 100%; }
-      @media (max-width: 480px) { .bar-fill { min-width: 132px; } .bar-fill small { font-size: 11px; } }
+      .bar-fill small { font-weight: 500; color: var(--mut); margin-left: 6px; font-size: 12px; }
       .break-even { font-size: 14px; margin: 10px 0 0; }
       .neko-box {
         display: flex; gap: 12px; align-items: center; background: #FFF1D6;
@@ -1107,6 +1105,10 @@
         }
 
         /* ── 그리기 ─────────────────────────── */
+        function barName(n) {
+          return n.replace("Tokyo Subway Ticket ", "도쿄 지하철 ").replace("오사카 주유패스 ", "주유패스 ")
+            .replace("엔조이 에코 카드", "엔조이 에코").replace("지하철 1일권 + JR 북큐슈 ", "지하철+JR ");
+        }
         function paint() {
           var r = calc();
           var v = verdict(r);
@@ -1140,8 +1142,8 @@
             : "거의 본전이에요";
           $("bubble").textContent = v.bubble;
 
-          $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + r.bestPass.name + "</small>";
-          $("factCard").innerHTML = yen(r.baseline.total) + "<small>" + (state.city === "osaka" ? "교통카드 + 입장료 합계" : "교통카드 합계") + "</small>";
+          $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + barName(r.bestPass.name) + "</small>";
+          $("factCard").innerHTML = yen(r.baseline.total) + "<small>" + (state.city === "osaka" ? "카드 + 입장료" : "교통카드") + "</small>";
           var barMax = Math.max(r.bestPass.total, r.baseline.total, 1);
           $("barPass").style.width = Math.max(24, Math.round(r.bestPass.total / barMax * 100)) + "%";
           $("barCard").style.width = Math.max(24, Math.round(r.baseline.total / barMax * 100)) + "%";
