@@ -297,10 +297,10 @@
         * { transition: none !important; animation: none !important; }
       }
       /* Keep the fixed result shortcut clear of the last content on phones. */
-      @media (max-width: 760px) {
+      @media (max-width: 899px) {
         body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
         details.info summary { min-height: 44px; display: flex; align-items: center; }
-        footer a, .fold-body a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
+        footer a, .fold-body a, .src a, .memo a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
       }
     </style>
     <!-- Google AdSense -->
@@ -1298,8 +1298,8 @@
         var resultVisible = false;
         function updateSticky() {
           var typing = document.activeElement && document.activeElement.closest && document.activeElement.closest(".card");
-          $("stickyBar").hidden = resultVisible || !!typing;
           var rect = $("resultCard").getBoundingClientRect();
+          $("stickyBar").hidden = !!typing || (rect.top < window.innerHeight && rect.bottom > 0);
           var above = rect.top < 0;
           $("stickyGo").textContent = above ? "결과 보기 ↑" : "결과 보기 ↓";
           $("stickyBtn").setAttribute("aria-label", above ? "계산 결과로 올라가기" : "계산 결과 보기");
