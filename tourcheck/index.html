@@ -2436,7 +2436,6 @@
         if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
         if (isMobile()) closeSheet();
         render();
-      if (restored) toast("저장해둔 일정을 불러왔어요. 새로 짜려면 초기화를 눌러주세요.");
         toast(v === "rain" ? "비 오는 날 — 실내 위주로 다시 짰어요" : "맑은 날 기준으로 다시 짰어요");
       }
       function setLodge(l) {
@@ -3457,6 +3456,7 @@
         $("setupToggle").setAttribute("aria-expanded", "false");
       }
       render();
+      if (restored) toast("저장해둔 일정을 불러왔어요. 새로 짜려면 초기화를 눌러주세요.");
     </script>
   </body>
 </html>
