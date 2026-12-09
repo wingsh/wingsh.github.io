@@ -249,10 +249,10 @@ color: var(--ink); padding: 4px 10px; min-height: 32px; font-size: 11.5px; font-
 /* ── 슬롯 카드 ───────────────────────────── */
 .slots { display: block; }
 .slot {
-position: relative; display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+position: relative; display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
 appearance: none; font: inherit; cursor: pointer; color: var(--ink);
 background: #fff; border: 2px solid var(--ink); border-radius: var(--r-md);
-box-shadow: var(--sh); padding: 11px 12px; min-height: 0;
+box-shadow: var(--sh); padding: 10px 12px; min-height: 0;
 transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
 .slot:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
@@ -260,7 +260,7 @@ transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 .slot.is-active { background: var(--sel); box-shadow: 5px 5px 0 var(--ink); }
 .slot.is-free { background: #FFFDF7; border-style: dashed; }
 .done-check {
-flex: none; align-self: center; width: 34px; height: 34px; border-radius: 999px;
+flex: none; align-self: flex-start; margin-top: 2px; width: 34px; height: 34px; border-radius: 999px;
 display: grid; place-items: center; cursor: pointer;
 background: #fff; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
 font-size: 19px; font-weight: 900; color: var(--ink); line-height: 1;
@@ -294,7 +294,7 @@ padding: 2px 8px 3px; box-shadow: 2px 2px 0 var(--ink);
 .slot.is-invite { background: #FFFDF7; }
 .slot.is-invite .s-name { color: var(--ink); }
 .tile {
-flex: none; width: 76px; height: 76px; border-radius: 16px; border: 2px solid var(--ink);
+flex: none; width: 64px; height: 64px; border-radius: 16px; border: 2px solid var(--ink);
 overflow: hidden; display: grid; place-items: center; background: var(--leaf);
 }
 .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -307,7 +307,7 @@ overflow: hidden; display: grid; place-items: center; background: var(--leaf);
 .tile.t-d { background: var(--pink); }
 .tile.t-invite { background: #fff; border-style: dashed; }
 .sl-body { flex: 1 1 auto; min-width: 0; }
-.s-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+.s-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
 .tm {
 appearance: none; font: inherit; display: inline-flex; align-items: center; gap: 3px;
 border: 2px solid var(--ink); border-radius: 999px; padding: 0 9px; min-height: 0;
@@ -334,7 +334,7 @@ background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap;
 .s-tip { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
 .free-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 .swap {
-flex: none; align-self: center; display: inline-flex; align-items: center; gap: 3px;
+flex: none; align-self: flex-end; display: inline-flex; align-items: center; gap: 3px;
 font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap;
 border: 2px dashed rgba(59, 47, 74, .45); border-radius: 999px; padding: 5px 9px; background: var(--cream);
 }
@@ -342,7 +342,7 @@ border: 2px dashed rgba(59, 47, 74, .45); border-radius: 999px; padding: 5px 9px
 .slot:hover .swap, .slot.is-active .swap { color: var(--ink); border-color: var(--ink); background: #fff; }
 /* 칸 삭제 — 마우스 올리면 보이는 ✕ (터치에서는 후보 패널 하단 버튼) */
 .slot-del {
-position: absolute; top: -9px; right: -9px; z-index: 3;
+position: absolute; top: 8px; right: 8px; z-index: 3;
 width: 26px; height: 26px; min-height: 26px; border-radius: 999px;
 display: grid; place-items: center; cursor: pointer;
 background: #fff; border: 2px solid var(--ink); color: var(--ink);
@@ -404,11 +404,11 @@ background: #fff; border: 2px solid var(--ink); color: var(--ink); border-radius
 width: 34px; height: 34px; min-height: 34px; font-size: 13px; line-height: 1; box-shadow: var(--sh-sm);
 }
 .panel-title { margin: 5px 0 0; font-size: 21px; line-height: 1.25; }
-.area-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 14px 8px; }
+.area-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 14px 8px; }
 .area-tabs button {
 appearance: none; font: inherit; cursor: pointer; white-space: nowrap;
 background: #fff; border: 2px solid var(--ink); border-radius: 999px;
-color: var(--ink); padding: 3px 10px; min-height: 31px; font-size: 11.5px; font-weight: 700;
+color: var(--ink); padding: 3px 8px; min-height: 29px; font-size: 11px; font-weight: 700; flex: 1 1 auto;
 }
 .area-tabs button:hover { background: var(--sel); }
 .area-tabs button[aria-pressed="true"] { background: var(--sky); box-shadow: var(--sh-sm); }
@@ -597,7 +597,7 @@ details.credit .cr span { white-space: nowrap; }
 
 /* ── 토스트 ─────────────────────────────── */
 .toast {
-position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px);
+position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translate(-50%, -16px);
 background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.45;
 border: 2px solid var(--ink); border-radius: 999px; padding: 10px 18px; max-width: calc(100vw - 32px); text-align: center;
 opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 120;
@@ -904,7 +904,7 @@ background: var(--pink); border: 2px solid var(--ink); border-radius: 999px; pad
 .day-sum { font-size: 10.5px; }
 .day-fill { font-size: 10.5px; padding: 3px 8px; min-height: 30px; }
 .slot { gap: 10px; padding: 9px 10px; border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
-.tile { width: 66px; height: 66px; border-radius: 14px; }
+.tile { width: 56px; height: 56px; border-radius: 14px; }
 .s-name { font-size: 17px; }
 .s-desc { font-size: 11.5px; }
 .s-tip { font-size: 10.5px; }
@@ -983,10 +983,11 @@ footer .credit { display: none; }
 .s-closure { overflow-wrap: anywhere; white-space: normal; }
 .s-duration { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
 .s-closure { display: block; margin-top: 5px; padding: 5px 8px; border-left: 3px solid var(--ink); border-radius: 6px; background: var(--sun); color: var(--ink); font-size: 11.5px; font-weight: 800; line-height: 1.5; }
-.slot-info .s-desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slot-info .s-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .slot-info:not(.is-expanded) .s-tip { display: none; }
-.slot-info.is-expanded .s-desc { white-space: normal; }
-.info-toggle { appearance: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.slot-info.is-expanded .s-desc { -webkit-line-clamp: unset; }
+.info-toggle { appearance: none; position: relative; display: inline-flex; align-items: center; min-height: 26px; margin-top: 1px; padding: 0 2px; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.info-toggle::before { content: ""; position: absolute; inset: -9px -4px; }
 /* Preserve the circle's visual size while giving isolated controls a 44px hit area. */
 .done-check, .slot-del { position: relative; }
 .slot-del { position: absolute; }
@@ -996,8 +997,8 @@ footer .credit { display: none; }
 .day-tabs::-webkit-scrollbar { display: block; height: 5px; }
 .day-tabs::-webkit-scrollbar-thumb { background: var(--ink-2); border-radius: 5px; }
 .panel-close, .sv-close { min-width: 44px; min-height: 44px; }
-.slot .swap { position: absolute; right: 12px; bottom: 12px; }
-.slot .sl-body { padding-bottom: 30px; }
+.slot .swap { position: absolute; right: 10px; bottom: 10px; }
+.slot .sl-body { padding-right: 62px; }
 }
 @media print {
 .info-toggle, .s-duration, .s-closure { display: none !important; }
@@ -3035,7 +3036,7 @@ esc(CITIES[state.city].name) + "에서 많이 가는 <b>" + esc(areaName(cityInf
 var html = '<p class="panel-note">' + ids.length + (cur ? "곳 · 눌러서 바로 바꾸기" : "곳 · 눌러서 고르기") +
 (state.weather === "rain" ? " · 비 오는 날은 실내 먼저" : "") + "</p>";
 html += '<div class="custom-row"><input id="customInput" type="text" maxlength="40" ' +
-'placeholder="직접 입력 — 예: 숙소 체크인, 친구 만나기" value="' +
+'placeholder="직접 입력 — 예: 숙소 체크인" value="' +
 (cur && cur.indexOf("u:") === 0 ? esc(customText(cur)) : "") + '" aria-label="일정 직접 입력">' +
 '<button type="button" id="customBtn">넣기</button></div>';
 if (!ids.length) {
@@ -3467,7 +3468,7 @@ var el = $("toast");
 el.textContent = msg;
 el.classList.add("show");
 clearTimeout(toastTimer);
-toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
 }
 
 /* ── 이벤트 ─────────────────────────── */

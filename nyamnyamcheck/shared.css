@@ -132,7 +132,10 @@ img { display: block; max-width: 100%; }
 .chips { scroll-padding-right: 12px; }
 .chips::after { content: ""; flex: 0 0 4px; }
 /* Right-edge fade: hints the chip row scrolls (its scrollbar is hidden). */
-.chips { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%); }
+.chips { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%); }
+/* Left-edge fade too, once the row is scrolled (chips cut on the left). */
+.chips.scrolled { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); }
+.chips.scrolled.at-end { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px); mask-image: linear-gradient(to right, transparent 0, #000 36px); }
 /* No fade once scrolled to the end. */
 .chips.at-end { -webkit-mask-image: none; mask-image: none; }
 .chip {
@@ -211,7 +214,7 @@ img { display: block; max-width: 100%; }
 }
 .sheet-head strong { color: var(--ink); font-size: var(--fs-3); }
 .course-progress { color: var(--accent); font-weight: 700; }
-.list { position: absolute; top: 52px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 8px; list-style: none; }
+.list { position: absolute; top: 52px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; overflow-y: auto; margin: 0; padding: 4px 12px 28px; list-style: none; }
 .card {
   display: flex; gap: 12px; width: 100%; padding: 8px 12px;
   border: 0; border-bottom: 1px solid var(--line); background: transparent;

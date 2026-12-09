@@ -65,7 +65,7 @@
       .hero-neko { position: relative; flex: none; }
       .hero-neko img { width: 230px; height: auto; display: block; }
       #bubble {
-        position: absolute; left: -160px; top: 10px; width: 160px; z-index: 1;
+        position: absolute; left: -215px; top: 10px; width: max-content; max-width: 230px; z-index: 1;
         background: #fff; border: 3px solid var(--ink); border-radius: 20px;
         padding: 10px 14px; font-weight: 700; font-size: 14px; box-shadow: var(--shadow-sm);
       }
@@ -181,11 +181,12 @@
       .bar-fill small { font-weight: 500; color: var(--mut); margin-left: 6px; font-size: 12px; }
       .break-even { font-size: 14px; margin: 10px 0 0; }
       .neko-box {
-        display: flex; gap: 12px; align-items: center; background: #FFF1D6;
+        display: flex; gap: 12px; align-items: flex-start; background: #FFF1D6;
         border: 3px solid var(--ink); border-radius: 18px; padding: 10px 14px; margin-top: 14px;
       }
       .neko-box svg { width: 56px; height: 56px; flex: none; }
       .neko-box .h { font-weight: 900; }
+      .neko-box > div { flex: 1; min-width: 0; }
       .neko-box ul { margin: 2px 0 0; padding-left: 16px; font-size: 13.5px; }
       .empty-guide { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
       .empty-guide svg { width: 72px; height: 72px; flex: none; }
@@ -1130,7 +1131,7 @@
           $("osakaHint").className = (state.city === "osaka" && r.attrCount === 0) ? "need-pick" : "hint";
           $("osakaHint").textContent = (state.city === "osaka" && r.attrCount === 0) ? "관광지 체크박스에서 갈 곳을 골라주세요." : "관광지 " + r.attrCount + "곳 선택했어요.";
           var pickLine = (state.city === "osaka" && r.attrCount === 0)
-            ? "관광지 체크박스에서 갈 곳을 골라주세요. 지금은 교통만 비교한 결과예요."
+            ? "관광지 체크박스에서 갈 곳을 골라주세요."
             : "";
           if (pickLine) $("breakEven").innerHTML = '<span class="need-pick" style="display:block">' + pickLine + '</span>';
 
@@ -1142,7 +1143,7 @@
             : "거의 본전이에요";
           $("bubble").textContent = v.bubble;
 
-          $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + barName(r.bestPass.name) + "</small>";
+          $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + barName(r.bestPass.name) + (r.bestPass.entry ? " + 입장료" : "") + "</small>";
           $("factCard").innerHTML = yen(r.baseline.total) + "<small>" + (state.city === "osaka" ? "카드 + 입장료" : "교통카드") + "</small>";
           var barMax = Math.max(r.bestPass.total, r.baseline.total, 1);
           $("barPass").style.width = Math.max(24, Math.round(r.bestPass.total / barMax * 100)) + "%";
@@ -1150,6 +1151,8 @@
           $("nekoFace").setAttribute("href", v.cls === "warn" ? "#neko-warn" : "#neko-ok");
           var needPick = state.city === "osaka" && r.attrCount === 0;
           $("emptyGuide").hidden = !needPick;
+          $("resChips").hidden = needPick;
+          all(".bar-row").forEach(function (el) { el.hidden = needPick; });
           if (needPick) $("moreDetails").open = true;
 
           $("airNote").textContent = state.airport
