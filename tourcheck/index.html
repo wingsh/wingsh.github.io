@@ -1019,7 +1019,7 @@
     <div class="wrap">
 
       <div class="topbar">
-        <a class="brand" href="/mangocheck/">
+        <a class="brand" href="/">
           <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#F6A5B7" stroke="#3B2F4A" stroke-width="3.5"/><path d="M10 31 A22 20 0 0 1 54 31 Z" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="32" cy="31" rx="25" ry="3.5" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3"/><path d="M26 17 l5 5 l8 -9" fill="none" stroke="#3B2F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="43" r="3.4" fill="#3B2F4A"/><circle cx="40" cy="43" r="3.4" fill="#3B2F4A"/><path d="M28 50 Q32 55 36 50" fill="none" stroke="#3B2F4A" stroke-width="3" stroke-linecap="round"/></svg>
           <span>투어체크</span>
         </a>
@@ -3075,7 +3075,7 @@
           : "하루 평균 <b>" + (Math.round(perDay * 10) / 10) + "번</b> 동네를 옮겨요.";
         $("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " " + moveTxt;
         var rides = Math.max(3, Math.round(perDay) + 1);
-        $("passLink").setAttribute("href", "/japan-pass/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
+        $("passLink").setAttribute("href", "/nekocheck/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
         var pc = $("placeCount");
         if (pc) pc.textContent = Object.keys(PLACES).length;
         var pt = $("printTitle");
