@@ -398,8 +398,9 @@
         body.sheet-open { overflow: hidden; }
         .setup-toggle { display: inline-flex; align-items: center; }
         .setup-card.is-collapsed .setup-body { display: none; }
-        .setup-card.is-collapsed .setup-head { padding-bottom: 2px; }
-        .setup-card.is-collapsed .setup-sum { display: block; flex-basis: 100%; margin-top: 4px; }
+        .setup-card.is-collapsed .setup-head { flex-wrap: nowrap; gap: 8px; padding-bottom: 2px; }
+        .setup-card.is-collapsed .setup-title { flex: none; }
+        .setup-card.is-collapsed .setup-sum { display: block; flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       }
       @media (min-width: 901px) { .backdrop { display: none; } }
 
@@ -646,7 +647,7 @@
         .cand { grid-template-columns: 54px minmax(0, 1fr); padding: 9px 10px 0; }
         .c-thumb img { width: 54px; height: 54px; }
         .c-name { font-size: 16px; }
-        .panel-foot { padding: 8px 12px calc(14px + env(safe-area-inset-bottom)); }
+        .panel-foot { padding: 8px 12px calc(18px + env(safe-area-inset-bottom)); }
         .block { margin-top: 30px; }
         .block > h2 { font-size: 21px; }
         .step { padding: 12px; }
