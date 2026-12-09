@@ -272,6 +272,24 @@
       .slot.is-done .sl-body { opacity: .52; }
       .slot.is-done .s-name { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
       .slot.is-done .tile { opacity: .55; }
+      .done-stamp {
+        position: absolute; right: 14px; top: 50%; z-index: 2; pointer-events: none;
+        display: flex; flex-direction: column; align-items: center; gap: 1px;
+        transform: translateY(-50%) rotate(-10deg); opacity: .95;
+      }
+      .done-stamp svg { width: 58px; height: 58px; display: block; filter: drop-shadow(2px 2px 0 rgba(59,47,74,.35)); }
+      .done-stamp .stamp-txt {
+        font-family: "Jua", "Pretendard Variable", sans-serif; font-size: 13px; line-height: 1;
+        color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px;
+        padding: 2px 8px 3px; box-shadow: 2px 2px 0 var(--ink);
+      }
+      .done-stamp.just { animation: stamp-in .3s ease-out; }
+      @keyframes stamp-in {
+        0% { transform: translateY(-50%) rotate(-22deg) scale(2.1); opacity: 0; }
+        60% { transform: translateY(-50%) rotate(-8deg) scale(.92); opacity: 1; }
+        100% { transform: translateY(-50%) rotate(-10deg) scale(1); opacity: .95; }
+      }
+      @media (prefers-reduced-motion: reduce) { .done-stamp.just { animation: none; } }
       .slot.is-free .s-name { color: var(--muted); }
       .slot.is-invite { background: #FFFDF7; }
       .slot.is-invite .s-name { color: var(--ink); }
@@ -906,7 +924,7 @@
         body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wrap { max-width: none; padding: 0; }
         .topbar, .app-head, .day-tabs, .col-left, aside.col-right, .panel, .backdrop, .toast, .rm-veil, .sv-veil, .tpop,
-        .day-fill, .day-foot, .slot-del, .swap, .done-check,
+        .day-fill, .day-foot, .slot-del, .swap, .done-check, .done-stamp,
         .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
         .app { display: block; }
         .col-main { min-width: 0; }
@@ -1774,6 +1792,7 @@
       var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null };
       /* 일정 뽀개기 — 완료 체크는 이 기기에만 저장, 공유 링크에는 넣지 않는다 */
       var doneMap = {};
+      var lastStamp = null;
       try { doneMap = JSON.parse(localStorage.getItem("tourcheck-done") || "{}") || {}; } catch (e) { doneMap = {}; }
       function doneKey(di, si, id) { return state.city + ":" + di + ":" + si + ":" + id; }
       function isDone(di, si) {
@@ -1788,6 +1807,7 @@
         if (!id || !place(id)) return;
         var key = doneKey(di, si, id);
         if (doneMap[key]) delete doneMap[key]; else doneMap[key] = 1;
+        lastStamp = doneMap[key] ? key : null;
         saveDone();
         renderDays();
         if (!doneMap[key]) return;
@@ -2699,8 +2719,12 @@
             ' data-day="' + di + '" data-slot="' + si + '" aria-label="' + esc(p.n) + (done ? " 완료 취소" : " 완료로 체크") + '">' +
             (done ? "✓" : "") + "</span>"
           : "";
+        var stamp = done
+          ? '<span class="done-stamp' + (lastStamp === doneKey(di, si, id) ? " just" : "") + '" aria-hidden="true">' +
+            '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#F6A5B7" stroke="#3B2F4A" stroke-width="3.5"/><path d="M10 31 A22 20 0 0 1 54 31 Z" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="32" cy="31" rx="25" ry="3.5" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3"/><path d="M26 17 l5 5 l8 -9" fill="none" stroke="#3B2F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="43" r="3.4" fill="#3B2F4A"/><circle cx="40" cy="43" r="3.4" fill="#3B2F4A"/><path d="M28 50 Q32 55 36 50" fill="none" stroke="#3B2F4A" stroke-width="3" stroke-linecap="round"/></svg>' + '<span class="stamp-txt">뽀갰다!</span></span>'
+          : "";
         return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
-          del + check + tile +
+          del + check + tile + stamp +
           '<span class="sl-body">' + body + "</span>" +
           swap +
         "</button>";
@@ -2773,7 +2797,6 @@
         state.plan.forEach(function (row, di) {
           var names = dayAreas(row);
           var count = row.filter(function (id) { return !!place(id); }).length;
-          var doneCount = row.filter(function (_, si) { return isDone(di, si); }).length;
           var badge = dayBadge(row);
           var parts = [];
           row.forEach(function (_, si) {
@@ -2793,7 +2816,7 @@
               '<span class="day-areas">' + esc(areaTxt) + "</span>" +
               '<span class="day-badge ' + badge.tone + '">' + ICON.pin + badge.text + "</span>" +
               '<span class="day-right">' +
-                '<span class="day-sum">' + (doneCount ? doneCount + "/" + count + " 뽀갰어요" : count + "곳") + "</span>" +
+                '<span class="day-sum">' + count + "곳</span>" +
                 (count < n ? '<button type="button" class="day-fill" data-fillday="' + di + '">' + ICON.fill + "이 날 추천 채우기</button>" : "") +
               "</span>" +
             "</div>" +
