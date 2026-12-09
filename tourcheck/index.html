@@ -1636,7 +1636,7 @@
         var city = CITIES[state.city];
         if (l.n) return l.n + " " + city.jp;
         var ja = (city.ja || [])[l.a] || "";
-        return (ja ? ja + " " : "") + city.jp + " 호텔";
+        return (ja ? ja + " " : "") + city.jp;
       }
       /* 박(밤)별 숙소 — 켜면 state.nights, 아니면 state.lodge 한 곳 */
       function nightLodge(di) {
@@ -1674,7 +1674,7 @@
       function dayLodgeTxt(di) {
         var mL = morningLodge(di), eL = eveningLodge(di);
         if (!mL && !eL) return "";
-        if (mL && eL && lodgeArea(mL) === lodgeArea(eL) && lodgeName(mL) === lodgeName(eL)) return lodgeName(mL) + " 숙소";
+        if (mL && eL && lodgeArea(mL) === lodgeArea(eL) && lodgeName(mL) === lodgeName(eL)) return lodgeName(mL) + (di === 0 ? " 체크인" : "");
         if (mL && eL) return lodgeName(mL) + " 체크아웃 → " + lodgeName(eL) + " 체크인";
         if (mL) return lodgeName(mL) + " 체크아웃";
         return lodgeName(eL) + " 체크인";
@@ -2051,7 +2051,7 @@
         if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
         if (isMobile()) closeSheet();
         render();
-        toast((i + 1) + "일차 밤 숙소를 " + (l ? lodgeName(l) : "미지정") + "(으)로 바꿨어요");
+        toast((i + 1) + "일차 밤 숙소 → " + (l ? lodgeName(l) : "미지정"));
       }
       function setPerNight(on) {
         on = !!on;
