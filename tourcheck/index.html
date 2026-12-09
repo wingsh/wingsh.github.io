@@ -168,6 +168,62 @@
       .s-meta { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .01em; margin-bottom: 3px; }
       .s-meta .t { font-weight: 800; color: var(--pine-deep); font-variant-numeric: tabular-nums; }
       .s-meta span + span::before { content: "·"; margin: 0 6px; color: rgba(27,36,48,.3); }
+
+      /* ── 시간 수정 ───────────────────────── */
+      .s-meta .t-time {
+        appearance: none; font: inherit; display: inline-flex; align-items: center; gap: 3px;
+        min-height: 0; background: transparent; border: 0; border-radius: 3px; padding: 0 1px; margin: 0 -1px;
+        border-bottom: 1px dotted rgba(31,111,92,.45);
+        color: var(--pine-deep); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.4; cursor: pointer;
+      }
+      .s-meta .t-time:hover { background: var(--pine-soft); border-bottom-style: solid; border-bottom-color: var(--pine); }
+      .s-meta .t-time:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
+      .s-meta .t-time .pen { display: inline-flex; align-items: center; opacity: 0; transition: opacity .12s ease; }
+      .s-meta .t-time .pen svg { width: 9px; height: 9px; display: block; }
+      .slot:hover .s-meta .t-time .pen, .s-meta .t-time:focus-visible .pen { opacity: .7; }
+      @media (hover: none) { .s-meta .t-time .pen { opacity: .5; } }
+
+      .ph-time {
+        appearance: none; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+        background: #fff; border: 1px solid var(--line-strong); border-radius: 6px;
+        color: var(--pine-deep); padding: 1px 7px; min-height: 26px;
+        font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0;
+      }
+      .ph-time:hover { border-color: var(--pine); background: var(--pine-soft); }
+      .ph-time:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
+      .ph-time svg { width: 11px; height: 11px; flex: none; }
+
+      /* 시간 편집 팝오버 */
+      .tpop {
+        position: fixed; z-index: 100; width: 236px; background: #fff;
+        border: 1px solid var(--line-strong); border-radius: 12px; padding: 11px 12px 9px;
+        box-shadow: 0 14px 34px rgba(18,24,20,.2);
+      }
+      .tpop[hidden] { display: none; }
+      .tpop .tp-head { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+      .tpop .tp-head b { font-size: 12.5px; font-weight: 800; }
+      .tpop .tp-head span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+      .tpop input[type="time"] {
+        width: 100%; font: inherit; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+        color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+        padding: 5px 9px; min-height: 42px;
+      }
+      .tpop input[type="time"]:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; border-color: var(--pine); }
+      .tpop .tp-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+      .tpop .tp-chip {
+        appearance: none; font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--line);
+        border-radius: 999px; color: var(--ink-2); padding: 2px 9px; min-height: 30px;
+        font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+      }
+      .tpop .tp-chip:hover { border-color: var(--pine); color: var(--pine-deep); }
+      .tpop .tp-chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+      .tpop .tp-chip.is-def { border-style: dashed; color: var(--ink-3); }
+      .tpop .tp-foot { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 7px; }
+      .tpop .tp-close {
+        appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0;
+        color: var(--ink-3); font-size: 11.5px; font-weight: 700; padding: 2px 4px; min-height: 28px;
+      }
+      .tpop .tp-close:hover { color: var(--pine-deep); }
       .p-name { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; }
       .p-desc { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-top: 4px; }
       .p-tip { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
@@ -512,7 +568,7 @@
         html, body { background: #fff !important; }
         body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wrap { max-width: none; padding: 0; }
-        .topbar, .hero, .setup, aside, .panel, .backdrop, .toast, .rm-veil,
+        .topbar, .hero, .setup, aside, .panel, .backdrop, .toast, .rm-veil, .tpop,
         .day-fill, .day-foot,
         .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
         .layout { display: block; }
@@ -539,6 +595,8 @@
         .slots > .slot:first-child::before { top: 4.6mm; }
         .slots > .slot:last-child::before { bottom: auto; height: 4.6mm; }
         .s-meta { font-size: 7.5pt; margin-bottom: 0; }
+        .s-meta .t-time { border-bottom: 0 !important; padding: 0; margin: 0; background: transparent !important; }
+        .s-meta .t-time .pen { display: none !important; }
         .p-name { font-size: 10.5pt; line-height: 1.25; }
         .p-tip { font-size: 8pt; margin-top: 0; color: #333; }
         .swap, .p-desc, .free-note { display: none !important; }
@@ -781,6 +839,13 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="tpop" id="timePop" hidden role="dialog" aria-label="일정 시간 바꾸기">
+      <div class="tp-head"><b id="tpTitle">시간</b><span id="tpSub"></span></div>
+      <input type="time" id="timeInput" step="300" aria-label="시간" />
+      <div class="tp-chips" id="tpChips"></div>
+      <div class="tp-foot" id="tpFoot"></div>
+    </div>
 
     <script type="application/ld+json">
       {
@@ -1101,6 +1166,8 @@
         { k: "a", label: "오후", time: "14:30" },
         { k: "d", label: "저녁", time: "18:30" }
       ];
+      /* 슬롯별 기본 시간 — 사용자가 일차·슬롯별로 바꿀 수 있고, 바꾸면 state.times에 담긴다 */
+      var DEF_TIMES = SLOTS.map(function (s) { return s.time; });
       var DURS = [
         { v: 3, label: "2박 3일", sub: "3일 일정" },
         { v: 4, label: "3박 4일", sub: "4일 일정" },
@@ -1130,10 +1197,12 @@
         plus: isvg('<path d="M12 5.5v13M5.5 12h13"/>'),
         fill: isvg('<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9z"/>'),
         swap: isvg('<path d="M20 11a8 8 0 0 0-13.7-5.7L4 7.5"/><path d="M4 3.6v3.9h3.9"/><path d="M4 13a8 8 0 0 0 13.7 5.7L20 16.5"/><path d="M20 20.4v-3.9h-3.9"/>'),
+        clock: isvg('<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>'),
+        pen: isvg('<path d="M4.2 19.8h3.9L19.4 8.5a2.1 2.1 0 0 0-2.9-2.9L5.2 16.6z"/><path d="M14.9 7.2l2.9 2.9"/>'),
         pin: isvg('<path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.1"/>')
       };
 
-      var state = { city: "tokyo", dur: 3, style: "first", plan: [], sel: null, area: 0 };
+      var state = { city: "tokyo", dur: 3, style: "first", plan: [], times: [], sel: null, area: 0 };
 
       var $ = function (id) { return document.getElementById(id); };
       function esc(s) {
@@ -1161,6 +1230,31 @@
           "&destination=" + enc(stops[stops.length - 1]) + "&travelmode=transit";
         if (stops.length > 2) url += "&waypoints=" + stops.slice(1, -1).map(enc).join("%7C");
         return url;
+      }
+      /* ── 시간 도우미 ─────────────────────── */
+      function toMin(t) { return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10); }
+      function fromMin(m) { var h = Math.floor(m / 60), n = m % 60; return (h < 10 ? "0" : "") + h + ":" + (n < 10 ? "0" : "") + n; }
+      /* 바꾼 시간에 맞춰 오전/점심/오후/저녁을 다시 고른다 */
+      function periodName(t) {
+        var m = toMin(t);
+        return m < 660 ? "오전" : m < 840 ? "점심" : m < 1080 ? "오후" : "저녁";
+      }
+      function defaultTimes(n) { var out = [], i; for (i = 0; i < n; i++) out.push(DEF_TIMES.slice()); return out; }
+      function ensureTimes() {
+        var n = state.plan.length || state.dur;
+        if (!state.times || !state.times.length) state.times = defaultTimes(n);
+        while (state.times.length < n) state.times.push(DEF_TIMES.slice());
+        if (state.times.length > n) state.times.length = n;
+      }
+      function slotWhen(di, si) {
+        var t = (state.times[di] && state.times[di][si]) || SLOTS[si].time;
+        return periodName(t) + " " + t;
+      }
+      function timesDefault() {
+        for (var i = 0; i < state.times.length; i++)
+          for (var j = 0; j < DEF_TIMES.length; j++)
+            if (state.times[i][j] !== DEF_TIMES[j]) return false;
+        return true;
       }
       /* ── 직접 짜기 모드 ─────────────────── */
       function isCustom() { return state.style === "custom"; }
@@ -1220,7 +1314,20 @@
         }).join("~");
       }
       function shareURL() {
-        return location.origin + location.pathname + "?c=" + state.city + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
+        var url = location.origin + location.pathname + "?c=" + state.city + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
+        var t = timeParam();
+        if (t) url += "&t=" + t;
+        return url;
+      }
+      /* 바꾼 시간만 compact하게: 1m1015~2a1330 (일차+슬롯키+HHMM) */
+      function timeParam() {
+        var parts = [];
+        state.times.forEach(function (row, di) {
+          row.forEach(function (t, si) {
+            if (t !== DEF_TIMES[si]) parts.push((di + 1) + SLOTS[si].k + t.replace(":", ""));
+          });
+        });
+        return parts.join("~");
       }
       function syncURL() {
         try { history.replaceState(null, "", shareURL()); } catch (e) {}
@@ -1235,22 +1342,34 @@
         var s = q.get("s");
         if (s === "custom" || (s && PRESETS[state.city][s])) state.style = s;
         var p = q.get("p");
-        if (!p) return;
-        var rows = p.split("~");
-        if (rows.length < 3 || rows.length > 5) return;
-        var plan = [], ok = true;
-        rows.forEach(function (row) {
-          var cells = row.split(".");
-          if (cells.length !== 4) { ok = false; return; }
-          plan.push(cells.map(function (id) {
-            if (id === "x" || id === "") return null;
-            var pl = place(id);
-            return (pl && pl.c === state.city) ? id : null;
-          }));
-        });
-        if (!ok) return;
-        state.plan = plan;
-        state.dur = plan.length;
+        if (p) {
+          var rows = p.split("~");
+          if (rows.length >= 3 && rows.length <= 5) {
+            var plan = [], ok = true;
+            rows.forEach(function (row) {
+              var cells = row.split(".");
+              if (cells.length !== 4) { ok = false; return; }
+              plan.push(cells.map(function (id) {
+                if (id === "x" || id === "") return null;
+                var pl = place(id);
+                return (pl && pl.c === state.city) ? id : null;
+              }));
+            });
+            if (ok) { state.plan = plan; state.dur = plan.length; }
+          }
+        }
+        ensureTimes();
+        var t = q.get("t");
+        if (t) {
+          t.split("~").forEach(function (tok) {
+            var m = /^([1-5])([mlad])([01]\d|2[0-3])([0-5]\d)$/.exec(tok);
+            if (!m) return;
+            var di = parseInt(m[1], 10) - 1;
+            var si = "mlad".indexOf(m[2]);
+            if (si < 0 || di >= state.dur) return;
+            state.times[di][si] = m[3] + ":" + m[4];
+          });
+        }
       }
 
       /* ── 설정 UI ─────────────────────────── */
@@ -1278,12 +1397,15 @@
         });
       }
       function resetPlan(quiet) {
+        var hadTime = !timesDefault();
         state.plan = presetPlan();
+        state.times = defaultTimes(state.dur);
         state.sel = null;
         state.area = 0;
         if (isMobile()) closeSheet();
         render();
-        if (!quiet) toast(isCustom() ? "빈 칸부터 다시 시작해요" : styleLabel(state.style) + " 기준으로 초안을 다시 짰어요");
+        if (!quiet) toast((isCustom() ? "빈 칸부터 다시 시작해요" : styleLabel(state.style) + " 기준으로 초안을 다시 짰어요") +
+          (hadTime ? " 시간도 기본값으로 돌렸어요" : ""));
       }
       function setCity(c) {
         if (!CITIES[c] || c === state.city) return;
@@ -1301,6 +1423,7 @@
           for (var i = 0; i < Math.min(v, old.length); i++) rows[i] = old[i].slice(0, 4);
           state.plan = rows;
           state.sel = null;
+          ensureTimes();
           render();
           toast(durLabel(v) + "로 맞췄어요. 고른 곳은 그대로 뒀어요");
         } else {
@@ -1313,6 +1436,7 @@
         if (v !== "custom" && !PRESETS[state.city][v]) return;
         state.style = v;
         state.plan = presetPlan();
+        state.times = defaultTimes(state.dur);
         state.sel = null;
         state.area = 0;
         if (isMobile()) closeSheet();
@@ -1338,7 +1462,9 @@
         var invite = !p && isCustom();
         var src = invite ? routeSource(di, si) : null;
         var cls = "slot" + (active ? " is-active" : "") + (p ? "" : " is-free") + (invite ? " is-invite" : "");
-        var when = '<span class="t">' + S.label + " " + S.time + "</span>";
+        var when = '<span class="t"><span class="t-time" role="button" tabindex="0" data-time-open="slot" data-day="' + di + '" data-slot="' + si +
+          '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' — 시간 바꾸기">' + esc(slotWhen(di, si)) +
+          '<i class="pen" aria-hidden="true">' + ICON.pen + "</i></span></span>";
         var meta, body;
         if (p) {
           meta = '<span class="s-meta">' + when + "<span>" + esc(areaName(p.a)) + "</span><span>" + esc(p.k) + "</span></span>";
@@ -1359,7 +1485,7 @@
             '<span class="p-name">자유시간</span>' +
             '<span class="free-note">눌러서 채우거나, 그대로 쉬어도 좋아요.</span>';
         }
-        var label = "Day " + (di + 1) + " " + S.label + " — " +
+        var label = "Day " + (di + 1) + " " + slotWhen(di, si) + " — " +
           (p ? esc(p.n) + ", 눌러서 바꾸기" : (invite ? "비어 있음, 눌러서 코스 고르기" : "자유시간, 눌러서 채우기"));
         var thumb = p ? '<span class="s-thumb" aria-hidden="true">' +
             '<img src="photos/' + p.ph + '.jpg" alt="" width="76" height="64" loading="lazy" decoding="async">' +
@@ -1474,7 +1600,7 @@
         }
         var di = state.sel.d, si = state.sel.s, S = SLOTS[si];
         if (state.area === null || state.area === undefined) state.area = defaultArea(di, si);
-        $("panelWhen").textContent = "DAY " + (di + 1) + " · " + S.label + " " + S.time;
+        $("panelWhen").innerHTML = "DAY " + (di + 1) + " · " + timeButtonHTML(di, si);
         $("panelTitle").textContent = areaName(state.area) + "에서 고르기";
         tabs.hidden = false;
         tabs.innerHTML = cityInfo().areas.map(function (name, i) {
@@ -1523,6 +1649,7 @@
       }
       function render() {
         if (!isCustom() && isEmptyPlan()) state.plan = presetPlan();
+        ensureTimes();
         syncSegs();
         renderDays();
         renderPanel();
@@ -1596,7 +1723,7 @@
         renderPanel();
         syncURL();
         updateSideCopy();
-        toast("Day " + (di + 1) + " " + SLOTS[si].label + " → " + p.n);
+        toast("Day " + (di + 1) + " " + slotWhen(di, si) + " → " + p.n);
         if (isMobile()) closeSheet();
       }
       function clearSlot() {
@@ -1608,7 +1735,7 @@
         syncURL();
         updateSideCopy();
         if (routeOpen) renderRoute();
-        toast(isCustom() ? "Day " + (di + 1) + " " + SLOTS[si].label + " — 다시 빈 칸으로 뒀어요" : "Day " + (di + 1) + " " + SLOTS[si].label + "을 자유시간으로 비웠어요");
+        toast(isCustom() ? "Day " + (di + 1) + " " + slotWhen(di, si) + " — 다시 빈 칸으로 뒀어요" : "Day " + (di + 1) + " " + slotWhen(di, si) + "을 자유시간으로 비웠어요");
         if (isMobile()) closeSheet();
       }
 
@@ -1696,7 +1823,7 @@
                 return '<li class="rd-stop">' +
                     '<span class="rd-node" style="--c:' + areaColor(s.p.a) + '">' + (i + 1) + "</span>" +
                     '<span class="rd-name">' + esc(s.p.n) + "</span>" +
-                    '<span class="rd-meta">' + esc(areaName(s.p.a)) + " · " + SLOTS[s.si].label + " " + SLOTS[s.si].time + " · " + esc(s.p.t) + "</span>" +
+                    '<span class="rd-meta">' + esc(areaName(s.p.a)) + " · " + slotWhen(di, s.si) + " · " + esc(s.p.t) + "</span>" +
                   "</li>" +
                   (next ? '<li class="rd-leg"><span class="rd-leg-tag' + (s.p.a === next.p.a ? "" : " move") + '">' +
                     (s.p.a === next.p.a
@@ -1754,13 +1881,83 @@
           lines.push("Day " + (di + 1) + (names.length ? " · " + names.join(" → ") : ""));
           row.forEach(function (id, si) {
             var p = place(id);
-            if (p) lines.push("· " + SLOTS[si].label + " — " + p.n + " (" + p.t.split(" · ")[0] + ")");
-            else lines.push("· " + SLOTS[si].label + " — " + (isCustom() ? "(아직 안 골랐어요)" : "자유시간"));
+            if (p) lines.push("· " + slotWhen(di, si) + " — " + p.n + " (" + p.t.split(" · ")[0] + ")");
+            else lines.push("· " + slotWhen(di, si) + " — " + (isCustom() ? "(아직 안 골랐어요)" : "자유시간"));
           });
           lines.push("");
         });
         lines.push("일정은 링크로도 열려요. 현장 정보는 방문 전에 구글맵에서 확인하세요.");
         return lines.join("\n");
+      }
+
+      /* ── 시간 수정 ───────────────────────── */
+      var tpop = { di: null, si: null, orig: null };
+      function timeButtonHTML(di, si) {
+        var w = slotWhen(di, si);
+        return '<button type="button" class="ph-time" data-time-open="panel" data-day="' + di + '" data-slot="' + si +
+          '" aria-label="Day ' + (di + 1) + " " + esc(w) + ' — 시간 바꾸기">' + ICON.clock + "<span>" + esc(w) + "</span></button>";
+      }
+      function chipList(v) {
+        var base = Math.floor(toMin(v) / 30) * 30, out = [];
+        [base - 30, base, base + 30, base + 60].forEach(function (m) {
+          if (m < 0 || m > 1439) return;
+          var s = fromMin(m);
+          if (out.indexOf(s) < 0) out.push(s);
+        });
+        return out;
+      }
+      function fillTimePop() {
+        var di = tpop.di, si = tpop.si;
+        if (di === null || si === null) return;
+        var v = state.times[di][si], dw = DEF_TIMES[si];
+        $("tpTitle").textContent = "Day " + (di + 1) + " 시간";
+        $("tpSub").textContent = slotWhen(di, si);
+        $("timeInput").value = v;
+        $("tpChips").innerHTML = chipList(v).map(function (t) {
+          return '<button type="button" class="tp-chip" data-t="' + t + '" aria-pressed="' + (t === v) + '">' + t + "</button>";
+        }).join("");
+        $("tpFoot").innerHTML =
+          (v !== dw ? '<button type="button" class="tp-chip is-def" data-tdef="1">기본 ' + dw + "</button>" : "") +
+          '<button type="button" class="tp-close" data-tclose="1">닫기</button>';
+      }
+      function openTimePop(anchor, di, si) {
+        if (di === null || si === null || !state.times[di]) return;
+        tpop.di = di; tpop.si = si; tpop.orig = state.times[di][si];
+        var el = $("timePop");
+        el.hidden = false;
+        el.style.visibility = "hidden";
+        el.style.left = "0px"; el.style.top = "0px";
+        fillTimePop();
+        var w = el.offsetWidth, h = el.offsetHeight;
+        var r = anchor.getBoundingClientRect();
+        var left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+        var top = r.bottom + 8;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+        el.style.left = Math.round(left) + "px";
+        el.style.top = Math.round(top) + "px";
+        el.style.visibility = "";
+        if (!isMobile()) { try { $("timeInput").focus({ preventScroll: true }); } catch (e) { $("timeInput").focus(); } }
+      }
+      function setSlotTime(di, si, val) {
+        if (di === null || si === null || !state.times[di]) return;
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(val)) return;
+        if (state.times[di][si] === val) { fillTimePop(); return; }
+        state.times[di][si] = val;
+        renderDays();
+        renderPanel();
+        syncURL();
+        if (routeOpen) renderRoute();
+        fillTimePop();
+      }
+      function closeTimePop(quiet) {
+        var el = $("timePop");
+        if (el.hidden) return;
+        el.hidden = true;
+        var di = tpop.di, si = tpop.si;
+        if (!quiet && di !== null && si !== null && tpop.orig && state.times[di][si] !== tpop.orig) {
+          toast("Day " + (di + 1) + " · " + slotWhen(di, si) + "로 맞췄어요");
+        }
+        tpop.di = null; tpop.si = null; tpop.orig = null;
       }
 
       /* ── 토스트 ─────────────────────────── */
@@ -1789,8 +1986,37 @@
       $("days").addEventListener("click", function (e) {
         var f = e.target.closest("[data-fillday]");
         if (f) { fillDay(parseInt(f.getAttribute("data-fillday"), 10)); return; }
+        var te = e.target.closest("[data-time-open]");
+        if (te) {
+          e.preventDefault(); e.stopPropagation();
+          openTimePop(te, parseInt(te.getAttribute("data-day"), 10), parseInt(te.getAttribute("data-slot"), 10));
+          return;
+        }
         var b = e.target.closest(".slot");
         if (b) selectSlot(parseInt(b.getAttribute("data-day"), 10), parseInt(b.getAttribute("data-slot"), 10));
+      });
+      $("days").addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+        var te = e.target.closest("[data-time-open]");
+        if (!te) return;
+        e.preventDefault(); e.stopPropagation();
+        openTimePop(te, parseInt(te.getAttribute("data-day"), 10), parseInt(te.getAttribute("data-slot"), 10));
+      });
+      $("panelWhen").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-time-open]");
+        if (b) openTimePop(b, parseInt(b.getAttribute("data-day"), 10), parseInt(b.getAttribute("data-slot"), 10));
+      });
+      $("timeInput").addEventListener("change", function () { setSlotTime(tpop.di, tpop.si, this.value); });
+      $("timePop").addEventListener("click", function (e) {
+        var c = e.target.closest("[data-t]");
+        if (c) { setSlotTime(tpop.di, tpop.si, c.getAttribute("data-t")); return; }
+        if (e.target.closest("[data-tdef]")) { setSlotTime(tpop.di, tpop.si, DEF_TIMES[tpop.si]); return; }
+        if (e.target.closest("[data-tclose]")) closeTimePop(false);
+      });
+      document.addEventListener("click", function (e) {
+        if ($("timePop").hidden) return;
+        if (e.target.closest("#timePop") || e.target.closest("[data-time-open]")) return;
+        closeTimePop(false);
       });
       $("areaTabs").addEventListener("click", function (e) {
         var b = e.target.closest("button[data-area]");
@@ -1818,7 +2044,8 @@
       $("routePrintBtn").addEventListener("click", function () { window.print(); });
       document.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
-        if (routeOpen) closeRoute();
+        if (!$("timePop").hidden) closeTimePop(false);
+        else if (routeOpen) closeRoute();
         else if ($("panel").classList.contains("open")) closeSheet();
       });
       window.addEventListener("resize", function () {
@@ -1828,6 +2055,7 @@
       /* ── 시작 ───────────────────────────── */
       readURL();
       if (!state.plan.length) state.plan = presetPlan();
+      ensureTimes();
       buildSegs();
       render();
     </script>
