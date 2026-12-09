@@ -1387,7 +1387,8 @@
         return row.map(function (id, si) {
           var p = place(id), key = SLOTS[si].k;
           if (p && p.in) return id;
-          var alt = pickIndoor(areas, key, used, true) || pickIndoor(areas, key, used, false);
+          var order = p ? [p.a].concat(areas.filter(function (a) { return a !== p.a; })) : areas;
+          var alt = pickIndoor(order, key, used, true) || pickIndoor(order, key, used, false);
           if (!alt) return id;
           if (id) delete used[id];
           used[alt] = 1;
