@@ -111,7 +111,7 @@
       .setup-foot .hint { flex: 1; min-width: 200px; font-size: 12.5px; color: var(--ink-3); }
       /* 조건 줄 (날씨·숙소) */
       .setup-row.conds { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line); gap: 12px 22px; align-items: flex-end; }
-      .seg.cond button { min-height: 38px; padding: 5px 12px; font-size: 13px; }
+      .seg.cond button { min-height: 38px; padding: 5px 12px; font-size: 13px; white-space: nowrap; }
       .lodge-field select {
         font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #fff;
         border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; min-height: 38px; max-width: 100%;
@@ -1570,7 +1570,7 @@
         if (isMobile()) closeSheet();
         render();
         if (!quiet) toast((isCustom() ? "빈 칸부터 다시 시작해요" : styleLabel(state.style) + " 기준으로 초안을 다시 짰어요") +
-          (had ? " 시간·날씨·숙소도 기본으로 돌렸어요" : ""));
+          (had ? ". 시간·날씨·숙소도 기본으로 돌렸어요" : ""));
       }
       function setCity(c) {
         if (!CITIES[c] || c === state.city) return;
