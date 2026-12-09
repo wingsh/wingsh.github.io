@@ -183,24 +183,25 @@
       .area-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
       .panel-body { padding: 12px 14px 6px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
       .cands { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
-      .cand-item { position: relative; }
+      .cand-item { position: relative; background: #fff; border: 1.5px solid var(--line); border-radius: 11px; }
+      .cand-item:hover { border-color: var(--pine); background: #fcfffd; }
+      .cand-item.is-current { border-color: var(--pine); background: var(--pine-soft); }
       .cand {
         display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer;
-        background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 11px 12px 12px;
+        background: transparent; border: 0; border-radius: 11px 11px 0 0; padding: 11px 12px 0;
       }
-      .cand:hover { border-color: var(--pine); background: #fcfffd; }
-      .cand:focus-visible { outline: 3px solid var(--pine); outline-offset: 1px; }
-      .cand.is-current { border-color: var(--pine); background: var(--pine-soft); }
-      .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; padding-right: 56px; }
+      .cand:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
+      .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
       .cand .c-name { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
       .cand .c-now { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--pine); border-radius: 4px; padding: 0 5px; }
       .cand .c-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-top: 3px; }
       .cand .c-tip { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
-      .cand .c-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 7px; }
+      .cand-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 10px 12px; }
+      .cand .c-tags { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
       .cand-item .c-map {
-        position: absolute; top: 9px; right: 10px; display: inline-flex; align-items: center; justify-content: center;
+        display: inline-flex; align-items: center; justify-content: center; flex: none;
         font-size: 11.5px; font-weight: 800; color: var(--pine-deep); text-decoration: none;
-        background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; min-height: 28px;
+        background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; min-height: 30px;
       }
       .cand-item .c-map:hover { border-color: var(--pine); background: var(--pine-soft); }
       .panel-note { font-size: 11.5px; color: var(--ink-3); margin: 2px 2px 8px; }
@@ -1003,14 +1004,16 @@
         } else {
           html += '<ul class="cands">' + ids.map(function (id) {
             var p = PLACES[id];
-            return '<li class="cand-item">' +
-              '<button type="button" class="cand' + (id === cur ? " is-current" : "") + '" data-pick="' + id + '">' +
+            return '<li class="cand-item' + (id === cur ? " is-current" : "") + '">' +
+              '<button type="button" class="cand" data-pick="' + id + '">' +
               '<span class="c-top"><span class="c-name">' + esc(p.n) + "</span>" + (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
               '<span class="c-desc">' + esc(p.d) + "</span>" +
               '<span class="c-tip">' + esc(p.t) + "</span>" +
-              '<span class="c-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
               "</button>" +
-              '<a class="c-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener" aria-label="' + esc(p.n) + ' 지도에서 보기">지도 ↗</a>' +
+              '<div class="cand-foot">' +
+                '<span class="c-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
+                '<a class="c-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener" aria-label="' + esc(p.n) + ' 지도에서 보기">지도 ↗</a>' +
+              "</div>" +
             "</li>";
           }).join("") + "</ul>";
         }
