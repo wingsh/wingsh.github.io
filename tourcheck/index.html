@@ -1407,7 +1407,9 @@
         function toLodge(id, si) {
           var p = place(id);
           if (p && p.a === state.lodge) return id;
-          var alt = pickInArea(state.lodge, SLOTS[si].k, used, rain);
+          var alt = pickInArea(state.lodge, SLOTS[si].k, used, rain) ||
+            pickInArea(state.lodge, SLOTS[si].k, used, false) ||
+            pickIndoor([state.lodge], SLOTS[si].k, used, false);
           if (!alt) return id;
           if (id) delete used[id];
           used[alt] = 1;
