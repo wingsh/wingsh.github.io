@@ -105,7 +105,7 @@
       .setup-title { margin: 0; font-size: 23px; line-height: 1.2; }
       .setup-sum { display: none; font-size: 11.5px; font-weight: 700; color: var(--muted); }
       .setup-toggle {
-        display: none; margin-left: auto; appearance: none; font: inherit; cursor: pointer;
+        display: none; margin-left: auto; flex: none; white-space: nowrap; appearance: none; font: inherit; cursor: pointer;
         border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink);
         font-size: 12px; font-weight: 700; padding: 4px 11px; min-height: 34px; box-shadow: var(--sh-sm);
       }
@@ -782,7 +782,7 @@
           </div>
 
           <div class="day-tabs" id="dayTabs" role="group" aria-label="일차 선택"></div>
-          <main class="days" id="days" aria-label="일차별 일정"></main>
+          <div class="days" id="days" aria-label="일차별 일정" role="region"></div>
         </main>
 
         <aside class="col-right">
