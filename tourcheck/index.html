@@ -543,6 +543,8 @@
         .p-tip { font-size: 8pt; margin-top: 0; color: #333; }
         .swap, .p-desc, .free-note { display: none !important; }
         .slot.is-invite .p-name { display: none !important; }
+        .slot.is-invite .s-mark { border-style: solid !important; border-color: #cfcbbc !important; background: #fff !important; }
+        .slot.is-invite .s-mark svg { display: none !important; }
         .slot.is-invite { background: transparent !important; }
         .leg { padding: 0.6mm 14px 0.6mm 48px; }
         .leg-label { font-size: 7pt; gap: 3px; color: #555; }
@@ -1193,7 +1195,7 @@
         }
         var text, tone;
         if (seq.length < 2) { text = "아직 한 곳"; tone = "t-empty"; }
-        else if (!trans) { text = "한 동네 · 이동 없음"; tone = "t-good"; }
+        else if (!trans) { text = "한 동네 · 이동 적음"; tone = "t-good"; }
         else if (repeat) { text = "왕복 있음 · 이동 " + trans + "번"; tone = "t-mid"; }
         else { text = (uniq.length === 2 ? "두 동네" : uniq.length + "개 동네") + " · 이동 " + trans + "번"; tone = "t-good"; }
         return { seq: seq, trans: trans, uniq: uniq, repeat: repeat, text: text, tone: tone };
@@ -1649,7 +1651,7 @@
         state.area = 0;
         if (isMobile()) closeSheet();
         render();
-        toast(added ? "Day " + (di + 1) + "를 추천으로 채웠어요" : "Day " + (di + 1) + "에 넣을 후보를 찾지 못했어요");
+        toast(added ? "Day " + (di + 1) + " 추천 일정으로 채웠어요" : "Day " + (di + 1) + "에 넣을 후보를 찾지 못했어요");
       }
 
       /* ── 동선 보기 ───────────────────── */
