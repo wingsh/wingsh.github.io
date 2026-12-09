@@ -479,7 +479,7 @@ function renderPins() {
   }
   if (bounds.length) {
     if (filterStar == null && !filterRegion && !filterCourse && !query) {
-      map.setView([36.35, 127.85], 8); /* Korea fills the frame on first load */
+      map.setView([36.2, 127.9], 9); /* Korea fills the frame on first load */
     } else {
       map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
     }
