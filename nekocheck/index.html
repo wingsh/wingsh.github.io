@@ -296,6 +296,12 @@
         html { scroll-behavior: auto; }
         * { transition: none !important; animation: none !important; }
       }
+      /* Keep the fixed result shortcut clear of the last content on phones. */
+      @media (max-width: 760px) {
+        body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+        details.info summary { min-height: 44px; display: flex; align-items: center; }
+        footer a, .fold-body a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
+      }
     </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4619135327388613"
@@ -318,7 +324,7 @@
     <div class="wrap">
 
       <div class="topbar">
-        <a class="brand" href="./"><svg viewBox="22 8 96 96" aria-hidden="true"><use href="#neko-ok"/></svg>네코체크 <span class="kanji">猫</span></a>
+        <a class="brand" href="/"><svg viewBox="22 8 96 96" aria-hidden="true"><use href="#neko-ok"/></svg>네코체크 <span class="kanji">猫</span></a>
         <span class="pill">2026-12 요금 반영</span>
       </div>
 
@@ -426,7 +432,7 @@
             </div>
             <p class="hint" id="ecoHint">평일·주말 중 하나로 계산해요.</p>
             <details class="info"><summary>섞이면?</summary><p>섞이면 평균으로 보세요.</p></details>
-            <p class="hint" id="osakaHint">위 체크박스에서 갈 곳을 골라주세요.</p>
+            <p class="hint" id="osakaHint">관광지 체크박스에서 갈 곳을 골라주세요.</p>
             <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료 0원, 시설마다 1회예요.</p></details>
           </div>
 
@@ -834,8 +840,10 @@
         function stateQuery() {
           var x = ATTR.filter(function (a) { return state.attr[a.key]; }).map(function (a) { return a.key; }).join(",");
           return "c=" + state.city + "&d=" + state.days + "&r=" + state.rides + "&a=" + (state.airport ? 1 : 0)
-            + "&s=" + state.dist + "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&m=" + (state.metroOnly ? 1 : 0)
-            + "&t=" + state.trainTrips + "&x=" + x + "&ap=" + state.airportFrom;
+            + (state.city === "tokyo" ? "&s=" + state.dist + "&m=" + (state.metroOnly ? 1 : 0) : "")
+            + (state.city === "osaka" ? "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&x=" + x : "")
+            + (state.city === "fukuoka" ? "&t=" + state.trainTrips : "")
+            + (state.airport && state.city !== "fukuoka" ? "&ap=" + state.airportFrom : "");
         }
         function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
         function syncUrl() {
@@ -1116,9 +1124,9 @@
           $("breakEven").innerHTML = (state.city === "osaka" && r.attrCount === 0)
             ? "" : breakEven();
           $("osakaHint").className = (state.city === "osaka" && r.attrCount === 0) ? "need-pick" : "hint";
-          $("osakaHint").textContent = (state.city === "osaka" && r.attrCount === 0) ? "위 체크박스에서 갈 곳을 골라주세요." : "관광지 " + r.attrCount + "곳 선택했어요.";
+          $("osakaHint").textContent = (state.city === "osaka" && r.attrCount === 0) ? "관광지 체크박스에서 갈 곳을 골라주세요." : "관광지 " + r.attrCount + "곳 선택했어요.";
           var pickLine = (state.city === "osaka" && r.attrCount === 0)
-            ? "위 체크박스에서 갈 곳을 골라주세요. 지금은 교통만 비교한 결과예요."
+            ? "관광지 체크박스에서 갈 곳을 골라주세요. 지금은 교통만 비교한 결과예요."
             : "";
           if (pickLine) $("breakEven").innerHTML = '<span class="need-pick" style="display:block">' + pickLine + '</span>';
 
@@ -1418,4 +1426,3 @@
     </script>
   </body>
 </html>
-
