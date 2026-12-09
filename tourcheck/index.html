@@ -1361,13 +1361,23 @@
         while (m <= DAY_END && used.indexOf(m) >= 0) m += 30;
         return m <= DAY_END ? fromMin(m) : null;
       }
-      /* 일정 추가로 새로 넣을 시간 — 마지막 칸 뒤가 꽉 찼으면 빈 30분 자리 */
+      /* 일정 추가로 새로 넣을 시간 — 마지막 칸 뒤가 꽉 찼으면 그날 가장 넓은 빈틈 가운데 */
+      function gapTime(times) {
+        var used = (times || []).map(toMin).sort(function (a, b) { return a - b; });
+        var marks = [480].concat(used, [DAY_END]);
+        var best = null, bestSize = 0;
+        for (var i = 1; i < marks.length; i++) {
+          var gap = marks[i] - marks[i - 1];
+          if (gap < 60 || gap <= bestSize) continue;
+          bestSize = gap;
+          best = marks[i - 1] + Math.floor(gap / 60) * 30;
+        }
+        if (best !== null && used.indexOf(best) < 0) return fromMin(best);
+        return null;
+      }
       function nextSlotTime(di) {
         var t = nextFreeTime(state.times[di] || []);
-        if (t) return t;
-        var used = (state.times[di] || []).map(toMin);
-        for (var m = 480; m <= DAY_END; m += 30) if (used.indexOf(m) < 0) return fromMin(m);
-        return null;
+        return t || gapTime(state.times[di]);
       }
       function ensureTimes() {
         var n = state.plan.length || state.dur, i;
