@@ -37,16 +37,15 @@
         --ink: #1b2430;
         --ink-2: #46525f;
         --ink-3: #6b7480;
-        --line: #e5e2d6;
-        --line-strong: #d6d2c3;
+        --line: #e6e2d5;
+        --line-strong: #d3cfbf;
         --pine: #1f6f5c;
         --pine-deep: #155446;
-        --pine-soft: #e8f2ee;
+        --pine-soft: #eaf2ee;
         --hako: #c2412d;
         --hako-soft: #fbebe7;
         --sand: #f4f0e4;
-        --shadow: 0 12px 30px rgba(27, 36, 48, .07);
-        --radius: 14px;
+        --radius: 12px;
         color-scheme: light;
       }
       * { box-sizing: border-box; }
@@ -60,200 +59,176 @@
         font-size: 16px;
         line-height: 1.65;
         word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
       }
       .display { font-family: "Gowun Dodum", "Pretendard Variable", sans-serif; }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 26px 20px 72px; }
       a { color: var(--pine-deep); }
 
       /* ── 상단 바 ─────────────────────────── */
-      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 30px; flex-wrap: wrap; }
       .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
       .brand .mark {
-        width: 32px; height: 32px; border-radius: 9px; background: var(--pine); color: #fff;
+        width: 30px; height: 30px; border-radius: 8px; background: var(--pine); color: #fff;
         display: inline-flex; align-items: center; justify-content: center;
-        font-family: "Gowun Dodum", serif; font-size: 18px; line-height: 1; flex: none;
+        font-family: "Gowun Dodum", serif; font-size: 17px; line-height: 1; flex: none;
       }
-      .brand b { font-family: "Gowun Dodum", serif; font-size: 20px; font-weight: 400; letter-spacing: .01em; }
-      .brand .en { font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; color: var(--ink-3); }
-      .topnav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-      .topnav a {
-        display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
-        font-size: 13px; font-weight: 700; color: var(--ink-2);
-        border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
-        padding: 7px 13px; min-height: 38px;
-      }
-      .topnav a:hover { border-color: var(--pine); color: var(--pine-deep); }
-      .topnav a.is-here { background: var(--pine); border-color: var(--pine); color: #fff; }
+      .brand b { font-family: "Gowun Dodum", serif; font-size: 19px; font-weight: 400; }
+      .topnav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+      .topnav a { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; font-weight: 600; color: var(--ink-3); text-decoration: none; }
+      .topnav a:hover { color: var(--pine-deep); }
 
       /* ── 히어로 ─────────────────────────── */
-      .hero { padding: 6px 2px 22px; border-bottom: 1.5px solid var(--line); margin-bottom: 22px; }
-      .hero .eyebrow { font-size: 11px; letter-spacing: 2.6px; font-weight: 800; color: var(--pine); margin-bottom: 12px; }
-      .hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); line-height: 1.28; font-weight: 400; letter-spacing: -.01em; }
+      .hero { padding: 0 0 26px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+      .hero h1 { margin: 0 0 13px; font-size: clamp(27px, 2.9vw, 38px); line-height: 1.34; font-weight: 400; letter-spacing: -.012em; }
       .hero h1 .hl { color: var(--pine-deep); }
-      .hero p { margin: 0; max-width: 34em; color: var(--ink-2); font-size: clamp(15px, 2.2vw, 17px); }
-      .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
-      .hero .meta span { display: inline-flex; align-items: center; gap: 5px; }
-      .hero .meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--pine); display: inline-block; font-style: normal; }
+      .hero p { margin: 0; max-width: 36em; color: var(--ink-2); font-size: 15.5px; }
+      .hero .meta { display: flex; flex-wrap: wrap; margin-top: 15px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+      .hero .meta span + span::before { content: "·"; margin: 0 8px; color: rgba(27,36,48,.3); }
       .hero p.hm { display: none; }
 
       /* ── 설정 카드 ───────────────────────── */
-      .setup { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 22px; }
-      .setup-row { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: flex-start; }
+      .setup { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 22px; }
+      .setup-row { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-start; }
       .setup-field { min-width: 0; }
-      .setup-field > .flabel { display: block; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--ink-3); margin-bottom: 8px; }
+      .setup-field > .flabel { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: var(--ink-3); margin-bottom: 8px; }
       .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
       .seg button {
         appearance: none; font: inherit; cursor: pointer; text-align: left;
-        background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px;
+        background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
         color: var(--ink-2); padding: 8px 13px; min-height: 42px; font-size: 14px; font-weight: 700;
       }
-      .seg button:hover { border-color: var(--line-strong); background: #fff; }
+      .seg button:hover { border-color: var(--pine); color: var(--pine-deep); }
       .seg button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
-      .seg button[aria-pressed="true"] .s { color: rgba(255,255,255,.82); }
-      .seg button .s { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-top: 1px; }
+      .seg button[aria-pressed="true"] .s { color: rgba(255,255,255,.78); }
+      .seg button .s { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-3); margin-top: 1px; }
       .seg.styles button { padding: 9px 13px; }
       @media (max-width: 560px) {
         .seg.styles { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
         .seg.styles button { width: 100%; }
         .seg.styles button:last-child { grid-column: 1 / -1; }
       }
-      .setup-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
-      .setup-foot .hint { flex: 1; min-width: 190px; font-size: 12.5px; color: var(--ink-3); }
+      .setup-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+      .setup-foot .hint { flex: 1; min-width: 200px; font-size: 12.5px; color: var(--ink-3); }
       .act {
         appearance: none; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-        border: 1.5px solid var(--line-strong); background: #fff; border-radius: 10px;
-        color: var(--ink); padding: 9px 14px; min-height: 42px; font-size: 13.5px; font-weight: 800;
+        border: 1px solid var(--line-strong); background: #fff; border-radius: 8px;
+        color: var(--ink); padding: 8px 13px; min-height: 40px; font-size: 13px; font-weight: 700;
       }
       .act:hover { border-color: var(--pine); color: var(--pine-deep); }
-      .act.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .act.primary { background: var(--pine); border-color: var(--pine); color: #fff; }
       .act.primary:hover { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
-      .act svg { width: 16px; height: 16px; flex: none; }
+      .act svg { width: 15px; height: 15px; flex: none; }
 
       /* ── 레이아웃 ───────────────────────── */
       .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
       .days-col { min-width: 0; }
-      @media (min-width: 981px) { .layout { grid-template-columns: minmax(0, 1fr) 374px; } }
+      @media (min-width: 981px) { .layout { grid-template-columns: minmax(0, 1fr) 366px; gap: 26px; } }
 
       /* ── 일정 ───────────────────────────── */
-      .guide {
-        display: flex; align-items: flex-start; gap: 7px; margin-bottom: 11px;
-        background: var(--pine-soft); border: 1.5px solid #cfe3db; border-radius: 11px;
-        padding: 8px 11px; font-size: 12.5px; font-weight: 700; color: var(--pine-deep); line-height: 1.45;
-      }
-      .guide > svg { width: 15px; height: 15px; flex: none; margin-top: 1px; }
-      .guide .m-only { display: none; }
-      @media (max-width: 980px) { .guide .m-only { display: inline; } .guide .d-only { display: none; } }
-
-      .days { display: grid; gap: 16px; min-width: 0; }
-      .day { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-      .day-head { display: flex; align-items: center; gap: 6px 9px; flex-wrap: wrap; padding: 12px 16px 11px; border-bottom: 1.5px solid var(--line); background: linear-gradient(180deg, #fffdf8, #fff); }
-      .day-n { font-family: "Gowun Dodum", serif; font-size: 18px; color: var(--hako); letter-spacing: .01em; flex: none; }
-      .day-areas { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
-      .day-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; border: 1.5px solid; white-space: nowrap; }
-      .day-badge svg { width: 12px; height: 12px; }
-      .day-badge.t-good { color: var(--pine-deep); background: var(--pine-soft); border-color: #cfe3db; }
-      .day-badge.t-mid { color: #8a5a12; background: #fdf4e2; border-color: #f0dfbc; }
-      .day-badge.t-bad { color: #9c3524; background: var(--hako-soft); border-color: #f2d3cc; }
-      .day-sum { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+      .days { display: grid; gap: 14px; min-width: 0; }
+      .day { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .day-head { display: flex; align-items: center; gap: 6px 9px; flex-wrap: wrap; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+      .day-n { font-family: "Gowun Dodum", serif; font-size: 17px; color: var(--hako); flex: none; }
+      .day-areas { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+      .day-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+      .day-badge svg { width: 11px; height: 11px; }
+      .day-badge.t-good { color: var(--pine-deep); background: var(--pine-soft); }
+      .day-badge.t-mid { color: #8a5a12; background: #fbf2df; }
+      .day-badge.t-bad { color: #9c3524; background: var(--hako-soft); }
+      .day-sum { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 
       .slots { position: relative; display: block; }
-      .slot { position: relative; display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0; padding: 13px 16px 13px 54px; min-height: 66px; }
-      .slot:hover { background: #fcfbf5; }
+      .slot { position: relative; display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0; padding: 14px 18px 14px 56px; min-height: 0; }
+      .slot:hover { background: #fbf9f2; }
       .slot:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
       .slot.is-active { background: var(--pine-soft); box-shadow: inset 3px 0 0 var(--pine); }
       .slot.is-free .p-name { color: var(--ink-3); font-weight: 700; }
-      .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; align-items: start; }
+      .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
       .s-body { display: block; min-width: 0; }
-      .s-time { display: block; font-size: 11px; font-weight: 800; color: var(--pine-deep); letter-spacing: .04em; margin-bottom: 1px; }
-      .s-time b { font-weight: 800; }
-      .p-name { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; margin-bottom: 2px; }
-      .p-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 3px 0 5px; }
-      .tag { font-size: 11px; font-weight: 800; border-radius: 5px; padding: 1px 6px; background: var(--sand); color: var(--ink-2); }
-      .tag.area { background: var(--pine-soft); color: var(--pine-deep); }
-      .tag.kind { background: var(--hako-soft); color: #9c3524; }
-      .p-desc { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
-      .p-tip { display: block; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
-      .free-note { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+      .s-meta { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .01em; margin-bottom: 3px; }
+      .s-meta .t { font-weight: 800; color: var(--pine-deep); font-variant-numeric: tabular-nums; }
+      .s-meta span + span::before { content: "·"; margin: 0 6px; color: rgba(27,36,48,.3); }
+      .p-name { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; }
+      .p-desc { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-top: 4px; }
+      .p-tip { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 5px; }
+      .free-note { display: block; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
 
-      /* 바꾸기 버튼 (누르면 후보가 열린다) */
-      .swap {
-        display: inline-flex; align-items: center; gap: 4px; flex: none; margin-top: 1px;
-        border: 1.5px solid var(--line-strong); background: #fff; border-radius: 999px;
-        padding: 4px 9px 4px 8px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap;
-      }
+      /* 바꾸기 (누르면 후보가 열린다) */
+      .swap { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-top: 1px; font-size: 11px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
       .swap svg { width: 12px; height: 12px; }
-      .slot:hover .swap, .slot.is-active .swap { background: var(--pine); border-color: var(--pine); color: #fff; }
+      .slot:hover .swap, .slot.is-active .swap { color: var(--pine-deep); }
+      @media (hover: hover) {
+        .swap { opacity: 0; transition: opacity .12s ease; }
+        .slot:hover .swap, .slot.is-active .swap, .slot:focus-visible .swap { opacity: 1; }
+      }
 
       /* 세로 타임라인 · 시간대 아이콘 */
-      .slot::before, .leg::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: var(--line-strong); z-index: 0; }
-      .slots > .slot:first-child::before { top: 21px; }
-      .slots > .slot:last-child::before { bottom: auto; height: 21px; }
+      .slot::before, .leg::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 0; width: 1.5px; background: var(--line-strong); z-index: 0; }
+      .slots > .slot:first-child::before { top: 22px; }
+      .slots > .slot:last-child::before { bottom: auto; height: 22px; }
       .s-mark {
-        position: absolute; left: 21px; top: 11px; width: 22px; height: 22px; border-radius: 50%;
-        background: #fff; border: 2px solid var(--pine); color: var(--pine-deep);
+        position: absolute; left: 22px; top: 14px; width: 20px; height: 20px; border-radius: 50%;
+        background: var(--card); border: 1.5px solid var(--pine); color: var(--pine-deep);
         display: grid; place-items: center; z-index: 1;
       }
-      .s-mark svg { width: 12px; height: 12px; }
+      .s-mark svg { width: 11px; height: 11px; }
       .slot.is-free .s-mark { border-color: var(--line-strong); color: var(--ink-3); }
       .slot.is-active .s-mark { background: var(--pine); border-color: var(--pine); color: #fff; }
 
-      /* 슬롯 사이 동선 연결 */
-      .leg { position: relative; padding: 5px 16px 5px 54px; }
-      .leg-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px 2px 7px; font-size: 11px; font-weight: 800; border: 1px solid; }
+      /* 슬롯 사이 동선 */
+      .leg { position: relative; padding: 3px 18px 3px 56px; }
+      .leg-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--ink-3); }
       .leg-label svg { width: 12px; height: 12px; }
-      .leg.leg-same .leg-label { color: var(--pine-deep); background: var(--pine-soft); border-color: #cfe3db; }
-      .leg.leg-move .leg-label { color: #9c3524; background: var(--hako-soft); border-color: #f2d3cc; }
-      .leg.leg-free .leg-label { color: var(--ink-3); background: var(--sand); border-color: var(--line); }
+      .leg.leg-move .leg-label { color: #9c3524; }
 
       /* ── 후보 패널 ───────────────────────── */
-      .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+      .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
       @media (min-width: 981px) { .panel { position: sticky; top: 18px; max-height: calc(100vh - 36px); display: flex; flex-direction: column; } }
-      .panel-head { padding: 15px 16px 12px; border-bottom: 1.5px solid var(--line); background: #fffdf7; }
+      .panel-head { padding: 15px 16px 13px; border-bottom: 1px solid var(--line); }
       .panel-head .ph-top { display: flex; align-items: center; gap: 8px; }
-      .panel-head .ph-when { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--pine); }
-      .panel-head h2 { margin: 3px 0 0; font-size: 17px; font-weight: 800; line-height: 1.35; }
-      .sheet-grab { width: 38px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 8px auto 0; display: none; }
-      .panel-close { margin-left: auto; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1.5px solid var(--line); color: var(--ink-3); border-radius: 999px; width: 32px; height: 32px; min-height: 32px; font-size: 15px; line-height: 1; display: none; align-items: center; justify-content: center; }
+      .panel-head .ph-when { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--pine); }
+      .panel-head h2 { margin: 4px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.35; }
+      .sheet-grab { width: 36px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 8px auto 0; display: none; }
+      .panel-close { margin-left: auto; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1px solid var(--line); color: var(--ink-3); border-radius: 999px; width: 32px; height: 32px; min-height: 32px; font-size: 14px; line-height: 1; display: none; align-items: center; justify-content: center; }
       @media (max-width: 980px) { .panel-close { display: inline-flex; } }
-      .area-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+      .area-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
       .area-tabs button {
         appearance: none; font: inherit; cursor: pointer; white-space: nowrap;
-        background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px;
-        color: var(--ink-2); padding: 5px 11px; min-height: 32px; font-size: 12.5px; font-weight: 800; flex: none;
+        background: #fff; border: 1px solid var(--line-strong); border-radius: 6px;
+        color: var(--ink-2); padding: 4px 9px; min-height: 30px; font-size: 12px; font-weight: 700; flex: none;
       }
-      .area-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-      .panel-body { padding: 12px 14px 6px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-      .cands { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
-      .cand-item { position: relative; background: #fff; border: 1.5px solid var(--line); border-radius: 11px; }
-      .cand-item:hover { border-color: var(--pine); background: #fcfffd; }
+      .area-tabs button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+      .panel-body { padding: 12px 14px 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .cands { display: grid; gap: 7px; list-style: none; margin: 0; padding: 0; }
+      .cand-item { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+      .cand-item:hover { border-color: var(--pine); }
       .cand-item.is-current { border-color: var(--pine); background: var(--pine-soft); }
       .cand {
         display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer;
-        background: transparent; border: 0; border-radius: 11px 11px 0 0; padding: 11px 12px 0;
+        background: transparent; border: 0; border-radius: 10px 10px 0 0; padding: 11px 12px 0;
       }
       .cand:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
       .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-      .cand .c-name { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
-      .cand .c-now { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--pine); border-radius: 4px; padding: 0 5px; }
+      .cand .c-name { font-size: 14px; font-weight: 800; line-height: 1.35; }
+      .cand .c-now { font-size: 10px; font-weight: 800; color: var(--pine-deep); background: #fff; border: 1px solid var(--pine); border-radius: 4px; padding: 0 4px; }
       .cand .c-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-top: 3px; }
-      .cand .c-tip { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
-      .cand-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 10px 12px; }
-      .cand .c-tags { display: flex; gap: 4px; flex-wrap: wrap; min-width: 0; }
-      .cand-item .c-map {
-        display: inline-flex; align-items: center; justify-content: center; flex: none;
-        font-size: 11.5px; font-weight: 800; color: var(--pine-deep); text-decoration: none;
-        background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; min-height: 30px;
-      }
-      .cand-item .c-map:hover { border-color: var(--pine); background: var(--pine-soft); }
+      .cand .c-tip { display: block; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+      .cand-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px 9px 12px; }
+      .cand-kt { display: flex; flex-wrap: wrap; min-width: 0; font-size: 11px; font-weight: 600; color: var(--ink-3); }
+      .cand-kt span + span::before { content: "·"; margin: 0 6px; color: rgba(27,36,48,.3); }
+      .cand-item .c-map { display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 11.5px; font-weight: 700; color: var(--pine-deep); text-decoration: none; padding: 3px 2px; min-height: 30px; }
+      .cand-item .c-map:hover { text-decoration: underline; }
       .panel-note { font-size: 11.5px; color: var(--ink-3); margin: 2px 2px 8px; }
-      .panel-empty { padding: 10px 2px 14px; color: var(--ink-2); font-size: 13.5px; }
-      .panel-empty strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
-      .panel-empty ul { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-3); }
-      .panel-foot { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); border-top: 1.5px solid var(--line); background: #fff; display: grid; gap: 7px; }
+      .panel-empty { padding: 6px 2px 14px; color: var(--ink-2); font-size: 13px; }
+      .panel-empty strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+      .panel-empty ul { margin: 9px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--ink-3); }
+      .panel-empty li { margin-bottom: 3px; }
+      .panel-foot { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
       .btn-free {
         appearance: none; font: inherit; cursor: pointer; width: 100%;
-        background: var(--bg); border: 1.5px dashed var(--line-strong); border-radius: 10px;
-        color: var(--ink-2); padding: 9px 12px; min-height: 42px; font-size: 13px; font-weight: 700;
+        background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+        color: var(--ink-2); padding: 9px 12px; min-height: 40px; font-size: 12.5px; font-weight: 700;
       }
       .btn-free:hover { border-color: var(--pine); color: var(--pine-deep); }
 
@@ -261,14 +236,14 @@
       @media (max-width: 980px) {
         .panel {
           position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-          border-radius: 18px 18px 0 0; border-bottom: 0;
+          border-radius: 16px 16px 0 0; border-bottom: 0;
           max-height: 84vh; display: flex; flex-direction: column;
           transform: translateY(103%); transition: transform .24s ease;
-          box-shadow: 0 -14px 34px rgba(27,36,48,.18);
+          box-shadow: 0 -10px 30px rgba(27,36,48,.16);
         }
         .panel.open { transform: translateY(0); }
         .sheet-grab { display: block; }
-        .backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(18,24,20,.34); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+        .backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(18,24,20,.32); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
         .backdrop.open { opacity: 1; pointer-events: auto; }
         body.sheet-open { overflow: hidden; }
       }
@@ -276,25 +251,23 @@
 
       /* ── 네코체크 연계 ───────────────────── */
       .pass-card {
-        margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 22px; align-items: center;
-        background: radial-gradient(130% 150% at 0% 0%, #27333f 0%, var(--ink) 58%);
-        color: #f2efe6; border-radius: var(--radius); padding: 20px 22px; border: 1px solid #2c3a49;
-        box-shadow: 0 14px 34px rgba(27, 36, 48, .16);
+        margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: center;
+        background: var(--sand); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 20px 22px;
       }
-      .pass-card .pc-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px; color: #e6b968; margin-bottom: 7px; }
-      .pass-card .pc-label .pc-dot { width: 6px; height: 6px; border-radius: 50%; background: #e6b968; }
-      .pass-card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 400; color: #fff; }
-      .pass-card p { margin: 0; font-size: 13px; color: #c9d2cd; max-width: 42em; }
-      .pass-card p b { color: #fff; }
+      .pass-card .pc-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; color: var(--pine-deep); margin-bottom: 7px; }
+      .pass-card .pc-label .pc-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--pine); }
+      .pass-card h2 { margin: 0 0 6px; font-size: 19px; font-weight: 400; color: var(--ink); }
+      .pass-card p { margin: 0; font-size: 13px; color: var(--ink-2); max-width: 40em; }
+      .pass-card p b { color: var(--ink); font-weight: 800; }
       .pass-card .pc-act { display: grid; justify-items: end; gap: 7px; }
       .pass-card .go {
-        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-        background: #f0c46f; color: #2a2113; border-radius: 10px; padding: 12px 18px; min-height: 48px;
-        font-size: 14px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 18px rgba(240, 196, 111, .22);
+        display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+        background: var(--pine); color: #fff; border-radius: 8px; padding: 11px 16px; min-height: 46px;
+        font-size: 13.5px; font-weight: 800; white-space: nowrap;
       }
-      .pass-card .go:hover { background: #ffd88a; }
-      .pass-card .go svg { width: 15px; height: 15px; }
-      .pass-card .pc-sub { font-size: 11px; font-weight: 700; color: #9fab9f; }
+      .pass-card .go:hover { background: var(--pine-deep); }
+      .pass-card .go svg { width: 14px; height: 14px; }
+      .pass-card .pc-sub { font-size: 11.5px; color: var(--ink-3); }
       @media (max-width: 700px) {
         .pass-card { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
         .pass-card .pc-act { justify-items: stretch; }
@@ -303,47 +276,45 @@
       }
 
       /* ── 준비물 (쿠팡 파트너스) ──────────── */
-      .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
       @media (max-width: 860px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 359px) { .shop-grid { grid-template-columns: 1fr; } }
       .shop-card {
-        display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink);
-        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 14px 12px;
+        display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink);
+        background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px;
       }
-      .shop-card:hover { border-color: var(--pine); background: #fcfffd; }
-      .shop-card .si { width: 34px; height: 34px; border-radius: 9px; background: var(--pine-soft); color: var(--pine-deep); display: grid; place-items: center; }
-      .shop-card .si svg { width: 18px; height: 18px; }
-      .shop-card b { display: block; font-size: 13.5px; line-height: 1.4; }
-      .shop-card .sd { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
-      .shop-card .sg { margin-top: auto; font-size: 12px; font-weight: 800; color: var(--pine-deep); }
+      .shop-card:hover { border-color: var(--pine); }
+      .shop-card b { font-size: 13.5px; line-height: 1.45; }
+      .shop-card .sd { font-size: 11.5px; color: var(--ink-3); line-height: 1.55; }
+      .shop-card .sg { margin-top: auto; padding-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--pine-deep); }
       .aff-note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
 
       /* ── 사용법 · 팁 ─────────────────────── */
       .block { margin-top: 34px; }
-      .block > h2 { margin: 0 0 4px; font-size: 21px; font-weight: 400; }
-      .block > .sub { margin: 0 0 16px; color: var(--ink-2); font-size: 13.5px; }
-      .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-      @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
-      .step { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }
-      .step .n { font-family: "Gowun Dodum", serif; font-size: 13px; color: var(--hako); font-weight: 400; }
-      .step h3 { margin: 4px 0 5px; font-size: 15px; font-weight: 800; }
-      .step p { margin: 0; font-size: 13px; color: var(--ink-2); }
-      .notes { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
-      .notes ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
-      .notes li { margin-bottom: 6px; }
+      .block > h2 { margin: 0 0 5px; font-size: 20px; font-weight: 400; }
+      .block > .sub { margin: 0 0 18px; color: var(--ink-2); font-size: 13.5px; }
+      .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 14px; } }
+      .step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .step .n { font-family: "Gowun Dodum", serif; font-size: 14px; color: var(--hako); line-height: 1.75; }
+      .step h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; }
+      .step p { margin: 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+      .notes { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+      .notes ul { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-2); }
+      .notes li { margin-bottom: 5px; }
       .notes li:last-child { margin-bottom: 0; }
       .notes b { color: var(--ink); }
 
-      details.faq { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 0 18px; }
-      details.faq + details.faq { margin-top: 10px; }
-      details.faq summary { cursor: pointer; padding: 14px 0; font-size: 14.5px; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 8px; }
+      details.faq { border-top: 1px solid var(--line); }
+      details.faq:last-of-type { border-bottom: 1px solid var(--line); }
+      details.faq summary { cursor: pointer; padding: 14px 2px; font-size: 14px; font-weight: 700; list-style: none; display: flex; align-items: center; gap: 8px; }
       details.faq summary::-webkit-details-marker { display: none; }
-      details.faq summary::after { content: "+"; margin-left: auto; color: var(--ink-3); font-weight: 700; }
+      details.faq summary::after { content: "+"; margin-left: auto; color: var(--ink-3); font-weight: 400; font-size: 16px; }
       details.faq[open] summary::after { content: "–"; }
-      details.faq .a { padding: 0 0 16px; font-size: 13.5px; color: var(--ink-2); }
+      details.faq .a { padding: 0 2px 16px; font-size: 13px; color: var(--ink-2); }
 
       /* ── 푸터 ───────────────────────────── */
-      footer { margin-top: 40px; border-top: 1.5px solid var(--line); padding-top: 18px; color: var(--ink-2); font-size: 12.5px; }
+      footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink-2); font-size: 12.5px; }
       footer p { margin: 0 0 7px; max-width: 74em; }
       footer a { color: var(--pine-deep); font-weight: 700; }
       footer .policy-link { margin-top: 12px; }
@@ -361,50 +332,48 @@
       /* ── 모바일 첫 화면 압축 (히어로·조건·첫 일정이 한 화면에) ── */
       @media (max-width: 700px) {
         .wrap { padding: 12px 14px 56px; }
-        .topbar { margin-bottom: 10px; gap: 8px; flex-wrap: nowrap; }
-        .brand .mark { width: 28px; height: 28px; border-radius: 8px; font-size: 16px; }
-        .brand b { font-size: 18px; }
-        .brand .en { display: none; }
-        .topnav { gap: 5px; }
-        .topnav a { font-size: 11px; padding: 4px 8px; min-height: 30px; letter-spacing: -.01em; }
-        .hero { padding: 0 0 11px; margin-bottom: 11px; }
-        .hero .eyebrow { display: none; }
-        .hero h1 { font-size: 23px; line-height: 1.24; margin: 0 0 5px; }
+        .topbar { margin-bottom: 14px; gap: 8px; flex-wrap: nowrap; }
+        .brand .mark { width: 26px; height: 26px; border-radius: 7px; font-size: 15px; }
+        .brand b { font-size: 17px; }
+        .topnav { gap: 12px; }
+        .topnav a { font-size: 11.5px; min-height: 36px; letter-spacing: -.02em; }
+        .hero { padding: 0 0 12px; margin-bottom: 12px; }
+        .hero h1 { font-size: 23px; line-height: 1.26; margin: 0 0 6px; }
         .hero h1 br { display: none; }
-        .hero p { font-size: 12.5px; line-height: 1.5; }
+        .hero p { font-size: 12.5px; line-height: 1.55; }
         .hero p.hd { display: none; }
         .hero p.hm { display: block; }
         .hero .meta { display: none; }
-        .setup { padding: 11px 12px; margin-bottom: 12px; }
+        .setup { padding: 12px; margin-bottom: 12px; }
         .setup-row { flex-direction: column; gap: 8px; }
         .setup-field { width: 100%; }
-        .setup-field > .flabel { font-size: 10.5px; margin-bottom: 4px; letter-spacing: .06em; }
+        .setup-field > .flabel { font-size: 10.5px; margin-bottom: 4px; letter-spacing: .05em; }
         .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
-        .seg button { width: 100%; padding: 5px 4px; min-height: 38px; font-size: 12.5px; text-align: center; border-radius: 9px; }
+        .seg button { width: 100%; padding: 5px 4px; min-height: 38px; font-size: 12.5px; text-align: center; border-radius: 7px; }
         .seg button .s { font-size: 10px; line-height: 1.25; margin-top: 0; }
         .seg.styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .seg.styles button { padding: 5px 3px; }
         .seg.styles button:last-child { grid-column: auto; }
         .setup-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; padding-top: 9px; }
         .setup-foot .hint { display: none; }
-        .act { width: 100%; justify-content: center; padding: 7px 8px; min-height: 38px; font-size: 12px; border-radius: 9px; gap: 5px; }
+        .act { width: 100%; justify-content: center; padding: 7px 8px; min-height: 38px; font-size: 12px; border-radius: 7px; gap: 5px; }
         .act svg { width: 14px; height: 14px; }
-        .days { gap: 12px; }
+        .days { gap: 11px; }
         .day-head { padding: 10px 13px 9px; gap: 5px 7px; }
-        .day-n { font-size: 17px; }
+        .day-n { font-size: 16px; }
         .day-areas { font-size: 12px; }
-        .day-badge { font-size: 10px; padding: 1px 7px; }
-        .slot { padding: 12px 13px 12px 50px; }
-        .slot-grid { gap: 7px; }
+        .day-badge { font-size: 10px; padding: 1px 6px; }
+        .slot { padding: 12px 13px 12px 48px; }
+        .slot-grid { gap: 6px; }
+        .s-meta { font-size: 11px; margin-bottom: 2px; }
         .p-name { font-size: 15.5px; }
         .p-desc { font-size: 12.5px; }
-        .p-tip { font-size: 11.5px; }
-        .swap { padding: 4px 8px 4px 7px; font-size: 11px; }
-        .s-mark { left: 17px; }
+        .p-tip { font-size: 11.5px; margin-top: 4px; }
+        .swap { font-size: 10.5px; padding-top: 1px; }
+        .s-mark { left: 17px; top: 13px; width: 19px; height: 19px; }
         .slot::before, .leg::before { left: 26px; }
-        .leg { padding: 4px 13px 4px 50px; }
-        .leg-label { font-size: 10.5px; padding: 2px 8px 2px 6px; }
-        .guide { font-size: 12px; padding: 7px 10px; margin-bottom: 9px; }
+        .leg { padding: 2px 13px 2px 48px; }
+        .leg-label { font-size: 10.5px; }
       }
 
       /* ── 인쇄 / PDF ──────────────────────── */
@@ -414,7 +383,7 @@
         html, body { background: #fff !important; }
         body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wrap { max-width: none; padding: 0; }
-        .topbar, .hero, .setup, .guide, aside, .panel, .backdrop, .toast,
+        .topbar, .hero, .setup, aside, .panel, .backdrop, .toast,
         .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
         .layout { display: block; }
         .days-col { min-width: 0; }
@@ -424,27 +393,27 @@
         .print-head h1 { margin: 1mm 0 0.6mm; font-size: 15pt; font-weight: 400; }
         .print-head p { margin: 0; font-size: 7.5pt; color: #46525f; }
         .day { box-shadow: none; border-color: #b9b6a8; break-inside: avoid; page-break-inside: avoid; }
-        .day-head { background: #fff; padding: 1.8mm 14px; }
+        .day-head { padding: 1.8mm 14px; }
         .day-n { font-size: 12.5pt; }
         .day-areas { font-size: 8.5pt; }
         .day-badge { font-size: 7.5pt; padding: 0 6px; }
+        .day-sum { font-size: 7.5pt; }
         .slot { padding: 1.3mm 14px 1.3mm 48px; min-height: 0; }
         .slot:hover, .slot.is-active { background: transparent; box-shadow: none; }
+        .slot.is-active .s-mark { background: #fff; border-color: #1f6f5c; color: #1f6f5c; }
         .s-mark { left: 21px; top: 3.2mm; width: 17px; height: 17px; }
         .s-mark svg { width: 9px; height: 9px; }
         .slot::before, .leg::before { left: 29px; }
         .slots > .slot:first-child::before { top: 4.6mm; }
         .slots > .slot:last-child::before { bottom: auto; height: 4.6mm; }
-        .s-time { font-size: 7.5pt; margin-bottom: 0; }
-        .p-name { font-size: 10.5pt; line-height: 1.25; margin-bottom: 0; }
-        .p-tags { margin: 1px 0 0; gap: 3px; }
-        .tag { font-size: 7pt; padding: 0 4px; }
-        .p-tip { font-size: 8pt; margin-top: 0; }
-        .swap, .p-desc { display: none !important; }
+        .s-meta { font-size: 7.5pt; margin-bottom: 0; }
+        .p-name { font-size: 10.5pt; line-height: 1.25; }
+        .p-tip { font-size: 8pt; margin-top: 0; color: #333; }
+        .swap, .p-desc, .free-note { display: none !important; }
         .leg { padding: 0.6mm 14px 0.6mm 48px; }
-        .leg-label { font-size: 7pt; padding: 0 6px; gap: 3px; }
+        .leg-label { font-size: 7pt; gap: 3px; color: #555; }
         .leg-label svg { width: 9px; height: 9px; }
-        .p-desc, .p-tip, .free-note { color: #333; }
+        .p-desc, .free-note { color: #333; }
         a { color: #1b2430; text-decoration: none; }
         footer { border-top: 1px solid #ccc; margin-top: 4mm; padding-top: 2mm; font-size: 7.5pt; }
       }
@@ -463,7 +432,7 @@
       <div class="topbar">
         <a class="brand" href="/">
           <span class="mark" aria-hidden="true">旅</span>
-          <span><b>투어체크</b> <span class="en">TOUR CHECK</span></span>
+          <span><b>투어체크</b></span>
         </a>
         <nav class="topnav" aria-label="사이트">
           <a href="/japan-pass/">네코체크 · 일본 교통패스</a>
@@ -472,14 +441,13 @@
       </div>
 
       <header class="hero">
-        <div class="eyebrow">TOUR CHECK · JAPAN</div>
         <h1 class="display">클릭으로 짜는 <br /><span class="hl">일본 여행 일정</span></h1>
-        <p class="hd">도쿄·오사카·후쿠오카, 2박 3일부터 4박 5일까지. 시간대 칸을 누르면 그 권역에 어울리는 후보가 열리고, 마음에 드는 곳을 한 번 누르면 바로 바뀝니다.</p>
-        <p class="hm">도쿄·오사카·후쿠오카 2박 3일~4박 5일. 칸을 누르면 그 권역 후보가 열리고, 하나만 누르면 바로 바뀝니다.</p>
+        <p class="hd">도쿄·오사카·후쿠오카, 2박 3일부터 4박 5일까지. 시간대 칸을 누르면 그 동네에서 갈 만한 곳이 열리고, 하나만 고르면 일정이 바로 바뀝니다.</p>
+        <p class="hm">도쿄·오사카·후쿠오카 2박 3일~4박 5일. 칸을 누르면 그 동네 후보가 열리고, 하나만 고르면 바로 바뀝니다.</p>
         <div class="meta">
-          <span><i></i>실존하는 명소·식당 <b id="placeCount">178</b>곳</span>
-          <span><i></i>가입 없이 링크로 공유</span>
-          <span><i></i>모든 계산은 브라우저 안에서</span>
+          <span>지금 영업 중인 명소·식당 <b id="placeCount">178</b>곳</span>
+          <span>가입 없이 링크로 공유</span>
+          <span>서버에 저장하지 않아요</span>
         </div>
       </header>
 
@@ -499,12 +467,12 @@
           </div>
         </div>
         <div class="setup-foot">
-          <span class="hint" id="setupHint">스타일을 고르면 초안이 자동으로 짜여요. 마음에 안 드는 칸만 눌러서 바꾸면 됩니다.</span>
-          <button type="button" class="act" id="copyLinkBtn">
+          <span class="hint" id="setupHint">스타일을 고르면 초안이 바로 나와요. 마음에 안 드는 칸만 눌러서 바꾸세요.</span>
+          <button type="button" class="act primary" id="copyLinkBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>
             일정 링크 복사
           </button>
-          <button type="button" class="act primary" id="copyTextBtn">
+          <button type="button" class="act" id="copyTextBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
             일정 텍스트 복사
           </button>
@@ -524,10 +492,6 @@
 
       <div class="layout">
         <div class="days-col">
-          <div class="guide">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 11h8M8 15h5"/></svg>
-            <span>시간대 카드를 누르면 <b>같은 동네 다른 코스</b>로 바로 바뀝니다<span class="d-only"> · 후보는 오른쪽에서 고르세요</span><span class="m-only"> · 후보는 아래에서 올라와요</span></span>
-          </div>
           <main class="days" id="days" aria-label="일차별 일정"></main>
         </div>
 
@@ -554,46 +518,42 @@
 
       <section class="pass-card" aria-label="교통패스 계산 연계">
         <div>
-          <div class="pc-label"><span class="pc-dot"></span>NEKO CHECK · 일본 교통패스 계산기</div>
+          <div class="pc-label"><span class="pc-dot"></span>네코체크 · 일본 교통패스 계산기</div>
           <h2 class="display">이 일정, 교통패스가 이득일까요?</h2>
-          <p id="passNote">일정을 짜고 나면 하루에 몇 번 이동하는지 대충 감이 옵니다. 그 숫자를 네코체크에 넣으면 패스와 교통카드 중 뭐가 싼지 바로 나옵니다.</p>
+          <p id="passNote">일정을 짜다 보면 하루에 몇 번 움직이는지 감이 와요. 그 숫자를 네코체크에 넣으면 패스와 교통카드 중 뭐가 싼지 바로 나옵니다.</p>
         </div>
         <div class="pc-act">
           <a class="go" id="passLink" href="/japan-pass/">네코체크에서 계산하기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="pc-sub">가입 없이 30초 · 도쿄·오사카·후쿠오카</span>
+          <span class="pc-sub">가입 없이 30초 · 세 도시 모두</span>
         </div>
       </section>
 
       <!-- 준비물 (쿠팡 파트너스) -->
       <section class="block shop-block" aria-label="일본 여행 준비물">
         <h2 class="display">떠나기 전에 챙길 네 가지</h2>
-        <p class="sub">일본은 100V, 납작한 2구 콘센트(A형)예요. 한국 돼지코는 그대로는 안 맞습니다.</p>
+        <p class="sub">일본 콘센트는 100V에 납작한 2구(A형)예요. 한국 돼지코는 그대로는 안 맞아요.</p>
         <div class="shop-grid">
           <a class="shop-card" href="https://link.coupang.com/a/jjfEbwVUce" target="_blank" rel="noopener sponsored">
-            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 10h4.5v4H7zM15.5 10h2M15.5 14h2"/></svg></span>
             <b>일본 유심 (4일 무제한)</b>
             <span class="sd">도착해서 폰에 꽂으면 바로 인터넷. 기간·데이터는 옵션에서 골라요.</span>
-            <span class="sg">쿠팡에서 보기 →</span>
+            <span class="sg">쿠팡에서 보기</span>
           </a>
           <a class="shop-card" href="https://link.coupang.com/a/jjfEbA2AGi" target="_blank" rel="noopener sponsored">
-            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg></span>
             <b>110V 멀티 어댑터 (GaN 35W)</b>
             <span class="sd">일본 콘센트(A형)에 꽂아 폰·보조배터리를 한 번에 충전해요.</span>
-            <span class="sg">쿠팡에서 보기 →</span>
+            <span class="sg">쿠팡에서 보기</span>
           </a>
           <a class="shop-card" href="https://link.coupang.com/a/jjfEbHaj9M" target="_blank" rel="noopener sponsored">
-            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg></span>
             <b>엔화 동전지갑 (RFID 차단)</b>
             <span class="sd">일본은 동전이 정말 많아요. 100엔·10엔을 한 곳에 모아 두세요.</span>
-            <span class="sg">쿠팡에서 보기 →</span>
+            <span class="sg">쿠팡에서 보기</span>
           </a>
           <a class="shop-card" href="https://link.coupang.com/a/jjfEbLprPw" target="_blank" rel="noopener sponsored">
-            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2.5"/><path d="M20.5 10.5v3M10.5 9.5 8 12.5h2.6L9.4 15.5"/></svg></span>
             <b>맥세이프 보조배터리 (10,000mAh)</b>
             <span class="sd">지도·번역 앱을 하루 종일 켜 두면 배터리가 먼저 없어요.</span>
-            <span class="sg">쿠팡에서 보기 →</span>
+            <span class="sg">쿠팡에서 보기</span>
           </a>
         </div>
         <p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·옵션·배송은 쿠팡에서 확인하세요.</p>
@@ -601,47 +561,53 @@
 
       <section class="block" aria-label="사용법">
         <h2 class="display">이렇게 쓰세요</h2>
-        <p class="sub">세 번만 누르면 하루가 완성됩니다.</p>
+        <p class="sub">고르고, 바꾸고, 보내면 끝이에요.</p>
         <div class="steps">
           <article class="step">
-            <div class="n">01</div>
-            <h3>도시·기간·스타일 고르기</h3>
-            <p>위에서 세 가지만 고르면 일정 초안이 바로 짜입니다. 첫 방문이면 '첫 방문 핵심'부터.</p>
+            <div class="n">1</div>
+            <div>
+              <h3>도시·기간·스타일 고르기</h3>
+              <p>세 가지만 고르면 초안이 바로 나와요. 처음이라면 '첫 방문 핵심'으로 시작하세요.</p>
+            </div>
           </article>
           <article class="step">
-            <div class="n">02</div>
-            <h3>아쉬운 칸만 눌러 바꾸기</h3>
-            <p>오전·점심·오후·저녁 칸을 누르면 같은 권역의 후보가 열립니다. 권역 탭으로 다른 동네도 볼 수 있어요.</p>
+            <div class="n">2</div>
+            <div>
+              <h3>아쉬운 칸만 눌러 바꾸기</h3>
+              <p>마음에 안 드는 칸을 누르면 같은 동네 후보가 열려요. 탭을 바꾸면 다른 동네도 볼 수 있어요.</p>
+            </div>
           </article>
           <article class="step">
-            <div class="n">03</div>
-            <h3>링크나 텍스트로 보내기</h3>
-            <p>일정 링크를 복사하면 같은 일정이 그대로 열리고, 텍스트는 카톡·메모장에 붙여넣으면 됩니다.</p>
+            <div class="n">3</div>
+            <div>
+              <h3>링크나 텍스트로 보내기</h3>
+              <p>링크를 복사하면 같은 일정이 그대로 열려요. 텍스트는 카톡이나 메모장에 붙이면 돼요.</p>
+            </div>
           </article>
         </div>
         <div class="notes">
           <ul>
-            <li><b>이동은 권역 단위로.</b> 하루에 두 권역을 넘기면 이동만 하루가 갑니다. 하루는 한 동네 + 옆 동네 정도가 알맞아요.</li>
-            <li><b>점심은 줄이 짧은 곳으로.</b> 유명한 집은 11시 30분 이전이나 14시 이후가 훨씬 편합니다.</li>
-            <li><b>자유시간도 일정입니다.</b> 칸을 비워 두면 그 시간에 쉬거나 근처를 걷는 걸로 남겨 둘 수 있어요.</li>
+            <li><b>하루에 두 동네를 넘기지 마세요.</b> 세 동네를 도는 날은 이동만 하다 끝나요. 한 동네에 옆 동네 하나 정도가 알맞아요.</li>
+            <li><b>유명한 집은 시간을 비켜서.</b> 11시 30분 전이나 14시 이후에 가면 줄이 훨씬 짧아요.</li>
+            <li><b>빈 칸도 일정이에요.</b> 억지로 채우지 말고 그 시간에 쉬거나 근처를 걸어도 좋아요.</li>
           </ul>
         </div>
       </section>
 
       <section class="block" aria-label="자주 묻는 질문">
         <h2 class="display">자주 묻는 것</h2>
-        <p class="sub">일정을 짜다 막히는 부분만 짧게.</p>
+        <p class="sub">짜다가 막히는 부분만 짧게 모았어요.</p>
         <details class="faq">
           <summary>여기 나오는 가게·명소는 진짜 있나요?</summary>
-          <div class="a">네. 실제로 운영 중인 곳만 넣었고, 일본어 이름으로 구글맵 검색 링크를 걸었습니다. 다만 영업시간·휴무일·가격은 바뀌니 출발 전에 지도 링크로 한 번 더 확인하세요. 예약제인 곳(지브리 미술관, teamLab 등)은 미리 잡아야 합니다.</div>
+          <div class="a">네. 실제로 영업 중인 곳만 넣었고, 일본어 이름으로 구글맵 검색 링크를 걸었어요. 영업시간·휴무일·가격은 바뀌니 떠나기 전에 지도 링크로 한 번 더 확인하세요. 예약제인 곳(지브리 미술관, teamLab 등)은 미리 잡아야 합니다.</div>
         </details>
         <details class="faq">
           <summary>2박 3일인데 하루에 몇 곳이 적당한가요?</summary>
-          <div class="a">도쿄처럼 넓은 도시는 하루 3~4곳, 오사카·후쿠오카는 4곳까지도 가능합니다. 이 앱의 초안도 그 기준으로 짜여 있어요. 더 넣고 싶으면 오후 칸을 하나 더 쓰는 대신 저녁을 그 동네에서 먹는 식으로 묶으세요.</div>
+          <div class="a">도쿄처럼 넓은 곳은 하루 3~4곳, 오사카·후쿠오카는 4곳까지도 괜찮아요. 초안도 그 기준으로 짜여 있어요. 더 넣고 싶으면 오후 칸을 하나 더 쓰기보다 저녁을 그 동네에서 먹는 쪽이 편해요.</div>
         </details>
         <details class="faq">
           <summary>만든 일정을 친구에게 보내려면?</summary>
-          <div class="a">'일정 링크 복사'를 누르면 지금 짠 일정이 주소 안에 담깁니다. 그 링크를 열면 같은 일정이 그대로 복원돼요. 서버에 저장하지 않으니 링크를 잃으면 사라집니다. 카톡에 바로 붙일 거면 '일정 텍스트 복사'가 편합니다.</div>
+          <div class="a">'일정 링크 복사'를 누르면 지금 짠 일정이 주소 안에 담겨요. 그 링크를 열면 같은 일정이 그대로 나옵니다. 서버에 저장하지 않으니 링크를 잃으면 사라져요. 카톡에 바로 붙일 거면 '일정 텍스트 복사'가 편합니다.</div>
         </details>
       </section>
 
@@ -680,17 +646,17 @@
         tokyo: {
           name: "도쿄", jp: "東京", short: "도쿄",
           areas: ["신주쿠", "시부야·하라주쿠", "아사쿠사·우에노", "긴자·츠키지", "롯폰기·오다이바", "기치조지·나카메구로"],
-          pass: { name: "Tokyo Subway Ticket", note: "도쿄는 지하철을 하루 4번 넘게 타면 24시간권(1,000엔)이 교통카드보다 쌉니다." }
+          pass: { name: "Tokyo Subway Ticket", note: "도쿄는 지하철을 하루 4번 넘게 타면 24시간권(1,000엔)이 교통카드보다 싸요." }
         },
         osaka: {
           name: "오사카", jp: "大阪", short: "오사카",
           areas: ["난바·도톤보리", "우메다·나카노시마", "신세카이·텐노지", "오사카성·쿄바시", "교토·나라"],
-          pass: { name: "오사카 주유패스", note: "오사카는 하루에 지하철을 4번 이상 타거나 관광지를 2곳 이상 간다면 주유패스가 이득입니다." }
+          pass: { name: "오사카 주유패스", note: "오사카는 하루에 지하철을 4번 이상 타거나 관광지를 2곳 이상 간다면 주유패스가 이득이에요." }
         },
         fukuoka: {
           name: "후쿠오카", jp: "福岡", short: "후쿠오카",
           areas: ["하카타·나카스", "텐진·다이묘", "오호리·모모치", "다자이후·이토시마"],
-          pass: { name: "후쿠오카 지하철 1일권", note: "후쿠오카는 하카타~텐진을 하루 3번 넘게 오가면 지하철 1일권(640엔)이 이득입니다." }
+          pass: { name: "후쿠오카 지하철 1일권", note: "후쿠오카는 하카타~텐진을 하루 3번 넘게 오가면 지하철 1일권(640엔)이 이득이에요." }
         }
       };
 
@@ -698,7 +664,7 @@
         /* ── 도쿄 ─────────────────────────────── */
         "sh-gyoen": { c: "tokyo", a: 0, n: "신주쿠 교엔", j: "新宿御苑", k: "정원", s: "ma", d: "도심 한가운데 58만㎡ 정원. 잔디밭에 앉아 쉬기 좋고 봄 벚꽃·가을 단풍이 특히 좋아요.", t: "약 1시간 30분 · 입장 500엔 · 월요일 휴원" },
         "sh-tocho": { c: "tokyo", a: 0, n: "도쿄도청 남전망실", j: "東京都庁展望室", k: "전망대", s: "ma", d: "202m 무료 전망실. 날이 맑으면 멀리 후지산까지 보여요.", t: "약 40분 · 무료 · 9시 30분부터" },
-        "sh-iseitan": { c: "tokyo", a: 0, n: "이세탄 신주쿠 본점", j: "伊勢丹新宿店", k: "백화점", s: "a", d: "지하 식품관 디저트가 유명해요. 쇼핑을 마지막 날 몰아 하기 좋습니다.", t: "약 1시간 · 20시 마감" },
+        "sh-iseitan": { c: "tokyo", a: 0, n: "이세탄 신주쿠 본점", j: "伊勢丹新宿店", k: "백화점", s: "a", d: "지하 식품관 디저트가 유명해요. 쇼핑을 마지막 날 몰아서 하기 좋아요.", t: "약 1시간 · 20시 마감" },
         "sh-fuunji": { c: "tokyo", a: 0, n: "후운지", j: "風雲児", k: "라멘", s: "l", d: "신주쿠 대표 츠케멘. 진한 닭·멸치 육수에 굵은 면을 찍어 먹어요.", t: "약 40분 · 오픈 전부터 줄서요" },
         "sh-udonshin": { c: "tokyo", a: 0, n: "우동 신", j: "うどん慎", k: "우동", s: "l", d: "쫄깃한 수타 우동. 계란·튀김 토핑이 인기예요.", t: "약 40분 · 대기가 길어 오픈 직후가 편해요" },
         "sh-tsurutontan": { c: "tokyo", a: 0, n: "츠루톤탄 신주쿠", j: "つるとんたん", k: "우동", s: "ld", d: "그릇이 큰 우동집. 밤늦게까지 해서 저녁을 놓쳤을 때 편해요.", t: "약 45분 · 늦게까지 영업" },
@@ -1067,26 +1033,27 @@
       }
 
       /* ── 설정 UI ─────────────────────────── */
-      function renderSegs() {
+      function buildSegs() {
         var cs = $("citySeg"), ds = $("durSeg"), ss = $("styleSeg");
         cs.innerHTML = CITY_ORDER.map(function (c) {
-          return '<button type="button" data-city="' + c + '" aria-pressed="' + (state.city === c) + '">' + esc(CITIES[c].name) + "</button>";
+          return '<button type="button" data-city="' + c + '">' + esc(CITIES[c].name) + "</button>";
         }).join("");
         ds.innerHTML = DURS.map(function (d) {
-          return '<button type="button" data-dur="' + d.v + '" aria-pressed="' + (state.dur === d.v) + '">' + d.label + '<span class="s">' + d.sub + "</span></button>";
+          return '<button type="button" data-dur="' + d.v + '">' + d.label + '<span class="s">' + d.sub + "</span></button>";
         }).join("");
         ss.innerHTML = STYLES.map(function (s) {
-          return '<button type="button" data-style="' + s.v + '" aria-pressed="' + (state.style === s.v) + '">' + s.label + '<span class="s">' + s.sub + "</span></button>";
+          return '<button type="button" data-style="' + s.v + '">' + s.label + '<span class="s">' + s.sub + "</span></button>";
         }).join("");
-
-        Array.prototype.forEach.call(cs.querySelectorAll("button"), function (b) {
-          b.addEventListener("click", function () { setCity(b.getAttribute("data-city")); });
+      }
+      function syncSegs() {
+        Array.prototype.forEach.call($("citySeg").children, function (b) {
+          b.setAttribute("aria-pressed", state.city === b.getAttribute("data-city"));
         });
-        Array.prototype.forEach.call(ds.querySelectorAll("button"), function (b) {
-          b.addEventListener("click", function () { setDur(parseInt(b.getAttribute("data-dur"), 10)); });
+        Array.prototype.forEach.call($("durSeg").children, function (b) {
+          b.setAttribute("aria-pressed", state.dur === parseInt(b.getAttribute("data-dur"), 10));
         });
-        Array.prototype.forEach.call(ss.querySelectorAll("button"), function (b) {
-          b.addEventListener("click", function () { setStyle(b.getAttribute("data-style")); });
+        Array.prototype.forEach.call($("styleSeg").children, function (b) {
+          b.setAttribute("aria-pressed", state.style === b.getAttribute("data-style"));
         });
       }
       function resetPlan(quiet) {
@@ -1131,25 +1098,26 @@
         var active = state.sel && state.sel.d === di && state.sel.s === si;
         var S = SLOTS[si];
         var cls = "slot" + (active ? " is-active" : "") + (p ? "" : " is-free");
-        var head = '<span class="s-time">' + S.label + " <b>" + S.time + "</b></span>";
-        var body;
+        var when = '<span class="t">' + S.label + " " + S.time + "</span>";
+        var meta, body;
         if (p) {
-          body = head +
+          meta = '<span class="s-meta">' + when + "<span>" + esc(areaName(p.a)) + "</span><span>" + esc(p.k) + "</span></span>";
+          body = meta +
             '<span class="p-name">' + esc(p.n) + "</span>" +
-            '<span class="p-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
             '<span class="p-desc">' + esc(p.d) + "</span>" +
             '<span class="p-tip">' + esc(p.t) + "</span>";
         } else {
-          body = head +
+          meta = '<span class="s-meta">' + when + "<span>비어 있음</span></span>";
+          body = meta +
             '<span class="p-name">자유시간</span>' +
-            '<span class="free-note">이 시간은 비워 두었어요. 눌러서 채우거나 그대로 쉬어도 좋아요.</span>';
+            '<span class="free-note">눌러서 채우거나, 그대로 쉬어도 좋아요.</span>';
         }
         var label = "Day " + (di + 1) + " " + S.label + " — " + (p ? esc(p.n) + ", 눌러서 바꾸기" : "자유시간, 눌러서 채우기");
         return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
           '<span class="s-mark" aria-hidden="true">' + ICON[S.k] + "</span>" +
           '<span class="slot-grid">' +
             '<span class="s-body">' + body + "</span>" +
-            '<span class="swap" aria-hidden="true">바꾸기' + ICON.swap + "</span>" +
+            '<span class="swap" aria-hidden="true">' + ICON.swap + "바꾸기</span>" +
           "</span>" +
         "</button>";
       }
@@ -1161,9 +1129,9 @@
           return '<div class="leg leg-free"><span class="leg-label">' + ICON.free + "자유시간 · 이동 없음</span></div>";
         }
         if (prev.a === cur.a) {
-          return '<div class="leg leg-same"><span class="leg-label">' + ICON.walk + "같은 권역 · 근거리 이동</span></div>";
+          return '<div class="leg leg-same"><span class="leg-label">' + ICON.walk + "같은 동네, 걸어서 이동</span></div>";
         }
-        return '<div class="leg leg-move"><span class="leg-label">' + ICON.train + "권역 이동 · 전철/도보</span></div>";
+        return '<div class="leg leg-move"><span class="leg-label">' + ICON.train + "다른 동네로 이동 · 전철</span></div>";
       }
       /* 하루 권역 수 → 동선 요약 배지 */
       function dayBadge(row) {
@@ -1176,10 +1144,10 @@
         });
         var n = seen.length;
         if (places < 2) return { tone: "t-mid", text: "자유시간 위주" };
-        if (n <= 1) return { tone: "t-good", text: "1개 권역 · 동선 최적" };
-        if (n === 2) return { tone: "t-good", text: "2개 권역 · 동선 여유" };
-        if (n === 3) return { tone: "t-mid", text: "3개 권역 · 이동 많음" };
-        return { tone: "t-bad", text: n + "개 권역 · 이동 매우 많음" };
+        if (n <= 1) return { tone: "t-good", text: "한 동네 · 이동 적음" };
+        if (n === 2) return { tone: "t-good", text: "두 동네 · 무난해요" };
+        if (n === 3) return { tone: "t-mid", text: "세 동네 · 이동 많음" };
+        return { tone: "t-bad", text: n + "곳 동네 · 하루가 빠듯" };
       }
       function renderDays() {
         var host = $("days");
@@ -1204,11 +1172,6 @@
           "</article>";
         });
         host.innerHTML = html;
-        Array.prototype.forEach.call(host.querySelectorAll(".slot"), function (b) {
-          b.addEventListener("click", function () {
-            selectSlot(parseInt(b.getAttribute("data-day"), 10), parseInt(b.getAttribute("data-slot"), 10));
-          });
-        });
       }
 
       /* ── 후보 계산 ───────────────────────── */
@@ -1243,12 +1206,12 @@
         var panel = $("panel"), tabs = $("areaTabs"), body = $("panelBody"), foot = $("panelFoot");
         if (!state.sel) {
           $("panelWhen").textContent = "후보 고르기";
-          $("panelTitle").textContent = "시간대를 눌러 주세요";
+          $("panelTitle").textContent = "일정에서 한 칸을 고르세요";
           tabs.hidden = true;
           foot.hidden = true;
-          body.innerHTML = '<div class="panel-empty"><strong>왼쪽 일정의 한 칸을 누르면</strong>' +
-            "그 권역·시간대에 어울리는 후보가 여기에 열립니다. 권역 탭으로 다른 동네도 볼 수 있어요." +
-            "<ul><li>후보 카드를 누르면 바로 바뀝니다</li><li>‘자유시간’으로 비워 둘 수도 있어요</li><li>모바일에서는 아래에서 시트로 열려요</li></ul></div>";
+          body.innerHTML = '<div class="panel-empty"><strong>일정의 한 칸을 누르면</strong>' +
+            "그 시간대에 갈 만한 곳이 여기 열립니다. 다른 동네가 궁금하면 탭을 바꿔 보세요." +
+            "<ul><li>후보를 누르면 바로 바뀌어요</li><li>‘자유시간’으로 비워 둘 수도 있어요</li><li>휴대폰에서는 화면 아래에서 올라와요</li></ul></div>";
           return;
         }
         var di = state.sel.d, si = state.sel.s, S = SLOTS[si];
@@ -1259,18 +1222,12 @@
         tabs.innerHTML = cityInfo().areas.map(function (name, i) {
           return '<button type="button" data-area="' + i + '" aria-pressed="' + (state.area === i) + '">' + esc(name) + "</button>";
         }).join("");
-        Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (b) {
-          b.addEventListener("click", function () {
-            state.area = parseInt(b.getAttribute("data-area"), 10);
-            renderPanel();
-          });
-        });
 
         var ids = candidates(state.city, S.k, state.area, 5);
         var cur = state.plan[di][si];
-        var html = '<p class="panel-note">카드를 누르면 바로 바뀝니다 · ' + ids.length + "곳</p>";
+        var html = '<p class="panel-note">' + ids.length + "곳 · 눌러서 바로 바꾸기</p>";
         if (!ids.length) {
-          html += '<div class="panel-empty">이 권역에는 이 시간대 후보가 아직 없어요. 다른 권역 탭을 눌러 보세요.</div>';
+          html += '<div class="panel-empty">이 동네에는 이 시간대 후보가 없어요. 다른 탭을 눌러 보세요.</div>';
         } else {
           html += '<ul class="cands">' + ids.map(function (id) {
             var p = PLACES[id];
@@ -1281,7 +1238,7 @@
               '<span class="c-tip">' + esc(p.t) + "</span>" +
               "</button>" +
               '<div class="cand-foot">' +
-                '<span class="c-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
+                '<span class="cand-kt"><span>' + esc(areaName(p.a)) + "</span><span>" + esc(p.k) + "</span></span>" +
                 '<a class="c-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener" aria-label="' + esc(p.n) + ' 지도에서 보기">지도 ↗</a>' +
               "</div>" +
             "</li>";
@@ -1289,18 +1246,11 @@
         }
         body.innerHTML = html;
         foot.hidden = false;
-        $("freeBtn").textContent = cur ? "이 시간대는 자유시간으로 비우기" : "지금은 자유시간 — 다른 후보를 골라도 됩니다";
-
-        Array.prototype.forEach.call(body.querySelectorAll("[data-pick]"), function (b) {
-          b.addEventListener("click", function (e) {
-            e.preventDefault();
-            applyPick(b.getAttribute("data-pick"));
-          });
-        });
+        $("freeBtn").textContent = cur ? "이 시간대는 자유시간으로 비우기" : "지금은 자유시간이에요. 다른 곳을 골라도 돼요";
       }
       function render() {
         if (isEmptyPlan()) state.plan = presetPlan();
-        renderSegs();
+        syncSegs();
         renderDays();
         renderPanel();
         updateSideCopy();
@@ -1327,11 +1277,11 @@
           moves += dayMoves(row);
         });
         var perDay = state.plan.length ? moves / state.plan.length : 0;
-        $("setupHint").textContent = CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style) +
-          " — 하루 4칸씩, 지금 " + total + "곳";
+        $("setupHint").textContent = CITIES[state.city].name + " " + durLabel(state.dur) + " · " + styleLabel(state.style) +
+          " — 지금 " + total + "곳";
         var moveTxt = perDay < 0.05
-          ? "짠 일정은 하루 안에서 권역을 거의 옮기지 않아요."
-          : "지금 일정은 하루 평균 <b>" + (Math.round(perDay * 10) / 10) + "번</b> 권역을 옮겨요.";
+          ? "짠 일정은 하루 안에서 동네를 거의 옮기지 않아요."
+          : "하루 평균 <b>" + (Math.round(perDay * 10) / 10) + "번</b> 동네를 옮겨요.";
         $("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " " + moveTxt;
         var rides = Math.max(3, Math.round(perDay) + 1);
         $("passLink").setAttribute("href", "/japan-pass/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
@@ -1361,8 +1311,7 @@
         renderDays();
         renderPanel();
         if (isMobile()) openSheet();
-        var panel = $("panel");
-        if (!isMobile() && panel.scrollHeight > panel.clientHeight) panel.scrollTop = 0;
+        if (!isMobile()) $("panelBody").scrollTop = 0;
       }
       function applyPick(id) {
         if (!state.sel) return;
@@ -1433,6 +1382,30 @@
       }
 
       /* ── 이벤트 ─────────────────────────── */
+      $("citySeg").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-city]");
+        if (b) setCity(b.getAttribute("data-city"));
+      });
+      $("durSeg").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-dur]");
+        if (b) setDur(parseInt(b.getAttribute("data-dur"), 10));
+      });
+      $("styleSeg").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-style]");
+        if (b) setStyle(b.getAttribute("data-style"));
+      });
+      $("days").addEventListener("click", function (e) {
+        var b = e.target.closest(".slot");
+        if (b) selectSlot(parseInt(b.getAttribute("data-day"), 10), parseInt(b.getAttribute("data-slot"), 10));
+      });
+      $("areaTabs").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-area]");
+        if (b) { state.area = parseInt(b.getAttribute("data-area"), 10); renderPanel(); }
+      });
+      $("panelBody").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-pick]");
+        if (b) { e.preventDefault(); applyPick(b.getAttribute("data-pick")); }
+      });
       $("copyLinkBtn").addEventListener("click", function () {
         syncURL();
         copyText(shareURL(), "일정 링크를 복사했어요. 열면 같은 일정이 그대로 나옵니다.");
@@ -1455,6 +1428,7 @@
       /* ── 시작 ───────────────────────────── */
       readURL();
       if (!state.plan.length) state.plan = presetPlan();
+      buildSegs();
       render();
     </script>
   </body>
