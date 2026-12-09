@@ -2317,6 +2317,7 @@
       function closeTimePop(quiet) {
         var el = $("timePop");
         if (el.hidden) return;
+        clearTimeout(timeEditTimer);
         el.hidden = true;
         var di = tpop.di, si = tpop.si;
         if (!quiet && di !== null && si !== null && tpop.orig && state.times[di][si] !== tpop.orig) {
@@ -2386,9 +2387,20 @@
         var b = e.target.closest("[data-time-open]");
         if (b) openTimePop(b, parseInt(b.getAttribute("data-day"), 10), parseInt(b.getAttribute("data-slot"), 10));
       });
-      $("timeInput").addEventListener("change", function () { setSlotTime(tpop.di, tpop.si, this.value); });
+      /* 시간 직접 입력은 0.45초 쉬었을 때 한 번만 반영 — 타이핑 중간값에 칸이 정렬되며 입력이 엉키지 않게 */
+      var timeEditTimer = null;
+      $("timeInput").addEventListener("input", function () {
+        var v = this.value;
+        clearTimeout(timeEditTimer);
+        timeEditTimer = setTimeout(function () { setSlotTime(tpop.di, tpop.si, v); }, 450);
+      });
+      $("timeInput").addEventListener("change", function () {
+        if (timeEditTimer) { clearTimeout(timeEditTimer); timeEditTimer = null; }
+        setSlotTime(tpop.di, tpop.si, this.value);
+      });
       $("timePop").addEventListener("click", function (e) {
         e.stopPropagation();
+        if (timeEditTimer) { clearTimeout(timeEditTimer); timeEditTimer = null; }
         var c = e.target.closest("[data-t]");
         if (c) { setSlotTime(tpop.di, tpop.si, c.getAttribute("data-t")); return; }
         if (e.target.closest("[data-tdef]")) { setSlotTime(tpop.di, tpop.si, DEF_TIMES[tpop.si]); return; }
