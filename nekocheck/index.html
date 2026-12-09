@@ -426,7 +426,7 @@
             </div>
             <p class="hint" id="ecoHint">평일·주말 중 하나로 계산해요.</p>
             <details class="info"><summary>섞이면?</summary><p>섞이면 평균으로 보세요.</p></details>
-            <p class="hint" id="osakaHint">갈 곳을 골라주세요.</p>
+            <p class="hint" id="osakaHint">위 체크박스에서 갈 곳을 골라주세요.</p>
             <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료 0원, 시설마다 1회예요.</p></details>
           </div>
 
@@ -1116,9 +1116,9 @@
           $("breakEven").innerHTML = (state.city === "osaka" && r.attrCount === 0)
             ? "" : breakEven();
           $("osakaHint").className = (state.city === "osaka" && r.attrCount === 0) ? "need-pick" : "hint";
-          $("osakaHint").textContent = (state.city === "osaka" && r.attrCount === 0) ? "갈 곳을 골라주세요." : "관광지 " + r.attrCount + "곳 선택했어요.";
+          $("osakaHint").textContent = (state.city === "osaka" && r.attrCount === 0) ? "위 체크박스에서 갈 곳을 골라주세요." : "관광지 " + r.attrCount + "곳 선택했어요.";
           var pickLine = (state.city === "osaka" && r.attrCount === 0)
-            ? "갈 곳을 골라주세요. 지금은 교통만 비교한 결과예요."
+            ? "위 체크박스에서 갈 곳을 골라주세요. 지금은 교통만 비교한 결과예요."
             : "";
           if (pickLine) $("breakEven").innerHTML = '<span class="need-pick" style="display:block">' + pickLine + '</span>';
 
