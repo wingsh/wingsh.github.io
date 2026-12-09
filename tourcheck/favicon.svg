@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="투어체크">
-  <rect width="64" height="64" rx="14" fill="#fbfaf5"/>
-  <rect x="6" y="6" width="52" height="52" rx="10" fill="#1f6f5c"/>
-  <path d="M20 40c4-2 8-2 12 0s8 2 12 0" fill="none" stroke="#fbfaf5" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
-  <circle cx="24" cy="24" r="4.2" fill="#fbfaf5"/>
-  <circle cx="41" cy="19" r="3.4" fill="#e8b04b"/>
-  <path d="M27 26l11-5" stroke="#fbfaf5" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-</svg>
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="투어체크 체키"><circle cx="32" cy="32" r="29" fill="#F6A5B7" stroke="#3B2F4A" stroke-width="3.5"/><path d="M10 31 A22 20 0 0 1 54 31 Z" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="32" cy="31" rx="25" ry="3.5" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3"/><path d="M26 17 l5 5 l8 -9" fill="none" stroke="#3B2F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="43" r="3.4" fill="#3B2F4A"/><circle cx="40" cy="43" r="3.4" fill="#3B2F4A"/><path d="M28 50 Q32 55 36 50" fill="none" stroke="#3B2F4A" stroke-width="3" stroke-linecap="round"/></svg>
