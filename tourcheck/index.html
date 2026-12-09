@@ -529,6 +529,8 @@
       }
       .pass-card .go:hover { background: var(--sun); }
       .pass-card .go svg { width: 14px; height: 14px; }
+      .pass-card { background: #F0E9FA; }
+      .pass-card p.pc-relation { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
       .pass-card .pc-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
       @media (max-width: 700px) {
         .pass-card { grid-template-columns: 1fr; padding: 18px; gap: 12px; }
@@ -927,6 +929,13 @@
 
       /* ── 인쇄 / PDF ──────────────────────────── */
       .print-head { display: none; }
+      button.done-check, button.slot-del { appearance: none; padding: 0; font-family: inherit; }
+      /* 터치 화면: 손가락으로 누르는 작은 버튼만 키운다 (데스크톱 컴팩트 유지) */
+      @media (max-width: 900px) {
+        .slot .tm { min-height: 32px; padding: 3px 10px; }
+        .pick-btn, .cand-item .c-map, .day-fill, .stay-x, .day-add-btn, .df-map { min-height: 36px; }
+        .seg button { min-height: 38px; }
+      }
       @media print {
         @page { size: A4; margin: 12mm 11mm; }
         html, body { background: #fff !important; }
@@ -1175,7 +1184,7 @@
 
       <section class="pass-card" aria-label="교통패스 계산 연계">
         <div>
-          <div class="pc-label"><span class="pc-dot"></span>네코체크 · 일본 교통패스 계산기</div>
+          <div class="pc-label"><span class="pc-dot"></span>다른 도구 · 네코체크 (일본 교통패스 계산기)</div>
           <h2>이 일정, 교통패스가 이득일까요?</h2>
           <p id="passNote">일정을 짜다 보면 하루에 몇 번 움직이는지 감이 와요. 그 숫자를 네코체크에 넣으면 패스와 교통카드 중 뭐가 싼지 바로 나옵니다.</p>
         </div>
@@ -2746,9 +2755,9 @@
         var src = invite ? routeSource(di, si) : null;
         var done = p && isDone(di, si);
         var cls = "slot" + (active ? " is-active" : "") + (done ? " is-done" : "") + (p ? "" : (invite ? " is-invite" : " is-free"));
-        var when = '<span class="tm t-' + S + '" role="button" tabindex="0" data-time-open="slot" data-day="' + di + '" data-slot="' + si +
+        var when = '<button type="button" class="tm t-' + S + '" data-time-open="slot" data-day="' + di + '" data-slot="' + si +
           '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' — 시간 바꾸기">' + esc(slotWhen(di, si)) +
-          '<i class="pen" aria-hidden="true">' + ICON.pen + "</i></span>";
+          '<i class="pen" aria-hidden="true">' + ICON.pen + "</i></button>";
         var body;
         if (p) {
           body = '<span class="s-top">' + when +
@@ -2775,22 +2784,22 @@
           ? '<span class="tile t-' + S + '" aria-hidden="true">' + (p.ph ? '<img src="photos/' + p.ph + '.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">' : '<span class="tile-cat">' + esc(p.k) + '</span>') + '</span>'
           : '<span class="tile t-' + S + (invite ? " t-invite" : "") + '" aria-hidden="true">' + (invite ? ICON.plus : ICON[S]) + "</span>";
         var swap = p ? '<span class="swap" aria-hidden="true">' + ICON.swap + "바꾸기</span>" : "";
-        var del = slotCount(di) > MIN_SLOTS ? '<span class="slot-del" role="button" tabindex="-1" data-del-slot="1"' +
-          ' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">✕</span>' : "";
+        var del = slotCount(di) > MIN_SLOTS ? '<button type="button" class="slot-del" tabindex="-1" data-del-slot="1"' +
+          ' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">✕</button>' : "";
         var check = p
-          ? '<span class="done-check" role="checkbox" tabindex="0" aria-checked="' + !!done + '" data-done="1"' +
+          ? '<button type="button" class="done-check" role="checkbox" aria-checked="' + !!done + '" data-done="1"' +
             ' data-day="' + di + '" data-slot="' + si + '" aria-label="' + esc(p.n) + (done ? " 완료 취소" : " 완료로 체크") + '">' +
-            (done ? "✓" : "") + "</span>"
+            (done ? "✓" : "") + "</button>"
           : "";
         var stamp = done
           ? '<span class="done-stamp' + (lastStamp === doneKey(di, si, id) ? " just" : "") + '" aria-hidden="true">' +
             '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#F6A5B7" stroke="#3B2F4A" stroke-width="3.5"/><path d="M10 31 A22 20 0 0 1 54 31 Z" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="32" cy="31" rx="25" ry="3.5" fill="#8FD3E8" stroke="#3B2F4A" stroke-width="3"/><path d="M26 17 l5 5 l8 -9" fill="none" stroke="#3B2F4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="43" r="3.4" fill="#3B2F4A"/><circle cx="40" cy="43" r="3.4" fill="#3B2F4A"/><path d="M28 50 Q32 55 36 50" fill="none" stroke="#3B2F4A" stroke-width="3" stroke-linecap="round"/></svg>' + '<span class="stamp-txt">뽀갰다!</span></span>'
           : "";
-        return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
+        return '<div role="button" tabindex="0" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
           del + check + tile + stamp +
           '<span class="sl-body">' + body + "</span>" +
           swap +
-        "</button>";
+        "</div>";
       }
       /* 앞뒤 슬롯 사이 이동 */
       function legHTML(di, si) {
@@ -3575,7 +3584,13 @@
           return;
         }
         var te = e.target.closest("[data-time-open]");
-        if (!te) return;
+        if (!te) {
+          if (e.target.classList && e.target.classList.contains("slot")) {
+            e.preventDefault();
+            selectSlot(parseInt(e.target.getAttribute("data-day"), 10), parseInt(e.target.getAttribute("data-slot"), 10));
+          }
+          return;
+        }
         e.preventDefault(); e.stopPropagation();
         openTimePop(te, parseInt(te.getAttribute("data-day"), 10), parseInt(te.getAttribute("data-slot"), 10));
       });
