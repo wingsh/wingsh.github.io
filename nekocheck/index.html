@@ -1107,7 +1107,7 @@
         /* ── 그리기 ─────────────────────────── */
         function barName(n) {
           return n.replace("Tokyo Subway Ticket ", "도쿄 지하철 ").replace("오사카 주유패스 ", "주유패스 ")
-            .replace("엔조이 에코 카드", "엔조이 에코").replace("지하철 1일권 + JR 북큐슈 ", "지하철+JR ");
+            .replace("엔조이 에코 카드", "엔조이 에코").replace("지하철 1일권 + JR 북큐슈 ", "지하철+JR ").replace("도쿄 메트로 ", "메트로 ").replace(" × ", "×");
         }
         function paint() {
           var r = calc();
