@@ -10,6 +10,10 @@
 </style>
 </head>
 <body>
-<iframe src="/tourcheck/?c=tokyo&amp;d=3&amp;s=first&amp;p=sh-gyoen.sh-fuunji.sb-takeshita.sb-miyashita~as-sensoji.as-daikokuya.as-skytree.as-imahan~gz-tsukiji.gz-kagari.gz-ginza.gz-rengatei&amp;t=0900.1200.1430.1830~0900.1200.1430.1830~0900.1200.1430.1830&amp;_mp=1"></iframe>
+<iframe id="mp" src="about:blank"></iframe>
+<script>
+  var q = "?c=tokyo&d=3&s=first&p=sh-gyoen.sh-fuunji.sb-takeshita.sb-miyashita~as-sensoji.as-daikokuya.as-skytree.as-imahan~gz-tsukiji.gz-kagari.gz-ginza.gz-rengatei&t=0900.1200.1430.1830~0900.1200.1430.1830~0900.1200.1430.1830";
+  document.getElementById("mp").src = "/tourcheck/" + q + "&_cb=" + Date.now();
+</script>
 </body>
 </html>
