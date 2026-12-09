@@ -478,7 +478,11 @@ function renderPins() {
     }
   }
   if (bounds.length) {
-    map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+    if (filterStar == null && !filterRegion && !filterCourse && !query) {
+      map.setView([36.35, 127.85], 8); /* Korea fills the frame on first load */
+    } else {
+      map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+    }
     /* fitBounds() animates: getZoom() is stale until the view settles, so
        declutter again once the move ends, and once more on a timer in case
        no moveend fires (e.g. the zoom did not change). declutterPins()
