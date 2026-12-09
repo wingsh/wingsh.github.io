@@ -2259,10 +2259,12 @@
       function fillTimePop() {
         var di = tpop.di, si = tpop.si;
         if (di === null || si === null) return;
+        var inp = $("timeInput");
         var v = state.times[di][si], dw = si < DEF_TIMES.length ? DEF_TIMES[si] : "";
         $("tpTitle").textContent = "Day " + (di + 1) + " 시간";
         $("tpSub").textContent = slotWhen(di, si);
-        $("timeInput").value = v;
+        /* 직접 입력 중에는 값을 되돌려 쓰지 않는다 — 타이핑 중간값에 덮어쓰면 입력이 엉킨다 */
+        if (document.activeElement !== inp) inp.value = v;
         $("tpChips").innerHTML = chipList(v).map(function (t) {
           return '<button type="button" class="tp-chip" data-t="' + t + '" aria-pressed="' + (t === v) + '">' + t + "</button>";
         }).join("");
