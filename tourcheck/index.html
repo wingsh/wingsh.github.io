@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>투어체크 — 클릭으로 짜는 일본 여행 일정</title>
+    <meta name="description" content="도쿄·오사카·후쿠오카 2박 3일~4박 5일 일정을 클릭만으로 짜세요. 시간대를 누르면 그 권역에 맞는 실존 명소·맛집 후보가 열리고, 한 번에 바뀝니다. 짠 일정은 링크나 텍스트로 바로 공유." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://wingsh.github.io/tourcheck/" />
+    <!-- 공유 미리보기 (카카오톡·페이스북 등) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="투어체크" />
+    <meta property="og:title" content="투어체크 — 클릭으로 짜는 일본 여행 일정" />
+    <meta property="og:description" content="도쿄·오사카·후쿠오카, 시간대 칸을 누르면 그 권역에 맞는 후보가 열려요. 클릭 한 번으로 바꾸고, 링크로 공유하세요." />
+    <meta property="og:url" content="https://wingsh.github.io/tourcheck/" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content="https://wingsh.github.io/tourcheck/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="투어체크 — 클릭으로 짜는 일본 여행 일정" />
+    <meta name="twitter:description" content="도쿄·오사카·후쿠오카, 시간대 칸을 누르면 그 권역에 맞는 후보가 열려요. 클릭 한 번으로 바꾸고, 링크로 공유하세요." />
+    <meta name="twitter:image" content="https://wingsh.github.io/tourcheck/og.png" />
+    <meta name="naver-site-verification" content="a780655b3a1f5be27f114659e4536d031b1f656d" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #fbfaf5;
+        --card: #ffffff;
+        --ink: #1b2430;
+        --ink-2: #46525f;
+        --ink-3: #6b7480;
+        --line: #e5e2d6;
+        --line-strong: #d6d2c3;
+        --pine: #1f6f5c;
+        --pine-deep: #155446;
+        --pine-soft: #e8f2ee;
+        --hako: #c2412d;
+        --hako-soft: #fbebe7;
+        --sand: #f4f0e4;
+        --shadow: 0 12px 30px rgba(27, 36, 48, .07);
+        --radius: 14px;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        word-break: keep-all;
+      }
+      .display { font-family: "Gowun Dodum", "Pretendard Variable", sans-serif; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
+      a { color: var(--pine-deep); }
+
+      /* ── 상단 바 ─────────────────────────── */
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+      .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
+      .brand .mark {
+        width: 32px; height: 32px; border-radius: 9px; background: var(--pine); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-family: "Gowun Dodum", serif; font-size: 18px; line-height: 1; flex: none;
+      }
+      .brand b { font-family: "Gowun Dodum", serif; font-size: 20px; font-weight: 400; letter-spacing: .01em; }
+      .brand .en { font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; color: var(--ink-3); }
+      .topnav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .topnav a {
+        display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+        font-size: 13px; font-weight: 700; color: var(--ink-2);
+        border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+        padding: 7px 13px; min-height: 38px;
+      }
+      .topnav a:hover { border-color: var(--pine); color: var(--pine-deep); }
+      .topnav a.is-here { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+      /* ── 히어로 ─────────────────────────── */
+      .hero { padding: 6px 2px 22px; border-bottom: 1.5px solid var(--line); margin-bottom: 22px; }
+      .hero .eyebrow { font-size: 11px; letter-spacing: 2.6px; font-weight: 800; color: var(--pine); margin-bottom: 12px; }
+      .hero h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); line-height: 1.28; font-weight: 400; letter-spacing: -.01em; }
+      .hero h1 .hl { color: var(--pine-deep); }
+      .hero p { margin: 0; max-width: 34em; color: var(--ink-2); font-size: clamp(15px, 2.2vw, 17px); }
+      .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+      .hero .meta span { display: inline-flex; align-items: center; gap: 5px; }
+      .hero .meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--pine); display: inline-block; font-style: normal; }
+
+      /* ── 설정 카드 ───────────────────────── */
+      .setup { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 22px; }
+      .setup-row { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: flex-start; }
+      .setup-field { min-width: 0; }
+      .setup-field > .flabel { display: block; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--ink-3); margin-bottom: 8px; }
+      .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+      .seg button {
+        appearance: none; font: inherit; cursor: pointer; text-align: left;
+        background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px;
+        color: var(--ink-2); padding: 8px 13px; min-height: 42px; font-size: 14px; font-weight: 700;
+      }
+      .seg button:hover { border-color: var(--line-strong); background: #fff; }
+      .seg button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+      .seg button[aria-pressed="true"] .s { color: rgba(255,255,255,.82); }
+      .seg button .s { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); margin-top: 1px; }
+      .seg.styles button { padding: 9px 13px; }
+      .setup-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
+      .setup-foot .hint { flex: 1; min-width: 190px; font-size: 12.5px; color: var(--ink-3); }
+      .act {
+        appearance: none; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        border: 1.5px solid var(--line-strong); background: #fff; border-radius: 10px;
+        color: var(--ink); padding: 9px 14px; min-height: 42px; font-size: 13.5px; font-weight: 800;
+      }
+      .act:hover { border-color: var(--pine); color: var(--pine-deep); }
+      .act.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .act.primary:hover { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+      .act svg { width: 16px; height: 16px; flex: none; }
+
+      /* ── 레이아웃 ───────────────────────── */
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+      @media (min-width: 981px) { .layout { grid-template-columns: minmax(0, 1fr) 374px; } }
+
+      /* ── 일정 ───────────────────────────── */
+      .days { display: grid; gap: 16px; min-width: 0; }
+      .day { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+      .day-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 15px 18px 13px; border-bottom: 1.5px solid var(--line); background: linear-gradient(180deg, #fffdf8, #fff); }
+      .day-n { font-family: "Gowun Dodum", serif; font-size: 19px; color: var(--hako); letter-spacing: .01em; flex: none; }
+      .day-areas { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+      .day-sum { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+      .slots { display: grid; }
+      .slot { position: relative; display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0; border-bottom: 1.5px solid var(--line); padding: 14px 18px 14px 16px; min-height: 64px; }
+      .slot:last-child { border-bottom: 0; }
+      .slot:hover { background: #fcfbf5; }
+      .slot:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
+      .slot.is-active { background: var(--pine-soft); box-shadow: inset 3px 0 0 var(--pine); }
+      .slot.is-free .p-name { color: var(--ink-3); font-weight: 700; }
+      .slot-grid { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+      .s-time { font-size: 11.5px; font-weight: 800; color: var(--ink-3); padding-top: 2px; letter-spacing: .02em; }
+      .s-time b { display: block; color: var(--ink); font-size: 12.5px; font-weight: 800; }
+      .p-name { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; margin-bottom: 2px; }
+      .p-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 3px 0 5px; }
+      .tag { font-size: 11px; font-weight: 800; border-radius: 5px; padding: 1px 6px; background: var(--sand); color: var(--ink-2); }
+      .tag.area { background: var(--pine-soft); color: var(--pine-deep); }
+      .tag.kind { background: var(--hako-soft); color: #9c3524; }
+      .p-desc { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+      .p-tip { display: block; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+      .s-go { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line); color: var(--ink-3); font-size: 13px; font-weight: 900; flex: none; }
+      .slot:hover .s-go, .slot.is-active .s-go { background: var(--pine); border-color: var(--pine); color: #fff; }
+      .free-note { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+      /* 날짜 사이 이동 안내 */
+      .day-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 11px 18px 14px; }
+      .day-foot .route { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+
+      /* ── 후보 패널 ───────────────────────── */
+      .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+      @media (min-width: 981px) { .panel { position: sticky; top: 18px; max-height: calc(100vh - 36px); display: flex; flex-direction: column; } }
+      .panel-head { padding: 15px 16px 12px; border-bottom: 1.5px solid var(--line); background: #fffdf7; }
+      .panel-head .ph-top { display: flex; align-items: center; gap: 8px; }
+      .panel-head .ph-when { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--pine); }
+      .panel-head h2 { margin: 3px 0 0; font-size: 17px; font-weight: 800; line-height: 1.35; }
+      .sheet-grab { width: 38px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 8px auto 0; }
+      .panel-close { margin-left: auto; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1.5px solid var(--line); color: var(--ink-3); border-radius: 999px; width: 32px; height: 32px; min-height: 32px; font-size: 15px; line-height: 1; display: none; align-items: center; justify-content: center; }
+      @media (max-width: 980px) { .panel-close { display: inline-flex; } }
+      .area-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+      .area-tabs::-webkit-scrollbar { display: none; }
+      .area-tabs button {
+        appearance: none; font: inherit; cursor: pointer; white-space: nowrap;
+        background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px;
+        color: var(--ink-2); padding: 5px 11px; min-height: 32px; font-size: 12.5px; font-weight: 800; flex: none;
+      }
+      .area-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .panel-body { padding: 12px 14px 6px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .cands { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+      .cand {
+        display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer;
+        background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 11px 12px;
+      }
+      .cand:hover { border-color: var(--pine); background: #fcfffd; }
+      .cand:focus-visible { outline: 3px solid var(--pine); outline-offset: 1px; }
+      .cand.is-current { border-color: var(--pine); background: var(--pine-soft); }
+      .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+      .cand .c-name { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+      .cand .c-now { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--pine); border-radius: 4px; padding: 0 5px; }
+      .cand .c-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-top: 3px; }
+      .cand .c-tip { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+      .cand .c-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; }
+      .cand .c-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+      .cand .c-map { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; color: var(--pine-deep); text-decoration: none; border-bottom: 1px solid transparent; flex: none; min-height: 30px; }
+      .cand .c-map:hover { border-bottom-color: var(--pine-deep); }
+      .panel-note { font-size: 11.5px; color: var(--ink-3); margin: 2px 2px 8px; }
+      .panel-empty { padding: 10px 2px 14px; color: var(--ink-2); font-size: 13.5px; }
+      .panel-empty strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+      .panel-empty ul { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-3); }
+      .panel-foot { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); border-top: 1.5px solid var(--line); background: #fff; display: grid; gap: 7px; }
+      .btn-free {
+        appearance: none; font: inherit; cursor: pointer; width: 100%;
+        background: var(--bg); border: 1.5px dashed var(--line-strong); border-radius: 10px;
+        color: var(--ink-2); padding: 9px 12px; min-height: 42px; font-size: 13px; font-weight: 700;
+      }
+      .btn-free:hover { border-color: var(--pine); color: var(--pine-deep); }
+
+      /* 모바일 바텀시트 */
+      @media (max-width: 980px) {
+        .panel {
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+          border-radius: 18px 18px 0 0; border-bottom: 0;
+          max-height: 84vh; display: flex; flex-direction: column;
+          transform: translateY(103%); transition: transform .24s ease;
+          box-shadow: 0 -14px 34px rgba(27,36,48,.18);
+        }
+        .panel.open { transform: translateY(0); }
+        .backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(18,24,20,.34); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+        .backdrop.open { opacity: 1; pointer-events: auto; }
+        body.sheet-open { overflow: hidden; }
+      }
+      @media (min-width: 981px) { .backdrop { display: none; } }
+
+      /* ── 네코체크 연계 ───────────────────── */
+      .pass-card { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 20px; align-items: center; background: var(--ink); color: #f2efe6; border-radius: var(--radius); padding: 20px 22px; }
+      .pass-card .pc-label { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #d9b46a; margin-bottom: 6px; }
+      .pass-card h2 { margin: 0 0 6px; font-size: 19px; font-weight: 400; color: #fff; }
+      .pass-card p { margin: 0; font-size: 13px; color: #cfd6d1; max-width: 40em; }
+      .pass-card p b { color: #fff; }
+      .pass-card .go {
+        display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+        background: #f2efe6; color: var(--ink); border-radius: 10px; padding: 11px 16px; min-height: 46px;
+        font-size: 13.5px; font-weight: 800; white-space: nowrap;
+      }
+      .pass-card .go:hover { background: #fff; }
+      @media (max-width: 700px) { .pass-card { grid-template-columns: 1fr; } .pass-card .go { justify-self: start; } }
+
+      /* ── 사용법 · 팁 ─────────────────────── */
+      .block { margin-top: 34px; }
+      .block > h2 { margin: 0 0 4px; font-size: 21px; font-weight: 400; }
+      .block > .sub { margin: 0 0 16px; color: var(--ink-2); font-size: 13.5px; }
+      .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+      .step { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }
+      .step .n { font-family: "Gowun Dodum", serif; font-size: 13px; color: var(--hako); font-weight: 400; }
+      .step h3 { margin: 4px 0 5px; font-size: 15px; font-weight: 800; }
+      .step p { margin: 0; font-size: 13px; color: var(--ink-2); }
+      .notes { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
+      .notes ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+      .notes li { margin-bottom: 6px; }
+      .notes li:last-child { margin-bottom: 0; }
+      .notes b { color: var(--ink); }
+
+      details.faq { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 0 18px; }
+      details.faq + details.faq { margin-top: 10px; }
+      details.faq summary { cursor: pointer; padding: 14px 0; font-size: 14.5px; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 8px; }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after { content: "+"; margin-left: auto; color: var(--ink-3); font-weight: 700; }
+      details.faq[open] summary::after { content: "–"; }
+      details.faq .a { padding: 0 0 16px; font-size: 13.5px; color: var(--ink-2); }
+
+      /* ── 푸터 ───────────────────────────── */
+      footer { margin-top: 40px; border-top: 1.5px solid var(--line); padding-top: 18px; color: var(--ink-2); font-size: 12.5px; }
+      footer p { margin: 0 0 7px; max-width: 74em; }
+      footer a { color: var(--pine-deep); font-weight: 700; }
+      footer .policy-link { margin-top: 12px; }
+      footer .policy-link a { display: inline-flex; align-items: center; min-height: 44px; }
+
+      /* ── 토스트 ─────────────────────────── */
+      .toast {
+        position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px);
+        background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.45;
+        border-radius: 10px; padding: 11px 16px; max-width: calc(100vw - 32px); text-align: center;
+        opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 80;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .slot, .cand, .act, .seg button, .topnav a, .pass-card .go { transition: background .14s ease, border-color .14s ease, color .14s ease; }
+      }
+    </style>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4619135327388613"
+         crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="topbar">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true">旅</span>
+          <span><b>투어체크</b> <span class="en">TOUR CHECK</span></span>
+        </a>
+        <nav class="topnav" aria-label="사이트">
+          <a href="/japan-pass/">네코체크 · 일본 교통패스</a>
+          <a href="/">망고체크 · 필리핀</a>
+        </nav>
+      </div>
+
+      <header class="hero">
+        <div class="eyebrow">TOUR CHECK · JAPAN</div>
+        <h1 class="display">클릭으로 짜는<br /><span class="hl">일본 여행 일정</span></h1>
+        <p>도쿄·오사카·후쿠오카, 2박 3일부터 4박 5일까지. 시간대 칸을 누르면 그 권역에 어울리는 후보가 열리고, 마음에 드는 곳을 한 번 누르면 바로 바뀝니다.</p>
+        <div class="meta">
+          <span><i></i>실존하는 명소·식당만</span>
+          <span><i></i>가입 없이 링크로 공유</span>
+          <span><i></i>모든 계산은 브라우저 안에서</span>
+        </div>
+      </header>
+
+      <section class="setup" aria-label="여행 조건">
+        <div class="setup-row">
+          <div class="setup-field">
+            <span class="flabel" id="cityLabel">도시</span>
+            <div class="seg" id="citySeg" role="group" aria-labelledby="cityLabel"></div>
+          </div>
+          <div class="setup-field">
+            <span class="flabel" id="durLabel">기간</span>
+            <div class="seg" id="durSeg" role="group" aria-labelledby="durLabel"></div>
+          </div>
+          <div class="setup-field">
+            <span class="flabel" id="styleLabel">여행 스타일</span>
+            <div class="seg styles" id="styleSeg" role="group" aria-labelledby="styleLabel"></div>
+          </div>
+        </div>
+        <div class="setup-foot">
+          <span class="hint" id="setupHint">스타일을 고르면 초안이 자동으로 짜여요. 마음에 안 드는 칸만 눌러서 바꾸면 됩니다.</span>
+          <button type="button" class="act" id="copyLinkBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>
+            일정 링크 복사
+          </button>
+          <button type="button" class="act primary" id="copyTextBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            일정 텍스트 복사
+          </button>
+          <button type="button" class="act" id="resetBtn">초기화</button>
+        </div>
+      </section>
+
+      <div class="layout">
+        <main class="days" id="days" aria-label="일차별 일정"></main>
+
+        <aside>
+          <section class="panel" id="panel" aria-label="후보 고르기" aria-live="polite">
+            <div class="panel-head">
+              <div class="sheet-grab" aria-hidden="true"></div>
+              <div class="ph-top">
+                <span class="ph-when" id="panelWhen">후보 고르기</span>
+                <button type="button" class="panel-close" id="panelClose" aria-label="닫기">✕</button>
+              </div>
+              <h2 id="panelTitle">시간대를 눌러 주세요</h2>
+            </div>
+            <div class="area-tabs" id="areaTabs" role="group" aria-label="권역 선택" hidden></div>
+            <div class="panel-body" id="panelBody"></div>
+            <div class="panel-foot" id="panelFoot" hidden>
+              <button type="button" class="btn-free" id="freeBtn">이 시간대는 자유시간으로 비우기</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="backdrop" id="backdrop"></div>
+
+      <section class="pass-card" aria-label="교통패스 계산 연계">
+        <div>
+          <div class="pc-label">NEKO CHECK</div>
+          <h2 class="display">이 일정, 교통패스가 이득일까요?</h2>
+          <p id="passNote">일정을 짜고 나면 하루에 몇 번 이동하는지 대충 감이 옵니다. 그 숫자를 네코체크에 넣으면 패스와 교통카드 중 뭐가 싼지 바로 나옵니다.</p>
+        </div>
+        <a class="go" id="passLink" href="/japan-pass/">네코체크에서 계산하기 →</a>
+      </section>
+
+      <section class="block" aria-label="사용법">
+        <h2 class="display">이렇게 쓰세요</h2>
+        <p class="sub">세 번만 누르면 하루가 완성됩니다.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="n">01</div>
+            <h3>도시·기간·스타일 고르기</h3>
+            <p>위에서 세 가지만 고르면 일정 초안이 바로 짜입니다. 첫 방문이면 '첫 방문 핵심'부터.</p>
+          </article>
+          <article class="step">
+            <div class="n">02</div>
+            <h3>아쉬운 칸만 눌러 바꾸기</h3>
+            <p>오전·점심·오후·저녁 칸을 누르면 같은 권역의 후보가 열립니다. 권역 탭으로 다른 동네도 볼 수 있어요.</p>
+          </article>
+          <article class="step">
+            <div class="n">03</div>
+            <h3>링크나 텍스트로 보내기</h3>
+            <p>일정 링크를 복사하면 같은 일정이 그대로 열리고, 텍스트는 카톡·메모장에 붙여넣으면 됩니다.</p>
+          </article>
+        </div>
+        <div class="notes">
+          <ul>
+            <li><b>이동은 권역 단위로.</b> 하루에 두 권역을 넘기면 이동만 하루가 갑니다. 하루는 한 동네 + 옆 동네 정도가 알맞아요.</li>
+            <li><b>점심은 줄이 짧은 곳으로.</b> 유명한 집은 11시 30분 이전이나 14시 이후가 훨씬 편합니다.</li>
+            <li><b>자유시간도 일정입니다.</b> 칸을 비워 두면 그 시간에 쉬거나 근처를 걷는 걸로 남겨 둘 수 있어요.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" aria-label="자주 묻는 질문">
+        <h2 class="display">자주 묻는 것</h2>
+        <p class="sub">일정을 짜다 막히는 부분만 짧게.</p>
+        <details class="faq">
+          <summary>여기 나오는 가게·명소는 진짜 있나요?</summary>
+          <div class="a">네. 실제로 운영 중인 곳만 넣었고, 일본어 이름으로 구글맵 검색 링크를 걸었습니다. 다만 영업시간·휴무일·가격은 바뀌니 출발 전에 지도 링크로 한 번 더 확인하세요. 예약제인 곳(지브리 미술관, teamLab 등)은 미리 잡아야 합니다.</div>
+        </details>
+        <details class="faq">
+          <summary>2박 3일인데 하루에 몇 곳이 적당한가요?</summary>
+          <div class="a">도쿄처럼 넓은 도시는 하루 3~4곳, 오사카·후쿠오카는 4곳까지도 가능합니다. 이 앱의 초안도 그 기준으로 짜여 있어요. 더 넣고 싶으면 오후 칸을 하나 더 쓰는 대신 저녁을 그 동네에서 먹는 식으로 묶으세요.</div>
+        </details>
+        <details class="faq">
+          <summary>만든 일정을 친구에게 보내려면?</summary>
+          <div class="a">'일정 링크 복사'를 누르면 지금 짠 일정이 주소 안에 담깁니다. 그 링크를 열면 같은 일정이 그대로 복원돼요. 서버에 저장하지 않으니 링크를 잃으면 사라집니다. 카톡에 바로 붙일 거면 '일정 텍스트 복사'가 편합니다.</div>
+        </details>
+      </section>
+
+      <footer>
+        <p>일정 후보는 2026년 12월 기준으로 실제 운영 중인 장소만 골라 담았어요. 영업시간·휴무·요금은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요.</p>
+        <p>기준일 2026-12-09 · 개인정보를 수집하지 않아요(일정은 주소에만 담기고 서버로 가지 않습니다).</p>
+        <p>문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a> — 빠진 명소나 바뀐 정보를 알려주시면 반영할게요.</p>
+        <p class="policy-link"><a href="/privacy/">개인정보처리방침</a></p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "투어체크",
+        "url": "https://wingsh.github.io/tourcheck/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko",
+        "description": "도쿄·오사카·후쿠오카 2박 3일~4박 5일 일본 여행 일정을 클릭으로 짜는 도구. 권역·시간대별 후보를 골라 일정을 만들고 링크로 공유합니다.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
+
+    <script>
+      /* ============================================================
+         투어체크 — 데이터
+         slot: m=오전 l=점심 a=오후 d=저녁
+         c: 도시, a: 권역 인덱스, n: 이름, j: 일본어 이름(지도 검색용)
+         k: 종류, s: 어울리는 시간대, d: 한 줄 설명, t: 소요시간·팁
+         ============================================================ */
+      var CITIES = {
+        tokyo: {
+          name: "도쿄", jp: "東京", short: "도쿄",
+          areas: ["신주쿠", "시부야·하라주쿠", "아사쿠사·우에노", "긴자·츠키지", "롯폰기·오다이바", "기치조지·나카메구로"],
+          pass: { name: "Tokyo Subway Ticket", note: "도쿄는 지하철을 하루 4번 넘게 타면 24시간권(1,000엔)이 교통카드보다 쌉니다." }
+        },
+        osaka: {
+          name: "오사카", jp: "大阪", short: "오사카",
+          areas: ["난바·도톤보리", "우메다·나카노시마", "신세카이·텐노지", "오사카성·쿄바시", "교토·나라"],
+          pass: { name: "오사카 주유패스", note: "오사카는 하루에 지하철을 4번 이상 타거나 관광지를 2곳 이상 간다면 주유패스가 이득입니다." }
+        },
+        fukuoka: {
+          name: "후쿠오카", jp: "福岡", short: "후쿠오카",
+          areas: ["하카타·나카스", "텐진·다이묘", "오호리·모모치", "다자이후·이토시마"],
+          pass: { name: "후쿠오카 지하철 1일권", note: "후쿠오카는 하카타~텐진을 하루 3번 넘게 오가면 지하철 1일권(640엔)이 이득입니다." }
+        }
+      };
+
+      var PLACES = {
+        /* ── 도쿄 ─────────────────────────────── */
+        "sh-gyoen": { c: "tokyo", a: 0, n: "신주쿠 교엔", j: "新宿御苑", k: "정원", s: "ma", d: "도심 한가운데 58만㎡ 정원. 잔디밭에 앉아 쉬기 좋고 봄 벚꽃·가을 단풍이 특히 좋아요.", t: "약 1시간 30분 · 입장 500엔 · 월요일 휴원" },
+        "sh-tocho": { c: "tokyo", a: 0, n: "도쿄도청 남전망실", j: "東京都庁展望室", k: "전망대", s: "ma", d: "202m 무료 전망실. 날이 맑으면 멀리 후지산까지 보여요.", t: "약 40분 · 무료 · 9시 30분부터" },
+        "sh-iseitan": { c: "tokyo", a: 0, n: "이세탄 신주쿠 본점", j: "伊勢丹新宿店", k: "백화점", s: "a", d: "지하 식품관 디저트가 유명해요. 쇼핑을 마지막 날 몰아 하기 좋습니다.", t: "약 1시간 · 20시 마감" },
+        "sh-fuunji": { c: "tokyo", a: 0, n: "후운지", j: "風雲児", k: "라멘", s: "l", d: "신주쿠 대표 츠케멘. 진한 닭·멸치 육수에 굵은 면을 찍어 먹어요.", t: "약 40분 · 오픈 전부터 줄서요" },
+        "sh-udonshin": { c: "tokyo", a: 0, n: "우동 신", j: "うどん慎", k: "우동", s: "l", d: "쫄깃한 수타 우동. 계란·튀김 토핑이 인기예요.", t: "약 40분 · 대기가 길어 오픈 직후가 편해요" },
+        "sh-tsurutontan": { c: "tokyo", a: 0, n: "츠루톤탄 신주쿠", j: "つるとんたん", k: "우동", s: "ld", d: "그릇이 큰 우동집. 밤늦게까지 해서 저녁을 놓쳤을 때 편해요.", t: "약 45분 · 늦게까지 영업" },
+        "sh-omoide": { c: "tokyo", a: 0, n: "오모이데요코초", j: "思い出横丁", k: "이자카야 골목", s: "d", d: "신주쿠역 옆 골목에 야키토리·이자카야 60여 곳. 연기 자욱한 노포 분위기예요.", t: "약 1시간 30분 · 현금 준비" },
+        "sh-goldengai": { c: "tokyo", a: 0, n: "신주쿠 골든가이", j: "新宿ゴールデン街", k: "바 골목", s: "d", d: "6평 남짓한 바 200여 곳이 모인 골목. 초행은 층수가 적힌 간판 가게가 편해요.", t: "약 1시간 · 좌석이 좁아요" },
+        "sh-kabukicho": { c: "tokyo", a: 0, n: "가부키초", j: "歌舞伎町", k: "거리", s: "ad", d: "네온이 켜지는 거리. 낮엔 볼거리, 밤엔 야경이 볼만해요.", t: "약 40분 · 유흥 유도에 주의" },
+        "sh-nagi": { c: "tokyo", a: 0, n: "라멘 나기", j: "ラーメン凪", k: "라멘", s: "ld", d: "멸치 육수를 진하게 뽑은 니보시 라멘. 골든가이 안의 작은 가게예요.", t: "약 40분" },
+        "sh-takano": { c: "tokyo", a: 0, n: "타카노 프루츠팔러", j: "タカノフルーツパーラー", k: "카페", s: "a", d: "제철 과일 디저트 전문점. 걷다 지칠 때 쉬어 가기 좋아요.", t: "약 40분 · 신주쿠 3초메" },
+        "sh-chuopark": { c: "tokyo", a: 0, n: "신주쿠 중앙공원", j: "新宿中央公園", k: "공원", s: "ma", d: "고층 빌딩 사이 공원. 아침에 산책·조깅하는 사람이 많아요.", t: "약 30분" },
+
+        "sb-meiji": { c: "tokyo", a: 1, n: "메이지 신궁", j: "明治神宮", k: "신사", s: "ma", d: "원시림 같은 숲길을 15분쯤 걸어 들어가 참배하는 곳. 도심인데 공기가 달라요.", t: "약 1시간" },
+        "sb-yoyogi": { c: "tokyo", a: 1, n: "요요기 공원", j: "代々木公園", k: "공원", s: "ma", d: "넓은 잔디밭. 아이를 뛰어놀게 하거나 피크닉하기 좋아요.", t: "약 40분" },
+        "sb-takeshita": { c: "tokyo", a: 1, n: "다케시타 거리", j: "竹下通り", k: "거리", s: "a", d: "하라주쿠 특유의 10대 문화 거리. 크레페·잡화점이 끝없이 이어져요.", t: "약 40분 · 주말엔 매우 붐벼요" },
+        "sb-omotesando": { c: "tokyo", a: 1, n: "오모테산도", j: "表参道", k: "거리", s: "a", d: "가로수를 따라 브랜드숍과 건축이 늘어선 거리. 걷기만 해도 좋아요.", t: "약 1시간" },
+        "sb-scramble": { c: "tokyo", a: 1, n: "시부야 스크램블 교차로", j: "渋谷スクランブル交差点", k: "명소", s: "ad", d: "한 번에 3천 명이 건넌다는 교차로. 주변 2층 카페에서 내려다보면 더 좋아요.", t: "약 20분" },
+        "sb-sky": { c: "tokyo", a: 1, n: "SHIBUYA SKY", j: "渋谷スカイ", k: "전망대", s: "a", d: "229m 루프탑. 해질 무렵에 올라가면 낮과 야경을 한 번에 봐요.", t: "약 1시간 · 사전 예약 권장" },
+        "sb-afuri": { c: "tokyo", a: 1, n: "아후리 하라주쿠", j: "阿夫利", k: "라멘", s: "l", d: "유자 향이 도는 시오 라멘. 담백해서 아이도 먹기 편해요.", t: "약 40분" },
+        "sb-eggs": { c: "tokyo", a: 1, n: "에그스앤띵스 하라주쿠", j: "エッグスンシングス", k: "카페", s: "l", d: "하와이식 팬케이크. 마카다미아 크림이 두툼해요.", t: "약 50분 · 웨이팅 있어요" },
+        "sb-maisen": { c: "tokyo", a: 1, n: "마이센 오모테산도", j: "まい泉", k: "돈카츠", s: "l", d: "돈카츠 노포. 점심 세트가 무난해요.", t: "약 50분" },
+        "sb-miyashita": { c: "tokyo", a: 1, n: "미야시타 파크", j: "宮下パーク", k: "쇼핑", s: "ad", d: "루프탑 정원이 있는 복합 공간. 식당가가 넓어 저녁 고르기 쉬워요.", t: "약 1시간" },
+        "sb-ichiran": { c: "tokyo", a: 1, n: "이치란 시부야", j: "一蘭", k: "라멘", s: "d", d: "1인 좌석 라멘. 늦은 시간에도 문을 열어요.", t: "약 40분 · 24시간" },
+        "sb-hachiko": { c: "tokyo", a: 1, n: "하치코 동상", j: "ハチ公像", k: "명소", s: "ma", d: "시부야역 앞 충견 하치코 동상. 약속 장소로도 유명해요.", t: "약 10분" },
+
+        "as-sensoji": { c: "tokyo", a: 2, n: "센소지", j: "浅草寺", k: "사찰", s: "ma", d: "도쿄에서 가장 오래된 절. 커다란 홍등 앞에서 사진 한 장은 필수예요.", t: "약 50분 · 이른 아침이 한산" },
+        "as-nakamise": { c: "tokyo", a: 2, n: "나카미세 상점가", j: "仲見世通り", k: "거리", s: "ma", d: "센소지로 이어지는 250m 상점가. 센베이·기념품이 끝까지 이어져요.", t: "약 40분" },
+        "as-skytree": { c: "tokyo", a: 2, n: "도쿄 스카이트리", j: "東京スカイツリー", k: "전망대", s: "a", d: "634m 전망대. 아래 상점가도 커서 비 오는 날 대안이 돼요.", t: "약 1시간 30분 · 예약하면 대기가 짧아요" },
+        "as-imahan": { c: "tokyo", a: 2, n: "이마한 아사쿠사", j: "今半", k: "스키야키", s: "ld", d: "얇게 썬 소고기를 달콤짭짤하게 익혀 먹는 스키야키. 점심 세트가 부담이 적어요.", t: "약 1시간 · 예약 권장" },
+        "as-daikokuya": { c: "tokyo", a: 2, n: "다이코쿠야 텐동", j: "大黒屋", k: "텐동", s: "l", d: "바삭하게 튀긴 튀김을 밥 위에 올린 텐동 노포. 줄이 길어요.", t: "약 40분 · 11시 오픈" },
+        "as-sushizanmai": { c: "tokyo", a: 2, n: "스시잔마이 아사쿠사", j: "すしざんまい", k: "스시", s: "ld", d: "24시간 스시. 늦은 저녁에도 부담 없어요.", t: "약 50분" },
+        "as-amayoko": { c: "tokyo", a: 2, n: "아메요코", j: "アメ横", k: "시장", s: "a", d: "우에노역 아래 시장 골목. 건어물·과일·간식이 값싸요.", t: "약 40분" },
+        "as-ueno": { c: "tokyo", a: 2, n: "우에노 공원·박물관", j: "上野公園", k: "공원", s: "a", d: "공원 안에 국립박물관·서양미술관·동물원이 모여 있어요. 비 오는 날 특히 좋아요.", t: "약 2시간 · 월요일 휴관이 많아요" },
+        "as-yanaka": { c: "tokyo", a: 2, n: "야나카 긴자", j: "谷中銀座", k: "거리", s: "a", d: "옛 정취가 남은 상점가. 고양이 가게와 간식집이 많아요.", t: "약 40분" },
+        "as-kappabashi": { c: "tokyo", a: 2, n: "가파바시 도구가", j: "かっぱ橋道具街", k: "거리", s: "ma", d: "주방용품·식칼 거리. 일본 그릇을 사 오기 좋아요.", t: "약 40분 · 10시 이후" },
+        "as-sumida": { c: "tokyo", a: 2, n: "스미다 강변", j: "隅田公園", k: "공원", s: "ad", d: "스카이트리를 강 건너에서 보는 산책로. 저녁 조명이 예뻐요.", t: "약 40분" },
+        "as-beer": { c: "tokyo", a: 2, n: "가미야 바", j: "神谷バー", k: "이자카야", s: "d", d: "1880년부터 이어진 전기브란(브랜디+진) 바. 아사쿠사 밤의 명물이에요.", t: "약 1시간 · 현금 결제" },
+        "as-irokawa": { c: "tokyo", a: 2, n: "이로카와", j: "うなぎ色川", k: "장어", s: "d", d: "아사쿠사 장어 노포. 겉은 바삭하고 속은 부드러워요.", t: "약 1시간 · 재료 소진 시 마감" },
+
+        "gz-tsukiji": { c: "tokyo", a: 3, n: "츠키지 장외시장", j: "築地場外市場", k: "시장", s: "ml", d: "해산물 덮밥·타마고야키·건어물. 아침 일찍 갈수록 활기차요.", t: "약 1시간 30분 · 대부분 5~14시" },
+        "gz-imperial": { c: "tokyo", a: 3, n: "황거 외원", j: "皇居外苑", k: "공원", s: "ma", d: "넓은 잔디와 소나무. 천천히 걷기 좋아요.", t: "약 40분" },
+        "gz-kabukiza": { c: "tokyo", a: 3, n: "가부키자", j: "歌舞伎座", k: "극장", s: "ma", d: "가부키 전용 극장. 막별로 짧게 볼 수 있고 지하 상점가만 둘러봐도 좋아요.", t: "약 1시간 · 막별 좌석은 당일 판매" },
+        "gz-ginza": { c: "tokyo", a: 3, n: "긴자 주오도리", j: "銀座中央通り", k: "거리", s: "a", d: "백화점과 플래그십이 늘어선 거리. 주말엔 차 없는 거리로 바뀌어요.", t: "약 1시간" },
+        "gz-itoya": { c: "tokyo", a: 3, n: "이토야", j: "伊東屋", k: "문구", s: "a", d: "12층 문구점. 엽서·만년필·기념품 고르기 좋아요.", t: "약 40분" },
+        "gz-hamarikyu": { c: "tokyo", a: 3, n: "하마리큐 정원", j: "浜離宮恩賜庭園", k: "정원", s: "a", d: "바다에 접한 정원. 차실에서 말차 한 잔 마시고 오세요.", t: "약 1시간 · 입장 300엔" },
+        "gz-tokyo-st": { c: "tokyo", a: 3, n: "도쿄역 마루노우치 역사", j: "東京駅丸の内駅舎", k: "건축", s: "a", d: "붉은 벽돌 역사. 앞 광장에서 사진 찍기 좋아요.", t: "약 30분" },
+        "gz-kagari": { c: "tokyo", a: 3, n: "긴자 카가리", j: "銀座 篝", k: "라멘", s: "l", d: "닭 육수를 우유처럼 뽑아낸 토리파이탄 라멘.", t: "약 40분" },
+        "gz-ramen-st": { c: "tokyo", a: 3, n: "도쿄 라멘스트리트", j: "東京ラーメンストリート", k: "라멘", s: "l", d: "도쿄역 안에 유명 라멘집이 모여 있어요. 이동 중 점심에 편해요.", t: "약 40분" },
+        "gz-mitsukoshi": { c: "tokyo", a: 3, n: "긴자 미츠코시", j: "三越銀座", k: "백화점", s: "a", d: "지하 식품관이 특히 유명. 저녁 할인 시간대도 있어요.", t: "약 45분" },
+        "gz-rengatei": { c: "tokyo", a: 3, n: "렌가테이", j: "煉瓦亭", k: "요쇼쿠", s: "d", d: "1895년 문을 연 양식당. 돈카츠·오므라이스의 원조 격이에요.", t: "약 1시간 · 예약 불가" },
+        "gz-lion": { c: "tokyo", a: 3, n: "긴자 라이온", j: "銀座ライオン", k: "맥주홀", s: "d", d: "1934년부터 이어진 맥주홀. 생맥주와 양식이 무난해요.", t: "약 1시간" },
+        "gz-corrido": { c: "tokyo", a: 3, n: "긴자 코리도 거리", j: "コリドー街", k: "이자카야 골목", s: "d", d: "신바시 쪽 고가 아래로 이자카야·야키토리 집이 이어져요.", t: "약 1시간 30분" },
+
+        "rp-tokyotower": { c: "tokyo", a: 4, n: "도쿄 타워", j: "東京タワー", k: "전망대", s: "ad", d: "333m 빨간 타워. 밤 조명이 켜지면 아래에서 올려다보는 게 더 예뻐요.", t: "약 1시간 · 전망대는 입장료 있음" },
+        "rp-shiba": { c: "tokyo", a: 4, n: "시바 공원", j: "芝公園", k: "공원", s: "ma", d: "타워를 가장 가까이에서 보는 공원. 아침 산책이 좋아요.", t: "약 30분" },
+        "rp-roppongi": { c: "tokyo", a: 4, n: "롯폰기 힐스 전망대", j: "六本木ヒルズ展望台", k: "전망대", s: "ad", d: "도쿄시티뷰에서 도쿄 타워와 시내를 한눈에. 야경이 특히 좋아요.", t: "약 1시간" },
+        "rp-mori": { c: "tokyo", a: 4, n: "모리 미술관", j: "森美術館", k: "미술관", s: "a", d: "현대미술 전시. 전망대와 같은 건물이라 함께 보기 좋아요.", t: "약 1시간 30분 · 화요일 휴관" },
+        "rp-nact": { c: "tokyo", a: 4, n: "국립신미술관", j: "国立新美術館", k: "미술관", s: "a", d: "유리 곡면이 인상적인 미술관. 큰 기획전을 열어요.", t: "약 1시간 · 화요일 휴관" },
+        "rp-teamlab": { c: "tokyo", a: 4, n: "teamLab Planets", j: "チームラボプラネッツ", k: "체험", s: "ma", d: "맨발로 걷는 디지털 아트. 아이가 특히 좋아해요.", t: "약 2시간 · 사전 예약 필수" },
+        "rp-odaiba": { c: "tokyo", a: 4, n: "오다이바 해변공원", j: "お台場海浜公園", k: "공원", s: "ad", d: "레인보우 브리지가 보이는 해변. 노을 시간대가 좋아요.", t: "약 40분" },
+        "rp-gundam": { c: "tokyo", a: 4, n: "유니콘 건담상", j: "ユニコーンガンダム像", k: "명소", s: "a", d: "다이버시티 도쿄 플라자 앞 20m 건담. 정해진 시간에 움직여요.", t: "약 20분" },
+        "rp-azabu": { c: "tokyo", a: 4, n: "아자부주반 상점가", j: "麻布十番商店街", k: "거리", s: "ld", d: "오래된 상점가. 타코야키·쌀과자·과일집이 뒤섞여 있어요.", t: "약 40분" },
+        "rp-nodaiwa": { c: "tokyo", a: 4, n: "노다이와", j: "野田岩", k: "장어", s: "l", d: "200년 넘은 장어 노포. 쪄서 굽는 간토식 장어덮밥이에요.", t: "약 1시간 · 예약 권장" },
+        "rp-tsurutontan": { c: "tokyo", a: 4, n: "츠루톤탄 롯폰기", j: "つるとんたん", k: "우동", s: "d", d: "롯폰기에서 늦게까지 하는 우동집. 야경 보고 들르기 좋아요.", t: "약 45분" },
+        "rp-midtown": { c: "tokyo", a: 4, n: "도쿄 미드타운", j: "東京ミッドタウン", k: "쇼핑", s: "ma", d: "정원과 디자인숍, 21_21 디자인 사이트가 모여 있어요. 아침 산책로도 좋아요.", t: "약 1시간" },
+        "rp-aquacity": { c: "tokyo", a: 4, n: "아쿠아시티 오다이바", j: "アクアシティお台場", k: "쇼핑", s: "la", d: "오다이바 쇼핑몰. 푸드코트에서 바다를 보며 점심을 먹어요.", t: "약 1시간" },
+
+        "kj-ghibli": { c: "tokyo", a: 5, n: "미타카의 숲 지브리 미술관", j: "三鷹の森ジブリ美術館", k: "미술관", s: "ma", d: "지브리 작품 세계를 그대로 옮긴 미술관. 날짜·시간 지정 예약제예요.", t: "약 2시간 · 사전 예약 필수" },
+        "kj-inokashira": { c: "tokyo", a: 5, n: "이노카시라 공원", j: "井の頭公園", k: "공원", s: "ma", d: "호수와 숲이 있는 공원. 보트를 타거나 공원 안 동물원에도 갈 수 있어요.", t: "약 1시간" },
+        "kj-sato": { c: "tokyo", a: 5, n: "사토 멘치카츠", j: "吉祥寺さとう", k: "멘치카츠", s: "l", d: "기치조지 명물 멘치카츠. 고기 덩어리를 통째로 튀겨 소스에 찍어 먹어요.", t: "약 30분 · 줄이 길어요" },
+        "kj-iseya": { c: "tokyo", a: 5, n: "이세야 총본점", j: "いせや総本店", k: "야키토리", s: "ld", d: "기치조지에서 90년 넘은 야키토리 노포. 낮부터 연기가 납니다.", t: "약 1시간 · 현금" },
+        "kj-starbucks": { c: "tokyo", a: 5, n: "스타벅스 리저브 로스터리", j: "スターバックス リザーブ ロースタリー東京", k: "카페", s: "a", d: "메구로 강변 대형 로스터리. 4층 규모라 줄이 빨리 빠져요.", t: "약 50분" },
+        "kj-tsutaya": { c: "tokyo", a: 5, n: "다이칸야마 츠타야 서점", j: "代官山蔦屋書店", k: "서점", s: "ma", d: "서점·카페·잡화가 이어진 공간. 비 오는 날 산책 대안이에요.", t: "약 50분" },
+        "kj-nakameguro": { c: "tokyo", a: 5, n: "나카메구로", j: "中目黒", k: "거리", s: "ad", d: "메구로 강을 따라 카페와 편집숍. 저녁엔 조용한 골목 산책이 좋아요.", t: "약 50분" },
+        "kj-harmonica": { c: "tokyo", a: 5, n: "하모니카 요코초", j: "ハーモニカ横丁", k: "이자카야 골목", s: "d", d: "기치조지역 옆 골목. 작은 가게가 빽빽하게 붙어 있어요.", t: "약 1시간 30분" },
+        "kj-atre": { c: "tokyo", a: 5, n: "아트레 기치조지", j: "アトレ吉祥寺", k: "쇼핑", s: "la", d: "기치조지역과 바로 이어진 상점가. 식당가가 있어 비 오는 날 편해요.", t: "약 50분" },
+
+        /* ── 오사카 ───────────────────────────── */
+        "nb-kuromon": { c: "osaka", a: 0, n: "쿠로몬 시장", j: "黒門市場", k: "시장", s: "ml", d: "해산물 꼬치·과일·타코야키. 아침에 갈수록 활기가 넘쳐요.", t: "약 1시간 · 9~17시" },
+        "nb-dotonbori": { c: "osaka", a: 0, n: "도톤보리", j: "道頓堀", k: "거리", s: "ad", d: "운하 양쪽으로 간판이 겹겹이. 저녁에 불이 켜지면 사진이 잘 나와요.", t: "약 40분" },
+        "nb-gllico": { c: "osaka", a: 0, n: "글리코 사인", j: "グリコ看板", k: "명소", s: "a", d: "도톤보리의 상징. 에비스바시 다리에서 정면으로 보여요.", t: "약 10분" },
+        "nb-shinsaibashi": { c: "osaka", a: 0, n: "신사이바시스지 상점가", j: "心斎橋筋商店街", k: "거리", s: "a", d: "600m 아케이드. 비가 와도 쇼핑할 수 있어요.", t: "약 1시간" },
+        "nb-amerikamura": { c: "osaka", a: 0, n: "아메리카무라", j: "アメリカ村", k: "거리", s: "a", d: "빈티지숍과 스트리트 패션. 신사이바시에서 걸어서 10분이에요.", t: "약 40분" },
+        "nb-mizuno": { c: "osaka", a: 0, n: "미즈노", j: "美津の", k: "오코노미야키", s: "l", d: "도톤보리 오코노미야키 노포. 돼지고기·해산물이 든 '미즈노야키'가 대표예요.", t: "약 50분 · 줄이 길어요" },
+        "nb-wanaka": { c: "osaka", a: 0, n: "와나카 타코야키", j: "たこ焼きわなか", k: "타코야키", s: "l", d: "겉은 바삭, 속은 촉촉한 타코야키. 도톤보리에서 한 줄 세우면 돼요.", t: "약 20분" },
+        "nb-ichiran": { c: "osaka", a: 0, n: "이치란 도톤보리", j: "一蘭 道頓堀", k: "라멘", s: "ld", d: "하카타식 돈코츠 라멘. 1인 좌석이라 혼자서도 편해요.", t: "약 40분 · 24시간" },
+        "nb-jiyuken": { c: "osaka", a: 0, n: "지유켄", j: "自由軒", k: "카레", s: "l", d: "1912년 창업. 달걀을 비벼 먹는 명물 카레라이스예요.", t: "약 30분" },
+        "nb-horai": { c: "osaka", a: 0, n: "551蓬莱", j: "551蓬莱", k: "부타만", s: "l", d: "돼지고기 만두 '부타만'. 줄 서서 사서 길에서 먹는 맛이에요.", t: "약 15분" },
+        "nb-kani": { c: "osaka", a: 0, n: "카니도라쿠", j: "かに道楽", k: "게요리", s: "d", d: "도톤보리 큰 게 간판의 그 집. 게 코스가 여럿이에요.", t: "약 1시간 30분 · 예약 권장" },
+        "nb-hozenji": { c: "osaka", a: 0, n: "호젠지 요코초", j: "法善寺横丁", k: "이자카야 골목", s: "d", d: "돌바닥 좁은 골목. 물을 뿌려 기도하는 미즈카케 후도가 있어요.", t: "약 1시간" },
+        "nb-hariju": { c: "osaka", a: 0, n: "하리주", j: "はり重", k: "스키야키", s: "d", d: "1919년 창업한 소고기 전문점. 스키야키와 규동이 대표예요.", t: "약 1시간 30분" },
+        "nb-parks": { c: "osaka", a: 0, n: "난바 파크스", j: "なんばパークス", k: "쇼핑", s: "ma", d: "루프탑 정원이 있는 쇼핑몰. 저녁까지 편하게 시간을 보내요.", t: "약 1시간" },
+        "nb-denden": { c: "osaka", a: 0, n: "닛폰바시 덴덴타운", j: "でんでんタウン", k: "상점가", s: "ma", d: "전자제품·오타쿠 상가. 10시 이후 문을 열어요.", t: "약 1시간" },
+
+        "um-osaka-st": { c: "osaka", a: 1, n: "오사카역", j: "大阪駅", k: "건축", s: "ma", d: "역 위로 거대한 지붕과 광장. 그랜드 프론트와 이어져 있어요.", t: "약 30분" },
+        "um-skybuilding": { c: "osaka", a: 1, n: "우메다 스카이빌딩 공중정원", j: "梅田スカイビル空中庭園", k: "전망대", s: "ad", d: "173m 공중정원. 두 빌딩을 잇는 다리에서 야경을 봐요.", t: "약 1시간" },
+        "um-hepfive": { c: "osaka", a: 1, n: "HEP FIVE 관람차", j: "ヘップファイブ", k: "명소", s: "a", d: "건물 위 빨간 관람차. 15분쯤 천천히 돌아요.", t: "약 30분" },
+        "um-grandfront": { c: "osaka", a: 1, n: "그랜드 프론트 오사카", j: "グランフロント", k: "쇼핑", s: "a", d: "오사카역 위 대형 몰. 식당가가 넓어 저녁까지 해결돼요.", t: "약 1시간" },
+        "um-nakanoshima": { c: "osaka", a: 1, n: "나카노시마", j: "中之島", k: "거리", s: "ma", d: "강 사이 섬에 클래식한 건물이 늘어선 산책로.", t: "약 50분" },
+        "um-nakanoshima-museum": { c: "osaka", a: 1, n: "오사카 나카노시마 미술관", j: "大阪中之島美術館", k: "미술관", s: "a", d: "2022년 개관한 검은 건물 미술관. 기획전이 좋아요.", t: "약 1시간 30분 · 월요일 휴관" },
+        "um-yukari": { c: "osaka", a: 1, n: "유카리", j: "お好み焼きゆかり", k: "오코노미야키", s: "l", d: "오사카식 오코노미야키 전문점. 우메다에 지점이 여럿이에요.", t: "약 45분" },
+        "um-mimiu": { c: "osaka", a: 1, n: "미미우", j: "美々卯", k: "우동", s: "l", d: "오사카 우동·우스타니 노포. 점심 정식이 든든해요.", t: "약 50분" },
+        "um-hankyu": { c: "osaka", a: 1, n: "한큐백화점 지하", j: "阪急百貨店", k: "백화점", s: "l", d: "지하 식품관 '한큐 푸드'가 유명. 도시락을 사서 나카노시마에서 먹어도 좋아요.", t: "약 40분" },
+        "um-shokudogai": { c: "osaka", a: 1, n: "신우메다 식도가이", j: "新梅田食道街", k: "이자카야 골목", s: "d", d: "오사카역 옆 좁은 골목에 가게 수십 곳. 서서 먹는 집도 많아요.", t: "약 1시간" },
+        "um-science": { c: "osaka", a: 1, n: "오사카시 과학관", j: "大阪市立科学館", k: "박물관", s: "ma", d: "나카노시마 과학관. 플라네타리움과 체험 전시가 있어요.", t: "약 1시간 30분 · 월요일 휴관" },
+        "um-kitashinchi": { c: "osaka", a: 1, n: "기타신치", j: "北新地", k: "이자카야 골목", s: "d", d: "오사카역 남쪽의 요리·술집 거리. 예약하고 가는 집이 많아요.", t: "약 1시간 30분" },
+
+        "sn-tsutenkaku": { c: "osaka", a: 2, n: "츠텐카쿠", j: "通天閣", k: "전망대", s: "ad", d: "신세카이의 상징. 전망대에서 시내가 내려다보여요.", t: "약 50분" },
+        "sn-shinsekai": { c: "osaka", a: 2, n: "신세카이", j: "新世界", k: "거리", s: "ld", d: "쿠시카츠 집과 간판이 빽빽한 거리. 밤이 더 활기차요.", t: "약 1시간" },
+        "sn-janjan": { c: "osaka", a: 2, n: "잔잔 요코초", j: "ジャンジャン横丁", k: "이자카야 골목", s: "ld", d: "신세카이의 옛 골목. 서서 먹는 쿠시카츠·삿포로 라멘집이 있어요.", t: "약 1시간" },
+        "sn-daruma": { c: "osaka", a: 2, n: "다루마 쿠시카츠", j: "串カツだるま", k: "쿠시카츠", s: "ld", d: "신세카이 쿠시카츠 본점. 소스를 두 번 찍으면 안 되는 규칙이 있어요.", t: "약 50분 · 현금" },
+        "sn-abeno": { c: "osaka", a: 2, n: "아베노 하루카스", j: "あべのハルカス", k: "전망대", s: "a", d: "300m 전망대 '하루카스 300'. 오사카 시내를 통째로 내려다봐요.", t: "약 1시간" },
+        "sn-tennoji": { c: "osaka", a: 2, n: "텐노지 공원", j: "天王寺公園", k: "공원", s: "a", d: "공원·동물원·미술관이 한데 모여 있어요. 가족이면 여기서 반나절.", t: "약 1시간 30분" },
+        "sn-shitennoji": { c: "osaka", a: 2, n: "시텐노지", j: "四天王寺", k: "사찰", s: "ma", d: "593년 창건. 일본에서 가장 오래된 관사 가운데 하나예요.", t: "약 40분" },
+        "sn-sumiyoshi": { c: "osaka", a: 2, n: "스미요시타이샤", j: "住吉大社", k: "신사", s: "ma", d: "전국 스미요시 신사의 총본산. 붉은 도리이와 태고 다리가 유명해요.", t: "약 50분" },
+        "sn-isshinji": { c: "osaka", a: 2, n: "잇신지", j: "一心寺", k: "사찰", s: "a", d: "시신을 뼈로 모시는 절. '뼈불상'으로 알려져 있어요.", t: "약 30분" },
+        "sn-spaworld": { c: "osaka", a: 2, n: "스파월드", j: "スパワールド", k: "온천", s: "ad", d: "세계의 대온천을 옮겨 놓은 온천 시설. 여행 중 하루 피로를 풀기 좋아요.", t: "약 2시간" },
+        "sn-zoo": { c: "osaka", a: 2, n: "텐노지 동물원", j: "天王寺動物園", k: "동물원", s: "ma", d: "텐노지 공원 안 동물원. 아이와 반나절 보내기 좋아요.", t: "약 2시간 · 월요일 휴관" },
+
+        "ok-osakajo": { c: "osaka", a: 3, n: "오사카성", j: "大阪城", k: "성", s: "ma", d: "천수각 8층 전망대에서 시내가 한눈에. 성 안에 역사 전시도 있어요.", t: "약 1시간 30분 · 입장 600엔" },
+        "ok-osakajo-park": { c: "osaka", a: 3, n: "오사카성 공원", j: "大阪城公園", k: "공원", s: "ma", d: "넓은 잔디와 해자. 봄 벚꽃 명소로 유명해요.", t: "약 1시간" },
+        "ok-nishinomaru": { c: "osaka", a: 3, n: "니시노마루 정원", j: "西の丸庭園", k: "정원", s: "a", d: "성 옆 정원. 벚꽃철엔 야간 개장을 해요.", t: "약 40분" },
+        "ok-history": { c: "osaka", a: 3, n: "오사카 역사박물관", j: "大阪歴史博物館", k: "박물관", s: "a", d: "10층에서 고대 오사카 궁전을 실물 크기로 재현해요. 오사카성 바로 옆.", t: "약 1시간 · 화요일 휴관" },
+        "ok-joterrace": { c: "osaka", a: 3, n: "JO-TERRACE OSAKA", j: "JO-TERRACE", k: "카페", s: "la", d: "성 앞 상업시설. 카페·식당이 모여 있어 쉬어 가기 좋아요.", t: "약 40분" },
+        "ok-starbucks": { c: "osaka", a: 3, n: "스타벅스 오사카성공원점", j: "スターバックス 大阪城公園", k: "카페", s: "l", d: "JO-TERRACE 안. 성을 보며 커피 한 잔 하기 좋아요.", t: "약 30분" },
+        "ok-kyobashi": { c: "osaka", a: 3, n: "쿄바시", j: "京橋", k: "이자카야 골목", s: "ld", d: "오사카성에서 한 정거장. 퇴근 후 이자카야·야키니쿠가 몰려 있어요.", t: "약 1시간 30분" },
+        "ok-tsuruhashi": { c: "osaka", a: 3, n: "츠루하시 시장", j: "鶴橋", k: "시장", s: "ad", d: "야키니쿠 골목과 재래시장. 오사카성에서 두 정거장이에요.", t: "약 1시간 30분 · 연기와 냄새 각오" },
+        "ok-cruise": { c: "osaka", a: 3, n: "오사카성 고우라이 유람선", j: "大阪城豪快", k: "체험", s: "a", d: "성 해자를 도는 20분 유람선. 성을 낮게 올려다보는 각도가 색달라요.", t: "약 30분 · 운항일 확인" },
+        "ok-temmangu": { c: "osaka", a: 3, n: "오사카 텐만구", j: "大阪天満宮", k: "신사", s: "ma", d: "텐진마쓰리 때 행렬이 지나가는 신사. 상점가와 붙어 있어요.", t: "약 30분" },
+        "ok-temma": { c: "osaka", a: 3, n: "텐마 이자카야 골목", j: "天満", k: "이자카야 골목", s: "d", d: "오사카성에서 걸어서 20분. 서민적인 술집이 골목마다 이어져요.", t: "약 1시간 30분" },
+
+        "kt-fushimi": { c: "osaka", a: 4, n: "후시미 이나리", j: "伏見稲荷大社", k: "신사", s: "m", d: "도리이가 터널을 이루는 산길. 중턱까지 40분, 정상까지 2시간이에요.", t: "약 1시간 · 이른 아침이 한산" },
+        "kt-kiyomizu": { c: "osaka", a: 4, n: "기요미즈데라", j: "清水寺", k: "사찰", s: "ma", d: "절벽에 세운 본당 '기요미즈노부타이'에서 교토 시내가 내려다보여요.", t: "약 1시간 30분" },
+        "kt-arashiyama": { c: "osaka", a: 4, n: "아라시야마 대나무숲", j: "嵐山竹林", k: "거리", s: "a", d: "대나무 숲길. 아침 일찍 가면 사람이 훨씬 적어요.", t: "약 1시간" },
+        "kt-nishiki": { c: "osaka", a: 4, n: "니시키 시장", j: "錦市場", k: "시장", s: "l", d: "교토의 부엌. 절임·생선·간식 가게가 400m 이어져요.", t: "약 1시간" },
+        "kt-gion": { c: "osaka", a: 4, n: "기온", j: "祇園", k: "거리", s: "ad", d: "하나미코지 돌길. 저녁엔 등불이 켜져 분위기가 확 달라져요.", t: "약 50분 · 사진 예의 주의" },
+        "kt-pontocho": { c: "osaka", a: 4, n: "폰토초", j: "先斗町", k: "골목", s: "d", d: "가모 강변의 좁은 골목. 저녁에 등불 켜진 거리가 예뻐요.", t: "약 40분" },
+        "kt-kyoto-st": { c: "osaka", a: 4, n: "교토역", j: "京都駅", k: "건축", s: "lad", d: "거대한 유리 역사. 이세탄 식당가와 전망 통로가 있어요.", t: "약 30분" },
+        "kt-nara": { c: "osaka", a: 4, n: "나라공원", j: "奈良公園", k: "공원", s: "ma", d: "사슴이 돌아다니는 공원. 아이가 제일 좋아하는 곳이에요.", t: "약 1시간 30분 · 오사카에서 45분" },
+        "kt-todaiji": { c: "osaka", a: 4, n: "도다이지", j: "東大寺", k: "사찰", s: "ma", d: "15m 높이의 대불. 규모에 말문이 막혀요.", t: "약 1시간" },
+        "kt-yudofu": { c: "osaka", a: 4, n: "난젠지 순쇼", j: "南禅寺 順正", k: "유도후", s: "l", d: "교토 두부 요리 '유도후' 전문점. 정원을 보며 먹어요.", t: "약 1시간" },
+        "kt-naramachi": { c: "osaka", a: 4, n: "나라 히가시무키 상점가", j: "東向商店街", k: "상점가", s: "la", d: "나라역 앞 아케이드 상점가. 점심·간식·기념품을 한 번에 해결해요.", t: "약 40분" },
+
+        /* ── 후쿠오카 ─────────────────────────── */
+        "hk-hakata-st": { c: "fukuoka", a: 0, n: "하카타역", j: "博多駅", k: "건축", s: "ma", d: "신칸센·지하철이 모이는 역. 데이토스에 라멘·기념품이 몰려 있어요.", t: "약 30분" },
+        "hk-kushida": { c: "fukuoka", a: 0, n: "쿠시다 신사", j: "櫛田神社", k: "신사", s: "ma", d: "하카타 기온 야마카사의 본거지. 거대한 야마카사 장식이 상시 전시돼요.", t: "약 40분" },
+        "hk-tochoji": { c: "fukuoka", a: 0, n: "도초지", j: "東長寺", k: "사찰", s: "ma", d: "일본 최대 목조 좌불상. 지옥·극락 체험 코너도 있어요.", t: "약 40분" },
+        "hk-kawabata": { c: "fukuoka", a: 0, n: "카와바타 상점가", j: "川端商店街", k: "거리", s: "ma", d: "하카타에서 가장 오래된 상점가. 간식·기념품이 값싸요.", t: "약 40분" },
+        "hk-canal": { c: "fukuoka", a: 0, n: "캐널시티 하카타", j: "キャナルシティ博多", k: "쇼핑", s: "ad", d: "운하가 흐르는 대형 몰. 정해진 시간에 분수·빛 쇼를 해요.", t: "약 1시간" },
+        "hk-asia-art": { c: "fukuoka", a: 0, n: "후쿠오카 아시아 미술관", j: "福岡アジア美術館", k: "미술관", s: "a", d: "아시아 현대미술. 캐널시티 바로 옆이라 함께 보기 좋아요.", t: "약 1시간 · 수요일 휴관" },
+        "hk-hakataza": { c: "fukuoka", a: 0, n: "하카타좌", j: "博多座", k: "극장", s: "a", d: "가부키·뮤지컬을 하는 극장. 한 막만 보는 좌석도 있어요.", t: "약 1시간" },
+        "hk-nakasu": { c: "fukuoka", a: 0, n: "나카스 강변", j: "中洲", k: "거리", s: "ad", d: "강 위에 네온이 비치는 밤 풍경. 야타이 거리가 이어져요.", t: "약 40분" },
+        "hk-yatai": { c: "fukuoka", a: 0, n: "나카스 야타이", j: "中洲屋台", k: "야타이", s: "d", d: "강변 포장마차. 라멘·꼬치·오뎅을 좁은 자리에서 나눠 먹어요.", t: "약 1시간 30분 · 18시 이후" },
+        "hk-shinshin": { c: "fukuoka", a: 0, n: "Shin-Shin 하카타", j: "博多らーめんShin-Shin", k: "라멘", s: "l", d: "돼지 뼈 육수가 진한 하카타 라멘. 하카타 데이토스 안에 있어요.", t: "약 30분" },
+        "hk-nagahama": { c: "fukuoka", a: 0, n: "나가하마야", j: "元祖長浜屋", k: "라멘", s: "l", d: "새벽부터 하는 하카타 라멘. 면 삶은 정도를 직접 골라요.", t: "약 30분" },
+        "hk-ichiran": { c: "fukuoka", a: 0, n: "이치란 본점", j: "一蘭 本店", k: "라멘", s: "ld", d: "하카타에서 시작한 1인 좌석 라멘. 본점에서 한 번 먹어 볼 만해요.", t: "약 40분 · 24시간" },
+        "hk-ooyama": { c: "fukuoka", a: 0, n: "모츠나베 오오야마", j: "もつ鍋おおやま", k: "모츠나베", s: "ld", d: "곱창전골. 마지막에 면이나 죽을 넣어 마무리해요.", t: "약 1시간 30분 · 예약 권장" },
+        "hk-isshin": { c: "fukuoka", a: 0, n: "하카타 잇쇼", j: "博多一双", k: "라멘", s: "d", d: "거품이 낀 돈코츠 라멘. 진하고 짭짤해요.", t: "약 40분" },
+        "hk-fukuya": { c: "fukuoka", a: 0, n: "후쿠야", j: "ふくや", k: "명란", s: "al", d: "명란젓 전문점. 시식하고 기념품으로 사기 좋아요.", t: "약 30분" },
+        "hk-machiya": { c: "fukuoka", a: 0, n: "하카타 마치야 후루사토칸", j: "博多町家ふるさと館", k: "박물관", s: "a", d: "하카타 옛 생활과 공예 전시. 무료예요.", t: "약 40분" },
+
+        "tn-chikagai": { c: "fukuoka", a: 1, n: "텐진 지하가", j: "天神地下街", k: "쇼핑", s: "ma", d: "지하 상점가. 비가 와도 젖지 않고 쇼핑할 수 있어요.", t: "약 50분" },
+        "tn-daimyo": { c: "fukuoka", a: 1, n: "다이묘", j: "大名", k: "거리", s: "mad", d: "카페·편집숍·이자카야가 섞인 골목. 아침엔 조용하고 저녁엔 활기차요.", t: "약 50분" },
+        "tn-iwataya": { c: "fukuoka", a: 1, n: "이와타야", j: "岩田屋", k: "백화점", s: "a", d: "텐진 중심 백화점. 지하 식품관이 좋아요.", t: "약 50분" },
+        "tn-acros": { c: "fukuoka", a: 1, n: "아크로스 후쿠오카", j: "アクロス福岡", k: "건축", s: "a", d: "계단식 녹지가 있는 건물. 전망 홀에서 시내가 보여요.", t: "약 30분" },
+        "tn-hyotan": { c: "fukuoka", a: 1, n: "히요탄 스시", j: "ひょうたん寿司", k: "스시", s: "l", d: "줄 서는 스시집. 점심에 가면 조금 덜 붐벼요.", t: "약 1시간" },
+        "tn-hirao": { c: "fukuoka", a: 1, n: "텐푸라 히라오", j: "天ぷらひらお", k: "텐푸라", s: "l", d: "값싼 텐푸라 정식. 튀겨서 바로 내줘요.", t: "약 40분 · 줄이 길어요" },
+        "tn-maki": { c: "fukuoka", a: 1, n: "마키노 우동", j: "牧のうどん", k: "우동", s: "l", d: "면이 부드러운 후쿠오카식 우동. 국물을 더 넣어 먹어요.", t: "약 30분" },
+        "tn-ippudo": { c: "fukuoka", a: 1, n: "잇푸도 본점", j: "一風堂本店", k: "라멘", s: "ld", d: "하카타 라멘을 세계에 알린 집. 본점이 다이묘에 있어요.", t: "약 40분" },
+        "tn-shinmira": { c: "fukuoka", a: 1, n: "신미우라", j: "水炊き新三浦", k: "미즈타키", s: "d", d: "닭 육수 전골 '미즈타키'. 100년 넘은 집이에요.", t: "약 1시간 30분 · 예약 권장" },
+        "tn-yatai": { c: "fukuoka", a: 1, n: "텐진 야타이", j: "天神屋台", k: "야타이", s: "d", d: "와타나베도리 쪽 포장마차. 나카스보다 한산해요.", t: "약 1시간 30분" },
+        "tn-solaria": { c: "fukuoka", a: 1, n: "솔라리아 플라자", j: "ソラリアプラザ", k: "쇼핑", s: "ma", d: "텐진 한복판 쇼핑몰. 지하가와 바로 이어져요.", t: "약 1시간" },
+
+        "oh-ohori": { c: "fukuoka", a: 2, n: "오호리 공원", j: "大濠公園", k: "공원", s: "ma", d: "호수를 한 바퀴 도는 산책로. 보트도 빌려요.", t: "약 1시간" },
+        "oh-castle": { c: "fukuoka", a: 2, n: "후쿠오카 성터", j: "福岡城跡", k: "성", s: "ma", d: "마이즈루 공원 안 성터. 돌담과 전망대가 남아 있어요.", t: "약 50분" },
+        "oh-art": { c: "fukuoka", a: 2, n: "후쿠오카시 미술관", j: "福岡市美術館", k: "미술관", s: "a", d: "오호리 공원 옆. 규모는 작지만 소장품이 알차요.", t: "약 1시간 · 월요일 휴관" },
+        "oh-tower": { c: "fukuoka", a: 2, n: "후쿠오카 타워", j: "福岡タワー", k: "전망대", s: "ad", d: "바닷가 234m 타워. 노을과 야경이 좋아요.", t: "약 1시간" },
+        "oh-dome": { c: "fukuoka", a: 2, n: "PayPay 돔", j: "福岡PayPayドーム", k: "명소", s: "a", d: "야구장. 경기가 없을 때도 둘러볼 수 있어요.", t: "약 30분" },
+        "oh-beach": { c: "fukuoka", a: 2, n: "모모치 해변", j: "ももち浜", k: "공원", s: "ad", d: "인공 해변. 저녁 산책과 노을이 좋아요.", t: "약 40분" },
+        "oh-marizon": { c: "fukuoka", a: 2, n: "마리존", j: "マリゾン", k: "카페", s: "l", d: "바다 위 웨딩·카페 건물. 점심과 커피를 함께 해결해요.", t: "약 50분" },
+        "oh-markis": { c: "fukuoka", a: 2, n: "Mark is 후쿠오카 모모치", j: "MARK IS 福岡ももち", k: "쇼핑", s: "lad", d: "쇼핑몰. 푸드코트와 슈퍼가 있어 저녁에 편해요.", t: "약 1시간" },
+        "oh-cafe": { c: "fukuoka", a: 2, n: "오호리 공원 카페", j: "大濠公園", k: "카페", s: "la", d: "호수를 보는 카페. 보트장 옆이라 쉬기 좋아요.", t: "약 40분" },
+        "oh-nokonoshima": { c: "fukuoka", a: 2, n: "노코노시마", j: "能古島", k: "섬", s: "ma", d: "10분 배를 타고 가는 섬. 꽃밭과 바다가 있어요.", t: "약 3시간 · 페리 10분" },
+
+        "dt-dazaifu": { c: "fukuoka", a: 3, n: "다자이후 텐만구", j: "太宰府天満宮", k: "신사", s: "ma", d: "학문의 신을 모신 신사. 참배로를 따라 매화와 솔잎이 이어져요.", t: "약 1시간 · 텐진에서 30분" },
+        "dt-umegae": { c: "fukuoka", a: 3, n: "우메가에모치 상점가", j: "梅ヶ枝餅", k: "간식 거리", s: "la", d: "참배로를 따라 우메가에모치(매화떡) 집이 이어져요.", t: "약 40분" },
+        "dt-komyozenji": { c: "fukuoka", a: 3, n: "코묘젠지", j: "光明禅寺", k: "사찰", s: "ma", d: "이끼 정원이 아름다운 작은 절. 조용히 앉아 있기 좋아요.", t: "약 30분" },
+        "dt-daimyoin": { c: "fukuoka", a: 3, n: "다이마루 별장", j: "大丸別荘", k: "온천", s: "d", d: "후쓰카이치 온천의 옛 별장. 당일 입욕도 가능해요.", t: "약 1시간 30분 · 예약 확인" },
+        "it-sakurai": { c: "fukuoka", a: 3, n: "사쿠라이 니혼마츠", j: "桜井二見ヶ浦", k: "명소", s: "ad", d: "바다 위 부부바위와 흰 도리이. 노을 시간대가 압권이에요.", t: "약 40분 · 버스 필요" },
+        "it-shiraito": { c: "fukuoka", a: 3, n: "시라이토 해변", j: "白糸海岸", k: "공원", s: "ad", d: "얕은 백사장. 여름엔 해수욕, 저녁엔 노을을 봐요.", t: "약 40분" },
+        "it-london": { c: "fukuoka", a: 3, n: "런던버스 카페", j: "LONDON BUS CAFE", k: "카페", s: "a", d: "이토시마 언덕의 빨간 2층 버스 카페. 바다가 내려다보여요.", t: "약 50분" },
+        "it-kakigoya": { c: "fukuoka", a: 3, n: "이토시마 굴구이 집", j: "糸島 牡蠣小屋", k: "해산물", s: "l", d: "겨울에만 여는 굴구이 집. 숯불에 굴을 직접 구워 먹어요.", t: "약 1시간 · 11~3월 한정" },
+        "dt-kyuhaku": { c: "fukuoka", a: 3, n: "규슈 국립박물관", j: "九州国立博物館", k: "박물관", s: "mla", d: "다자이후역에서 에스컬레이터로 이어지는 박물관. 규슈 역사 전시가 알차요.", t: "약 1시간 30분 · 월요일 휴관" }
+      };
+      /* ── 초안 프리셋 (도시 × 스타일 × 최대 5일) ────────── */
+      var PRESETS = {
+        tokyo: {
+          first: [
+            ["sh-gyoen", "sh-fuunji", "sb-takeshita", "sb-miyashita"],
+            ["as-sensoji", "as-daikokuya", "as-skytree", "as-imahan"],
+            ["gz-tsukiji", "gz-kagari", "gz-ginza", "gz-rengatei"],
+            ["rp-tokyotower", "rp-nodaiwa", "rp-teamlab", "rp-odaiba"],
+            ["kj-ghibli", "kj-sato", "kj-inokashira", "kj-harmonica"]
+          ],
+          food: [
+            ["sh-gyoen", "sh-udonshin", "sh-iseitan", "sh-omoide"],
+            ["sb-meiji", "sb-eggs", "sb-takeshita", "sb-miyashita"],
+            ["gz-tsukiji", "gz-kagari", "gz-itoya", "gz-rengatei"],
+            ["as-nakamise", "as-daikokuya", "as-amayoko", "as-beer"],
+            ["rp-azabu", "rp-nodaiwa", "rp-mori", "rp-tsurutontan"]
+          ],
+          family: [
+            ["sh-gyoen", "sh-udonshin", "sh-tocho", "sh-tsurutontan"],
+            ["as-sensoji", "as-sushizanmai", "as-ueno", "as-imahan"],
+            ["rp-teamlab", "rp-nodaiwa", "rp-odaiba", "rp-tsurutontan"],
+            ["sb-yoyogi", "sb-eggs", "sb-takeshita", "sb-miyashita"],
+            ["kj-ghibli", "kj-sato", "kj-inokashira", "kj-iseya"]
+          ]
+        },
+        osaka: {
+          first: [
+            ["nb-kuromon", "nb-mizuno", "nb-shinsaibashi", "nb-dotonbori"],
+            ["ok-osakajo", "ok-joterrace", "ok-history", "ok-kyobashi"],
+            ["kt-fushimi", "kt-nishiki", "kt-kiyomizu", "kt-gion"],
+            ["sn-shitennoji", "sn-daruma", "sn-abeno", "sn-shinsekai"],
+            ["um-osaka-st", "um-yukari", "um-skybuilding", "um-shokudogai"]
+          ],
+          food: [
+            ["nb-kuromon", "nb-wanaka", "nb-shinsaibashi", "nb-kani"],
+            ["nb-dotonbori", "nb-jiyuken", "nb-amerikamura", "nb-hozenji"],
+            ["um-nakanoshima", "um-hankyu", "um-grandfront", "um-shokudogai"],
+            ["sn-shinsekai", "sn-daruma", "sn-abeno", "sn-janjan"],
+            ["kt-nishiki", "kt-yudofu", "kt-arashiyama", "kt-pontocho"]
+          ],
+          family: [
+            ["nb-kuromon", "nb-horai", "nb-shinsaibashi", "nb-dotonbori"],
+            ["ok-osakajo", "ok-joterrace", "ok-osakajo-park", "ok-kyobashi"],
+            ["sn-tennoji", "sn-daruma", "sn-tsutenkaku", "sn-spaworld"],
+            ["kt-nara", "kt-naramachi", "kt-todaiji", "kt-kyoto-st"],
+            ["um-osaka-st", "um-yukari", "um-hepfive", "um-grandfront"]
+          ]
+        },
+        fukuoka: {
+          first: [
+            ["hk-kushida", "hk-shinshin", "hk-canal", "hk-yatai"],
+            ["dt-dazaifu", "dt-umegae", "it-sakurai", "hk-ooyama"],
+            ["oh-ohori", "oh-marizon", "oh-tower", "hk-ichiran"],
+            ["tn-chikagai", "tn-hirao", "tn-daimyo", "tn-yatai"],
+            ["hk-hakata-st", "hk-nagahama", "hk-asia-art", "hk-nakasu"]
+          ],
+          food: [
+            ["hk-kawabata", "hk-nagahama", "hk-canal", "hk-yatai"],
+            ["hk-tochoji", "tn-hyotan", "tn-daimyo", "tn-shinmira"],
+            ["dt-dazaifu", "dt-umegae", "it-london", "hk-ooyama"],
+            ["tn-chikagai", "tn-ippudo", "tn-iwataya", "hk-isshin"],
+            ["hk-kushida", "hk-fukuya", "hk-asia-art", "hk-ichiran"]
+          ],
+          family: [
+            ["hk-kushida", "hk-shinshin", "hk-canal", "hk-ooyama"],
+            ["oh-ohori", "oh-marizon", "oh-tower", "oh-markis"],
+            ["dt-dazaifu", "dt-umegae", "it-sakurai", "hk-yatai"],
+            ["tn-chikagai", "tn-maki", "tn-acros", "tn-yatai"],
+            ["hk-hakata-st", "hk-nagahama", "hk-machiya", "hk-canal"]
+          ]
+        }
+      };
+
+      /* ── 기본 정보 ───────────────────────── */
+      var SLOTS = [
+        { k: "m", label: "오전", time: "09:00" },
+        { k: "l", label: "점심", time: "12:00" },
+        { k: "a", label: "오후", time: "14:30" },
+        { k: "d", label: "저녁", time: "18:30" }
+      ];
+      var DURS = [
+        { v: 3, label: "2박 3일", sub: "3일 일정" },
+        { v: 4, label: "3박 4일", sub: "4일 일정" },
+        { v: 5, label: "4박 5일", sub: "5일 일정" }
+      ];
+      var STYLES = [
+        { v: "first", label: "첫 방문 핵심", sub: "대표 명소 위주" },
+        { v: "food", label: "맛집·쇼핑", sub: "식당·상권 위주" },
+        { v: "family", label: "아이 동반 가족", sub: "이동 짧고 느긋하게" }
+      ];
+      var CITY_ORDER = ["tokyo", "osaka", "fukuoka"];
+
+      var state = { city: "tokyo", dur: 3, style: "first", plan: [], sel: null, area: 0 };
+
+      var $ = function (id) { return document.getElementById(id); };
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function place(id) { return (id && PLACES[id]) ? PLACES[id] : null; }
+      function cityInfo() { return CITIES[state.city]; }
+      function areaName(i) { return cityInfo().areas[i] || ""; }
+      function fits(p, slot) { return p.s.indexOf(slot) >= 0; }
+      function durLabel(v) { for (var i = 0; i < DURS.length; i++) if (DURS[i].v === v) return DURS[i].label; return v + "일"; }
+      function styleLabel(v) { for (var i = 0; i < STYLES.length; i++) if (STYLES[i].v === v) return STYLES[i].label; return v; }
+      function mapsUrl(p) {
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.j + " " + CITIES[p.c].jp);
+      }
+      function presetPlan() {
+        var rows = (PRESETS[state.city][state.style] || []).slice(0, state.dur);
+        return rows.map(function (r) {
+          var out = [];
+          for (var i = 0; i < 4; i++) out.push(place(r[i]) ? r[i] : null);
+          return out;
+        });
+      }
+      function isEmptyPlan() {
+        return !state.plan.length || state.plan.some(function (row) { return row.length !== 4; });
+      }
+
+      /* ── 주소로 공유 ─────────────────────── */
+      function planParam() {
+        return state.plan.map(function (row) {
+          return row.map(function (id) { return id || "x"; }).join(".");
+        }).join("~");
+      }
+      function shareURL() {
+        return location.origin + location.pathname + "?c=" + state.city + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
+      }
+      function syncURL() {
+        try { history.replaceState(null, "", shareURL()); } catch (e) {}
+      }
+      function readURL() {
+        var q;
+        try { q = new URLSearchParams(location.search); } catch (e) { return; }
+        var c = q.get("c");
+        if (c && CITIES[c]) state.city = c;
+        var d = parseInt(q.get("d"), 10);
+        if (d === 3 || d === 4 || d === 5) state.dur = d;
+        var s = q.get("s");
+        if (s && PRESETS[state.city][s]) state.style = s;
+        var p = q.get("p");
+        if (!p) return;
+        var rows = p.split("~");
+        if (rows.length < 3 || rows.length > 5) return;
+        var plan = [], ok = true;
+        rows.forEach(function (row) {
+          var cells = row.split(".");
+          if (cells.length !== 4) { ok = false; return; }
+          plan.push(cells.map(function (id) {
+            if (id === "x" || id === "") return null;
+            var pl = place(id);
+            return (pl && pl.c === state.city) ? id : null;
+          }));
+        });
+        if (!ok) return;
+        state.plan = plan;
+        state.dur = plan.length;
+      }
+
+      /* ── 설정 UI ─────────────────────────── */
+      function renderSegs() {
+        var cs = $("citySeg"), ds = $("durSeg"), ss = $("styleSeg");
+        cs.innerHTML = CITY_ORDER.map(function (c) {
+          return '<button type="button" data-city="' + c + '" aria-pressed="' + (state.city === c) + '">' + esc(CITIES[c].name) + "</button>";
+        }).join("");
+        ds.innerHTML = DURS.map(function (d) {
+          return '<button type="button" data-dur="' + d.v + '" aria-pressed="' + (state.dur === d.v) + '">' + d.label + '<span class="s">' + d.sub + "</span></button>";
+        }).join("");
+        ss.innerHTML = STYLES.map(function (s) {
+          return '<button type="button" data-style="' + s.v + '" aria-pressed="' + (state.style === s.v) + '">' + s.label + '<span class="s">' + s.sub + "</span></button>";
+        }).join("");
+
+        Array.prototype.forEach.call(cs.querySelectorAll("button"), function (b) {
+          b.addEventListener("click", function () { setCity(b.getAttribute("data-city")); });
+        });
+        Array.prototype.forEach.call(ds.querySelectorAll("button"), function (b) {
+          b.addEventListener("click", function () { setDur(parseInt(b.getAttribute("data-dur"), 10)); });
+        });
+        Array.prototype.forEach.call(ss.querySelectorAll("button"), function (b) {
+          b.addEventListener("click", function () { setStyle(b.getAttribute("data-style")); });
+        });
+      }
+      function resetPlan(quiet) {
+        state.plan = presetPlan();
+        state.sel = null;
+        state.area = 0;
+        render();
+        if (!quiet) toast(styleLabel(state.style) + " 기준으로 초안을 다시 짰어요");
+      }
+      function setCity(c) {
+        if (!CITIES[c] || c === state.city) return;
+        state.city = c;
+        resetPlan(true);
+        toast(CITIES[c].name + " 일정으로 바꿨어요");
+      }
+      function setDur(v) {
+        if (v === state.dur) return;
+        state.dur = v;
+        resetPlan(true);
+        toast(durLabel(v) + "로 맞췄어요");
+      }
+      function setStyle(v) {
+        if (!PRESETS[state.city][v] || v === state.style) return;
+        state.style = v;
+        resetPlan(true);
+        toast("'" + styleLabel(v) + "' 스타일로 다시 짰어요");
+      }
+
+      /* ── 일정 렌더 ───────────────────────── */
+      function dayAreas(row) {
+        var seen = [], names = [];
+        row.forEach(function (id) {
+          var p = place(id);
+          if (!p) return;
+          if (seen.indexOf(p.a) < 0) { seen.push(p.a); names.push(areaName(p.a)); }
+        });
+        return names;
+      }
+      function slotHTML(di, si) {
+        var id = state.plan[di][si];
+        var p = place(id);
+        var active = state.sel && state.sel.d === di && state.sel.s === si;
+        var S = SLOTS[si];
+        var cls = "slot" + (active ? " is-active" : "") + (p ? "" : " is-free");
+        var body;
+        if (p) {
+          body =
+            '<span class="p-name">' + esc(p.n) + "</span>" +
+            '<span class="p-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
+            '<span class="p-desc">' + esc(p.d) + "</span>" +
+            '<span class="p-tip">' + esc(p.t) + "</span>";
+        } else {
+          body =
+            '<span class="p-name">자유시간</span>' +
+            '<span class="free-note">이 시간은 비워 두었어요. 눌러서 채우거나 그대로 쉬어도 좋아요.</span>';
+        }
+        return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + S.label + " 후보 열기\">" +
+          '<span class="slot-grid">' +
+            '<span class="s-time">' + S.label + "<b>" + S.time + "</b></span>" +
+            "<span>" + body + "</span>" +
+            '<span class="s-go" aria-hidden="true">›</span>' +
+          "</span>" +
+        "</button>";
+      }
+      function renderDays() {
+        var host = $("days");
+        var html = "";
+        state.plan.forEach(function (row, di) {
+          var names = dayAreas(row);
+          var count = row.filter(function (id) { return !!place(id); }).length;
+          html += '<article class="day">' +
+            '<div class="day-head">' +
+              '<span class="day-n">Day ' + (di + 1) + "</span>" +
+              '<span class="day-areas">' + esc(names.join(" → ")) + "</span>" +
+              '<span class="day-sum">' + count + "곳</span>" +
+            "</div>" +
+            '<div class="slots">' + row.map(function (_, si) { return slotHTML(di, si); }).join("") + "</div>" +
+          "</article>";
+        });
+        host.innerHTML = html;
+        Array.prototype.forEach.call(host.querySelectorAll(".slot"), function (b) {
+          b.addEventListener("click", function () {
+            selectSlot(parseInt(b.getAttribute("data-day"), 10), parseInt(b.getAttribute("data-slot"), 10));
+          });
+        });
+      }
+
+      /* ── 후보 계산 ───────────────────────── */
+      function candidates(city, slot, areaIdx, limit) {
+        var same = [], other = [];
+        Object.keys(PLACES).forEach(function (id) {
+          var p = PLACES[id];
+          if (p.c !== city || !fits(p, slot)) return;
+          if (p.a === areaIdx) same.push(id); else other.push(id);
+        });
+        var out = same.slice(0, limit);
+        var i = 0;
+        while (out.length < Math.min(3, limit) && i < other.length) { out.push(other[i]); i++; }
+        return out;
+      }
+      function defaultArea(di, si) {
+        var p = place(state.plan[di][si]);
+        if (p) return p.a;
+        for (var back = si - 1; back >= 0; back--) {
+          var q = place(state.plan[di][back]);
+          if (q) return q.a;
+        }
+        for (var fwd = si + 1; fwd < 4; fwd++) {
+          var r = place(state.plan[di][fwd]);
+          if (r) return r.a;
+        }
+        return 0;
+      }
+
+      /* ── 패널 ───────────────────────────── */
+      function renderPanel() {
+        var panel = $("panel"), tabs = $("areaTabs"), body = $("panelBody"), foot = $("panelFoot");
+        if (!state.sel) {
+          $("panelWhen").textContent = "후보 고르기";
+          $("panelTitle").textContent = "시간대를 눌러 주세요";
+          tabs.hidden = true;
+          foot.hidden = true;
+          body.innerHTML = '<div class="panel-empty"><strong>왼쪽 일정의 한 칸을 누르면</strong>' +
+            "그 권역·시간대에 어울리는 후보가 여기에 열립니다. 권역 탭으로 다른 동네도 볼 수 있어요." +
+            "<ul><li>후보 카드를 누르면 바로 바뀝니다</li><li>‘자유시간’으로 비워 둘 수도 있어요</li><li>모바일에서는 아래에서 시트로 열려요</li></ul></div>";
+          return;
+        }
+        var di = state.sel.d, si = state.sel.s, S = SLOTS[si];
+        if (state.area === null || state.area === undefined) state.area = defaultArea(di, si);
+        $("panelWhen").textContent = "DAY " + (di + 1) + " · " + S.label + " " + S.time;
+        $("panelTitle").textContent = areaName(state.area) + "에서 고르기";
+        tabs.hidden = false;
+        tabs.innerHTML = cityInfo().areas.map(function (name, i) {
+          return '<button type="button" data-area="' + i + '" aria-pressed="' + (state.area === i) + '">' + esc(name) + "</button>";
+        }).join("");
+        Array.prototype.forEach.call(tabs.querySelectorAll("button"), function (b) {
+          b.addEventListener("click", function () {
+            state.area = parseInt(b.getAttribute("data-area"), 10);
+            renderPanel();
+          });
+        });
+
+        var ids = candidates(state.city, S.k, state.area, 5);
+        var cur = state.plan[di][si];
+        var html = '<p class="panel-note">카드를 누르면 바로 바뀝니다 · ' + ids.length + "곳</p>";
+        if (!ids.length) {
+          html += '<div class="panel-empty">이 권역에는 이 시간대 후보가 아직 없어요. 다른 권역 탭을 눌러 보세요.</div>';
+        } else {
+          html += '<ul class="cands">' + ids.map(function (id) {
+            var p = PLACES[id];
+            return '<li><button type="button" class="cand' + (id === cur ? " is-current" : "") + '" data-pick="' + id + '">' +
+              '<span class="c-top"><span class="c-name">' + esc(p.n) + "</span>" + (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
+              '<span class="c-desc">' + esc(p.d) + "</span>" +
+              '<span class="c-tip">' + esc(p.t) + "</span>" +
+              '<span class="c-foot">' +
+                '<span class="c-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
+                '<a class="c-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener">지도 ↗</a>' +
+              "</span>" +
+            "</button></li>";
+          }).join("") + "</ul>";
+        }
+        body.innerHTML = html;
+        foot.hidden = false;
+        $("freeBtn").textContent = cur ? "이 시간대는 자유시간으로 비우기" : "지금은 자유시간 — 다른 후보를 골라도 됩니다";
+
+        Array.prototype.forEach.call(body.querySelectorAll("[data-pick]"), function (b) {
+          b.addEventListener("click", function (e) {
+            e.preventDefault();
+            applyPick(b.getAttribute("data-pick"));
+          });
+        });
+      }
+      function render() {
+        if (isEmptyPlan()) state.plan = presetPlan();
+        renderSegs();
+        renderDays();
+        renderPanel();
+        updateSideCopy();
+        syncURL();
+      }
+
+      function updateSideCopy() {
+        var total = 0;
+        state.plan.forEach(function (row) { row.forEach(function (id) { if (place(id)) total++; }); });
+        $("setupHint").textContent = CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style) +
+          " — 하루 4칸씩, 지금 " + total + "곳을 골랐어요.";
+        $("passNote").textContent = CITIES[state.city].pass.note + " 지금 짠 일정은 하루 네 번 안팎으로 움직여요.";
+        var rides = state.style === "family" ? 3 : 4;
+        $("passLink").setAttribute("href", "/japan-pass/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
+      }
+
+      /* ── 선택 · 교체 ─────────────────────── */
+      function isMobile() { return window.matchMedia("(max-width: 980px)").matches; }
+      function openSheet() {
+        $("panel").classList.add("open");
+        $("backdrop").classList.add("open");
+        document.body.classList.add("sheet-open");
+      }
+      function closeSheet() {
+        $("panel").classList.remove("open");
+        $("backdrop").classList.remove("open");
+        document.body.classList.remove("sheet-open");
+      }
+      function selectSlot(di, si) {
+        state.sel = { d: di, s: si };
+        state.area = defaultArea(di, si);
+        renderDays();
+        renderPanel();
+        if (isMobile()) openSheet();
+        var panel = $("panel");
+        if (!isMobile() && panel.scrollHeight > panel.clientHeight) panel.scrollTop = 0;
+      }
+      function applyPick(id) {
+        if (!state.sel) return;
+        var di = state.sel.d, si = state.sel.s;
+        var p = place(id);
+        state.plan[di][si] = id;
+        state.area = p.a;
+        renderDays();
+        renderPanel();
+        syncURL();
+        updateSideCopy();
+        toast("Day " + (di + 1) + " " + SLOTS[si].label + " → " + p.n);
+        if (isMobile()) closeSheet();
+      }
+      function clearSlot() {
+        if (!state.sel) return;
+        var di = state.sel.d, si = state.sel.s;
+        state.plan[di][si] = null;
+        renderDays();
+        renderPanel();
+        syncURL();
+        updateSideCopy();
+        toast("Day " + (di + 1) + " " + SLOTS[si].label + "을 자유시간으로 비웠어요");
+        if (isMobile()) closeSheet();
+      }
+
+      /* ── 복사 ───────────────────────────── */
+      function copyText(str, okMsg) {
+        function done() { toast(okMsg); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = str;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); }
+          catch (e) { toast("복사가 안 됐어요. 주소창의 링크를 직접 복사해 주세요."); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(done, fallback);
+        } else fallback();
+      }
+      function itineraryText() {
+        var lines = ["[투어체크] " + CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style), shareURL(), ""];
+        state.plan.forEach(function (row, di) {
+          var names = dayAreas(row);
+          lines.push("Day " + (di + 1) + (names.length ? " · " + names.join(" → ") : ""));
+          row.forEach(function (id, si) {
+            var p = place(id);
+            if (p) lines.push("· " + SLOTS[si].label + " — " + p.n + " (" + p.t.split(" · ")[0] + ")");
+            else lines.push("· " + SLOTS[si].label + " — 자유시간");
+          });
+          lines.push("");
+        });
+        lines.push("일정은 링크로도 열려요. 현장 정보는 방문 전에 구글맵에서 확인하세요.");
+        return lines.join("\n");
+      }
+
+      /* ── 토스트 ─────────────────────────── */
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+
+      /* ── 이벤트 ─────────────────────────── */
+      $("copyLinkBtn").addEventListener("click", function () {
+        syncURL();
+        copyText(shareURL(), "일정 링크를 복사했어요. 열면 같은 일정이 그대로 나옵니다.");
+      });
+      $("copyTextBtn").addEventListener("click", function () {
+        copyText(itineraryText(), "일정을 텍스트로 복사했어요. 카톡에 붙여넣어 보세요.");
+      });
+      $("resetBtn").addEventListener("click", function () { resetPlan(false); });
+      $("freeBtn").addEventListener("click", clearSlot);
+      $("panelClose").addEventListener("click", closeSheet);
+      $("backdrop").addEventListener("click", closeSheet);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && $("panel").classList.contains("open")) closeSheet();
+      });
+      window.addEventListener("resize", function () {
+        if (!isMobile()) closeSheet();
+      });
+
+      /* ── 시작 ───────────────────────────── */
+      readURL();
+      if (!state.plan.length) state.plan = presetPlan();
+      render();
+    </script>
+  </body>
+</html>

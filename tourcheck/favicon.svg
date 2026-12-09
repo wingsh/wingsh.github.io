@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="투어체크">
+  <rect width="64" height="64" rx="14" fill="#fbfaf5"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="#1f6f5c"/>
+  <path d="M20 40c4-2 8-2 12 0s8 2 12 0" fill="none" stroke="#fbfaf5" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+  <circle cx="24" cy="24" r="4.2" fill="#fbfaf5"/>
+  <circle cx="41" cy="19" r="3.4" fill="#e8b04b"/>
+  <path d="M27 26l11-5" stroke="#fbfaf5" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>
