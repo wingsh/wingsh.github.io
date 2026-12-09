@@ -95,6 +95,22 @@
         .col-left .setup-card { position: sticky; top: 18px; }
         .col-right .panel { position: sticky; top: 18px; }
       }
+      /* 노트북 폭(901~1279) — 설정은 위 가로 줄, 일정과 후보는 2단 */
+      @media (min-width: 901px) and (max-width: 1279px) {
+        .app { grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "setup setup" "main panel"; gap: 16px 18px; }
+        .col-left { grid-area: setup; }
+        .col-main { grid-area: main; }
+        .col-right { grid-area: panel; }
+        .col-left .setup-card { position: static; padding: 12px 15px 11px; }
+        .setup-head { margin-bottom: 0; }
+        .setup-title { font-size: 20px; }
+        .setup-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 20px; }
+        .setup-body .field { margin-top: 8px; }
+        .setup-body .seg.cities, .setup-body .seg.durs, .setup-body .seg.conds { display: flex; }
+        .setup-body .seg.styles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .setup-body .lodge-field select { width: 172px; }
+        .setup-note { flex: 1 1 220px; margin: 12px 0 0; padding-top: 0; border-top: 0; align-self: center; }
+      }
 
       /* ── 공통 카드 ───────────────────────────── */
       .card { background: var(--card); border: 2px solid var(--ink); border-radius: var(--r-lg); box-shadow: var(--sh-lg); }
