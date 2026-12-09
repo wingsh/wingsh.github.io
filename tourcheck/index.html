@@ -1313,9 +1313,11 @@
         });
         var perDay = state.plan.length ? moves / state.plan.length : 0;
         $("setupHint").textContent = CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style) +
-          " — 하루 4칸씩, 지금 " + total + "곳 · 하루 평균 " + (Math.round(perDay * 10) / 10) + "번 권역 이동";
-        $("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " 지금 일정은 하루 평균 <b>" +
-          (Math.round(perDay * 10) / 10) + "번</b> 권역을 옮겨요.";
+          " — 하루 4칸씩, 지금 " + total + "곳";
+        var moveTxt = perDay < 0.05
+          ? "짠 일정은 하루 안에서 권역을 거의 옮기지 않아요."
+          : "지금 일정은 하루 평균 <b>" + (Math.round(perDay * 10) / 10) + "번</b> 권역을 옮겨요.";
+        $("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " " + moveTxt;
         var rides = Math.max(3, Math.round(perDay) + 1);
         $("passLink").setAttribute("href", "/japan-pass/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
         var pc = $("placeCount");
