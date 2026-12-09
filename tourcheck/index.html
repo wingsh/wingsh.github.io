@@ -169,8 +169,7 @@
       .sheet-grab { width: 38px; height: 4px; border-radius: 999px; background: var(--line-strong); margin: 8px auto 0; display: none; }
       .panel-close { margin-left: auto; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 1.5px solid var(--line); color: var(--ink-3); border-radius: 999px; width: 32px; height: 32px; min-height: 32px; font-size: 15px; line-height: 1; display: none; align-items: center; justify-content: center; }
       @media (max-width: 980px) { .panel-close { display: inline-flex; } }
-      .area-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
-      .area-tabs::-webkit-scrollbar { display: none; }
+      .area-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
       .area-tabs button {
         appearance: none; font: inherit; cursor: pointer; white-space: nowrap;
         background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px;
@@ -179,22 +178,26 @@
       .area-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
       .panel-body { padding: 12px 14px 6px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
       .cands { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+      .cand-item { position: relative; }
       .cand {
         display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer;
-        background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 11px 12px;
+        background: #fff; border: 1.5px solid var(--line); border-radius: 11px; padding: 11px 12px 12px;
       }
       .cand:hover { border-color: var(--pine); background: #fcfffd; }
       .cand:focus-visible { outline: 3px solid var(--pine); outline-offset: 1px; }
       .cand.is-current { border-color: var(--pine); background: var(--pine-soft); }
-      .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+      .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; padding-right: 56px; }
       .cand .c-name { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
       .cand .c-now { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--pine); border-radius: 4px; padding: 0 5px; }
       .cand .c-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-top: 3px; }
       .cand .c-tip { display: block; font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
-      .cand .c-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; }
-      .cand .c-tags { display: flex; gap: 4px; flex-wrap: wrap; }
-      .cand .c-map { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 800; color: var(--pine-deep); text-decoration: none; border-bottom: 1px solid transparent; flex: none; min-height: 30px; }
-      .cand .c-map:hover { border-bottom-color: var(--pine-deep); }
+      .cand .c-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 7px; }
+      .cand-item .c-map {
+        position: absolute; top: 9px; right: 10px; display: inline-flex; align-items: center; justify-content: center;
+        font-size: 11.5px; font-weight: 800; color: var(--pine-deep); text-decoration: none;
+        background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; min-height: 28px;
+      }
+      .cand-item .c-map:hover { border-color: var(--pine); background: var(--pine-soft); }
       .panel-note { font-size: 11.5px; color: var(--ink-3); margin: 2px 2px 8px; }
       .panel-empty { padding: 10px 2px 14px; color: var(--ink-2); font-size: 13.5px; }
       .panel-empty strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
@@ -995,15 +998,15 @@
         } else {
           html += '<ul class="cands">' + ids.map(function (id) {
             var p = PLACES[id];
-            return '<li><button type="button" class="cand' + (id === cur ? " is-current" : "") + '" data-pick="' + id + '">' +
+            return '<li class="cand-item">' +
+              '<button type="button" class="cand' + (id === cur ? " is-current" : "") + '" data-pick="' + id + '">' +
               '<span class="c-top"><span class="c-name">' + esc(p.n) + "</span>" + (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
               '<span class="c-desc">' + esc(p.d) + "</span>" +
               '<span class="c-tip">' + esc(p.t) + "</span>" +
-              '<span class="c-foot">' +
-                '<span class="c-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
-                '<a class="c-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener">지도 ↗</a>' +
-              "</span>" +
-            "</button></li>";
+              '<span class="c-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
+              "</button>" +
+              '<a class="c-map" href="' + mapsUrl(p) + '" target="_blank" rel="noopener" aria-label="' + esc(p.n) + ' 지도에서 보기">지도 ↗</a>' +
+            "</li>";
           }).join("") + "</ul>";
         }
         body.innerHTML = html;
