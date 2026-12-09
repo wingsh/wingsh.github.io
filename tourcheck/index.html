@@ -162,6 +162,24 @@
         border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; min-height: 38px; width: 100%;
       }
       .lodge-field select:hover { background: var(--sel); }
+      .lodge-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer; user-select: none; }
+      .lodge-toggle input { width: 15px; height: 15px; margin: 0; accent-color: #3B2F4A; cursor: pointer; }
+      .lodge-toggle:hover { color: var(--ink); }
+      .lodge-nights { margin-top: 8px; display: grid; gap: 6px; }
+      .lodge-night { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 6px; }
+      .lodge-night .ln-when { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .01em; }
+      .lodge-night select { font-size: 12px; min-height: 33px; padding: 4px 10px; }
+      .lodge-name { grid-column: 2; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: #fff;
+        border: 2px dashed rgba(59, 47, 74, .45); border-radius: 999px; padding: 5px 11px; min-height: 32px; width: 100%; }
+      .lodge-name::placeholder { color: var(--muted); font-weight: 600; }
+      .day-lodge { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 0 9px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+      .day-lodge > svg { width: 13px; height: 13px; flex: none; }
+      .day-lodge .dl-name { color: var(--ink); font-weight: 800; }
+      .dl-tag { border: 1.5px solid rgba(59, 47, 74, .4); border-radius: 999px; padding: 1px 7px; font-size: 10px; font-weight: 800; background: #fff; color: var(--ink); }
+      .dl-tag.in { background: #E6F3FF; }
+      .dl-tag.out { background: #FFF0D6; }
+      .dl-tag.stay { background: var(--sel); }
+      .dl-arr { color: var(--muted); font-weight: 800; }
       .setup-note { margin: 13px 0 0; padding-top: 11px; border-top: 2px dashed rgba(59, 47, 74, .25); font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
 
       /* ── 중앙 머리 ───────────────────────────── */
@@ -775,8 +793,14 @@
                 <div class="seg conds" id="weatherSeg" role="group" aria-labelledby="weatherLabel"></div>
               </div>
               <div class="field lodge-field">
-                <label class="flabel" for="lodgeSel" id="lodgeLabel">숙소 동네</label>
+                <label class="flabel" for="lodgeSel" id="lodgeLabel">숙소</label>
                 <select id="lodgeSel" aria-labelledby="lodgeLabel"></select>
+                <input type="text" id="lodgeName" class="lodge-name" maxlength="40" placeholder="호텔명 직접 입력" hidden>
+                <label class="lodge-toggle" for="lodgePerNight">
+                  <input type="checkbox" id="lodgePerNight">
+                  <span>날짜별로 숙소 다르게</span>
+                </label>
+                <div class="lodge-nights" id="nightLodges" hidden></div>
               </div>
               <p class="setup-note" id="setupHint">스타일을 고르면 초안이 바로 나와요. 마음에 안 드는 칸만 눌러서 바꾸세요.</p>
             </div>
@@ -993,18 +1017,21 @@
         tokyo: {
           name: "도쿄", jp: "東京", short: "도쿄",
           areas: ["신주쿠", "시부야·하라주쿠", "아사쿠사·우에노", "긴자·츠키지", "롯폰기·오다이바", "기치조지·나카메구로"],
+          ja: ["新宿", "渋谷・原宿", "浅草・上野", "銀座・築地", "六本木・お台場", "吉祥寺・中目黒"],
           home: 0,
           pass: { name: "Tokyo Subway Ticket", note: "도쿄는 지하철을 하루 4번 넘게 타면 24시간권(1,000엔)이 교통카드보다 싸요." }
         },
         osaka: {
           name: "오사카", jp: "大阪", short: "오사카",
           areas: ["난바·도톤보리", "우메다·나카노시마", "신세카이·텐노지", "오사카성·쿄바시", "교토·나라"],
+          ja: ["難波・道頓堀", "梅田・中之島", "新世界・天王寺", "大阪城・京橋", "京都・奈良"],
           home: 0,
           pass: { name: "오사카 주유패스", note: "오사카는 하루에 지하철을 4번 이상 타거나 관광지를 2곳 이상 간다면 주유패스가 이득이에요." }
         },
         fukuoka: {
           name: "후쿠오카", jp: "福岡", short: "후쿠오카",
           areas: ["하카타·나카스", "텐진·다이묘", "오호리·모모치", "다자이후·이토시마"],
+          ja: ["博多・中洲", "天神・大名", "大濠・百道", "太宰府・糸島"],
           home: 1,
           pass: { name: "후쿠오카 지하철 1일권", note: "후쿠오카는 하카타~텐진을 하루 3번 넘게 오가면 지하철 1일권(640엔)이 이득이에요." }
         }
@@ -1317,17 +1344,87 @@
           { a: 0, label: "신주쿠" },
           { a: 1, label: "시부야·하라주쿠" },
           { a: 2, label: "아사쿠사·우에노" },
-          { a: 3, label: "긴자·도쿄역" }
+          { a: 3, label: "긴자·도쿄역" },
+          { a: 4, label: "롯폰기·오다이바" },
+          { a: 5, label: "기치조지·나카메구로" }
         ],
         osaka: [
           { a: 0, label: "난바·도톤보리" },
           { a: 1, label: "우메다·나카노시마" },
-          { a: 2, label: "신세카이·텐노지" }
+          { a: 2, label: "신세카이·텐노지" },
+          { a: 3, label: "오사카성·쿄바시" }
         ],
         fukuoka: [
           { a: 0, label: "하카타·나카스" },
           { a: 1, label: "텐진·다이묘" },
           { a: 2, label: "오호리·모모치" }
+        ]
+      };
+      /* 숙소로 고르는 호텔 — 권역 인덱스별 인기 호텔 (j: 구글맵 검색에 쓰는 일본어·공식 이름) */
+      var HOTELS = {
+        tokyo: [
+          [
+            { n: "호텔 그레이서리 신주쿠", j: "ホテルグレイスリー新宿" },
+            { n: "게이오 플라자 호텔 도쿄", j: "京王プラザホテル" },
+            { n: "도큐 스테이 신주쿠", j: "東急ステイ新宿" }
+          ],
+          [
+            { n: "시부야 스트림 엑셀 호텔 동", j: "渋谷ストリームエクセルホテル東急" },
+            { n: "시퀀스 미야시타파크", j: "sequence MIYASHITA PARK" },
+            { n: "시부야 엑셀 호텔 동", j: "渋谷エクセルホテル東急" }
+          ],
+          [
+            { n: "리치몬드 프리미어 아사쿠사", j: "リッチモンドホテルプレミア浅草" },
+            { n: "미쓰이 가든 호텔 우에노", j: "三井ガーデンホテル上野" },
+            { n: "아사쿠사 뷰 호텔", j: "浅草ビューホテル" }
+          ],
+          [
+            { n: "미쓰이 가든 호텔 긴자 프리미어", j: "三井ガーデンホテル銀座プレミア" },
+            { n: "호텔 몬테레이 라 스르 긴자", j: "ホテルモントレ ラ・スールギンザ" },
+            { n: "다이와 로이넷 호텔 긴자", j: "ダイワロイネットホテル銀座" }
+          ],
+          [
+            { n: "그랜드 하얏트 도쿄", j: "グランドハイアット東京" },
+            { n: "호텔 그랜드 퍼시픽 르 다이바", j: "ホテルグランドパシフィック ル・ダイバ" }
+          ],
+          [
+            { n: "기치조지 다이이치 호텔", j: "吉祥寺第一ホテル" },
+            { n: "도큐 스테이 나카메구로", j: "東急ステイ中目黒" }
+          ]
+        ],
+        osaka: [
+          [
+            { n: "스위소텔 난카이 오사카", j: "スイスホテル南海大阪" },
+            { n: "크로스 호텔 오사카", j: "クロスホテル大阪" },
+            { n: "소테츠 그랜드 프레사 오사카 난바", j: "相鉄グランドフレッサ 大阪なんば" }
+          ],
+          [
+            { n: "한큐 호텔 리스파이어 오사카", j: "ホテル阪急レスパイア大阪" },
+            { n: "호텔 한신", j: "ホテル阪神" }
+          ],
+          [
+            { n: "미야코 시티 오사카 덴노지", j: "都シティ 大阪天王寺" },
+            { n: "리치몬드 호텔 텐노지", j: "リッチモンドホテル天王寺" }
+          ],
+          [
+            { n: "호텔 뉴 오타니 오사카", j: "ホテルニューオータニ大阪" },
+            { n: "오사카 캐슬 호텔", j: "大阪キャッスルホテル" }
+          ]
+        ],
+        fukuoka: [
+          [
+            { n: "미야코 호텔 하카타", j: "都ホテル 博多" },
+            { n: "JR 큐슈 호텔 블라썸 하카타", j: "JR九州ホテルブラッサム博多中央" }
+          ],
+          [
+            { n: "솔라리아 니시테츠 호텔", j: "ソラリア西鉄ホテル" },
+            { n: "리치몬드 호텔 텐진", j: "リッチモンドホテル天神" },
+            { n: "니시테츠 그랜드 호텔", j: "西鉄グランドホテル" }
+          ],
+          [
+            { n: "힐튼 후쿠오카 시호크", j: "ヒルトン福岡シーホーク" },
+            { n: "더 루이건스 스파 앤 리조트", j: "ザ・ルイガンズ" }
+          ]
         ]
       };
       var CITY_ORDER = ["tokyo", "osaka", "fukuoka"];
@@ -1353,7 +1450,8 @@
         trash: isvg('<path d="M4.6 6.8h14.8"/><path d="M9.6 6.8V4.6h4.8v2.2"/><path d="M6.7 6.8l.9 12.6h8.8l.9-12.6"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/>')
       };
 
-      var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, plan: [], times: [], sel: null, area: 0, view: null };
+      /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
+      var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null };
 
       var $ = function (id) { return document.getElementById(id); };
       function esc(s) {
@@ -1371,15 +1469,25 @@
       function placeQuery(p) {
         return p.j + " " + CITIES[p.c].jp;
       }
-      /* 그날 코스를 구글맵 다중 경유지로 열기 */
-      function mapsDirUrl(row) {
+      /* 그날 코스를 구글맵 다중 경유지로 열기 — 숙소가 있으면 호텔이 출발지·도착지 */
+      function mapsDirUrl(row, di) {
         var stops = [];
         row.forEach(function (id) { var p = place(id); if (p) stops.push(p); });
-        if (stops.length < 2) return "";
-        var enc = function (p) { return encodeURIComponent(placeQuery(p)); };
-        var url = "https://www.google.com/maps/dir/?api=1&origin=" + enc(stops[0]) +
-          "&destination=" + enc(stops[stops.length - 1]) + "&travelmode=transit";
-        if (stops.length > 2) url += "&waypoints=" + stops.slice(1, -1).map(enc).join("%7C");
+        if (!stops.length) return "";
+        var wires = stops.map(function (p) { return placeQuery(p); });
+        var mL = (di === undefined || di === null) ? null : morningLodge(di);
+        var eL = (di === undefined || di === null) ? null : eveningLodge(di);
+        var origin, dest, way;
+        if (mL && eL) { origin = lodgeQuery(mL); dest = lodgeQuery(eL); way = wires.slice(); }
+        else if (mL) { origin = lodgeQuery(mL); dest = wires[wires.length - 1]; way = wires.slice(0, -1); }
+        else if (eL) { origin = wires[0]; dest = lodgeQuery(eL); way = wires.slice(1); }
+        else {
+          if (wires.length < 2) return "";
+          origin = wires[0]; dest = wires[wires.length - 1]; way = wires.slice(1, -1);
+        }
+        var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin) +
+          "&destination=" + encodeURIComponent(dest) + "&travelmode=transit";
+        if (way.length) url += "&waypoints=" + way.map(function (q) { return encodeURIComponent(q); }).join("%7C");
         return url;
       }
       /* ── 시간 도우미 ─────────────────────── */
@@ -1502,14 +1610,127 @@
           return row;
         });
         if (state.weather === "rain") out = rainPlan(out);
-        if (state.lodge !== null) out = lodgePlan(out);
+        if (anyLodge()) out = lodgePlan(out);
         return out;
       }
-      /* ── 날씨·숙소 조건 반영 ─────────────── */
-      function lodgeLabel(a) {
-        var list = LODGES[state.city] || [];
-        for (var i = 0; i < list.length; i++) if (list[i].a === a) return list[i].label;
-        return "";
+      /* ── 숙소 모델 ─────────────────────── */
+      /* 숙소 한 곳 = { a: 권역 인덱스, h: 호텔 인덱스|null, n: 직접 입력 이름|null } */
+      function lodgeArea(l) { return l ? l.a : null; }
+      function hotelIn(l) {
+        if (!l || l.h === null || l.h === undefined) return null;
+        var list = (HOTELS[state.city] || [])[l.a] || [];
+        return list[l.h] || null;
+      }
+      function lodgeName(l) {
+        if (!l) return "";
+        var h = hotelIn(l);
+        if (h) return h.n;
+        if (l.n) return l.n;
+        return areaName(l.a);
+      }
+      /* 지도·길찾기 질의 — 호텔은 일본어 이름으로 검색 정확도를 높인다 */
+      function lodgeQuery(l) {
+        if (!l) return "";
+        var h = hotelIn(l);
+        if (h) return h.j;
+        var city = CITIES[state.city];
+        if (l.n) return l.n + " " + city.jp;
+        var ja = (city.ja || [])[l.a] || "";
+        return (ja ? ja + " " : "") + city.jp + " 호텔";
+      }
+      /* 박(밤)별 숙소 — 켜면 state.nights, 아니면 state.lodge 한 곳 */
+      function nightLodge(di) {
+        if (!state.perNight) return state.lodge;
+        if (di < 0 || di >= state.nights.length) return null;
+        return state.nights[di];
+      }
+      /* N일차 아침 출발 숙소 = 전날 밤 숙소 · 저녁 복귀 숙소 = 오늘 밤 숙소(마지막 날은 없음) */
+      function morningLodge(di) { return di === 0 ? nightLodge(0) : nightLodge(di - 1); }
+      function eveningLodge(di) { return di === state.dur - 1 ? null : nightLodge(di); }
+      function ensureNights() {
+        var n = Math.max(0, state.dur - 1);
+        if (!state.nights) state.nights = [];
+        while (state.nights.length < n) state.nights.push(state.perNight ? null : state.lodge);
+        if (state.nights.length > n) state.nights.length = n;
+      }
+      function nightsFilled() {
+        return state.nights.some(function (l) { return !!l; });
+      }
+      function anyLodge() { return state.perNight ? nightsFilled() : !!state.lodge; }
+      /* 요약 문구 — 박별로 다르면 같은 숙소는 한 번만 */
+      function lodgeSummary() {
+        if (state.perNight) {
+          var names = [];
+          state.nights.forEach(function (l) {
+            if (!l) return;
+            var nm = lodgeName(l);
+            if (names[names.length - 1] !== nm) names.push(nm);
+          });
+          return names.length ? names.join(" → ") : "미지정";
+        }
+        return state.lodge ? lodgeName(state.lodge) : "미지정";
+      }
+      /* 그날 숙소 문구 — 동선 모달·텍스트 복사용 */
+      function dayLodgeTxt(di) {
+        var mL = morningLodge(di), eL = eveningLodge(di);
+        if (!mL && !eL) return "";
+        if (mL && eL && lodgeArea(mL) === lodgeArea(eL) && lodgeName(mL) === lodgeName(eL)) return lodgeName(mL) + " 숙소";
+        if (mL && eL) return lodgeName(mL) + " 체크아웃 → " + lodgeName(eL) + " 체크인";
+        if (mL) return lodgeName(mL) + " 체크아웃";
+        return lodgeName(eL) + " 체크인";
+      }
+      /* 셀렉트·주소에 쓰는 숙소 값 */
+      function lodgeValue(l) {
+        if (!l) return "";
+        if (l.h !== null && l.h !== undefined) return "h:" + l.a + ":" + l.h;
+        if (l.n) return "c:" + l.a;
+        return "a:" + l.a;
+      }
+      function lodgeFromValue(v, name) {
+        if (!v) return null;
+        var m;
+        if (v.indexOf("h:") === 0) {
+          m = /^h:(\d+):(\d+)$/.exec(v);
+          if (!m) return null;
+          var a = parseInt(m[1], 10), hi = parseInt(m[2], 10);
+          if (!((HOTELS[state.city] || [])[a] || [])[hi]) return { a: a, h: null, n: null };
+          return { a: a, h: hi, n: null };
+        }
+        if (v.indexOf("a:") === 0) {
+          m = /^a:(\d+)$/.exec(v);
+          return m ? { a: parseInt(m[1], 10), h: null, n: null } : null;
+        }
+        if (v.indexOf("c:") === 0) {
+          m = /^c:(\d+)$/.exec(v);
+          if (!m) return null;
+          var nm = (name || "").replace(/\s+/g, " ").trim();
+          return { a: parseInt(m[1], 10), h: null, n: nm || null };
+        }
+        return null;
+      }
+      function lodgeKey(l) {
+        return l ? l.a + "|" + (l.h === null || l.h === undefined ? "" : l.h) + "|" + (l.n || "") : "";
+      }
+      function lodgeToken(l) {
+        if (!l) return "x";
+        if (l.h !== null && l.h !== undefined) return l.a + "." + l.h;
+        if (l.n) return l.a + ".c";
+        return String(l.a);
+      }
+      function lodgeFromToken(tok, name) {
+        if (!tok || tok === "x") return null;
+        var parts = String(tok).split(".");
+        var a = parseInt(parts[0], 10);
+        if (isNaN(a)) return null;
+        if (parts[1] === "c") {
+          var nm = (name || "").trim();
+          return { a: a, h: null, n: nm || null };
+        }
+        if (parts[1] !== undefined && parts[1] !== "") {
+          var hi = parseInt(parts[1], 10);
+          if (!isNaN(hi) && ((HOTELS[state.city] || [])[a] || [])[hi]) return { a: a, h: hi, n: null };
+        }
+        return { a: a, h: null, n: null };
       }
       /* 같은 동네(여러 개면 순서대로) 안에서 실내 후보 — 시간대가 맞는 곳을 먼저 */
       function pickIndoor(areas, slotKey, used, strictSlot) {
@@ -1546,24 +1767,26 @@
         rows.forEach(function (row) { row.forEach(function (id) { if (id) used[id] = 1; }); });
         return rows.map(function (row, di) { return rainRow(row, di, used); });
       }
-      /* 숙소 지정: 저녁은 숙소 동네로, 첫날·마지막날 아침은 숙소에서 출발 */
+      /* 숙소 지정: 아침은 전날 밤 숙소 동네에서 출발, 저녁은 오늘 밤 숙소 동네로 복귀(마지막 날 제외) */
       function alignLodge(row, di, dur, used) {
         var out = row.slice();
         var rain = state.weather === "rain";
-        function toLodge(id, si) {
+        function toLodge(a, id, si) {
+          if (a === null || a === undefined) return id;
           var p = place(id), key = slotKeyAt(di, si);
-          if (p && p.a === state.lodge) return id;
-          var alt = pickInArea(state.lodge, key, used, rain) ||
-            (rain ? pickIndoor([state.lodge], key, used, false) : null) ||
-            pickInArea(state.lodge, key, used, false);
+          if (p && p.a === a) return id;
+          var alt = pickInArea(a, key, used, rain) ||
+            (rain ? pickIndoor([a], key, used, false) : null) ||
+            pickInArea(a, key, used, false);
           if (!alt) return id;
           if (id) delete used[id];
           used[alt] = 1;
           return alt;
         }
         var last = out.length - 1;
-        if (last >= 0) out[last] = toLodge(out[last], last);
-        if (di === 0 || di === dur - 1) out[0] = toLodge(out[0], 0);
+        var eve = eveningLodge(di), morn = morningLodge(di);
+        if (last >= 0 && eve) out[last] = toLodge(eve.a, out[last], last);
+        if (morn) out[0] = toLodge(morn.a, out[0], 0);
         return out;
       }
       function lodgePlan(rows) {
@@ -1575,7 +1798,7 @@
         var out = row.slice(), used = {};
         out.forEach(function (id) { if (id) used[id] = 1; });
         if (state.weather === "rain") out = rainRow(out, di, used);
-        if (state.lodge !== null) out = alignLodge(out, di, dur, used);
+        if (anyLodge()) out = alignLodge(out, di, dur, used);
         return out;
       }
       function isEmptyPlan() {
@@ -1593,7 +1816,16 @@
         var url = location.origin + location.pathname + "?c=" + state.city + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
         var t = timeParam();
         if (state.weather === "rain") url += "&w=rain";
-        if (state.lodge !== null) url += "&h=" + state.lodge;
+        if (state.perNight) {
+          if (nightsFilled()) {
+            url += "&hs=" + state.nights.map(lodgeToken).join("~");
+            var names = state.nights.map(function (l) { return (l && l.n) ? encodeURIComponent(l.n) : ""; }).join("~");
+            if (names.replace(/~/g, "")) url += "&hn=" + names;
+          }
+        } else if (state.lodge) {
+          url += "&h=" + lodgeToken(state.lodge);
+          if (state.lodge.n) url += "&hn=" + encodeURIComponent(state.lodge.n);
+        }
         if (t) url += "&t=" + t;
         return url;
       }
@@ -1642,7 +1874,10 @@
         if (state.times.length > state.plan.length) state.times.length = state.plan.length;
       }
       function syncURL() {
-        try { history.replaceState(null, "", shareURL()); } catch (e) {}
+        /* 주소창은 늘 깨끗한 기본 경로로 둔다 — 상태가 담긴 공유 URL은 '일정 링크 복사'를 누를 때만 만든다 */
+        try {
+          if (location.search || location.hash) history.replaceState(null, "", location.pathname);
+        } catch (e) {}
       }
       function readURL() {
         var q;
@@ -1654,8 +1889,6 @@
         var s = q.get("s");
         if (s === "custom" || (s && PRESETS[state.city][s])) state.style = s;
         if (q.get("w") === "rain") state.weather = "rain";
-        var h = parseInt(q.get("h"), 10);
-        if (!isNaN(h) && (LODGES[state.city] || []).some(function (l) { return l.a === h; })) state.lodge = h;
         var p = q.get("p");
         if (p) {
           var rows = p.split("~");
@@ -1672,6 +1905,26 @@
             });
             if (ok) { state.plan = plan; state.dur = plan.length; }
           }
+        }
+        /* 숙소: h=한 곳(0 · 0.1 · 0.c) / hs=박별 목록(x · 0 · 1.2 …), hn=직접 입력 이름 */
+        var hnList = (q.get("hn") || "").split("~");
+        function readLodge(tok, nm) {
+          var l = lodgeFromToken(tok, nm);
+          if (!l) return null;
+          return (LODGES[state.city] || []).some(function (g) { return g.a === l.a; }) ? l : null;
+        }
+        state.perNight = false;
+        state.lodge = null;
+        var hTok = q.get("h");
+        if (hTok) state.lodge = readLodge(hTok, hnList[0] || "");
+        var hsTok = q.get("hs");
+        if (hsTok) {
+          state.perNight = true;
+          state.nights = [];
+          ensureNights();
+          hsTok.split("~").forEach(function (tk, i) {
+            if (i < state.nights.length) state.nights[i] = readLodge(tk, hnList[i] || "");
+          });
         }
         ensureTimes();
         var t = q.get("t");
@@ -1703,19 +1956,69 @@
         });
         syncConds();
       }
+      function lodgeOptionsHTML() {
+        var html = '<option value="">미지정</option>';
+        (LODGES[state.city] || []).forEach(function (g) {
+          html += '<optgroup label="' + esc(g.label) + '">';
+          html += '<option value="a:' + g.a + '">동네만 지정 · ' + esc(g.label) + "</option>";
+          ((HOTELS[state.city] || [])[g.a] || []).forEach(function (h, hi) {
+            html += '<option value="h:' + g.a + ":" + hi + '">' + esc(h.n) + "</option>";
+          });
+          html += '<option value="c:' + g.a + '">직접 입력 · ' + esc(g.label) + "</option>";
+          html += "</optgroup>";
+        });
+        return html;
+      }
       function buildConds() {
         $("weatherSeg").innerHTML = WEATHERS.map(function (w) {
           return '<button type="button" data-weather="' + w.v + '">' + w.label + "</button>";
         }).join("");
-        $("lodgeSel").innerHTML = '<option value="">미지정</option>' + (LODGES[state.city] || []).map(function (l) {
-          return '<option value="' + l.a + '">' + esc(l.label) + "</option>";
+        $("lodgeSel").innerHTML = lodgeOptionsHTML();
+        buildNightLodges();
+      }
+      /* 날짜별로 숙소 다르게 — 박 수만큼 셀렉트를 만든다(2박 3일=2개, 3박 4일=3개, 4박 5일=4개) */
+      function buildNightLodges() {
+        var host = $("nightLodges");
+        ensureNights();
+        host.hidden = !state.perNight;
+        if (!state.perNight) { host.innerHTML = ""; return; }
+        host.innerHTML = state.nights.map(function (l, i) {
+          var custom = !!l && !l.h && !!l.n;
+          return '<div class="lodge-night" data-night="' + i + '">' +
+            '<span class="ln-when">' + (i + 1) + "일차 밤</span>" +
+            '<select class="lodge-sel" data-night="' + i + '" aria-label="' + (i + 1) + '일차 밤 숙소">' + lodgeOptionsHTML() + "</select>" +
+            '<input type="text" class="lodge-name" data-night="' + i + '" maxlength="40" placeholder="호텔명 직접 입력" value="' + esc(l && l.n ? l.n : "") + '"' + (custom ? "" : " hidden") + ">" +
+            "</div>";
         }).join("");
+        Array.prototype.forEach.call(host.querySelectorAll("select[data-night]"), function (s) {
+          s.value = lodgeValue(state.nights[parseInt(s.getAttribute("data-night"), 10)]);
+        });
       }
       function syncConds() {
         Array.prototype.forEach.call($("weatherSeg").children, function (b) {
           b.setAttribute("aria-pressed", state.weather === b.getAttribute("data-weather"));
         });
-        $("lodgeSel").value = state.lodge === null ? "" : String(state.lodge);
+        $("lodgeSel").value = lodgeValue(state.lodge);
+        $("lodgeSel").style.display = state.perNight ? "none" : "";
+        $("lodgePerNight").checked = !!state.perNight;
+        var mainName = $("lodgeName");
+        if (mainName) {
+          var isCustom = !state.perNight && !!state.lodge && !state.lodge.h && !!state.lodge.n;
+          if (document.activeElement !== mainName) mainName.value = isCustom ? state.lodge.n : "";
+          mainName.hidden = !isCustom;
+        }
+        var host = $("nightLodges");
+        if (!state.perNight) { host.hidden = true; return; }
+        if (host.hidden || !host.children.length) buildNightLodges();
+        Array.prototype.forEach.call(host.querySelectorAll("select[data-night]"), function (s) {
+          var i = parseInt(s.getAttribute("data-night"), 10);
+          s.value = lodgeValue(state.nights[i]);
+        });
+        Array.prototype.forEach.call(host.querySelectorAll("input[data-night]"), function (inp) {
+          var i = parseInt(inp.getAttribute("data-night"), 10), l = state.nights[i];
+          if (document.activeElement === inp) return;
+          inp.value = l && l.n ? l.n : "";
+        });
       }
       function setWeather(v) {
         if (v === state.weather) return;
@@ -1725,24 +2028,61 @@
         render();
         toast(v === "rain" ? "비 오는 날 — 실내 위주로 다시 짰어요" : "맑은 날 기준으로 다시 짰어요");
       }
-      function setLodge(a) {
-        if (a === state.lodge) return;
-        state.lodge = a;
+      function setLodge(l) {
+        if (lodgeKey(l) === lodgeKey(state.lodge)) return;
+        state.lodge = l;
+        /* 한 곳으로 고르면 박별 숙소도 같은 값으로 맞춰 둔다 */
+        if (!state.perNight) {
+          state.nights = [];
+          ensureNights();
+          for (var i = 0; i < state.nights.length; i++) state.nights[i] = l;
+        }
         if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
         if (isMobile()) closeSheet();
         render();
-        toast(a === null ? "숙소를 미지정으로 바꿨어요" : "숙소 " + lodgeLabel(a) + " 쪽으로 저녁을 다시 짰어요");
+        toast(l ? "숙소 " + lodgeName(l) + " 쪽으로 일정을 다시 짰어요" : "숙소를 미지정으로 바꿨어요");
+      }
+      /* 박별 숙소 변경 — 그 밤에 묶는 날(다음 날 아침)과 그날 저녁 복귀가 같이 움직인다 */
+      function setNightLodge(i, l) {
+        ensureNights();
+        if (!(i >= 0 && i < state.nights.length)) return;
+        if (lodgeKey(state.nights[i]) === lodgeKey(l)) return;
+        state.nights[i] = l;
+        if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
+        if (isMobile()) closeSheet();
+        render();
+        toast((i + 1) + "일차 밤 숙소를 " + (l ? lodgeName(l) : "미지정") + "(으)로 바꿨어요");
+      }
+      function setPerNight(on) {
+        on = !!on;
+        if (on === !!state.perNight) return;
+        state.perNight = on;
+        var i;
+        if (on) {
+          state.nights = [];
+          for (i = 0; i < Math.max(0, state.dur - 1); i++) state.nights.push(state.lodge);
+        } else if (state.nights.length && state.nights[0]) {
+          state.lodge = state.nights[0];
+        }
+        if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
+        buildNightLodges();
+        if (isMobile()) closeSheet();
+        render();
+        toast(on ? "날짜별로 숙소를 따로 고를 수 있어요 — 체크아웃·체크인도 동선에 반영돼요" : "숙소를 한 곳으로 다시 맞췄어요");
       }
       function resetPlan(quiet) {
-        var had = !timesDefault() || state.weather !== "sun" || state.lodge !== null;
+        var had = !timesDefault() || state.weather !== "sun" || anyLodge() || state.perNight;
         state.weather = "sun";
         state.lodge = null;
+        state.perNight = false;
+        state.nights = [];
         state.plan = presetPlan();
         state.times = defaultTimes(state.dur);
         state.sel = null;
         state.area = 0;
         state.view = null;
         if (isMobile()) closeSheet();
+        buildNightLodges();
         render();
         if (!quiet) toast((isCustom() ? "빈 칸부터 다시 시작해요" : styleLabel(state.style) + " 기준으로 초안을 다시 짰어요") +
           (had ? ". 시간·날씨·숙소도 기본으로 돌렸어요" : ""));
@@ -1751,6 +2091,8 @@
         if (!CITIES[c] || c === state.city) return;
         state.city = c;
         state.lodge = null;
+        state.perNight = false;
+        state.nights = [];
         state.plan = presetPlan();
         alignTimesToPlan();
         state.sel = null;
@@ -1767,12 +2109,18 @@
         var old = state.plan;
         state.dur = v;
         if (state.view !== null && state.view >= v) state.view = null;
+        if (state.perNight) {
+          var nl = state.nights.slice(0, Math.max(0, v - 1));
+          while (nl.length < Math.max(0, v - 1)) nl.push(nl.length ? nl[nl.length - 1] : state.lodge);
+          state.nights = nl;
+        }
         if (keep) {
           var rows = emptyRows(v);
           for (var i = 0; i < Math.min(v, old.length); i++) rows[i] = old[i].slice();
           state.plan = rows;
           state.sel = null;
           ensureTimes();
+          buildNightLodges();
           render();
           toast(durLabel(v) + "로 맞췄어요. 고른 곳은 그대로 뒀어요");
         } else {
@@ -1780,8 +2128,9 @@
           alignTimesToPlan();
           state.sel = null;
           state.area = 0;
+          buildNightLodges();
           render();
-          toast(durLabel(v) + "로 맞췄어요" + (state.weather === "rain" || state.lodge !== null ? " 조건은 그대로 뒀어요" : ""));
+          toast(durLabel(v) + "로 맞췄어요" + (state.weather === "rain" || anyLodge() ? " 조건은 그대로 뒀어요" : ""));
         }
       }
       function setStyle(v) {
@@ -1893,6 +2242,26 @@
         html += '<button type="button" class="all" data-view="all" aria-pressed="' + (state.view === null) + '">전체 보기</button>';
         host.innerHTML = html;
       }
+      /* 그날 숙소 — 체크아웃·체크인·숙박을 한 줄로 */
+      function dayLodgeHTML(di) {
+        var mL = morningLodge(di), eL = eveningLodge(di);
+        if (!mL && !eL) return "";
+        var lastDay = di === state.dur - 1;
+        var bits = [];
+        var same = mL && eL && lodgeArea(mL) === lodgeArea(eL) && lodgeName(mL) === lodgeName(eL);
+        if (same) {
+          bits.push('<span class="dl-tag stay">' + (di === 0 ? "체크인" : "숙박") + '</span><span class="dl-name">' + esc(lodgeName(mL)) + "</span>");
+        } else {
+          if (mL) bits.push('<span class="dl-tag out">체크아웃</span><span class="dl-name">' + esc(lodgeName(mL)) + "</span>");
+          if (eL && mL) bits.push('<span class="dl-arr">→</span>');
+          if (eL) bits.push('<span class="dl-tag in">체크인</span><span class="dl-name">' + esc(lodgeName(eL)) + "</span>");
+          if (!eL && lastDay) {
+            if (mL) bits.push('<span class="dl-arr">→</span>');
+            bits.push('<span class="dl-tag out">귀국일</span>');
+          }
+        }
+        return '<div class="day-lodge">' + ICON.pin + bits.join("") + "</div>";
+      }
       function renderDays() {
         var host = $("days");
         var html = "";
@@ -1905,7 +2274,7 @@
             if (si > 0) parts.push(legHTML(di, si));
             parts.push(slotHTML(di, si));
           });
-          var mapUrl = count >= 2 ? mapsDirUrl(row) : "";
+          var mapUrl = (count >= 2 || (count >= 1 && (morningLodge(di) || eveningLodge(di)))) ? mapsDirUrl(row, di) : "";
           var areaTxt = names.length ? names.join(" → ") : (isCustom() ? "아직 비어 있어요" : "자유시간");
           var n = slotCount(di);
           var add = n >= MAX_SLOTS
@@ -1922,6 +2291,7 @@
                 (count < n ? '<button type="button" class="day-fill" data-fillday="' + di + '">' + ICON.fill + "이 날 추천 채우기</button>" : "") +
               "</span>" +
             "</div>" +
+            dayLodgeHTML(di) +
             '<div class="slots">' + parts.join("") + "</div>" +
             '<div class="day-foot">' + add +
               (mapUrl ? '<a class="df-map" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + "구글맵 동선 열기 ↗</a>" : "") +
@@ -1955,7 +2325,13 @@
         if (p) return p.a;
         var src = routeSource(di, si);
         if (src) return src.p.a;
-        if (state.lodge !== null && (isCustom() || si === 0 || si === slotCount(di) - 1)) return state.lodge;
+        if (isCustom() || si === 0 || si === slotCount(di) - 1) {
+          var ml = morningLodge(di), el = eveningLodge(di);
+          if (si === 0 && ml) return ml.a;
+          if (si === slotCount(di) - 1 && el) return el.a;
+          if (ml) return ml.a;
+          if (el) return el.a;
+        }
         return typeof cityInfo().home === "number" ? cityInfo().home : 0;
       }
 
@@ -2058,7 +2434,7 @@
         });
         var perDay = state.plan.length ? moves / state.plan.length : 0;
         var cond = styleLabel(state.style) + " · " + (state.weather === "rain" ? "비 오는 날" : "맑은 날") +
-          " · 숙소 " + (state.lodge !== null ? lodgeLabel(state.lodge) : "미지정");
+          " · 숙소 " + lodgeSummary();
         $("appTitle").textContent = CITIES[state.city].name + " " + durLabel(state.dur);
         $("appSub").textContent = cond + " — 칸을 누르면 그 동네 후보가 열리고, 하나만 고르면 바로 바뀌어요.";
         $("setupSum").textContent = CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style);
@@ -2190,7 +2566,7 @@
           key = slotKeyAt(di, si);
           pick = null;
           for (i = 0; i < have.length && !pick; i++) pick = pickInArea(have[i], key, used, rain);
-          if (!pick && state.lodge !== null) pick = pickInArea(state.lodge, key, used, rain);
+          if (!pick && (eveningLodge(di) || morningLodge(di))) pick = pickInArea((eveningLodge(di) || morningLodge(di)).a, key, used, rain);
           if (!pick) {
             var pre = si < target.length ? place(target[si]) : null;
             if (pre && pre.c === state.city && fits(pre, key) && !used[target[si]]) pick = target[si];
@@ -2212,7 +2588,7 @@
         var html = '<p class="rm-note">' + esc(city.name) + " · " + durLabel(state.dur) + " · " + esc(styleLabel(state.style)) +
           " 일정이에요. 번호 순서대로 이어지고, 각 지점 아래에 동네와 시간이 보입니다. 두 곳 이상 고른 날만 그려요." +
           (state.weather === "rain" ? " 비 오는 날이라 실내 위주로 골랐어요." : "") +
-          (state.lodge !== null ? " 숙소는 " + esc(areaName(state.lodge)) + " 기준이에요." : "") + "</p>";
+          (anyLodge() ? " 숙소는 " + esc(lodgeSummary()) + " 기준이에요." : "") + "</p>";
         var drawn = 0;
         state.plan.forEach(function (row, di) {
           var stops = [];
@@ -2241,8 +2617,8 @@
               '<span class="rd-day">Day ' + (di + 1) + "</span>" +
               '<span class="rd-seq">' + seqHTML + "</span>" +
               '<span class="day-badge ' + sum.tone + '">' + ICON.pin + sum.text + "</span>" +
-              (state.lodge !== null ? '<span class="rd-home">' + ICON.pin + esc(areaName(state.lodge)) + " 숙소에서 출발·복귀</span>" : "") +
-              '<a class="rd-map" href="' + mapsDirUrl(row) + '" target="_blank" rel="noopener">' + ICON.pin + "구글맵 동선 열기 ↗</a>" +
+              (dayLodgeTxt(di) ? '<span class="rd-home">' + ICON.pin + esc(dayLodgeTxt(di)) + "</span>" : "") +
+              '<a class="rd-map" href="' + mapsDirUrl(row, di) + '" target="_blank" rel="noopener">' + ICON.pin + "구글맵 동선 열기 ↗</a>" +
             "</div>" +
             '<ol class="rd-line">' +
               stops.map(function (s, i) {
@@ -2303,10 +2679,12 @@
       }
       function itineraryText() {
         var lines = ["[투어체크] " + CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style) +
-          (state.weather === "rain" ? " · 비 오는 날" : "") + (state.lodge !== null ? " · 숙소 " + lodgeLabel(state.lodge) : ""), shareURL(), ""];
+          (state.weather === "rain" ? " · 비 오는 날" : "") + (anyLodge() ? " · 숙소 " + lodgeSummary() : ""), shareURL(), ""];
         state.plan.forEach(function (row, di) {
           var names = dayAreas(row);
           lines.push("Day " + (di + 1) + (names.length ? " · " + names.join(" → ") : ""));
+          var lt = dayLodgeTxt(di);
+          if (lt) lines.push("· 숙소 — " + lt);
           row.forEach(function (id, si) {
             var p = place(id);
             if (p) lines.push("· " + slotWhen(di, si) + " — " + p.n + " (" + p.t.split(" · ")[0] + ")");
@@ -2432,7 +2810,48 @@
         if (b) setWeather(b.getAttribute("data-weather"));
       });
       $("lodgeSel").addEventListener("change", function () {
-        setLodge(this.value === "" ? null : parseInt(this.value, 10));
+        var v = this.value, nameEl = $("lodgeName");
+        var custom = v.indexOf("c:") === 0;
+        nameEl.hidden = !custom;
+        if (custom) {
+          if (document.activeElement !== nameEl) nameEl.value = "";
+          try { nameEl.focus(); } catch (e) {}
+        }
+        setLodge(lodgeFromValue(v, custom ? nameEl.value : ""));
+        syncConds();
+      });
+      $("lodgeName").addEventListener("change", function () {
+        if ($("lodgeSel").value.indexOf("c:") !== 0) return;
+        setLodge(lodgeFromValue($("lodgeSel").value, this.value));
+      });
+      $("lodgeName").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); this.blur(); }
+      });
+      $("lodgePerNight").addEventListener("change", function () { setPerNight(this.checked); });
+      /* 박별 숙소 셀렉트·직접 입력 */
+      $("nightLodges").addEventListener("change", function (e) {
+        var t = e.target;
+        var ni = t.getAttribute("data-night");
+        if (ni === null) return;
+        var i = parseInt(ni, 10);
+        ensureNights();
+        if (t.classList.contains("lodge-name")) {
+          var cur = state.nights[i] || { a: 0, h: null, n: null };
+          var nm = (t.value || "").replace(/\s+/g, " ").trim();
+          setNightLodge(i, { a: cur.a, h: null, n: nm || null });
+          return;
+        }
+        var v = t.value, custom = v.indexOf("c:") === 0;
+        var nameEl = t.parentNode.querySelector(".lodge-name");
+        if (nameEl) {
+          nameEl.hidden = !custom;
+          if (custom) {
+            if (document.activeElement !== nameEl) nameEl.value = "";
+            try { nameEl.focus(); } catch (e2) {}
+          }
+        }
+        setNightLodge(i, lodgeFromValue(v, custom && nameEl ? nameEl.value : ""));
+        syncConds();
       });
       $("dayTabs").addEventListener("click", function (e) {
         var b = e.target.closest("button[data-view]");
@@ -2559,6 +2978,7 @@
       readURL();
       if (!state.plan.length) state.plan = presetPlan();
       ensureTimes();
+      ensureNights();
       buildSegs();
       buildConds();
       if (isMobile()) {
