@@ -1355,7 +1355,9 @@
           for (var i = 0; i < 4; i++) row.push(place(r[i]) ? r[i] : null);
           return row;
         });
-        return out.map(function (row, di) { return condRow(row, di, out.length); });
+        if (state.weather === "rain") out = rainPlan(out);
+        if (state.lodge !== null) out = out.map(function (row, di) { return lodgeRow(row, di, out.length); });
+        return out;
       }
       /* ── 날씨·숙소 조건 반영 ─────────────── */
       function lodgeLabel(a) {
@@ -1363,29 +1365,39 @@
         for (var i = 0; i < list.length; i++) if (list[i].a === a) return list[i].label;
         return "";
       }
-      function indoorIn(areaIdx, slotKey, used) {
-        var ids = Object.keys(PLACES);
-        for (var i = 0; i < ids.length; i++) {
-          var p = PLACES[ids[i]];
-          if (p.c !== state.city || !p.in || used[ids[i]] || !fits(p, slotKey)) continue;
-          if (areaIdx !== null && p.a !== areaIdx) continue;
-          return ids[i];
+      /* 같은 동네(여러 개면 순서대로) 안에서 실내 후보 — 시간대가 맞는 곳을 먼저 */
+      function pickIndoor(areas, slotKey, used, strictSlot) {
+        var ids = Object.keys(PLACES), i, k, p;
+        for (k = 0; k < areas.length; k++) {
+          for (i = 0; i < ids.length; i++) {
+            p = PLACES[ids[i]];
+            if (p.c !== state.city || !p.in || p.a !== areas[k] || used[ids[i]]) continue;
+            if (strictSlot && !fits(p, slotKey)) continue;
+            return ids[i];
+          }
         }
         return null;
       }
-      /* 비 오는 날: 같은 동네 실내로 먼저 바꾸고, 없으면 다른 동네 실내 */
-      function rainRow(row) {
-        var used = {};
-        row.forEach(function (id) { if (id) used[id] = 1; });
+      /* 비 오는 날: 그날 동네 안에서 실내로 바꿔 동선을 그대로 유지 */
+      function rainRow(row, sharedUsed) {
+        var used = sharedUsed || {};
+        if (!sharedUsed) row.forEach(function (id) { if (id) used[id] = 1; });
+        var areas = [];
+        row.forEach(function (id) { var p = place(id); if (p && areas.indexOf(p.a) < 0) areas.push(p.a); });
         return row.map(function (id, si) {
-          var p = place(id);
+          var p = place(id), key = SLOTS[si].k;
           if (p && p.in) return id;
-          var alt = indoorIn(p ? p.a : null, SLOTS[si].k, used) || indoorIn(null, SLOTS[si].k, used);
+          var alt = pickIndoor(areas, key, used, true) || pickIndoor(areas, key, used, false);
           if (!alt) return id;
           if (id) delete used[id];
           used[alt] = 1;
           return alt;
         });
+      }
+      function rainPlan(rows) {
+        var used = {};
+        rows.forEach(function (row) { row.forEach(function (id) { if (id) used[id] = 1; }); });
+        return rows.map(function (row) { return rainRow(row, used); });
       }
       /* 숙소 지정: 저녁은 숙소 동네로, 첫날·마지막날 아침은 숙소에서 출발 */
       function lodgeRow(row, di, dur) {
@@ -1410,8 +1422,7 @@
         if (state.weather === "rain") out = rainRow(out);
         if (state.lodge !== null) out = lodgeRow(out, di, dur);
         return out;
-      }
-      function isEmptyPlan() {
+      }      function isEmptyPlan() {
         return !state.plan.length || state.plan.some(function (row) { return row.length !== 4; });
       }
 
@@ -2186,6 +2197,7 @@
       });
       $("timeInput").addEventListener("change", function () { setSlotTime(tpop.di, tpop.si, this.value); });
       $("timePop").addEventListener("click", function (e) {
+        e.stopPropagation();
         var c = e.target.closest("[data-t]");
         if (c) { setSlotTime(tpop.di, tpop.si, c.getAttribute("data-t")); return; }
         if (e.target.closest("[data-tdef]")) { setSlotTime(tpop.di, tpop.si, DEF_TIMES[tpop.si]); return; }
