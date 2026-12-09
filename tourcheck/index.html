@@ -95,6 +95,12 @@
         .col-left .setup-card { position: sticky; top: 18px; }
         .col-right .panel { position: sticky; top: 18px; }
       }
+      /* 좁은 데스크탑 — 액션 칩을 살짝 줄여 한 줄에 */
+      @media (min-width: 901px) and (max-width: 1399px) {
+        .acts { gap: 7px; }
+        .act { font-size: 12.5px; padding: 6px 11px; min-height: 38px; gap: 5px; }
+        .act svg { width: 13px; height: 13px; }
+      }
       /* 노트북 폭(901~1279) — 설정은 위 가로 줄, 일정과 후보는 2단 */
       @media (min-width: 901px) and (max-width: 1279px) {
         .app { grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "setup setup" "main panel"; gap: 16px 18px; }
