@@ -1356,7 +1356,7 @@
           return row;
         });
         if (state.weather === "rain") out = rainPlan(out);
-        if (state.lodge !== null) out = out.map(function (row, di) { return lodgeRow(row, di, out.length); });
+        if (state.lodge !== null) out = lodgePlan(out);
         return out;
       }
       /* ── 날씨·숙소 조건 반영 ─────────────── */
@@ -1401,9 +1401,8 @@
         return rows.map(function (row) { return rainRow(row, used); });
       }
       /* 숙소 지정: 저녁은 숙소 동네로, 첫날·마지막날 아침은 숙소에서 출발 */
-      function lodgeRow(row, di, dur) {
-        var out = row.slice(), used = {};
-        out.forEach(function (id) { if (id) used[id] = 1; });
+      function alignLodge(row, di, dur, used) {
+        var out = row.slice();
         var rain = state.weather === "rain";
         function toLodge(id, si) {
           var p = place(id);
@@ -1418,10 +1417,16 @@
         if (di === 0 || di === dur - 1) out[0] = toLodge(out[0], 0);
         return out;
       }
+      function lodgePlan(rows) {
+        var used = {};
+        rows.forEach(function (row) { row.forEach(function (id) { if (id) used[id] = 1; }); });
+        return rows.map(function (row, di) { return alignLodge(row, di, rows.length, used); });
+      }
       function condRow(row, di, dur) {
-        var out = row.slice();
-        if (state.weather === "rain") out = rainRow(out);
-        if (state.lodge !== null) out = lodgeRow(out, di, dur);
+        var out = row.slice(), used = {};
+        out.forEach(function (id) { if (id) used[id] = 1; });
+        if (state.weather === "rain") out = rainRow(out, used);
+        if (state.lodge !== null) out = alignLodge(out, di, dur, used);
         return out;
       }      function isEmptyPlan() {
         return !state.plan.length || state.plan.some(function (row) { return row.length !== 4; });
