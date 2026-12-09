@@ -1029,7 +1029,7 @@
           if (d < -100) {
             return {
               cls: "warn",
-              pill: "패스는 손해예요",
+              pill: "교통카드가 나아요",
               label: "패스로 더 내는 돈",
               msg: "이 일정은 패스 사면 손해예요. 그냥 <strong>교통카드로 찍고 다니세요</strong>. 패스를 끊으면 약 <strong>" + won(-d) + "</strong> (" + yen(-d) + ") 더 들어요.",
               bubble: "이 일정은 교통카드가 나아요!"
@@ -1132,7 +1132,7 @@
           $("bubble").textContent = v.bubble;
 
           $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + r.bestPass.name + "</small>";
-          $("factCard").innerHTML = yen(r.baseline.total) + "<small>교통카드 + 입장료 합계</small>";
+          $("factCard").innerHTML = yen(r.baseline.total) + "<small>" + (state.city === "osaka" ? "교통카드 + 입장료 합계" : "교통카드 합계") + "</small>";
           var barMax = Math.max(r.bestPass.total, r.baseline.total, 1);
           $("barPass").style.width = Math.max(24, Math.round(r.bestPass.total / barMax * 100)) + "%";
           $("barCard").style.width = Math.max(24, Math.round(r.baseline.total / barMax * 100)) + "%";
