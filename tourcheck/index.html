@@ -164,10 +164,36 @@
       .day-foot .df-map:hover { text-decoration: underline; }
       .day-foot .df-map svg { width: 12px; height: 12px; }
 
+      /* 일정 칸 추가 */
+      .day-add { padding: 7px 18px 10px 56px; }
+      .day-add-btn {
+        appearance: none; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+        background: #fff; border: 1px dashed var(--line-strong); border-radius: 8px;
+        color: var(--pine-deep); padding: 4px 11px; min-height: 36px; font-size: 12px; font-weight: 800; white-space: nowrap;
+      }
+      .day-add-btn:hover { border-style: solid; border-color: var(--pine); background: var(--pine-soft); }
+      .day-add-btn:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
+      .day-add-btn svg { width: 13px; height: 13px; flex: none; }
+      .day-add-btn .aa-n { font-size: 10.5px; font-weight: 600; color: var(--ink-3); margin-left: 2px; font-variant-numeric: tabular-nums; }
+      .day-add-max { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+      .day-add-max svg { width: 12px; height: 12px; flex: none; }
+
       .slots { position: relative; display: block; }
       .slot { position: relative; display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0; padding: 14px 18px 14px 56px; min-height: 0; }
       .slot:hover { background: #fbf9f2; }
       .slot:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
+      /* 칸 삭제 — 마우스를 올리거나 고른 칸에만 보인다(터치에서는 후보 패널 하단 버튼) */
+      .slot-del {
+        position: absolute; top: 8px; right: 8px; z-index: 3;
+        width: 24px; height: 24px; min-height: 24px; border-radius: 999px;
+        display: grid; place-items: center; cursor: pointer;
+        background: rgba(255,255,255,.95); border: 1px solid var(--line-strong);
+        color: var(--ink-3); font-size: 10.5px; line-height: 1; font-weight: 700;
+        opacity: 0; transition: opacity .12s ease, color .12s ease, border-color .12s ease, background .12s ease;
+      }
+      .slot:hover .slot-del, .slot:focus-visible .slot-del, .slot.is-active .slot-del { opacity: 1; }
+      .slot-del:hover { color: var(--hako); border-color: var(--hako); background: var(--hako-soft); }
+      @media (hover: none) { .slot-del { display: none; } }
       .slot.is-active { background: var(--pine-soft); box-shadow: inset 3px 0 0 var(--pine); }
       .slot.is-free .p-name { color: var(--ink-3); font-weight: 700; }
       .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 10px; align-items: start; }
@@ -330,13 +356,21 @@
       .panel-empty strong { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
       .panel-empty ul { margin: 9px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--ink-3); }
       .panel-empty li { margin-bottom: 3px; }
-      .panel-foot { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+      .panel-foot { padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: grid; gap: 6px; }
       .btn-free {
         appearance: none; font: inherit; cursor: pointer; width: 100%;
         background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
         color: var(--ink-2); padding: 9px 12px; min-height: 40px; font-size: 12.5px; font-weight: 700;
       }
       .btn-free:hover { border-color: var(--pine); color: var(--pine-deep); }
+      .btn-del {
+        appearance: none; font: inherit; cursor: pointer; width: 100%;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        background: #fff; border: 1px dashed var(--line-strong); border-radius: 8px;
+        color: var(--hako); padding: 8px 12px; min-height: 38px; font-size: 12.5px; font-weight: 700;
+      }
+      .btn-del:hover { border-style: solid; border-color: var(--hako); background: var(--hako-soft); }
+      .btn-del svg { width: 13px; height: 13px; flex: none; }
 
       /* 모바일 바텀시트 */
       @media (max-width: 980px) {
@@ -544,6 +578,8 @@
         .day-fill { font-size: 10.5px; padding: 2px 6px; min-height: 26px; }
         .day-fill svg { width: 11px; height: 11px; }
         .day-foot { padding: 7px 13px 9px 48px; gap: 6px; }
+        .day-add { padding: 6px 13px 8px 48px; }
+        .day-add-btn { min-height: 34px; font-size: 11.5px; }
         .day-foot .df-sum { font-size: 11px; }
         .day-foot .df-map { font-size: 11.5px; }
         #routeBtn { grid-column: 1 / -1; }
@@ -588,7 +624,7 @@
         body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wrap { max-width: none; padding: 0; }
         .topbar, .hero, .setup, aside, .panel, .backdrop, .toast, .rm-veil, .tpop,
-        .day-fill, .day-foot,
+        .day-fill, .day-foot, .day-add, .slot-del,
         .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
         .layout { display: block; }
         .days-col { min-width: 0; }
@@ -737,6 +773,7 @@
             <div class="panel-body" id="panelBody"></div>
             <div class="panel-foot" id="panelFoot" hidden>
               <button type="button" class="btn-free" id="freeBtn">이 시간대는 자유시간으로 비우기</button>
+              <button type="button" class="btn-del" id="delBtn">이 칸 삭제</button>
             </div>
           </section>
         </aside>
@@ -819,7 +856,7 @@
             <div class="n">2</div>
             <div>
               <h3>아쉬운 칸만 눌러 바꾸기</h3>
-              <p>마음에 안 드는 칸을 누르면 같은 동네 후보가 열려요. 탭을 바꾸면 다른 동네도 볼 수 있어요.</p>
+              <p>마음에 안 드는 칸을 누르면 같은 동네 후보가 열려요. 탭을 바꾸면 다른 동네도 볼 수 있어요. 하루에 한 칸씩 더 넣고 싶으면 그날 아래 <b>+ 일정 추가</b>를 누르고, 필요 없는 칸은 <b>이 칸 삭제</b>로 빼면 돼요.</p>
             </div>
           </article>
           <article class="step">
@@ -848,7 +885,7 @@
         </details>
         <details class="faq">
           <summary>2박 3일인데 하루에 몇 곳이 적당한가요?</summary>
-          <div class="a">도쿄처럼 넓은 곳은 하루 3~4곳, 오사카·후쿠오카는 4곳까지도 괜찮아요. 초안도 그 기준으로 짜여 있어요. 더 넣고 싶으면 오후 칸을 하나 더 쓰기보다 저녁을 그 동네에서 먹는 쪽이 편해요.</div>
+          <div class="a">도쿄처럼 넓은 곳은 하루 3~4곳, 오사카·후쿠오카는 4곳까지도 괜찮아요. 초안도 그 기준으로 짜여 있어요. 더 넣고 싶으면 <b>+ 일정 추가</b>로 한 칸 더 만들거나, 저녁을 그 동네에서 먹는 쪽이 편해요. 시간을 바꾸면 그날 안에서 시간순으로 다시 정리돼요.</div>
         </details>
         <details class="faq">
           <summary>만든 일정을 친구에게 보내려면?</summary>
@@ -1191,14 +1228,20 @@
       };
 
       /* ── 기본 정보 ───────────────────────── */
-      var SLOTS = [
-        { k: "m", label: "오전", time: "09:00" },
-        { k: "l", label: "점심", time: "12:00" },
-        { k: "a", label: "오후", time: "14:30" },
-        { k: "d", label: "저녁", time: "18:30" }
+      /* 하루 기본 4칸(오전·점심·오후·저녁). 칸은 일차마다 늘리고 줄일 수 있어서
+         위치가 고정이 아니다 — 시간은 state.times[일차][칸], 장소는 state.plan[일차][칸].
+         칸의 성격(m/l/a/d)은 그 칸의 시간에서 계산한다(periodOf). */
+      var PERIODS = [
+        { k: "m", label: "오전" },
+        { k: "l", label: "점심" },
+        { k: "a", label: "오후" },
+        { k: "d", label: "저녁" }
       ];
-      /* 슬롯별 기본 시간 — 사용자가 일차·슬롯별로 바꿀 수 있고, 바꾸면 state.times에 담긴다 */
-      var DEF_TIMES = SLOTS.map(function (s) { return s.time; });
+      /* 기본 4칸 시간 — 사용자가 일차·칸별로 바꿀 수 있고, 바꾸면 state.times에 담긴다 */
+      var DEF_TIMES = ["09:00", "12:00", "14:30", "18:30"];
+      var MAX_SLOTS = 8;   /* 하루에 넣을 수 있는 최대 칸 */
+      var MIN_SLOTS = 1;   /* 한 칸은 남겨 둔다 */
+      var DAY_END = 1410;  /* 23:30 — 칸을 더 붙일 수 있는 마지막 시간 */
       var DURS = [
         { v: 3, label: "2박 3일", sub: "3일 일정" },
         { v: 4, label: "3박 4일", sub: "4일 일정" },
@@ -1253,7 +1296,8 @@
         swap: isvg('<path d="M20 11a8 8 0 0 0-13.7-5.7L4 7.5"/><path d="M4 3.6v3.9h3.9"/><path d="M4 13a8 8 0 0 0 13.7 5.7L20 16.5"/><path d="M20 20.4v-3.9h-3.9"/>'),
         clock: isvg('<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>'),
         pen: isvg('<path d="M4.2 19.8h3.9L19.4 8.5a2.1 2.1 0 0 0-2.9-2.9L5.2 16.6z"/><path d="M14.9 7.2l2.9 2.9"/>'),
-        pin: isvg('<path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.1"/>')
+        pin: isvg('<path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.1"/>'),
+        trash: isvg('<path d="M4.6 6.8h14.8"/><path d="M9.6 6.8V4.6h4.8v2.2"/><path d="M6.7 6.8l.9 12.6h8.8l.9-12.6"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/>')
       };
 
       var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, plan: [], times: [], sel: null, area: 0 };
@@ -1289,39 +1333,77 @@
       function toMin(t) { return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10); }
       function fromMin(m) { var h = Math.floor(m / 60), n = m % 60; return (h < 10 ? "0" : "") + h + ":" + (n < 10 ? "0" : "") + n; }
       /* 바꾼 시간에 맞춰 오전/점심/오후/저녁을 다시 고른다 */
-      function periodName(t) {
+      function periodOf(t) {
         var m = toMin(t);
-        return m < 660 ? "오전" : m < 840 ? "점심" : m < 1080 ? "오후" : "저녁";
+        return m < 660 ? "m" : m < 840 ? "l" : m < 1080 ? "a" : "d";
       }
+      function periodLabel(t) {
+        var k = periodOf(t);
+        for (var i = 0; i < PERIODS.length; i++) if (PERIODS[i].k === k) return PERIODS[i].label;
+        return "오후";
+      }
+      function periodName(t) { return periodLabel(t); }
       function defaultTimes(n) { var out = [], i; for (i = 0; i < n; i++) out.push(DEF_TIMES.slice()); return out; }
+      /* 일차별 칸 수 · 칸 시간 · 그 시간의 성격(m/l/a/d) */
+      function slotCount(di) { return state.plan[di] ? state.plan[di].length : 0; }
+      function slotTime(di, si) {
+        var row = state.times[di];
+        return (row && row[si]) || DEF_TIMES[si] || (row && row[row.length - 1]) || DEF_TIMES[0];
+      }
+      function slotKeyAt(di, si) { return periodOf(slotTime(di, si)); }
+      /* 마지막 칸 뒤에 붙일 시간 — 18:30→20:30, 20:30→22:00, 23:30이 상한 */
+      function nextFreeTime(times) {
+        var used = (times || []).map(toMin);
+        var last = used.length ? Math.max.apply(null, used) : toMin(DEF_TIMES[0]);
+        var step = last < 660 ? 120 : last < 840 ? 120 : last < 1020 ? 90 : last < 1200 ? 120 : 90;
+        var m = Math.min(DAY_END, last + step);
+        while (m <= DAY_END && used.indexOf(m) >= 0) m += 30;
+        return m <= DAY_END ? fromMin(m) : null;
+      }
+      /* 일정 추가로 새로 넣을 시간 — 마지막 칸 뒤가 꽉 찼으면 빈 30분 자리 */
+      function nextSlotTime(di) {
+        var t = nextFreeTime(state.times[di] || []);
+        if (t) return t;
+        var used = (state.times[di] || []).map(toMin);
+        for (var m = 480; m <= DAY_END; m += 30) if (used.indexOf(m) < 0) return fromMin(m);
+        return null;
+      }
       function ensureTimes() {
-        var n = state.plan.length || state.dur;
+        var n = state.plan.length || state.dur, i;
         if (!state.times || !state.times.length) state.times = defaultTimes(n);
         while (state.times.length < n) state.times.push(DEF_TIMES.slice());
         if (state.times.length > n) state.times.length = n;
+        state.plan.forEach(function (row, di) {
+          var t = state.times[di];
+          if (!t || !t.length) t = state.times[di] = DEF_TIMES.slice();
+          while (t.length < row.length) t.push(nextFreeTime(t) || fromMin(DAY_END));
+          if (t.length > row.length) t.length = row.length;
+        });
       }
       function slotWhen(di, si) {
-        var t = (state.times[di] && state.times[di][si]) || SLOTS[si].time;
-        return periodName(t) + " " + t;
+        var t = slotTime(di, si);
+        return periodLabel(t) + " " + t;
       }
       function timesDefault() {
-        for (var i = 0; i < state.times.length; i++)
+        for (var i = 0; i < state.times.length; i++) {
+          if (state.times[i].length !== DEF_TIMES.length) return false;
           for (var j = 0; j < DEF_TIMES.length; j++)
             if (state.times[i][j] !== DEF_TIMES[j]) return false;
+        }
         return true;
       }
       /* ── 직접 짜기 모드 ─────────────────── */
       function isCustom() { return state.style === "custom"; }
       function emptyRows(n) {
         var out = [], i, j;
-        for (i = 0; i < n; i++) { var r = []; for (j = 0; j < 4; j++) r.push(null); out.push(r); }
+        for (i = 0; i < n; i++) { var r = []; for (j = 0; j < DEF_TIMES.length; j++) r.push(null); out.push(r); }
         return out;
       }
       function areaColor(a) { return AREA_COLORS[a % AREA_COLORS.length]; }
       /* 같은 날 이미 고른 칸 중 가장 가까운 곳 (앞 -> 뒤 순서) */
       function routeSource(di, si) {
         for (var b = si - 1; b >= 0; b--) { var q = place(state.plan[di][b]); if (q) return { p: q, rel: "prev" }; }
-        for (var f = si + 1; f < 4; f++) { var r = place(state.plan[di][f]); if (r) return { p: r, rel: "next" }; }
+        for (var f = si + 1; f < slotCount(di); f++) { var r = place(state.plan[di][f]); if (r) return { p: r, rel: "next" }; }
         return null;
       }
       function routeSeq(row) {
@@ -1353,7 +1435,7 @@
         var rows = (PRESETS[state.city][state.style] || []).slice(0, state.dur);
         var out = rows.map(function (r) {
           var row = [];
-          for (var i = 0; i < 4; i++) row.push(place(r[i]) ? r[i] : null);
+          for (var i = 0; i < DEF_TIMES.length; i++) row.push(place(r[i]) ? r[i] : null);
           return row;
         });
         if (state.weather === "rain") out = rainPlan(out);
@@ -1380,13 +1462,13 @@
         return null;
       }
       /* 비 오는 날: 그날 동네 안에서 실내로 바꿔 동선을 그대로 유지 */
-      function rainRow(row, sharedUsed) {
+      function rainRow(row, di, sharedUsed) {
         var used = sharedUsed || {};
         if (!sharedUsed) row.forEach(function (id) { if (id) used[id] = 1; });
         var areas = [];
         row.forEach(function (id) { var p = place(id); if (p && areas.indexOf(p.a) < 0) areas.push(p.a); });
         return row.map(function (id, si) {
-          var p = place(id), key = SLOTS[si].k;
+          var p = place(id), key = slotKeyAt(di, si);
           if (p && p.in) return id;
           var order = p ? [p.a].concat(areas.filter(function (a) { return a !== p.a; })) : areas;
           var alt = pickIndoor(order, key, used, true) || pickIndoor(order, key, used, false);
@@ -1399,24 +1481,25 @@
       function rainPlan(rows) {
         var used = {};
         rows.forEach(function (row) { row.forEach(function (id) { if (id) used[id] = 1; }); });
-        return rows.map(function (row) { return rainRow(row, used); });
+        return rows.map(function (row, di) { return rainRow(row, di, used); });
       }
       /* 숙소 지정: 저녁은 숙소 동네로, 첫날·마지막날 아침은 숙소에서 출발 */
       function alignLodge(row, di, dur, used) {
         var out = row.slice();
         var rain = state.weather === "rain";
         function toLodge(id, si) {
-          var p = place(id);
+          var p = place(id), key = slotKeyAt(di, si);
           if (p && p.a === state.lodge) return id;
-          var alt = pickInArea(state.lodge, SLOTS[si].k, used, rain) ||
-            (rain ? pickIndoor([state.lodge], SLOTS[si].k, used, false) : null) ||
-            pickInArea(state.lodge, SLOTS[si].k, used, false);
+          var alt = pickInArea(state.lodge, key, used, rain) ||
+            (rain ? pickIndoor([state.lodge], key, used, false) : null) ||
+            pickInArea(state.lodge, key, used, false);
           if (!alt) return id;
           if (id) delete used[id];
           used[alt] = 1;
           return alt;
         }
-        out[3] = toLodge(out[3], 3);
+        var last = out.length - 1;
+        if (last >= 0) out[last] = toLodge(out[last], last);
         if (di === 0 || di === dur - 1) out[0] = toLodge(out[0], 0);
         return out;
       }
@@ -1428,11 +1511,13 @@
       function condRow(row, di, dur) {
         var out = row.slice(), used = {};
         out.forEach(function (id) { if (id) used[id] = 1; });
-        if (state.weather === "rain") out = rainRow(out, used);
+        if (state.weather === "rain") out = rainRow(out, di, used);
         if (state.lodge !== null) out = alignLodge(out, di, dur, used);
         return out;
-      }      function isEmptyPlan() {
-        return !state.plan.length || state.plan.some(function (row) { return row.length !== 4; });
+      }
+      function isEmptyPlan() {
+        return !state.plan.length || state.plan.length !== state.dur ||
+          state.plan.some(function (row) { return !row.length; });
       }
 
       /* ── 주소로 공유 ─────────────────────── */
@@ -1449,15 +1534,49 @@
         if (t) url += "&t=" + t;
         return url;
       }
-      /* 바꾼 시간만 compact하게: 1m1015~2a1330 (일차+슬롯키+HHMM) */
+      /* 바꾼 시간만 compact하게: 0900.1200.1430.1830~0900.1200.1610.1830.2030
+         일차별로 칸 시간을 그대로 싣기 때문에 칸 수·순서가 달라져도 그대로 복원된다.
+         기본 4칸 시간 그대로면 주소를 짧게 두려고 싣지 않는다. */
       function timeParam() {
-        var parts = [];
-        state.times.forEach(function (row, di) {
-          row.forEach(function (t, si) {
-            if (t !== DEF_TIMES[si]) parts.push((di + 1) + SLOTS[si].k + t.replace(":", ""));
+        if (timesDefault()) return "";
+        return state.times.map(function (row) {
+          return row.map(function (t) { return t.replace(":", ""); }).join(".");
+        }).join("~");
+      }
+      /* 주소의 t 값 읽기 — 새 형식(일차별 시간 목록)과 옛 형식(1m1015~2a1330) 모두 */
+      function readTimes(raw) {
+        var groups = raw.split("~");
+        var nd = state.plan.length || state.dur;
+        var fresh = groups.length > 0 && groups.every(function (g) { return /^\d{4}(\.\d{4})*$/.test(g); });
+        if (fresh) {
+          groups.forEach(function (g, di) {
+            if (di >= nd) return;
+            var row = g.split(".");
+            var len = state.plan[di] ? state.plan[di].length : (state.times[di] ? state.times[di].length : row.length);
+            if (row.length !== len) return;
+            row.forEach(function (hhmm, si) {
+              var v = hhmm.slice(0, 2) + ":" + hhmm.slice(2);
+              if (/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) state.times[di][si] = v;
+            });
           });
+          return;
+        }
+        groups.forEach(function (tok) {
+          var m = /^([1-5])([mlad])([01]\d|2[0-3])([0-5]\d)$/.exec(tok);
+          if (!m) return;
+          var di = parseInt(m[1], 10) - 1;
+          var si = "mlad".indexOf(m[2]);
+          if (si < 0 || di >= nd) return;
+          if (!state.times[di] || si >= state.times[di].length) return;
+          state.times[di][si] = m[3] + ":" + m[4];
         });
-        return parts.join("~");
+      }
+      /* 프리셋을 다시 짜서 칸 수가 달라진 날은 그날 시간도 기본 4칸으로 돌린다 */
+      function alignTimesToPlan() {
+        state.plan.forEach(function (row, di) {
+          if (!state.times[di] || state.times[di].length !== row.length) state.times[di] = DEF_TIMES.slice();
+        });
+        if (state.times.length > state.plan.length) state.times.length = state.plan.length;
       }
       function syncURL() {
         try { history.replaceState(null, "", shareURL()); } catch (e) {}
@@ -1481,7 +1600,7 @@
             var plan = [], ok = true;
             rows.forEach(function (row) {
               var cells = row.split(".");
-              if (cells.length !== 4) { ok = false; return; }
+              if (cells.length < MIN_SLOTS || cells.length > MAX_SLOTS) { ok = false; return; }
               plan.push(cells.map(function (id) {
                 if (id === "x" || id === "") return null;
                 var pl = place(id);
@@ -1493,16 +1612,7 @@
         }
         ensureTimes();
         var t = q.get("t");
-        if (t) {
-          t.split("~").forEach(function (tok) {
-            var m = /^([1-5])([mlad])([01]\d|2[0-3])([0-5]\d)$/.exec(tok);
-            if (!m) return;
-            var di = parseInt(m[1], 10) - 1;
-            var si = "mlad".indexOf(m[2]);
-            if (si < 0 || di >= state.dur) return;
-            state.times[di][si] = m[3] + ":" + m[4];
-          });
-        }
+        if (t) readTimes(t);
       }
 
       /* ── 설정 UI ─────────────────────────── */
@@ -1547,7 +1657,7 @@
       function setWeather(v) {
         if (v === state.weather) return;
         state.weather = v;
-        if (!isCustom()) { state.plan = presetPlan(); state.sel = null; state.area = 0; }
+        if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
         if (isMobile()) closeSheet();
         render();
         toast(v === "rain" ? "비 오는 날 — 실내 위주로 다시 짰어요" : "맑은 날 기준으로 다시 짰어요");
@@ -1555,7 +1665,7 @@
       function setLodge(a) {
         if (a === state.lodge) return;
         state.lodge = a;
-        if (!isCustom()) { state.plan = presetPlan(); state.sel = null; state.area = 0; }
+        if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
         if (isMobile()) closeSheet();
         render();
         toast(a === null ? "숙소를 미지정으로 바꿨어요" : "숙소 " + lodgeLabel(a) + " 쪽으로 저녁을 다시 짰어요");
@@ -1578,6 +1688,7 @@
         state.city = c;
         state.lodge = null;
         state.plan = presetPlan();
+        alignTimesToPlan();
         state.sel = null;
         state.area = 0;
         if (isMobile()) closeSheet();
@@ -1592,7 +1703,7 @@
         state.dur = v;
         if (keep) {
           var rows = emptyRows(v);
-          for (var i = 0; i < Math.min(v, old.length); i++) rows[i] = old[i].slice(0, 4);
+          for (var i = 0; i < Math.min(v, old.length); i++) rows[i] = old[i].slice();
           state.plan = rows;
           state.sel = null;
           ensureTimes();
@@ -1600,6 +1711,7 @@
           toast(durLabel(v) + "로 맞췄어요. 고른 곳은 그대로 뒀어요");
         } else {
           state.plan = presetPlan();
+          alignTimesToPlan();
           state.sel = null;
           state.area = 0;
           render();
@@ -1611,6 +1723,7 @@
         if (v !== "custom" && !PRESETS[state.city][v]) return;
         state.style = v;
         state.plan = presetPlan();
+        alignTimesToPlan();
         state.sel = null;
         state.area = 0;
         if (isMobile()) closeSheet();
@@ -1632,7 +1745,7 @@
         var id = state.plan[di][si];
         var p = place(id);
         var active = state.sel && state.sel.d === di && state.sel.s === si;
-        var S = SLOTS[si];
+        var S = slotKeyAt(di, si);
         var invite = !p && isCustom();
         var src = invite ? routeSource(di, si) : null;
         var cls = "slot" + (active ? " is-active" : "") + (p ? "" : " is-free") + (invite ? " is-invite" : "");
@@ -1664,8 +1777,11 @@
         var thumb = p ? '<span class="s-thumb" aria-hidden="true">' +
             '<img src="photos/' + p.ph + '.jpg" alt="" width="76" height="64" loading="lazy" decoding="async">' +
             '<span class="swap">' + ICON.swap + "바꾸기</span></span>" : "";
-        var mark = invite ? ICON.plus : ICON[S.k];
+        var mark = invite ? ICON.plus : ICON[S];
+        var del = slotCount(di) > MIN_SLOTS ? '<span class="slot-del" role="button" tabindex="-1" data-del-slot="1"' +
+          ' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">✕</span>' : "";
         return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
+          del +
           '<span class="s-mark" aria-hidden="true">' + mark + "</span>" +
           '<span class="slot-grid">' +
             '<span class="s-body">' + body + "</span>" + thumb +
@@ -1718,6 +1834,10 @@
           });
           var mapUrl = count >= 2 ? mapsDirUrl(row) : "";
           var areaTxt = names.length ? names.join(" → ") : (isCustom() ? "아직 비어 있어요" : "자유시간");
+          var n = slotCount(di);
+          var add = n >= MAX_SLOTS
+            ? '<div class="day-add"><span class="day-add-max">' + ICON.plus + "하루 " + MAX_SLOTS + "칸을 다 채웠어요</span></div>"
+            : '<div class="day-add"><button type="button" class="day-add-btn" data-addday="' + di + '">' + ICON.plus + '일정 추가<span class="aa-n">' + n + "/" + MAX_SLOTS + "칸</span></button></div>";
           html += '<article class="day">' +
             '<div class="day-head">' +
               '<span class="day-n">Day ' + (di + 1) + "</span>" +
@@ -1725,10 +1845,11 @@
               '<span class="day-badge ' + badge.tone + '">' + ICON.pin + badge.text + "</span>" +
               '<span class="day-right">' +
                 '<span class="day-sum">' + count + "곳</span>" +
-                (count < 4 ? '<button type="button" class="day-fill" data-fillday="' + di + '">' + ICON.fill + "이 날 추천 채우기</button>" : "") +
+                (count < n ? '<button type="button" class="day-fill" data-fillday="' + di + '">' + ICON.fill + "이 날 추천 채우기</button>" : "") +
               "</span>" +
             "</div>" +
             '<div class="slots">' + parts.join("") + "</div>" +
+            add +
             (mapUrl ? '<div class="day-foot">' +
               '<span class="df-sum">' + count + "곳 · " + esc(routeSummary(row).text) + "</span>" +
               '<a class="df-map" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + "구글맵 동선 열기 ↗</a>" +
@@ -1761,13 +1882,14 @@
         if (p) return p.a;
         var src = routeSource(di, si);
         if (src) return src.p.a;
-        if (state.lodge !== null && (isCustom() || si === 0 || si === 3)) return state.lodge;
+        if (state.lodge !== null && (isCustom() || si === 0 || si === slotCount(di) - 1)) return state.lodge;
         return typeof cityInfo().home === "number" ? cityInfo().home : 0;
       }
 
       /* ── 패널 ───────────────────────────── */
       function renderPanel() {
         var panel = $("panel"), tabs = $("areaTabs"), body = $("panelBody"), foot = $("panelFoot");
+        if (state.sel && (!state.plan[state.sel.d] || state.sel.s >= slotCount(state.sel.d))) state.sel = null;
         if (!state.sel) {
           $("panelWhen").textContent = "후보 고르기";
           $("panelTitle").textContent = "일정에서 한 칸을 고르세요";
@@ -1778,7 +1900,7 @@
             "<ul><li>후보를 누르면 바로 바뀌어요</li><li>‘자유시간’으로 비워 둘 수도 있어요</li><li>휴대폰에서는 화면 아래에서 올라와요</li></ul></div>";
           return;
         }
-        var di = state.sel.d, si = state.sel.s, S = SLOTS[si];
+        var di = state.sel.d, si = state.sel.s, key = slotKeyAt(di, si);
         if (state.area === null || state.area === undefined) state.area = defaultArea(di, si);
         $("panelWhen").innerHTML = "DAY " + (di + 1) + " · " + timeButtonHTML(di, si);
         $("panelTitle").textContent = areaName(state.area) + "에서 고르기";
@@ -1787,7 +1909,7 @@
           return '<button type="button" data-area="' + i + '" aria-pressed="' + (state.area === i) + '">' + esc(name) + "</button>";
         }).join("");
 
-        var ids = candidates(state.city, S.k, state.area, 5);
+        var ids = candidates(state.city, key, state.area, 5);
         var cur = state.plan[di][si];
         var hint = "";
         if (isCustom() && !cur) {
@@ -1827,8 +1949,11 @@
           }).join("") + "</ul>";
         }
         body.innerHTML = hint + html;
-        foot.hidden = !cur;
+        foot.hidden = !cur && slotCount(di) <= MIN_SLOTS;
+        $("freeBtn").hidden = !cur;
         $("freeBtn").textContent = "이 시간대는 자유시간으로 비우기";
+        $("delBtn").hidden = slotCount(di) <= MIN_SLOTS;
+        $("delBtn").innerHTML = ICON.trash + "<span>이 칸 삭제</span>";
       }
       function render() {
         if (!isCustom() && isEmptyPlan()) state.plan = presetPlan();
@@ -1922,6 +2047,40 @@
         if (isMobile()) closeSheet();
       }
 
+      /* ── 일정 칸 추가 · 삭제 ─────────────── */
+      function addSlot(di) {
+        if (!state.plan[di]) return;
+        if (!state.times[di]) ensureTimes();
+        var n = slotCount(di);
+        if (n >= MAX_SLOTS) { toast("하루 " + MAX_SLOTS + "칸까지 넣을 수 있어요"); return; }
+        var t = nextSlotTime(di);
+        if (!t) { toast("이 날은 23:30까지 다 찼어요. 시간을 앞당기면 더 넣을 수 있어요."); return; }
+        var pos = 0;
+        while (pos < state.times[di].length && toMin(state.times[di][pos]) <= toMin(t)) pos++;
+        state.times[di].splice(pos, 0, t);
+        state.plan[di].splice(pos, 0, null);
+        state.sel = null;
+        state.area = null;
+        selectSlot(di, pos);
+        syncURL();
+        updateSideCopy();
+        toast("Day " + (di + 1) + " " + slotWhen(di, pos) + " 칸을 넣었어요 — 갈 곳을 골라 보세요");
+      }
+      function deleteSlot(di, si) {
+        if (!state.plan[di] || si === null || si >= slotCount(di)) return;
+        if (slotCount(di) <= MIN_SLOTS) { toast("하루에 한 칸은 남겨 둬요"); return; }
+        var when = slotWhen(di, si), p = place(state.plan[di][si]);
+        state.times[di].splice(si, 1);
+        state.plan[di].splice(si, 1);
+        if (state.sel && state.sel.d === di) {
+          if (state.sel.s === si) state.sel = null;
+          else if (state.sel.s > si) state.sel.s = state.sel.s - 1;
+        }
+        if (tpop.di === di) closeTimePop(true);
+        if (isMobile() && !state.sel) closeSheet();
+        render();
+        toast("Day " + (di + 1) + " " + when + " 칸을 지웠어요" + (p ? " — " + p.n + "도 같이 빠져요" : ""));
+      }
       /* ── 하루치 추천으로 채우기 ─────────── */
       function pickInArea(areaIdx, slotKey, used, indoorOnly) {
         var ids = Object.keys(PLACES);
@@ -1948,14 +2107,14 @@
           if (have.indexOf(p.a) < 0) have.push(p.a);
         });
         var added = 0, si, i, key, pick;
-        for (si = 0; si < 4; si++) {
+        for (si = 0; si < slotCount(di); si++) {
           if (state.plan[di][si]) continue;
-          key = SLOTS[si].k;
+          key = slotKeyAt(di, si);
           pick = null;
           for (i = 0; i < have.length && !pick; i++) pick = pickInArea(have[i], key, used, rain);
           if (!pick && state.lodge !== null) pick = pickInArea(state.lodge, key, used, rain);
           if (!pick) {
-            var pre = place(target[si]);
+            var pre = si < target.length ? place(target[si]) : null;
             if (pre && pre.c === state.city && fits(pre, key) && !used[target[si]]) pick = target[si];
           }
           for (i = 0; i < cityInfo().areas.length && !pick; i++) pick = pickInArea(i, key, used, rain);
@@ -2100,7 +2259,7 @@
       function fillTimePop() {
         var di = tpop.di, si = tpop.si;
         if (di === null || si === null) return;
-        var v = state.times[di][si], dw = DEF_TIMES[si];
+        var v = state.times[di][si], dw = si < DEF_TIMES.length ? DEF_TIMES[si] : "";
         $("tpTitle").textContent = "Day " + (di + 1) + " 시간";
         $("tpSub").textContent = slotWhen(di, si);
         $("timeInput").value = v;
@@ -2108,7 +2267,7 @@
           return '<button type="button" class="tp-chip" data-t="' + t + '" aria-pressed="' + (t === v) + '">' + t + "</button>";
         }).join("");
         $("tpFoot").innerHTML =
-          (v !== dw ? '<button type="button" class="tp-chip is-def" data-tdef="1">기본 ' + dw + "</button>" : "") +
+          (dw && v !== dw ? '<button type="button" class="tp-chip is-def" data-tdef="1">기본 ' + dw + "</button>" : "") +
           '<button type="button" class="tp-close" data-tclose="1">닫기</button>';
       }
       function openTimePop(anchor, di, si) {
@@ -2134,11 +2293,24 @@
         if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(val)) return;
         if (state.times[di][si] === val) { fillTimePop(); return; }
         state.times[di][si] = val;
+        var pos = sortDay(di, si);
+        tpop.si = pos;
+        if (state.sel && state.sel.d === di) state.sel.s = pos;
         renderDays();
         renderPanel();
         syncURL();
         if (routeOpen) renderRoute();
         fillTimePop();
+      }
+      /* 그날 안에서 시간순으로 다시 세우고, 바꾸던 칸의 새 자리(인덱스)를 돌려준다 */
+      function sortDay(di, at) {
+        var times = state.times[di], ids = state.plan[di];
+        var order = times.map(function (_, i) { return i; });
+        order.sort(function (a, b) { return (toMin(times[a]) - toMin(times[b])) || (a - b); });
+        var nt = order.map(function (i) { return times[i]; });
+        var nid = order.map(function (i) { return ids[i]; });
+        for (var i = 0; i < order.length; i++) { times[i] = nt[i]; ids[i] = nid[i]; }
+        return order.indexOf(at);
       }
       function closeTimePop(quiet) {
         var el = $("timePop");
@@ -2182,6 +2354,14 @@
         setLodge(this.value === "" ? null : parseInt(this.value, 10));
       });
       $("days").addEventListener("click", function (e) {
+        var d = e.target.closest("[data-del-slot]");
+        if (d) {
+          e.preventDefault(); e.stopPropagation();
+          deleteSlot(parseInt(d.getAttribute("data-day"), 10), parseInt(d.getAttribute("data-slot"), 10));
+          return;
+        }
+        var a = e.target.closest("[data-addday]");
+        if (a) { addSlot(parseInt(a.getAttribute("data-addday"), 10)); return; }
         var f = e.target.closest("[data-fillday]");
         if (f) { fillDay(parseInt(f.getAttribute("data-fillday"), 10)); return; }
         var te = e.target.closest("[data-time-open]");
@@ -2235,6 +2415,10 @@
       $("resetBtn").addEventListener("click", function () { resetPlan(false); });
       $("printBtn").addEventListener("click", function () { window.print(); });
       $("freeBtn").addEventListener("click", clearSlot);
+      $("delBtn").addEventListener("click", function () {
+        if (!state.sel) return;
+        deleteSlot(state.sel.d, state.sel.s);
+      });
       $("panelClose").addEventListener("click", closeSheet);
       $("backdrop").addEventListener("click", closeSheet);
       $("routeBtn").addEventListener("click", openRoute);
