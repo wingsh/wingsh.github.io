@@ -375,6 +375,17 @@
       .area-tabs button:hover { background: var(--sel); }
       .area-tabs button[aria-pressed="true"] { background: var(--sky); box-shadow: var(--sh-sm); }
       .panel-body { padding: 4px 13px 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1 1 auto; min-height: 0; }
+      .custom-row { display: flex; gap: 8px; margin: 0 0 12px; }
+      .custom-row input {
+        flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--ink);
+        padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff;
+      }
+      .custom-row input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .custom-row button {
+        font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; color: var(--ink);
+        padding: 10px 16px; border: 2px solid var(--ink); border-radius: 12px;
+        background: var(--yellow, #FFE29A); box-shadow: 3px 3px 0 var(--ink);
+      }
       .panel-note { margin: 0 2px 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
       .panel-hint {
         margin: 2px 0 9px; padding: 8px 10px; border: 2px dashed rgba(59, 47, 74, .45); border-radius: var(--r-sm);
@@ -1753,7 +1764,22 @@
       function esc(s) {
         return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
-      function place(id) { return (id && PLACES[id]) ? PLACES[id] : null; }
+      function place(id) {
+        if (!id) return null;
+        if (PLACES[id]) return PLACES[id];
+        if (id.indexOf("u:") === 0) {
+          var nm = customText(id);
+          if (!nm) return null;
+          return { n: nm, j: nm, c: state.city, a: -1, k: "내 일정", s: "mald", d: "", t: "", ph: null, custom: true };
+        }
+        return null;
+      }
+      function customId(text) {
+        return "u:" + encodeURIComponent(text).replace(/\./g, "%2E").replace(/~/g, "%7E");
+      }
+      function customText(id) {
+        try { return decodeURIComponent(id.slice(2)).slice(0, 40); } catch (e) { return ""; }
+      }
       function cityInfo() { return CITIES[state.city]; }
       function areaName(i) { return cityInfo().areas[i] || ""; }
       function fits(p, slot) { return p.s.indexOf(slot) >= 0; }
@@ -1869,13 +1895,13 @@
       function areaColor(a) { return AREA_COLORS[a % AREA_COLORS.length]; }
       /* 같은 날 이미 고른 칸 중 가장 가까운 곳 (앞 -> 뒤 순서) */
       function routeSource(di, si) {
-        for (var b = si - 1; b >= 0; b--) { var q = place(state.plan[di][b]); if (q) return { p: q, rel: "prev" }; }
-        for (var f = si + 1; f < slotCount(di); f++) { var r = place(state.plan[di][f]); if (r) return { p: r, rel: "next" }; }
+        for (var b = si - 1; b >= 0; b--) { var q = place(state.plan[di][b]); if (q && q.a >= 0) return { p: q, rel: "prev" }; }
+        for (var f = si + 1; f < slotCount(di); f++) { var r = place(state.plan[di][f]); if (r && r.a >= 0) return { p: r, rel: "next" }; }
         return null;
       }
       function routeSeq(row) {
         var seq = [];
-        row.forEach(function (id) { var p = place(id); if (p) seq.push(p.a); });
+        row.forEach(function (id) { var p = place(id); if (p && p.a >= 0) seq.push(p.a); });
         return seq;
       }
       /* 하루 동선 요약: 한 동네인지, 몇 번 옴겼는지, 왕복이 있는지 */
@@ -2166,6 +2192,7 @@
               if (cells.length < MIN_SLOTS || cells.length > MAX_SLOTS) { ok = false; return; }
               plan.push(cells.map(function (id) {
                 if (id === "x" || id === "") return null;
+                if (id.indexOf("u:") === 0) return customText(id) ? id : null;
                 var pl = place(id);
                 return (pl && pl.c === state.city) ? id : null;
               }));
@@ -2567,7 +2594,7 @@
         var seen = [], names = [];
         row.forEach(function (id) {
           var p = place(id);
-          if (!p) return;
+          if (!p || p.a < 0) return;
           if (seen.indexOf(p.a) < 0) { seen.push(p.a); names.push(areaName(p.a)); }
         });
         return names;
@@ -2585,11 +2612,12 @@
           '<i class="pen" aria-hidden="true">' + ICON.pen + "</i></span>";
         var body;
         if (p) {
-          body = '<span class="s-top">' + when + '<span class="s-area">' + esc(areaName(p.a)) + "</span>" +
+          body = '<span class="s-top">' + when +
+            (areaName(p.a) ? '<span class="s-area">' + esc(areaName(p.a)) + "</span>" : "") +
             '<span class="s-kind">' + esc(p.k) + "</span></span>" +
             '<span class="s-name">' + esc(p.n) + "</span>" +
-            '<span class="s-desc">' + esc(p.d) + "</span>" +
-            '<span class="s-tip">' + esc(p.t) + "</span>";
+            (p.d ? '<span class="s-desc">' + esc(p.d) + "</span>" : "") +
+            (p.t ? '<span class="s-tip">' + esc(p.t) + "</span>" : "");
         } else if (invite) {
           body = '<span class="s-top">' + when + '<span class="s-area">비어 있음</span></span>' +
             '<span class="s-name">+ 눌러서 코스 고르기</span>' +
@@ -2737,7 +2765,7 @@
       }
       function defaultArea(di, si) {
         var p = place(state.plan[di][si]);
-        if (p) return p.a;
+        if (p && p.a >= 0) return p.a;
         var src = routeSource(di, si);
         if (src) return src.p.a;
         if (isCustom() || si === 0 || si === slotCount(di) - 1) {
@@ -2789,6 +2817,10 @@
         }
         var html = '<p class="panel-note">' + ids.length + (cur ? "곳 · 눌러서 바로 바꾸기" : "곳 · 눌러서 고르기") +
           (state.weather === "rain" ? " · 비 오는 날은 실내 먼저" : "") + "</p>";
+        html += '<div class="custom-row"><input id="customInput" type="text" maxlength="40" ' +
+          'placeholder="직접 입력 — 예: 숙소 체크인, 친구 만나기" value="' +
+          (cur && cur.indexOf("u:") === 0 ? esc(customText(cur)) : "") + '" aria-label="일정 직접 입력">' +
+          '<button type="button" id="customBtn">넣기</button></div>';
         if (!ids.length) {
           html += '<div class="panel-empty">이 동네에는 이 시간대 후보가 없어요. 위에서 다른 동네를 눌러 보세요.</div>';
         } else {
@@ -2901,7 +2933,7 @@
         var di = state.sel.d, si = state.sel.s;
         var p = place(id);
         state.plan[di][si] = id;
-        state.area = p.a;
+        if (p.a >= 0) state.area = p.a;
         saveState();
         renderDays();
         renderPanel();
@@ -3111,7 +3143,7 @@
           if (lt) lines.push("· 숙소 — " + lt);
           row.forEach(function (id, si) {
             var p = place(id);
-            if (p) lines.push("· " + slotWhen(di, si) + " — " + p.n + " (" + p.t.split(" · ")[0] + ")");
+            if (p) lines.push("· " + slotWhen(di, si) + " — " + p.n + (p.t ? " (" + p.t.split(" · ")[0] + ")" : ""));
             else lines.push("· " + slotWhen(di, si) + " — " + (isCustom() ? "(아직 안 골랐어요)" : "자유시간"));
           });
           lines.push("");
@@ -3403,8 +3435,19 @@
       });
       $("panelBody").addEventListener("click", function (e) {
         var b = e.target.closest("[data-pick]");
-        if (b) { e.preventDefault(); applyPick(b.getAttribute("data-pick")); }
+        if (b) { e.preventDefault(); applyPick(b.getAttribute("data-pick")); return; }
+        if (e.target.closest("#customBtn")) applyCustom();
       });
+      $("panelBody").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target.id === "customInput") { e.preventDefault(); applyCustom(); }
+      });
+      function applyCustom() {
+        var input = $("customInput");
+        if (!input) return;
+        var text = input.value.trim();
+        if (!text) { input.focus(); return; }
+        applyPick(customId(text));
+      }
       $("copyLinkBtn").addEventListener("click", function () {
         syncURL();
         copyText(shareURL(), "일정 링크를 복사했어요. 열면 같은 일정이 그대로 나옵니다.");
