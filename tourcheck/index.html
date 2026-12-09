@@ -259,6 +259,19 @@
       .slot:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
       .slot.is-active { background: var(--sel); box-shadow: 5px 5px 0 var(--ink); }
       .slot.is-free { background: #FFFDF7; border-style: dashed; }
+      .done-check {
+        flex: none; align-self: center; width: 34px; height: 34px; border-radius: 999px;
+        display: grid; place-items: center; cursor: pointer;
+        background: #fff; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+        font-size: 19px; font-weight: 900; color: var(--ink); line-height: 1;
+        transition: transform .12s ease, background .12s ease;
+      }
+      .done-check:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+      .done-check:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .slot.is-done .done-check { background: var(--sun); transform: rotate(-6deg); }
+      .slot.is-done .sl-body { opacity: .52; }
+      .slot.is-done .s-name { text-decoration: line-through; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+      .slot.is-done .tile { opacity: .55; }
       .slot.is-free .s-name { color: var(--muted); }
       .slot.is-invite { background: #FFFDF7; }
       .slot.is-invite .s-name { color: var(--ink); }
@@ -893,7 +906,7 @@
         body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wrap { max-width: none; padding: 0; }
         .topbar, .app-head, .day-tabs, .col-left, aside.col-right, .panel, .backdrop, .toast, .rm-veil, .sv-veil, .tpop,
-        .day-fill, .day-foot, .slot-del, .swap,
+        .day-fill, .day-foot, .slot-del, .swap, .done-check,
         .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
         .app { display: block; }
         .col-main { min-width: 0; }
@@ -1759,6 +1772,37 @@
 
       /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
       var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null };
+      /* 일정 뽀개기 — 완료 체크는 이 기기에만 저장, 공유 링크에는 넣지 않는다 */
+      var doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem("tourcheck-done") || "{}") || {}; } catch (e) { doneMap = {}; }
+      function doneKey(di, si, id) { return state.city + ":" + di + ":" + si + ":" + id; }
+      function isDone(di, si) {
+        var id = state.plan[di] && state.plan[di][si];
+        return !!(id && doneMap[doneKey(di, si, id)]);
+      }
+      function saveDone() {
+        try { localStorage.setItem("tourcheck-done", JSON.stringify(doneMap)); } catch (e) {}
+      }
+      function toggleDone(di, si) {
+        var id = state.plan[di] && state.plan[di][si];
+        if (!id || !place(id)) return;
+        var key = doneKey(di, si, id);
+        if (doneMap[key]) delete doneMap[key]; else doneMap[key] = 1;
+        saveDone();
+        renderDays();
+        if (!doneMap[key]) return;
+        var row = state.plan[di], filled = 0, done = 0;
+        row.forEach(function (_, i) { if (place(row[i])) { filled++; if (isDone(di, i)) done++; } });
+        if (filled && done === filled) {
+          var allFilled = 0, allDone = 0;
+          state.plan.forEach(function (r, d) {
+            r.forEach(function (_, i) { if (place(r[i])) { allFilled++; if (isDone(d, i)) allDone++; } });
+          });
+          toast(allDone === allFilled
+            ? "여행 일정 전부 뽀갰어요. 고생 많았어요!"
+            : "Day " + (di + 1) + " 클리어! 오늘 일정 다 뽀갰어요.");
+        }
+      }
 
       var $ = function (id) { return document.getElementById(id); };
       function esc(s) {
@@ -2508,6 +2552,10 @@
         toast(on ? "날짜별로 숙소를 따로 고를 수 있어요 — 체크아웃·체크인도 동선에 반영돼요" : "숙소를 한 곳으로 다시 맞췄어요");
       }
       function resetPlan(quiet) {
+        Object.keys(doneMap).forEach(function (k) {
+          if (k.indexOf(state.city + ":") === 0) delete doneMap[k];
+        });
+        saveDone();
         var had = !timesDefault() || state.weather !== "sun" || anyLodge() || state.perNight;
         state.weather = "sun";
         state.lodge = null;
@@ -2606,7 +2654,8 @@
         var S = slotKeyAt(di, si);
         var invite = !p && isCustom();
         var src = invite ? routeSource(di, si) : null;
-        var cls = "slot" + (active ? " is-active" : "") + (p ? "" : (invite ? " is-invite" : " is-free"));
+        var done = p && isDone(di, si);
+        var cls = "slot" + (active ? " is-active" : "") + (done ? " is-done" : "") + (p ? "" : (invite ? " is-invite" : " is-free"));
         var when = '<span class="tm t-' + S + '" role="button" tabindex="0" data-time-open="slot" data-day="' + di + '" data-slot="' + si +
           '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' — 시간 바꾸기">' + esc(slotWhen(di, si)) +
           '<i class="pen" aria-hidden="true">' + ICON.pen + "</i></span>";
@@ -2637,8 +2686,13 @@
         var swap = p ? '<span class="swap" aria-hidden="true">' + ICON.swap + "바꾸기</span>" : "";
         var del = slotCount(di) > MIN_SLOTS ? '<span class="slot-del" role="button" tabindex="-1" data-del-slot="1"' +
           ' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">✕</span>' : "";
+        var check = p
+          ? '<span class="done-check" role="checkbox" tabindex="0" aria-checked="' + !!done + '" data-done="1"' +
+            ' data-day="' + di + '" data-slot="' + si + '" aria-label="' + esc(p.n) + (done ? " 완료 취소" : " 완료로 체크") + '">' +
+            (done ? "✓" : "") + "</span>"
+          : "";
         return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
-          del + tile +
+          del + check + tile +
           '<span class="sl-body">' + body + "</span>" +
           swap +
         "</button>";
@@ -2711,6 +2765,7 @@
         state.plan.forEach(function (row, di) {
           var names = dayAreas(row);
           var count = row.filter(function (id) { return !!place(id); }).length;
+          var doneCount = row.filter(function (_, si) { return isDone(di, si); }).length;
           var badge = dayBadge(row);
           var parts = [];
           row.forEach(function (_, si) {
@@ -2730,7 +2785,7 @@
               '<span class="day-areas">' + esc(areaTxt) + "</span>" +
               '<span class="day-badge ' + badge.tone + '">' + ICON.pin + badge.text + "</span>" +
               '<span class="day-right">' +
-                '<span class="day-sum">' + count + "곳</span>" +
+                '<span class="day-sum">' + (doneCount ? doneCount + "/" + count + " 뽀갰어요" : count + "곳") + "</span>" +
                 (count < n ? '<button type="button" class="day-fill" data-fillday="' + di + '">' + ICON.fill + "이 날 추천 채우기</button>" : "") +
               "</span>" +
             "</div>" +
@@ -3375,6 +3430,12 @@
       });
 
       $("days").addEventListener("click", function (e) {
+        var dc = e.target.closest("[data-done]");
+        if (dc) {
+          e.preventDefault(); e.stopPropagation();
+          toggleDone(parseInt(dc.getAttribute("data-day"), 10), parseInt(dc.getAttribute("data-slot"), 10));
+          return;
+        }
         var d = e.target.closest("[data-del-slot]");
         if (d) {
           e.preventDefault(); e.stopPropagation();
@@ -3396,6 +3457,12 @@
       });
       $("days").addEventListener("keydown", function (e) {
         if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+        var dc = e.target.closest("[data-done]");
+        if (dc) {
+          e.preventDefault(); e.stopPropagation();
+          toggleDone(parseInt(dc.getAttribute("data-day"), 10), parseInt(dc.getAttribute("data-slot"), 10));
+          return;
+        }
         var te = e.target.closest("[data-time-open]");
         if (!te) return;
         e.preventDefault(); e.stopPropagation();
