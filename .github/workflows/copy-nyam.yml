@@ -1,0 +1,22 @@
+name: copy-nyam
+on:
+  push:
+    paths:
+      - '.github/workflows/copy-nyam.yml'
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp -rn nyamnyam/photos nyamnyam/avatars nyamnyamcheck/
+          cp -n nyamnyam/favicon.png nyamnyam/og.png nyamnyam/og-en.png nyamnyamcheck/
+          sed -i 's#https://wingsh.github.io/nyamnyam/og#https://wingsh.github.io/nyamnyamcheck/og#; s#const ASSET = "/nyamnyam/"#const ASSET = "/nyamnyamcheck/"#' nyamnyamcheck/index.html nyamnyamcheck/en/index.html
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add nyamnyamcheck
+          git commit -m "냠냠체크: 사진·아바타·OG 이미지를 /nyamnyamcheck/로 복사하고 og:image·ASSET 경로 변경 (/nyamnyam/ 원본은 유지)"
+          git pull --rebase origin main
+          git push origin main
