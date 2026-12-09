@@ -102,9 +102,9 @@ img { display: block; max-width: 100%; }
 }
 .search input::placeholder { color: var(--muted); }
 .search-clear { border: 0; background: transparent; color: var(--muted); font-size: var(--fs-2); padding: 4px; }
-.top-actions { display: flex; gap: 6px; flex: none; }
+.top-actions { display: flex; gap: 8px; flex: none; }
 .icon-btn {
-  height: 44px; padding: 0 14px; border: 3px solid var(--outline); border-radius: var(--r-pill);
+  flex: none; height: 44px; padding: 0 14px; border: 3px solid var(--outline); border-radius: var(--r-pill);
   background: var(--card); color: var(--ink);
   font-size: var(--fs-2); font-weight: 700; white-space: nowrap;
 }
@@ -458,7 +458,7 @@ img { display: block; max-width: 100%; }
 }
 .empty svg { display: block; width: 84px; height: auto; margin: 0 auto 10px; }
 .map-mascot {
-  position: absolute; right: 18px; bottom: 18px; z-index: 15;
+  position: absolute; right: 64px; bottom: 18px; z-index: 15;
   display: flex; align-items: flex-end; gap: 8px; pointer-events: none;
 }
 .map-mascot svg { width: 92px; height: auto; display: block; }
