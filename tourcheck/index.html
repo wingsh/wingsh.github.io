@@ -276,7 +276,7 @@
       .tile.t-d { background: var(--pink); }
       .tile.t-invite { background: #fff; border-style: dashed; }
       .sl-body { flex: 1 1 auto; min-width: 0; }
-      .s-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+      .s-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
       .tm {
         appearance: none; font: inherit; display: inline-flex; align-items: center; gap: 3px;
         border: 2px solid var(--ink); border-radius: 999px; padding: 0 9px; min-height: 0;
@@ -292,7 +292,7 @@
       .slot:hover .tm .pen, .tm:focus-visible .pen { opacity: .85; }
       .s-area, .s-kind { font-size: 11px; font-weight: 700; color: var(--muted); }
       .s-name { display: block; font-size: 19px; line-height: 1.28; margin-top: 1px; }
-      .s-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-top: 2px; }
+      .s-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
       .s-tip { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
       .free-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
       .swap {
@@ -398,7 +398,7 @@
       .c-name { font-size: 17px; line-height: 1.25; }
       .c-now { font-size: 9.5px; font-weight: 800; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 5px; }
       .c-in { font-size: 9.5px; font-weight: 800; color: var(--ink); background: var(--leaf); border: 2px solid var(--ink); border-radius: 999px; padding: 0 5px; }
-      .c-desc { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; margin-top: 2px; }
+      .c-desc { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
       .c-tip { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
       .cand-foot { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; padding: 3px 10px 8px 12px; }
       .cand-kt { display: flex; flex-wrap: wrap; min-width: 0; font-size: 10.5px; font-weight: 700; color: var(--muted); }
@@ -1482,7 +1482,7 @@
             ["sh-gyoen", "sh-fuunji", "sb-takeshita", "sb-miyashita"],
             ["as-sensoji", "as-daikokuya", "as-skytree", "as-imahan"],
             ["gz-tsukiji", "gz-kagari", "gz-ginza", "gz-rengatei"],
-            ["rp-tokyotower", "rp-nodaiwa", "rp-teamlab", "rp-odaiba"],
+            ["rp-teamlab", "rp-nodaiwa", "rp-tokyotower", "rp-odaiba"],
             ["kj-ghibli", "kj-sato", "kj-inokashira", "kj-harmonica"]
           ],
           food: [
@@ -1490,7 +1490,7 @@
             ["sb-meiji", "sb-eggs", "sb-takeshita", "sb-miyashita"],
             ["gz-tsukiji", "gz-kagari", "gz-itoya", "gz-rengatei"],
             ["as-nakamise", "as-daikokuya", "as-amayoko", "as-beer"],
-            ["rp-azabu", "rp-nodaiwa", "rp-mori", "rp-tsurutontan"]
+            ["rp-midtown", "rp-nodaiwa", "rp-mori", "rp-tsurutontan"]
           ],
           family: [
             ["sh-gyoen", "sh-udonshin", "sh-tocho", "sh-tsurutontan"],
@@ -1510,39 +1510,39 @@
           ],
           food: [
             ["nb-kuromon", "nb-wanaka", "nb-shinsaibashi", "nb-kani"],
-            ["nb-dotonbori", "nb-jiyuken", "nb-amerikamura", "nb-hozenji"],
+            ["nb-denden", "nb-jiyuken", "nb-amerikamura", "nb-hozenji"],
             ["um-nakanoshima", "um-hankyu", "um-grandfront", "um-shokudogai"],
-            ["sn-shinsekai", "sn-daruma", "sn-abeno", "sn-janjan"],
-            ["kt-nishiki", "kt-yudofu", "kt-arashiyama", "kt-pontocho"]
+            ["sn-shitennoji", "sn-daruma", "sn-abeno", "sn-janjan"],
+            ["kt-fushimi", "kt-nishiki", "kt-arashiyama", "kt-pontocho"]
           ],
           family: [
             ["nb-kuromon", "nb-horai", "nb-shinsaibashi", "nb-dotonbori"],
-            ["ok-osakajo", "ok-joterrace", "ok-osakajo-park", "ok-kyobashi"],
-            ["sn-tennoji", "sn-daruma", "sn-tsutenkaku", "sn-spaworld"],
+            ["ok-osakajo", "ok-joterrace", "ok-osakajo-park", "ok-tsuruhashi"],
+            ["sn-zoo", "sn-daruma", "sn-tsutenkaku", "sn-spaworld"],
             ["kt-nara", "kt-naramachi", "kt-todaiji", "kt-kyoto-st"],
-            ["um-osaka-st", "um-yukari", "um-hepfive", "um-grandfront"]
+            ["um-osaka-st", "um-yukari", "um-hepfive", "um-skybuilding"]
           ]
         },
         fukuoka: {
           first: [
             ["hk-kushida", "hk-shinshin", "hk-canal", "hk-yatai"],
-            ["dt-dazaifu", "dt-umegae", "it-sakurai", "hk-ooyama"],
+            ["dt-dazaifu", "dt-umegae", "tn-solaria", "hk-ooyama"],
             ["oh-ohori", "oh-marizon", "oh-tower", "hk-ichiran"],
             ["tn-chikagai", "tn-hirao", "tn-daimyo", "tn-yatai"],
-            ["hk-hakata-st", "hk-nagahama", "hk-asia-art", "hk-nakasu"]
+            ["hk-hakata-st", "hk-nagahama", "it-sakurai", "hk-nakasu"]
           ],
           food: [
             ["hk-kawabata", "hk-nagahama", "hk-canal", "hk-yatai"],
             ["hk-tochoji", "tn-hyotan", "tn-daimyo", "tn-shinmira"],
-            ["dt-dazaifu", "dt-umegae", "it-london", "hk-ooyama"],
+            ["dt-dazaifu", "dt-umegae", "tn-iwataya", "hk-ooyama"],
             ["tn-chikagai", "tn-ippudo", "tn-iwataya", "hk-isshin"],
-            ["hk-kushida", "hk-fukuya", "hk-asia-art", "hk-ichiran"]
+            ["hk-kushida", "hk-fukuya", "it-london", "hk-ichiran"]
           ],
           family: [
             ["hk-kushida", "hk-shinshin", "hk-canal", "hk-ooyama"],
             ["oh-ohori", "oh-marizon", "oh-tower", "oh-markis"],
-            ["dt-dazaifu", "dt-umegae", "it-sakurai", "hk-yatai"],
-            ["tn-chikagai", "tn-maki", "tn-acros", "tn-yatai"],
+            ["dt-dazaifu", "dt-umegae", "hk-asia-art", "hk-nakasu"],
+            ["tn-chikagai", "tn-maki", "tn-acros", "tn-daimyo"],
             ["hk-hakata-st", "hk-nagahama", "hk-machiya", "hk-canal"]
           ]
         }
@@ -2146,9 +2146,9 @@
           if (location.search || location.hash) history.replaceState(null, "", location.pathname);
         } catch (e) {}
       }
-      function readURL() {
+      function readURL(search) {
         var q;
-        try { q = new URLSearchParams(location.search); } catch (e) { return; }
+        try { q = new URLSearchParams(search || location.search); } catch (e) { return; }
         var c = q.get("c");
         if (c && CITIES[c]) state.city = c;
         var d = parseInt(q.get("d"), 10);
@@ -2436,6 +2436,7 @@
         if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
         if (isMobile()) closeSheet();
         render();
+      if (restored) toast("저장해둔 일정을 불러왔어요. 새로 짜려면 초기화를 눌러주세요.");
         toast(v === "rain" ? "비 오는 날 — 실내 위주로 다시 짰어요" : "맑은 날 기준으로 다시 짰어요");
       }
       function setLodge(l) {
@@ -2496,8 +2497,15 @@
         if (!quiet) toast((isCustom() ? "빈 칸부터 다시 시작해요" : styleLabel(state.style) + " 기준으로 초안을 다시 짰어요") +
           (had ? ". 시간·날씨·숙소도 기본으로 돌렸어요" : ""));
       }
+      function planEdited() {
+        return JSON.stringify(state.plan) !== JSON.stringify(presetPlan()) || !timesDefault();
+      }
+      function confirmOverwrite() {
+        return !planEdited() || confirm("손으로 고친 일정이 있어요. 바꾸면 지금 일정이 사라져요. 계속할까요?");
+      }
       function setCity(c) {
         if (!CITIES[c] || c === state.city) return;
+        if (!confirmOverwrite()) { syncSegs(); return; }
         state.city = c;
         state.lodge = null;
         state.perNight = false;
@@ -2542,6 +2550,7 @@
       }
       function setStyle(v) {
         if (v === state.style) return;
+        if (!confirmOverwrite()) { syncSegs(); return; }
         if (v !== "custom" && !PRESETS[state.city][v]) return;
         state.style = v;
         state.plan = presetPlan();
@@ -2823,6 +2832,7 @@
         syncStayTrigger();
         if (stayOpen) syncStay();
         if (routeOpen) renderRoute();
+        try { localStorage.setItem("tourcheck-state", shareURL().split("?")[1]); } catch (e) {}
       }
 
       function dayMoves(row) {
@@ -3396,7 +3406,7 @@
       $("copyTextBtn").addEventListener("click", function () {
         copyText(itineraryText(), "일정을 텍스트로 복사했어요. 카톡에 붙여넣어 보세요.");
       });
-      $("resetBtn").addEventListener("click", function () { resetPlan(false); });
+      $("resetBtn").addEventListener("click", function () { if (confirmOverwrite()) resetPlan(false); });
       $("printBtn").addEventListener("click", function () { window.print(); });
       $("freeBtn").addEventListener("click", clearSlot);
       $("delBtn").addEventListener("click", function () {
@@ -3426,7 +3436,14 @@
       });
 
       /* ── 시작 ───────────────────────────── */
-      readURL();
+      var restored = false;
+      if (location.search) readURL();
+      else {
+        try {
+          var saved = localStorage.getItem("tourcheck-state");
+          if (saved) { readURL(saved); restored = state.plan.length > 0; }
+        } catch (e) {}
+      }
       if (!state.plan.length) state.plan = presetPlan();
       ensureTimes();
       ensureNights();
