@@ -2780,7 +2780,7 @@ var key = slotInfoKey(di, si, p.id || state.plan[di][si]);
 var open = !!expandedSlots[key];
 var parts = (p.t || "").split(" · ");
 // Keep original closure wording, including seasonal exceptions, in view.
-var closures = parts.filter(function (text) { return /휴[무관원업]|무휴|쉬는|쉬어요|공휴일|정기휴/.test(text); });
+var closures = parts.filter(function (text) { return /휴[무관원업실점장]|무휴|쉬는|쉬어요|공휴일|정기휴/.test(text); });
 var infoId = "slot-info-" + di + "-" + si;
 return '<span class="slot-info' + (open ? ' is-expanded' : '') + '">' +
 (parts[0] ? '<span class="s-duration">' + esc(parts[0]) + '</span>' : '') +
@@ -3765,4 +3765,4 @@ render();
 if (restored) toast("저장해둔 일정을 불러왔어요. 새로 짜려면 초기화를 눌러주세요.");
 </script>
 </body>
-  </html>
+                                                                                                                                                                                              </html>
