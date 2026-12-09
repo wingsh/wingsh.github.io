@@ -94,6 +94,7 @@
       .hero .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
       .hero .meta span { display: inline-flex; align-items: center; gap: 5px; }
       .hero .meta i { width: 5px; height: 5px; border-radius: 50%; background: var(--pine); display: inline-block; font-style: normal; }
+      .hero p.hm { display: none; }
 
       /* ── 설정 카드 ───────────────────────── */
       .setup { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 22px; }
@@ -130,25 +131,41 @@
 
       /* ── 레이아웃 ───────────────────────── */
       .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+      .days-col { min-width: 0; }
       @media (min-width: 981px) { .layout { grid-template-columns: minmax(0, 1fr) 374px; } }
 
       /* ── 일정 ───────────────────────────── */
+      .guide {
+        display: flex; align-items: flex-start; gap: 7px; margin-bottom: 11px;
+        background: var(--pine-soft); border: 1.5px solid #cfe3db; border-radius: 11px;
+        padding: 8px 11px; font-size: 12.5px; font-weight: 700; color: var(--pine-deep); line-height: 1.45;
+      }
+      .guide > svg { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+      .guide .m-only { display: none; }
+      @media (max-width: 980px) { .guide .m-only { display: inline; } .guide .d-only { display: none; } }
+
       .days { display: grid; gap: 16px; min-width: 0; }
       .day { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-      .day-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 15px 18px 13px; border-bottom: 1.5px solid var(--line); background: linear-gradient(180deg, #fffdf8, #fff); }
-      .day-n { font-family: "Gowun Dodum", serif; font-size: 19px; color: var(--hako); letter-spacing: .01em; flex: none; }
-      .day-areas { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+      .day-head { display: flex; align-items: center; gap: 6px 9px; flex-wrap: wrap; padding: 12px 16px 11px; border-bottom: 1.5px solid var(--line); background: linear-gradient(180deg, #fffdf8, #fff); }
+      .day-n { font-family: "Gowun Dodum", serif; font-size: 18px; color: var(--hako); letter-spacing: .01em; flex: none; }
+      .day-areas { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+      .day-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; border: 1.5px solid; white-space: nowrap; }
+      .day-badge svg { width: 12px; height: 12px; }
+      .day-badge.t-good { color: var(--pine-deep); background: var(--pine-soft); border-color: #cfe3db; }
+      .day-badge.t-mid { color: #8a5a12; background: #fdf4e2; border-color: #f0dfbc; }
+      .day-badge.t-bad { color: #9c3524; background: var(--hako-soft); border-color: #f2d3cc; }
       .day-sum { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
-      .slots { display: grid; }
-      .slot { position: relative; display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0; border-bottom: 1.5px solid var(--line); padding: 14px 18px 14px 16px; min-height: 64px; }
-      .slot:last-child { border-bottom: 0; }
+
+      .slots { position: relative; display: block; }
+      .slot { position: relative; display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer; background: transparent; border: 0; padding: 13px 16px 13px 54px; min-height: 66px; }
       .slot:hover { background: #fcfbf5; }
       .slot:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
       .slot.is-active { background: var(--pine-soft); box-shadow: inset 3px 0 0 var(--pine); }
       .slot.is-free .p-name { color: var(--ink-3); font-weight: 700; }
-      .slot-grid { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
-      .s-time { font-size: 11.5px; font-weight: 800; color: var(--ink-3); padding-top: 2px; letter-spacing: .02em; }
-      .s-time b { display: block; color: var(--ink); font-size: 12.5px; font-weight: 800; }
+      .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; align-items: start; }
+      .s-body { display: block; min-width: 0; }
+      .s-time { display: block; font-size: 11px; font-weight: 800; color: var(--pine-deep); letter-spacing: .04em; margin-bottom: 1px; }
+      .s-time b { font-weight: 800; }
       .p-name { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; margin-bottom: 2px; }
       .p-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 3px 0 5px; }
       .tag { font-size: 11px; font-weight: 800; border-radius: 5px; padding: 1px 6px; background: var(--sand); color: var(--ink-2); }
@@ -156,13 +173,37 @@
       .tag.kind { background: var(--hako-soft); color: #9c3524; }
       .p-desc { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
       .p-tip { display: block; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
-      .s-go { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line); color: var(--ink-3); font-size: 13px; font-weight: 900; flex: none; }
-      .slot:hover .s-go, .slot.is-active .s-go { background: var(--pine); border-color: var(--pine); color: #fff; }
       .free-note { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
 
-      /* 날짜 사이 이동 안내 */
-      .day-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 11px 18px 14px; }
-      .day-foot .route { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+      /* 바꾸기 버튼 (누르면 후보가 열린다) */
+      .swap {
+        display: inline-flex; align-items: center; gap: 4px; flex: none; margin-top: 1px;
+        border: 1.5px solid var(--line-strong); background: #fff; border-radius: 999px;
+        padding: 4px 9px 4px 8px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap;
+      }
+      .swap svg { width: 12px; height: 12px; }
+      .slot:hover .swap, .slot.is-active .swap { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+      /* 세로 타임라인 · 시간대 아이콘 */
+      .slot::before, .leg::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: var(--line-strong); z-index: 0; }
+      .slots > .slot:first-child::before { top: 21px; }
+      .slots > .slot:last-child::before { bottom: auto; height: 21px; }
+      .s-mark {
+        position: absolute; left: 21px; top: 11px; width: 22px; height: 22px; border-radius: 50%;
+        background: #fff; border: 2px solid var(--pine); color: var(--pine-deep);
+        display: grid; place-items: center; z-index: 1;
+      }
+      .s-mark svg { width: 12px; height: 12px; }
+      .slot.is-free .s-mark { border-color: var(--line-strong); color: var(--ink-3); }
+      .slot.is-active .s-mark { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+      /* 슬롯 사이 동선 연결 */
+      .leg { position: relative; padding: 5px 16px 5px 54px; }
+      .leg-label { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px 2px 7px; font-size: 11px; font-weight: 800; border: 1px solid; }
+      .leg-label svg { width: 12px; height: 12px; }
+      .leg.leg-same .leg-label { color: var(--pine-deep); background: var(--pine-soft); border-color: #cfe3db; }
+      .leg.leg-move .leg-label { color: #9c3524; background: var(--hako-soft); border-color: #f2d3cc; }
+      .leg.leg-free .leg-label { color: var(--ink-3); background: var(--sand); border-color: var(--line); }
 
       /* ── 후보 패널 ───────────────────────── */
       .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -234,18 +275,48 @@
       @media (min-width: 981px) { .backdrop { display: none; } }
 
       /* ── 네코체크 연계 ───────────────────── */
-      .pass-card { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 20px; align-items: center; background: var(--ink); color: #f2efe6; border-radius: var(--radius); padding: 20px 22px; }
-      .pass-card .pc-label { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #d9b46a; margin-bottom: 6px; }
-      .pass-card h2 { margin: 0 0 6px; font-size: 19px; font-weight: 400; color: #fff; }
-      .pass-card p { margin: 0; font-size: 13px; color: #cfd6d1; max-width: 40em; }
-      .pass-card p b { color: #fff; }
-      .pass-card .go {
-        display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
-        background: #f2efe6; color: var(--ink); border-radius: 10px; padding: 11px 16px; min-height: 46px;
-        font-size: 13.5px; font-weight: 800; white-space: nowrap;
+      .pass-card {
+        margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 22px; align-items: center;
+        background: radial-gradient(130% 150% at 0% 0%, #27333f 0%, var(--ink) 58%);
+        color: #f2efe6; border-radius: var(--radius); padding: 20px 22px; border: 1px solid #2c3a49;
+        box-shadow: 0 14px 34px rgba(27, 36, 48, .16);
       }
-      .pass-card .go:hover { background: #fff; }
-      @media (max-width: 700px) { .pass-card { grid-template-columns: 1fr; } .pass-card .go { justify-self: start; } }
+      .pass-card .pc-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px; color: #e6b968; margin-bottom: 7px; }
+      .pass-card .pc-label .pc-dot { width: 6px; height: 6px; border-radius: 50%; background: #e6b968; }
+      .pass-card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 400; color: #fff; }
+      .pass-card p { margin: 0; font-size: 13px; color: #c9d2cd; max-width: 42em; }
+      .pass-card p b { color: #fff; }
+      .pass-card .pc-act { display: grid; justify-items: end; gap: 7px; }
+      .pass-card .go {
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        background: #f0c46f; color: #2a2113; border-radius: 10px; padding: 12px 18px; min-height: 48px;
+        font-size: 14px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 18px rgba(240, 196, 111, .22);
+      }
+      .pass-card .go:hover { background: #ffd88a; }
+      .pass-card .go svg { width: 15px; height: 15px; }
+      .pass-card .pc-sub { font-size: 11px; font-weight: 700; color: #9fab9f; }
+      @media (max-width: 700px) {
+        .pass-card { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
+        .pass-card .pc-act { justify-items: stretch; }
+        .pass-card .go { justify-content: center; }
+        .pass-card .pc-sub { text-align: center; }
+      }
+
+      /* ── 준비물 (쿠팡 파트너스) ──────────── */
+      .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      @media (max-width: 860px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 359px) { .shop-grid { grid-template-columns: 1fr; } }
+      .shop-card {
+        display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink);
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 14px 12px;
+      }
+      .shop-card:hover { border-color: var(--pine); background: #fcfffd; }
+      .shop-card .si { width: 34px; height: 34px; border-radius: 9px; background: var(--pine-soft); color: var(--pine-deep); display: grid; place-items: center; }
+      .shop-card .si svg { width: 18px; height: 18px; }
+      .shop-card b { display: block; font-size: 13.5px; line-height: 1.4; }
+      .shop-card .sd { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.5; }
+      .shop-card .sg { margin-top: auto; font-size: 12px; font-weight: 800; color: var(--pine-deep); }
+      .aff-note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
 
       /* ── 사용법 · 팁 ─────────────────────── */
       .block { margin-top: 34px; }
@@ -287,6 +358,82 @@
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+      /* ── 모바일 첫 화면 압축 (히어로·조건·첫 일정이 한 화면에) ── */
+      @media (max-width: 700px) {
+        .wrap { padding: 12px 14px 56px; }
+        .topbar { margin-bottom: 10px; gap: 8px; flex-wrap: nowrap; }
+        .brand .mark { width: 28px; height: 28px; border-radius: 8px; font-size: 16px; }
+        .brand b { font-size: 18px; }
+        .brand .en { display: none; }
+        .topnav { gap: 5px; }
+        .topnav a { font-size: 11px; padding: 4px 8px; min-height: 30px; letter-spacing: -.01em; }
+        .hero { padding: 0 0 11px; margin-bottom: 11px; }
+        .hero .eyebrow { display: none; }
+        .hero h1 { font-size: 23px; line-height: 1.24; margin: 0 0 5px; }
+        .hero h1 br { display: none; }
+        .hero p { font-size: 12.5px; line-height: 1.5; }
+        .hero p.hd { display: none; }
+        .hero p.hm { display: block; }
+        .hero .meta { display: none; }
+        .setup { padding: 11px 12px; margin-bottom: 12px; }
+        .setup-row { flex-direction: column; gap: 8px; }
+        .setup-field { width: 100%; }
+        .setup-field > .flabel { font-size: 10.5px; margin-bottom: 4px; letter-spacing: .06em; }
+        .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
+        .seg button { width: 100%; padding: 5px 4px; min-height: 38px; font-size: 12.5px; text-align: center; border-radius: 9px; }
+        .seg button .s { font-size: 10px; line-height: 1.25; margin-top: 0; }
+        .seg.styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .seg.styles button { padding: 5px 3px; }
+        .seg.styles button:last-child { grid-column: auto; }
+        .setup-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; padding-top: 9px; }
+        .setup-foot .hint { display: none; }
+        .act { width: 100%; justify-content: center; padding: 7px 8px; min-height: 38px; font-size: 12px; border-radius: 9px; gap: 5px; }
+        .act svg { width: 14px; height: 14px; }
+        .days { gap: 12px; }
+        .day-head { padding: 10px 13px 9px; gap: 5px 7px; }
+        .day-n { font-size: 17px; }
+        .day-areas { font-size: 12px; }
+        .day-badge { font-size: 10px; padding: 1px 7px; }
+        .slot { padding: 12px 13px 12px 50px; }
+        .slot-grid { gap: 7px; }
+        .p-name { font-size: 15.5px; }
+        .p-desc { font-size: 12.5px; }
+        .p-tip { font-size: 11.5px; }
+        .swap { padding: 4px 8px 4px 7px; font-size: 11px; }
+        .s-mark { left: 17px; }
+        .slot::before, .leg::before { left: 26px; }
+        .leg { padding: 4px 13px 4px 50px; }
+        .leg-label { font-size: 10.5px; padding: 2px 8px 2px 6px; }
+        .guide { font-size: 12px; padding: 7px 10px; margin-bottom: 9px; }
+      }
+
+      /* ── 인쇄 / PDF ──────────────────────── */
+      .print-head { display: none; }
+      @media print {
+        @page { size: A4; margin: 12mm 11mm; }
+        html, body { background: #fff !important; }
+        body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .wrap { max-width: none; padding: 0; }
+        .topbar, .hero, .setup, .guide, aside, .panel, .backdrop, .toast,
+        .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
+        .layout { display: block; }
+        .days-col { min-width: 0; }
+        .days { gap: 5mm; }
+        .print-head { display: block; margin-bottom: 5mm; padding-bottom: 2.5mm; border-bottom: 2px solid #1b2430; }
+        .print-head .ph-brand { font-size: 8pt; letter-spacing: 2px; font-weight: 800; color: #1f6f5c; }
+        .print-head h1 { margin: 1.5mm 0 1mm; font-size: 16pt; font-weight: 400; }
+        .print-head p { margin: 0; font-size: 8pt; color: #46525f; }
+        .day { box-shadow: none; border-color: #b9b6a8; break-inside: avoid; page-break-inside: avoid; }
+        .day-head { background: #fff; }
+        .slot { padding-top: 2.4mm; padding-bottom: 2.4mm; min-height: 0; }
+        .slot:hover, .slot.is-active { background: transparent; box-shadow: none; }
+        .swap { display: none !important; }
+        .p-desc, .p-tip, .free-note { color: #333; }
+        .leg { padding-top: 0.8mm; padding-bottom: 0.8mm; }
+        a { color: #1b2430; text-decoration: none; }
+        footer { border-top: 1px solid #ccc; margin-top: 5mm; padding-top: 3mm; font-size: 8pt; }
+      }
+
       @media (prefers-reduced-motion: no-preference) {
         .slot, .cand, .act, .seg button, .topnav a, .pass-card .go { transition: background .14s ease, border-color .14s ease, color .14s ease; }
       }
@@ -311,10 +458,11 @@
 
       <header class="hero">
         <div class="eyebrow">TOUR CHECK · JAPAN</div>
-        <h1 class="display">클릭으로 짜는<br /><span class="hl">일본 여행 일정</span></h1>
-        <p>도쿄·오사카·후쿠오카, 2박 3일부터 4박 5일까지. 시간대 칸을 누르면 그 권역에 어울리는 후보가 열리고, 마음에 드는 곳을 한 번 누르면 바로 바뀝니다.</p>
+        <h1 class="display">클릭으로 짜는 <br /><span class="hl">일본 여행 일정</span></h1>
+        <p class="hd">도쿄·오사카·후쿠오카, 2박 3일부터 4박 5일까지. 시간대 칸을 누르면 그 권역에 어울리는 후보가 열리고, 마음에 드는 곳을 한 번 누르면 바로 바뀝니다.</p>
+        <p class="hm">도쿄·오사카·후쿠오카 2박 3일~4박 5일. 칸을 누르면 그 권역 후보가 열리고, 하나만 누르면 바로 바뀝니다.</p>
         <div class="meta">
-          <span><i></i>실존하는 명소·식당만</span>
+          <span><i></i>실존하는 명소·식당 <b id="placeCount">178</b>곳</span>
           <span><i></i>가입 없이 링크로 공유</span>
           <span><i></i>모든 계산은 브라우저 안에서</span>
         </div>
@@ -345,12 +493,28 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
             일정 텍스트 복사
           </button>
+          <button type="button" class="act" id="printBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 16.5h10V21H7z"/></svg>
+            인쇄 / PDF 저장
+          </button>
           <button type="button" class="act" id="resetBtn">초기화</button>
         </div>
       </section>
 
+      <div class="print-head" id="printHead">
+        <div class="ph-brand">TOUR CHECK · 투어체크</div>
+        <h1 class="display" id="printTitle">일본 여행 일정</h1>
+        <p id="printSub">wingsh.github.io/tourcheck</p>
+      </div>
+
       <div class="layout">
-        <main class="days" id="days" aria-label="일차별 일정"></main>
+        <div class="days-col">
+          <div class="guide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2"/><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 11h8M8 15h5"/></svg>
+            <span>시간대 카드를 누르면 <b>같은 동네 다른 코스</b>로 바로 바뀝니다<span class="d-only"> · 후보는 오른쪽에서 고르세요</span><span class="m-only"> · 후보는 아래에서 올라와요</span></span>
+          </div>
+          <main class="days" id="days" aria-label="일차별 일정"></main>
+        </div>
 
         <aside>
           <section class="panel" id="panel" aria-label="후보 고르기" aria-live="polite">
@@ -375,11 +539,49 @@
 
       <section class="pass-card" aria-label="교통패스 계산 연계">
         <div>
-          <div class="pc-label">NEKO CHECK</div>
+          <div class="pc-label"><span class="pc-dot"></span>NEKO CHECK · 일본 교통패스 계산기</div>
           <h2 class="display">이 일정, 교통패스가 이득일까요?</h2>
           <p id="passNote">일정을 짜고 나면 하루에 몇 번 이동하는지 대충 감이 옵니다. 그 숫자를 네코체크에 넣으면 패스와 교통카드 중 뭐가 싼지 바로 나옵니다.</p>
         </div>
-        <a class="go" id="passLink" href="/japan-pass/">네코체크에서 계산하기 →</a>
+        <div class="pc-act">
+          <a class="go" id="passLink" href="/japan-pass/">네코체크에서 계산하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="pc-sub">가입 없이 30초 · 도쿄·오사카·후쿠오카</span>
+        </div>
+      </section>
+
+      <!-- 준비물 (쿠팡 파트너스) -->
+      <section class="block shop-block" aria-label="일본 여행 준비물">
+        <h2 class="display">떠나기 전에 챙길 네 가지</h2>
+        <p class="sub">일본은 100V, 납작한 2구 콘센트(A형)예요. 한국 돼지코는 그대로는 안 맞습니다.</p>
+        <div class="shop-grid">
+          <a class="shop-card" href="https://link.coupang.com/a/jjfEbwVUce" target="_blank" rel="noopener sponsored">
+            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 10h4.5v4H7zM15.5 10h2M15.5 14h2"/></svg></span>
+            <b>일본 유심 (4일 무제한)</b>
+            <span class="sd">도착해서 폰에 꽂으면 바로 인터넷. 기간·데이터는 옵션에서 골라요.</span>
+            <span class="sg">쿠팡에서 보기 →</span>
+          </a>
+          <a class="shop-card" href="https://link.coupang.com/a/jjfEbA2AGi" target="_blank" rel="noopener sponsored">
+            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/></svg></span>
+            <b>110V 멀티 어댑터 (GaN 35W)</b>
+            <span class="sd">일본 콘센트(A형)에 꽂아 폰·보조배터리를 한 번에 충전해요.</span>
+            <span class="sg">쿠팡에서 보기 →</span>
+          </a>
+          <a class="shop-card" href="https://link.coupang.com/a/jjfEbHaj9M" target="_blank" rel="noopener sponsored">
+            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg></span>
+            <b>엔화 동전지갑 (RFID 차단)</b>
+            <span class="sd">일본은 동전이 정말 많아요. 100엔·10엔을 한 곳에 모아 두세요.</span>
+            <span class="sg">쿠팡에서 보기 →</span>
+          </a>
+          <a class="shop-card" href="https://link.coupang.com/a/jjfEbLprPw" target="_blank" rel="noopener sponsored">
+            <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2.5"/><path d="M20.5 10.5v3M10.5 9.5 8 12.5h2.6L9.4 15.5"/></svg></span>
+            <b>맥세이프 보조배터리 (10,000mAh)</b>
+            <span class="sd">지도·번역 앱을 하루 종일 켜 두면 배터리가 먼저 없어요.</span>
+            <span class="sg">쿠팡에서 보기 →</span>
+          </a>
+        </div>
+        <p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·옵션·배송은 쿠팡에서 확인하세요.</p>
       </section>
 
       <section class="block" aria-label="사용법">
@@ -766,6 +968,22 @@
       ];
       var CITY_ORDER = ["tokyo", "osaka", "fukuoka"];
 
+      /* ── 모노톤 미니 아이콘 (이모지 대신) ── */
+      function isvg(paths) {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+      }
+      var ICON = {
+        m: isvg('<path d="M12 3.2v2.2M5.7 5.9l1.6 1.6M3.2 12H5.4M18.6 12h2.2M17.9 5.9l-1.6 1.6"/><path d="M7.6 16.2a4.4 4.4 0 0 1 8.8 0"/><path d="M3.6 19.4h16.8"/>'),
+        l: isvg('<path d="M4 12.4h16a8 8 0 0 1-16 0z"/><path d="M2.8 19.4h18.4"/><path d="M9.4 8.6 10.2 5M13.6 8.6 14 5"/>'),
+        a: isvg('<circle cx="12" cy="12" r="4"/><path d="M12 2.9v2M12 19.1v2M2.9 12h2M19.1 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/>'),
+        d: isvg('<path d="M20.4 14.5A8.6 8.6 0 0 1 9.5 3.6a8.6 8.6 0 1 0 10.9 10.9z"/>'),
+        walk: isvg('<circle cx="13.2" cy="4.4" r="1.7"/><path d="M12.6 8.2 10 12.3l2.4 1.9-.9 4.9"/><path d="M12.6 8.2l2.9 2.4 2.2.4"/><path d="M10 12.3l-2.3 2.9-1.8.5"/>'),
+        train: isvg('<rect x="5" y="3.6" width="14" height="12.8" rx="3"/><path d="M5 10.4h14M9.6 20l1.5-3.4M14.4 20l-1.5-3.4"/><circle cx="9" cy="13.6" r=".9"/><circle cx="15" cy="13.6" r=".9"/>'),
+        free: isvg('<path d="M5 12h14"/>'),
+        swap: isvg('<path d="M20 11a8 8 0 0 0-13.7-5.7L4 7.5"/><path d="M4 3.6v3.9h3.9"/><path d="M4 13a8 8 0 0 0 13.7 5.7L20 16.5"/><path d="M20 20.4v-3.9h-3.9"/>'),
+        pin: isvg('<path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.1"/>')
+      };
+
       var state = { city: "tokyo", dur: 3, style: "first", plan: [], sel: null, area: 0 };
 
       var $ = function (id) { return document.getElementById(id); };
@@ -898,25 +1116,55 @@
         var active = state.sel && state.sel.d === di && state.sel.s === si;
         var S = SLOTS[si];
         var cls = "slot" + (active ? " is-active" : "") + (p ? "" : " is-free");
+        var head = '<span class="s-time">' + S.label + " <b>" + S.time + "</b></span>";
         var body;
         if (p) {
-          body =
+          body = head +
             '<span class="p-name">' + esc(p.n) + "</span>" +
             '<span class="p-tags"><span class="tag area">' + esc(areaName(p.a)) + '</span><span class="tag kind">' + esc(p.k) + "</span></span>" +
             '<span class="p-desc">' + esc(p.d) + "</span>" +
             '<span class="p-tip">' + esc(p.t) + "</span>";
         } else {
-          body =
+          body = head +
             '<span class="p-name">자유시간</span>' +
             '<span class="free-note">이 시간은 비워 두었어요. 눌러서 채우거나 그대로 쉬어도 좋아요.</span>';
         }
-        return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + S.label + " 후보 열기\">" +
+        var label = "Day " + (di + 1) + " " + S.label + " — " + (p ? esc(p.n) + ", 눌러서 바꾸기" : "자유시간, 눌러서 채우기");
+        return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
+          '<span class="s-mark" aria-hidden="true">' + ICON[S.k] + "</span>" +
           '<span class="slot-grid">' +
-            '<span class="s-time">' + S.label + "<b>" + S.time + "</b></span>" +
-            "<span>" + body + "</span>" +
-            '<span class="s-go" aria-hidden="true">›</span>' +
+            '<span class="s-body">' + body + "</span>" +
+            '<span class="swap" aria-hidden="true">바꾸기' + ICON.swap + "</span>" +
           "</span>" +
         "</button>";
+      }
+      /* 앞뒤 슬롯 사이 동선 연결 */
+      function legHTML(di, si) {
+        var prev = place(state.plan[di][si - 1]);
+        var cur = place(state.plan[di][si]);
+        if (!prev || !cur) {
+          return '<div class="leg leg-free"><span class="leg-label">' + ICON.free + "자유시간 · 이동 없음</span></div>";
+        }
+        if (prev.a === cur.a) {
+          return '<div class="leg leg-same"><span class="leg-label">' + ICON.walk + "같은 권역 · 근거리 이동</span></div>";
+        }
+        return '<div class="leg leg-move"><span class="leg-label">' + ICON.train + "권역 이동 · 전철/도보</span></div>";
+      }
+      /* 하루 권역 수 → 동선 요약 배지 */
+      function dayBadge(row) {
+        var seen = [], places = 0;
+        row.forEach(function (id) {
+          var p = place(id);
+          if (!p) return;
+          places++;
+          if (seen.indexOf(p.a) < 0) seen.push(p.a);
+        });
+        var n = seen.length;
+        if (places < 2) return { tone: "t-mid", text: "자유시간 위주" };
+        if (n <= 1) return { tone: "t-good", text: "1개 권역 · 동선 최적" };
+        if (n === 2) return { tone: "t-good", text: "2개 권역 · 동선 여유" };
+        if (n === 3) return { tone: "t-mid", text: "3개 권역 · 이동 많음" };
+        return { tone: "t-bad", text: n + "개 권역 · 이동 매우 많음" };
       }
       function renderDays() {
         var host = $("days");
@@ -924,13 +1172,20 @@
         state.plan.forEach(function (row, di) {
           var names = dayAreas(row);
           var count = row.filter(function (id) { return !!place(id); }).length;
+          var badge = dayBadge(row);
+          var parts = [];
+          row.forEach(function (_, si) {
+            if (si > 0) parts.push(legHTML(di, si));
+            parts.push(slotHTML(di, si));
+          });
           html += '<article class="day">' +
             '<div class="day-head">' +
               '<span class="day-n">Day ' + (di + 1) + "</span>" +
               '<span class="day-areas">' + esc(names.join(" → ")) + "</span>" +
+              '<span class="day-badge ' + badge.tone + '">' + ICON.pin + badge.text + "</span>" +
               '<span class="day-sum">' + count + "곳</span>" +
             "</div>" +
-            '<div class="slots">' + row.map(function (_, si) { return slotHTML(di, si); }).join("") + "</div>" +
+            '<div class="slots">' + parts.join("") + "</div>" +
           "</article>";
         });
         host.innerHTML = html;
@@ -1037,14 +1292,38 @@
         syncURL();
       }
 
+      function dayMoves(row) {
+        var n = 0;
+        for (var i = 1; i < row.length; i++) {
+          var a = place(row[i - 1]), b = place(row[i]);
+          if (a && b && a.a !== b.a) n++;
+        }
+        return n;
+      }
+      function todayLabel() {
+        var d = new Date();
+        var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+        return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+      }
       function updateSideCopy() {
-        var total = 0;
-        state.plan.forEach(function (row) { row.forEach(function (id) { if (place(id)) total++; }); });
+        var total = 0, moves = 0;
+        state.plan.forEach(function (row) {
+          row.forEach(function (id) { if (place(id)) total++; });
+          moves += dayMoves(row);
+        });
+        var perDay = state.plan.length ? moves / state.plan.length : 0;
         $("setupHint").textContent = CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style) +
-          " — 하루 4칸씩, 지금 " + total + "곳을 골랐어요.";
-        $("passNote").textContent = CITIES[state.city].pass.note + " 지금 짠 일정은 하루 네 번 안팎으로 움직여요.";
-        var rides = state.style === "family" ? 3 : 4;
+          " — 하루 4칸씩, 지금 " + total + "곳 · 하루 평균 " + (Math.round(perDay * 10) / 10) + "번 권역 이동";
+        $("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " 지금 일정은 하루 평균 <b>" +
+          (Math.round(perDay * 10) / 10) + "번</b> 권역을 옮겨요.";
+        var rides = Math.max(3, Math.round(perDay) + 1);
         $("passLink").setAttribute("href", "/japan-pass/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
+        var pc = $("placeCount");
+        if (pc) pc.textContent = Object.keys(PLACES).length;
+        var pt = $("printTitle");
+        if (pt) pt.textContent = CITIES[state.city].name + " · " + durLabel(state.dur) + " · " + styleLabel(state.style) + " 일정";
+        var ps = $("printSub");
+        if (ps) ps.textContent = "wingsh.github.io/tourcheck · " + total + "곳 · " + todayLabel();
       }
 
       /* ── 선택 · 교체 ─────────────────────── */
@@ -1145,6 +1424,7 @@
         copyText(itineraryText(), "일정을 텍스트로 복사했어요. 카톡에 붙여넣어 보세요.");
       });
       $("resetBtn").addEventListener("click", function () { resetPlan(false); });
+      $("printBtn").addEventListener("click", function () { window.print(); });
       $("freeBtn").addEventListener("click", clearSlot);
       $("panelClose").addEventListener("click", closeSheet);
       $("backdrop").addEventListener("click", closeSheet);
