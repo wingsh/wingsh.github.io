@@ -422,3 +422,20 @@ img { display: block; max-width: 100%; }
   /* Desktop panel: no handle, head at top 0, so the collapsed bar is 45px. */
   .sheet.collapsed { bottom: auto; height: 45px; }
 }
+
+/* Reserve two filter rows at desktop widths, including the longer EN labels.
+   Both shared.css consumers use this geometry; the map remains full-size. */
+@media (min-width: 900px) {
+  .filters { min-height: 76px; }
+  .sheet { top: calc(var(--topbar-h) + 138px); }
+}
+@media (max-width: 899px) {
+  .chip { height: 44px; }
+  .chips { padding-top: 0; padding-bottom: 4px; }
+  .detail-close { width: 44px; height: 44px; margin-bottom: -56px; }
+  .filters { top: calc(var(--topbar-h) + 56px); }
+  .sheet-toggle { min-height: 44px; }
+  .sheet-head { height: 52px; padding-top: 4px; align-items: center; }
+  .list, .loading { top: 68px; }
+  .sheet.collapsed { height: 76px; }
+}
