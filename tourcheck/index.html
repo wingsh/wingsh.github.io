@@ -419,19 +419,34 @@
         .layout { display: block; }
         .days-col { min-width: 0; }
         .days { gap: 4mm; }
-        .print-head { display: block; margin-bottom: 5mm; padding-bottom: 2.5mm; border-bottom: 2px solid #1b2430; }
-        .print-head .ph-brand { font-size: 8pt; letter-spacing: 2px; font-weight: 800; color: #1f6f5c; }
-        .print-head h1 { margin: 1.5mm 0 1mm; font-size: 16pt; font-weight: 400; }
-        .print-head p { margin: 0; font-size: 8pt; color: #46525f; }
+        .print-head { display: block; margin-bottom: 3.5mm; padding-bottom: 2mm; border-bottom: 2px solid #1b2430; }
+        .print-head .ph-brand { font-size: 7.5pt; letter-spacing: 2px; font-weight: 800; color: #1f6f5c; }
+        .print-head h1 { margin: 1mm 0 0.6mm; font-size: 15pt; font-weight: 400; }
+        .print-head p { margin: 0; font-size: 7.5pt; color: #46525f; }
         .day { box-shadow: none; border-color: #b9b6a8; break-inside: avoid; page-break-inside: avoid; }
-        .day-head { background: #fff; }
-        .slot { padding-top: 2mm; padding-bottom: 2mm; min-height: 0; }
+        .day-head { background: #fff; padding: 1.8mm 14px; }
+        .day-n { font-size: 12.5pt; }
+        .day-areas { font-size: 8.5pt; }
+        .day-badge { font-size: 7.5pt; padding: 0 6px; }
+        .slot { padding: 1.3mm 14px 1.3mm 48px; min-height: 0; }
         .slot:hover, .slot.is-active { background: transparent; box-shadow: none; }
+        .s-mark { left: 21px; top: 3.2mm; width: 17px; height: 17px; }
+        .s-mark svg { width: 9px; height: 9px; }
+        .slot::before, .leg::before { left: 29px; }
+        .slots > .slot:first-child::before { top: 4.6mm; }
+        .slots > .slot:last-child::before { bottom: auto; height: 4.6mm; }
+        .s-time { font-size: 7.5pt; margin-bottom: 0; }
+        .p-name { font-size: 10.5pt; line-height: 1.25; margin-bottom: 0; }
+        .p-tags { margin: 1px 0 0; gap: 3px; }
+        .tag { font-size: 7pt; padding: 0 4px; }
+        .p-tip { font-size: 8pt; margin-top: 0; }
         .swap, .p-desc { display: none !important; }
+        .leg { padding: 0.6mm 14px 0.6mm 48px; }
+        .leg-label { font-size: 7pt; padding: 0 6px; gap: 3px; }
+        .leg-label svg { width: 9px; height: 9px; }
         .p-desc, .p-tip, .free-note { color: #333; }
-        .leg { padding-top: 0.8mm; padding-bottom: 0.8mm; }
         a { color: #1b2430; text-decoration: none; }
-        footer { border-top: 1px solid #ccc; margin-top: 5mm; padding-top: 3mm; font-size: 8pt; }
+        footer { border-top: 1px solid #ccc; margin-top: 4mm; padding-top: 2mm; font-size: 7.5pt; }
       }
 
       @media (prefers-reduced-motion: no-preference) {
