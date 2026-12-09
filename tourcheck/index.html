@@ -1393,8 +1393,10 @@
           if (seen.indexOf(p.a) < 0) seen.push(p.a);
         });
         var n = seen.length;
+        var sum = routeSummary(row);
         if (!places) return { tone: "t-empty", text: "빈 일정" };
         if (places < 2) return { tone: "t-mid", text: "한 곳 골랐어요" };
+        if (sum.repeat) return { tone: "t-mid", text: "왕복 있음 · 이동 " + sum.trans + "번" };
         if (n <= 1) return { tone: "t-good", text: "한 동네 · 이동 적음" };
         if (n === 2) return { tone: "t-good", text: "두 동네 · 무난해요" };
         if (n === 3) return { tone: "t-mid", text: "세 동네 · 이동 많음" };
@@ -1528,12 +1530,9 @@
       }
 
       function dayMoves(row) {
-        var seen = [];
-        row.forEach(function (id) {
-          var p = place(id);
-          if (p && seen.indexOf(p.a) < 0) seen.push(p.a);
-        });
-        return Math.max(0, seen.length - 1);
+        var seq = routeSeq(row), n = 0;
+        for (var i = 1; i < seq.length; i++) if (seq[i] !== seq[i - 1]) n++;
+        return n;
       }
       function todayLabel() {
         var d = new Date();
