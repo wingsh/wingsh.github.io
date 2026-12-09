@@ -89,10 +89,10 @@
       .topnav a:hover { background: var(--sel); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 
       /* ── 3단 레이아웃 ────────────────────────── */
-      .app { display: grid; grid-template-columns: minmax(240px, 288px) minmax(0, 1fr) minmax(284px, 332px); gap: 22px; align-items: start; }
+      .app { display: grid; grid-template-columns: minmax(240px, 288px) minmax(0, 1fr) minmax(284px, 332px); gap: 22px; }
       .col-left, .col-right { min-width: 0; }
       @media (min-width: 901px) {
-        .col-left { position: sticky; top: 18px; }
+        .col-left .setup-card { position: sticky; top: 18px; }
         .col-right .panel { position: sticky; top: 18px; }
       }
 
@@ -675,7 +675,7 @@
         .day-areas { font-size: 8.5pt; }
         .day-badge { font-size: 7pt; padding: 0 5px; border-width: 1px; box-shadow: none; }
         .day-sum { font-size: 7pt; }
-        .slot { display: flex; gap: 2mm; padding: 1.2mm 0; border: 0; border-radius: 0; box-shadow: none; background: transparent !important; }
+        .slot, .slot.is-active { display: flex; gap: 2mm; padding: 1.2mm 0; border: 0; border-radius: 0; box-shadow: none !important; background: transparent !important; }
         .tile { display: none !important; }
         .slot .tm { border: 0; padding: 0; background: none !important; font-size: 7.5pt; font-weight: 700; }
         .slot .tm .pen { display: none !important; }
