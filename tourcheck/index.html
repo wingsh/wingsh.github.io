@@ -661,6 +661,8 @@
         box-shadow: 8px 8px 0 var(--ink);
       }
       body.sv-open { overflow: hidden; }
+      body.sv-open .toast { top: calc(10px + env(safe-area-inset-top)); bottom: auto; transform: translate(-50%, -10px); }
+      body.sv-open .toast.show { transform: translate(-50%, 0); }
       .sv-grab { display: none; }
       .sv-head { flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px 10px; }
       .sv-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
@@ -1583,7 +1585,7 @@
             { n: "시부야 도큐 REI 호텔", j: "渋谷東急REIホテル", d: "시부야역 도보 3분 · 가성비" },
             { n: "도미 인 프리미엄 시부야 징구마에", j: "ドーミーインPREMIUM渋谷神宮前", d: "하라주쿠 도보 5분 · 대욕장·조식" },
             { n: "APA 호텔 시부야 도겐자카우에", j: "アパホテル渋谷道玄坂上", d: "도겐자카 위쪽 · 가성비" },
-            { n: "도큐 스테이 시부야", j: "東急ステイ渋谷", d: "신南구치 도보 3분 · 객실에 세탁기" }
+            { n: "도큐 스테이 시부야", j: "東急ステイ渋谷", d: "시부야역 신난구치 도보 3분 · 객실에 세탁기" }
           ],
           [ /* 아사쿠사·우에노 */
             { n: "리치몬드 프리미어 아사쿠사", j: "リッチモンドホテルプレミア浅草", d: "아사쿠사역 도보 2분 · 스카이트리 뷰" },
