@@ -447,6 +447,8 @@
       .c-now { font-size: 9.5px; font-weight: 800; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 5px; }
       .c-in { font-size: 9.5px; font-weight: 800; color: var(--ink); background: var(--leaf); border: 2px solid var(--ink); border-radius: 999px; padding: 0 5px; }
       .c-desc { display: block; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
+      .cand-sep { list-style: none; font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 8px 4px 2px; }
+      .c-early { font-weight: 700; }
       .c-tip { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
       .cand-foot { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; padding: 3px 10px 8px 12px; }
       .cand-kt { display: flex; flex-wrap: wrap; min-width: 0; font-size: 10.5px; font-weight: 700; color: var(--muted); }
@@ -2893,19 +2895,27 @@
         renderDayTabs();
       }
       /* ── 후보 계산 ───────────────────────── */
+      /* 오전 칸 후보를 넓힐 때만 쓴다: 오후 전용이어도 아침에 가도 무리 없는 종류(영업시간이 따로 없는 거리·공원·사찰 등).
+         영업 시작 시각이 확인 안 됐거나 늦게 여는 곳(관람차 11시 등)은 넣지 않는다. 자동 채우기(fits)는 그대로 둔다. */
+      var MORNING_CATS = ["거리", "공원", "정원", "사찰", "신사", "건축"];
+      var MORNING_NO = ["ok-nishinomaru"];
+      function morningOk(id, p) { return MORNING_CATS.indexOf(p.k) >= 0 && p.s.indexOf("a") >= 0 && MORNING_NO.indexOf(id) < 0; }
+      function earlyStreet(id) { return PLACES[id].k === "거리" && !fits(PLACES[id], "m"); }
       function candidates(city, slot, areaIdx, limit) {
-        var same = [], other = [];
+        var same = [], wide = [], other = [];
         Object.keys(PLACES).forEach(function (id) {
           var p = PLACES[id];
-          if (p.c !== city || !fits(p, slot)) return;
-          if (p.a === areaIdx) same.push(id); else other.push(id);
+          if (p.c !== city) return;
+          if (fits(p, slot)) { if (p.a === areaIdx) same.push(id); else other.push(id); return; }
+          if (slot === "m" && p.a === areaIdx && morningOk(id, p)) wide.push(id);
         });
         if (state.weather === "rain") {
           var byIndoor = function (a, b) { return (PLACES[b].in ? 1 : 0) - (PLACES[a].in ? 1 : 0); };
           same.sort(byIndoor);
+          wide.sort(byIndoor);
           other.sort(byIndoor);
         }
-        var out = same.slice(0, limit);
+        var out = same.concat(wide).slice(0, limit);
         var i = 0;
         while (out.length < Math.min(3, limit) && i < other.length) { out.push(other[i]); i++; }
         return out;
@@ -2972,9 +2982,11 @@
         if (!ids.length) {
           html += '<div class="panel-empty">이 동네에는 이 시간대 후보가 없어요. 위에서 다른 동네를 눌러 보세요.</div>';
         } else {
+          var crossed = false;
           html += '<ul class="cands">' + ids.map(function (id) {
             var p = PLACES[id];
-            return '<li class="cand-item' + (id === cur ? " is-current" : "") + '">' +
+            var sep = (!crossed && p.a !== state.area) ? (crossed = true, '<li class="cand-sep">다른 동네 후보</li>') : "";
+            return sep + '<li class="cand-item' + (id === cur ? " is-current" : "") + '">' +
               '<button type="button" class="cand" data-pick="' + id + '">' +
               '<span class="c-thumb" aria-hidden="true">' + (p.ph ? '<img src="photos/' + p.ph + '.jpg" alt="" width="58" height="58" loading="lazy" decoding="async">' : '<span class="c-thumb-cat">' + esc(p.k) + '</span>') + '</span>' +
               '<span class="c-text">' +
@@ -2984,6 +2996,7 @@
                   (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
                 '<span class="c-desc">' + esc(p.d) + "</span>" +
                 '<span class="c-tip">' + esc(p.t) + "</span>" +
+                (key === "m" && earlyStreet(id) ? '<span class="c-tip c-early">이른 시간엔 문 닫은 가게가 있을 수 있어요</span>' : "") +
               "</span>" +
               "</button>" +
               '<div class="cand-foot">' +
