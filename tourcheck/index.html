@@ -189,9 +189,10 @@
         display: grid; place-items: center; cursor: pointer;
         background: rgba(255,255,255,.95); border: 1px solid var(--line-strong);
         color: var(--ink-3); font-size: 10.5px; line-height: 1; font-weight: 700;
-        opacity: 0; transition: opacity .12s ease, color .12s ease, border-color .12s ease, background .12s ease;
+        opacity: 0; pointer-events: none;
+        transition: opacity .12s ease, color .12s ease, border-color .12s ease, background .12s ease;
       }
-      .slot:hover .slot-del, .slot:focus-visible .slot-del, .slot.is-active .slot-del { opacity: 1; }
+      .slot:hover .slot-del, .slot:focus-visible .slot-del, .slot.is-active .slot-del { opacity: 1; pointer-events: auto; }
       .slot-del:hover { color: var(--hako); border-color: var(--hako); background: var(--hako-soft); }
       @media (hover: none) { .slot-del { display: none; } }
       .slot.is-active { background: var(--pine-soft); box-shadow: inset 3px 0 0 var(--pine); }
