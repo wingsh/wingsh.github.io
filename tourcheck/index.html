@@ -1818,11 +1818,19 @@
         }
         return null;
       }
+      /* 주소 파라미터 구분자(. ~)와 겹치지 않게 base64url로 담는다 */
       function customId(text) {
-        return "u:" + encodeURIComponent(text).replace(/\./g, "%2E").replace(/~/g, "%7E");
+        var b = btoa(unescape(encodeURIComponent(text)));
+        return "u:" + b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       }
       function customText(id) {
-        try { return decodeURIComponent(id.slice(2)).slice(0, 40); } catch (e) { return ""; }
+        var s = id.slice(2);
+        try {
+          if (s.indexOf("%") >= 0) return decodeURIComponent(s).slice(0, 40);
+          var b = s.replace(/-/g, "+").replace(/_/g, "/");
+          while (b.length % 4) b += "=";
+          return decodeURIComponent(escape(atob(b))).slice(0, 40);
+        } catch (e) { return ""; }
       }
       function cityInfo() { return CITIES[state.city]; }
       function areaName(i) { return cityInfo().areas[i] || ""; }
