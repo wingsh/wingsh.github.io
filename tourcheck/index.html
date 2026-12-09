@@ -1293,12 +1293,12 @@
       }
 
       function dayMoves(row) {
-        var n = 0;
-        for (var i = 1; i < row.length; i++) {
-          var a = place(row[i - 1]), b = place(row[i]);
-          if (a && b && a.a !== b.a) n++;
-        }
-        return n;
+        var seen = [];
+        row.forEach(function (id) {
+          var p = place(id);
+          if (p && seen.indexOf(p.a) < 0) seen.push(p.a);
+        });
+        return Math.max(0, seen.length - 1);
       }
       function todayLabel() {
         var d = new Date();
