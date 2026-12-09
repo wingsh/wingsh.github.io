@@ -426,7 +426,8 @@ img { display: block; max-width: 100%; }
 /* Reserve two filter rows at desktop widths, including the longer EN labels.
    Both shared.css consumers use this geometry; the map remains full-size. */
 @media (min-width: 900px) {
-  .filters { min-height: 76px; }
+  .filters { min-height: 76px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+  .filters select { width: 100%; max-width: 100%; }
   .sheet { top: calc(var(--topbar-h) + 138px); }
 }
 @media (max-width: 899px) {
