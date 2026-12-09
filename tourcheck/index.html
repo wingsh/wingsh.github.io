@@ -119,7 +119,7 @@
         .setup-body .seg.cities, .setup-body .seg.durs, .setup-body .seg.conds { display: flex; }
         .setup-body .seg.styles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .setup-body .seg button .s { display: none; }
-        .setup-body .lodge-field select { width: 172px; }
+        .setup-body .lodge-field .stay-pick { width: 216px; }
         .setup-note { flex: 1 1 220px; margin: 12px 0 0; padding-top: 0; border-top: 0; align-self: center; }
       }
 
@@ -157,21 +157,28 @@
       .seg.styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .seg.styles button { padding: 7px 6px; }
       .seg.conds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .lodge-field select {
-        font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); background: #fff;
-        border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; min-height: 38px; width: 100%;
+      /* 숙소 트리거 — 한 줄 버튼(셀렉트 대신) */
+      .stay-pick { display: flex; align-items: stretch; gap: 6px; }
+      .stay-btn {
+        flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; text-align: left;
+        appearance: none; cursor: pointer; font: inherit; background: #fff; color: var(--ink);
+        border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; min-height: 42px;
+        box-shadow: var(--sh-sm); transition: background .12s ease, transform .12s ease, box-shadow .12s ease;
       }
-      .lodge-field select:hover { background: var(--sel); }
-      .lodge-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer; user-select: none; }
-      .lodge-toggle input { width: 15px; height: 15px; margin: 0; accent-color: #3B2F4A; cursor: pointer; }
-      .lodge-toggle:hover { color: var(--ink); }
-      .lodge-nights { margin-top: 8px; display: grid; gap: 6px; }
-      .lodge-night { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 6px; }
-      .lodge-night .ln-when { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0; white-space: nowrap; }
-      .lodge-night select { font-size: 12px; min-height: 33px; padding: 4px 10px; }
-      .lodge-name { grid-column: 2; font: inherit; font-size: 12px; font-weight: 600; color: var(--ink); background: #fff;
-        border: 2px dashed rgba(59, 47, 74, .45); border-radius: 999px; padding: 5px 11px; min-height: 32px; width: 100%; }
-      .lodge-name::placeholder { color: var(--muted); font-weight: 600; }
+      .stay-btn:hover { background: var(--sel); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+      .stay-btn.is-set { background: #fff; }
+      .sb-ic { flex: none; width: 18px; height: 18px; display: grid; place-items: center; }
+      .sb-ic svg { width: 18px; height: 18px; }
+      .sb-txt { min-width: 0; display: grid; gap: 0; }
+      .sb-main { font-size: 12.5px; font-weight: 800; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sb-sub { font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .stay-btn.is-set .sb-main { color: var(--ink); }
+      .stay-x {
+        flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 11px; line-height: 1;
+        width: 30px; min-height: 30px; align-self: center; color: var(--muted); background: #fff;
+        border: 2px solid rgba(59, 47, 74, .4); border-radius: 999px;
+      }
+      .stay-x:hover { color: var(--ink); border-color: var(--ink); background: var(--pink); }
       .day-lodge { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 0 9px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
       .day-lodge > svg { width: 13px; height: 13px; flex: none; }
       .day-lodge .dl-name { color: var(--ink); font-weight: 800; }
@@ -537,7 +544,7 @@
         position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px);
         background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.45;
         border: 2px solid var(--ink); border-radius: 999px; padding: 10px 18px; max-width: calc(100vw - 32px); text-align: center;
-        opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 80;
+        opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 120;
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -642,6 +649,166 @@
         .rm-foot { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
       }
 
+      /* ── 숙소 고르기 (모달 · 모바일 바텀시트) ─── */
+      .sv-veil {
+        position: fixed; inset: 0; z-index: 95; background: rgba(59, 47, 74, .42);
+        display: flex; align-items: center; justify-content: center; padding: 22px;
+      }
+      .sv-veil[hidden] { display: none; }
+      .sv-sheet {
+        background: var(--cream); border: 2px solid var(--ink); border-radius: var(--r-lg); width: min(760px, 100%);
+        max-height: min(90vh, 980px); display: flex; flex-direction: column; overflow: hidden;
+        box-shadow: 8px 8px 0 var(--ink);
+      }
+      body.sv-open { overflow: hidden; }
+      .sv-grab { display: none; }
+      .sv-head { flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px 10px; }
+      .sv-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+      .sv-head h2 { margin: 3px 0 0; font-size: 23px; line-height: 1.2; }
+      .sv-close {
+        margin-left: auto; flex: none; appearance: none; cursor: pointer; font: inherit;
+        background: #fff; border: 2px solid var(--ink); color: var(--ink);
+        border-radius: 999px; width: 34px; height: 34px; min-height: 34px; font-size: 12px; line-height: 1; box-shadow: var(--sh-sm);
+      }
+      .sv-close:hover { background: var(--pink); }
+      .sv-search {
+        flex: none; margin: 4px 18px 0; display: flex; align-items: center; gap: 8px;
+        background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 12px; box-shadow: var(--sh-sm);
+      }
+      .sv-search:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+      .sv-sic { flex: none; width: 16px; height: 16px; display: grid; place-items: center; color: var(--muted); }
+      .sv-sic svg { width: 16px; height: 16px; }
+      .sv-search input {
+        flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit;
+        font-size: 13px; font-weight: 700; color: var(--ink); min-height: 34px; padding: 0;
+      }
+      .sv-search input:focus { outline: none; }
+      .sv-search input::placeholder { color: var(--muted); font-weight: 600; }
+      .sv-sclear {
+        flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 10px; line-height: 1;
+        width: 24px; height: 24px; min-height: 24px; border-radius: 999px; color: var(--muted);
+        background: #fff; border: 1.5px solid rgba(59, 47, 74, .35);
+      }
+      .sv-sclear:hover { color: var(--ink); border-color: var(--ink); background: var(--sel); }
+      .sv-searchout { flex: none; margin: 9px 18px 0; max-height: 152px; overflow-y: auto; }
+      .sv-apply {
+        width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; appearance: none; cursor: pointer; font: inherit;
+        background: var(--sel); border: 2px solid var(--ink); border-radius: 14px; padding: 8px 12px;
+        font-size: 12.5px; font-weight: 800; color: var(--ink); box-shadow: var(--sh-sm); line-height: 1.4;
+      }
+      .sv-apply:hover { background: var(--sun); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+      .sv-apply .sa-ic { flex: none; width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center; background: #fff; border: 2px solid var(--ink); }
+      .sv-apply .sa-ic svg { width: 12px; height: 12px; }
+      .sv-apply .sa-txt { min-width: 0; }
+      .sv-apply .sa-txt b { font-weight: 800; }
+      .sv-apply .sa-txt span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+      .sv-applyhoods { display: flex; gap: 5px; overflow-x: auto; padding: 7px 1px 1px; scrollbar-width: none; }
+      .sv-applyhoods::-webkit-scrollbar { display: none; }
+      .sv-modes {
+        flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 11px 18px 0;
+        background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 4px; box-shadow: var(--sh-sm);
+      }
+      .sv-modes button {
+        appearance: none; cursor: pointer; font: inherit; border: 0; background: transparent;
+        border-radius: 999px; padding: 6px 8px; min-height: 34px; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.2;
+      }
+      .sv-modes button:hover { color: var(--ink); background: rgba(255, 233, 168, .5); }
+      .sv-modes button[aria-pressed="true"] { background: var(--pink); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+      .sv-mode-sub { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+      .sv-modes button[aria-pressed="true"] .sv-mode-sub { color: rgba(59, 47, 74, .7); }
+      .sv-nights { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 10px 18px 0; scrollbar-width: none; }
+      .sv-nights::-webkit-scrollbar { display: none; }
+      .sv-nights button {
+        flex: none; appearance: none; cursor: pointer; font: inherit; display: grid; gap: 1px; text-align: left;
+        background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 5px 11px; min-height: 40px; color: var(--ink);
+      }
+      .sv-nights button:hover { background: #FFFCF3; }
+      .sv-nights button[aria-selected="true"] { background: var(--sel); box-shadow: var(--sh-sm); }
+      .sv-nights .sn-d { font-size: 11px; font-weight: 800; white-space: nowrap; }
+      .sv-nights .sn-l { font-size: 10px; font-weight: 600; color: var(--muted); max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sv-nights button[aria-selected="true"] .sn-l { color: var(--ink-2); }
+      .sv-hoods { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 12px 18px 0; scrollbar-width: none; }
+      .sv-hoods::-webkit-scrollbar { display: none; }
+      .sv-chip {
+        flex: none; appearance: none; cursor: pointer; font: inherit; white-space: nowrap;
+        background: #fff; border: 2px solid var(--ink); border-radius: 999px;
+        padding: 3px 11px; min-height: 29px; font-size: 11.5px; font-weight: 700; color: var(--ink);
+      }
+      .sv-chip:hover { background: var(--sel); }
+      .sv-chip[aria-pressed="true"] { background: var(--sky); box-shadow: 2px 2px 0 var(--ink); }
+      .sv-chip.is-mini { font-size: 10.5px; padding: 2px 9px; min-height: 25px; border-width: 1.5px; }
+      .sv-chip.is-mini[aria-pressed="true"] { background: var(--pink); box-shadow: none; }
+      .sv-body { flex: 1 1 auto; min-height: 0; padding: 8px 18px 14px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .sv-group { margin-top: 9px; }
+      .sv-group-h {
+        display: flex; align-items: center; gap: 6px; margin: 0 2px 6px; font-size: 11px; font-weight: 800; color: var(--muted);
+      }
+      .sv-group-h i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--ink); background: var(--c, #fff); flex: none; }
+      .sv-group-h .sg-n { margin-left: auto; font-weight: 700; color: rgba(59, 47, 74, .45); }
+      .sv-card {
+        width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; appearance: none; cursor: pointer; font: inherit;
+        background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 11px; margin-bottom: 7px;
+        color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transition: background .12s ease, box-shadow .12s ease, transform .12s ease;
+      }
+      .sv-card:hover { background: #FFFCF3; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+      .sv-card.is-sel { background: var(--sel); box-shadow: 3px 3px 0 var(--ink); }
+      .sv-card .sc-ic {
+        flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center;
+        border: 2px solid var(--ink); background: var(--c, #fff);
+      }
+      .sv-card .sc-ic svg { width: 16px; height: 16px; }
+      .sv-card .sc-txt { min-width: 0; flex: 1 1 auto; display: grid; gap: 1px; }
+      .sv-card .sc-name { font-family: "Jua", "Pretendard Variable", sans-serif; font-size: 15px; line-height: 1.3; }
+      .sv-card .sc-desc { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+      .sv-card.is-sel .sc-desc { color: var(--ink-2); }
+      .sv-card .sc-badge {
+        flex: none; align-self: center; font-size: 9.5px; font-weight: 800; letter-spacing: .02em;
+        background: var(--ink); color: var(--cream); border-radius: 999px; padding: 2px 8px;
+      }
+      .sv-empty { padding: 10px 2px 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.6; }
+      .sv-empty b { font-weight: 800; }
+      .sv-custom { margin-top: 12px; padding: 10px 12px; border: 2px dashed rgba(59, 47, 74, .45); border-radius: 16px; background: #fff; }
+      .sv-custom h3 { margin: 0 0 2px; font-size: 14px; }
+      .sv-custom p { margin: 0 0 7px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+      .sv-custom input {
+        width: 100%; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink);
+        background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 5px 12px; min-height: 36px;
+      }
+      .sv-custom input::placeholder { color: var(--muted); font-weight: 600; }
+      .sv-custhoods { display: flex; gap: 5px; overflow-x: auto; padding: 7px 1px 1px; scrollbar-width: none; }
+      .sv-custhoods::-webkit-scrollbar { display: none; }
+      .sv-cust-apply {
+        margin-top: 7px; width: 100%; appearance: none; cursor: pointer; font: inherit; font-size: 12px; font-weight: 800;
+        background: var(--pink); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; min-height: 36px; color: var(--ink);
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+      .sv-cust-apply:hover { background: var(--sun); }
+      .sv-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-top: 2px dashed rgba(59, 47, 74, .28); }
+      .sv-tip { flex: 1 1 auto; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+      .sv-done {
+        flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--ink);
+        background: var(--pink); border: 2px solid var(--ink); border-radius: 999px; padding: 7px 18px; min-height: 38px; box-shadow: var(--sh-sm);
+      }
+      .sv-done:hover { background: var(--sun); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+      @media (max-width: 700px) {
+        .sv-veil { padding: 0; align-items: flex-end; }
+        .sv-sheet { width: 100%; max-height: 92vh; border-radius: 22px 22px 0 0; border-bottom: 0; box-shadow: none; }
+        .sv-grab { display: block; width: 46px; height: 5px; border-radius: 999px; background: rgba(59, 47, 74, .25); margin: 7px auto 0; flex: none; }
+        .sv-head { padding: 10px 15px 8px; }
+        .sv-head h2 { font-size: 20px; }
+        .sv-search { margin: 2px 14px 0; }
+        .sv-searchout { margin: 8px 14px 0; }
+        .sv-modes { margin: 9px 14px 0; }
+        .sv-modes button { font-size: 11.5px; }
+        .sv-nights { padding: 8px 14px 0; }
+        .sv-hoods { padding: 10px 14px 0; }
+        .sv-body { padding: 6px 14px 12px; }
+        .sv-card { padding: 8px 10px; border-radius: 14px; }
+        .sv-card .sc-name { font-size: 14.5px; }
+        .sv-foot { padding: 8px 14px calc(10px + env(safe-area-inset-bottom)); }
+        .sv-tip { font-size: 10.5px; }
+      }
+
       /* ── 모바일 세부 ─────────────────────────── */
       @media (max-width: 900px) {
         .wrap { padding: 12px 14px 56px; }
@@ -658,7 +825,9 @@
         .seg { gap: 5px; }
         .seg button { min-height: 34px; font-size: 12px; padding: 4px 8px; }
         .seg.styles button { padding: 6px 4px; font-size: 11.5px; }
-        .lodge-field select { min-height: 36px; font-size: 12.5px; }
+        .lodge-field .stay-btn { min-height: 36px; }
+        .lodge-field .sb-main { font-size: 12px; }
+        .lodge-field .sb-sub { font-size: 9.5px; }
         .setup-note { font-size: 11px; margin-top: 10px; padding-top: 9px; }
         .app-head { margin-bottom: 8px; }
         .app-title { font-size: 27px; }
@@ -707,7 +876,7 @@
         html, body { background: #fff !important; }
         body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         .wrap { max-width: none; padding: 0; }
-        .topbar, .app-head, .day-tabs, .col-left, aside.col-right, .panel, .backdrop, .toast, .rm-veil, .tpop,
+        .topbar, .app-head, .day-tabs, .col-left, aside.col-right, .panel, .backdrop, .toast, .rm-veil, .sv-veil, .tpop,
         .day-fill, .day-foot, .slot-del, .swap,
         .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
         .app { display: block; }
@@ -795,14 +964,17 @@
                 <div class="seg conds" id="weatherSeg" role="group" aria-labelledby="weatherLabel"></div>
               </div>
               <div class="field lodge-field">
-                <label class="flabel" for="lodgeSel" id="lodgeLabel">숙소</label>
-                <select id="lodgeSel" aria-labelledby="lodgeLabel"></select>
-                <input type="text" id="lodgeName" class="lodge-name" maxlength="40" placeholder="호텔명 직접 입력" hidden>
-                <label class="lodge-toggle" for="lodgePerNight">
-                  <input type="checkbox" id="lodgePerNight">
-                  <span>날짜별로 숙소 다르게</span>
-                </label>
-                <div class="lodge-nights" id="nightLodges" hidden></div>
+                <span class="flabel" id="lodgeLabel">숙소</span>
+                <div class="stay-pick">
+                  <button type="button" class="stay-btn" id="stayBtn" aria-haspopup="dialog" aria-controls="stayModal" aria-labelledby="lodgeLabel stayBtnText">
+                    <span class="sb-ic" id="stayBtnIcon" aria-hidden="true"></span>
+                    <span class="sb-txt">
+                      <span class="sb-main" id="stayBtnText">숙소 고르기 (선택)</span>
+                      <span class="sb-sub" id="stayBtnSub">동네나 호텔을 골라 동선에 반영해요</span>
+                    </span>
+                  </button>
+                  <button type="button" class="stay-x" id="stayClear" aria-label="숙소 지정 초기화" title="숙소 초기화" hidden>✕</button>
+                </div>
               </div>
               <p class="setup-note" id="setupHint">스타일을 고르면 초안이 바로 나와요. 마음에 안 드는 칸만 눌러서 바꾸세요.</p>
             </div>
@@ -873,6 +1045,36 @@
           <div class="rm-foot">
             <span class="rm-tip">‘구글맵 동선 열기’를 누르면 그날 코스가 경유지로 한 번에 열립니다. 이동 수단은 전철 기준이에요.</span>
             <button type="button" class="act" id="routePrintBtn">PDF로 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sv-veil" id="stayModal" hidden>
+        <div class="sv-sheet" role="dialog" aria-modal="true" aria-labelledby="svTitle">
+          <div class="sv-grab" aria-hidden="true"></div>
+          <div class="sv-head">
+            <div>
+              <span class="sv-kicker">숙소 고르기</span>
+              <h2 id="svTitle">어디에 묵을까요?</h2>
+            </div>
+            <button type="button" class="sv-close" id="stayClose" aria-label="닫기">✕</button>
+          </div>
+          <div class="sv-search">
+            <span class="sv-sic" aria-hidden="true"></span>
+            <input type="text" id="staySearch" placeholder="호텔·에어비앤비·역 이름으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="숙소 이름 검색">
+            <button type="button" class="sv-sclear" id="staySearchClear" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="sv-searchout" id="staySearchOut" hidden></div>
+          <div class="sv-modes" id="stayModes" role="group" aria-label="숙소 고르는 방식">
+            <button type="button" data-mode="same">여행 내내 같은 숙소</button>
+            <button type="button" data-mode="night">박별로 다르게 <span class="sv-mode-sub">숙소 이동</span></button>
+          </div>
+          <div class="sv-nights" id="stayNights" role="tablist" aria-label="며칠 밤" hidden></div>
+          <div class="sv-hoods" id="stayHoods" role="group" aria-label="동네로 좁혀 보기"></div>
+          <div class="sv-body" id="stayBody"></div>
+          <div class="sv-foot">
+            <span class="sv-tip" id="stayTip">카드를 누르면 바로 반영돼요.</span>
+            <button type="button" class="sv-done" id="stayDone">완료</button>
           </div>
         </div>
       </div>
@@ -1362,73 +1564,126 @@
           { a: 2, label: "오호리·모모치" }
         ]
       };
-      /* 숙소로 고르는 호텔 — 권역 인덱스별 인기 호텔 (j: 구글맵 검색에 쓰는 일본어·공식 이름) */
+      /* 숙소로 고르는 호텔 — 권역 인덱스별 인기 호텔 (j: 구글맵 검색에 쓰는 일본어·공식 이름, d: 고를 때 보는 한 줄 특징) */
       var HOTELS = {
         tokyo: [
-          [
-            { n: "호텔 그레이서리 신주쿠", j: "ホテルグレイスリー新宿" },
-            { n: "게이오 플라자 호텔 도쿄", j: "京王プラザホテル" },
-            { n: "도큐 스테이 신주쿠", j: "東急ステイ新宿" }
+          [ /* 신주쿠 */
+            { n: "호텔 그레이서리 신주쿠", j: "ホテルグレイスリー新宿", d: "신주쿠역 동쪽 출구 도보 3분 · 고질라 헤드로 유명" },
+            { n: "게이오 플라자 호텔 도쿄", j: "京王プラザホテル", d: "신주쿠 고층 전망 · 공항 리무진 정류장" },
+            { n: "도큐 스테이 신주쿠", j: "東急ステイ新宿", d: "신주쿠역 도보 5분 · 객실에 세탁기" },
+            { n: "APA 호텔 신주쿠 가부키초 타워", j: "アパホテル新宿歌舞伎町タワー", d: "가부키초 한복판 · 대욕장·야외수영장" },
+            { n: "신주쿠 프린스 호텔", j: "新宿プリンスホテル", d: "가부키초 입구 · 세이부 신주쿠역 직결" },
+            { n: "소테츠 프레사 인 히가시신주쿠", j: "相鉄フレッサイン東新宿", d: "히가시신주쿠역 도보 1분 · 가성비" },
+            { n: "신주쿠 워싱턴 호텔", j: "新宿ワシントンホテル", d: "도쿄도청 앞 · 공항 리무진 정류장" }
           ],
-          [
-            { n: "시부야 스트림 엑셀 호텔 동", j: "渋谷ストリームエクセルホテル東急" },
-            { n: "시퀀스 미야시타파크", j: "sequence MIYASHITA PARK" },
-            { n: "시부야 엑셀 호텔 동", j: "渋谷エクセルホテル東急" }
+          [ /* 시부야·하라주쿠 */
+            { n: "시부야 스트림 호텔", j: "渋谷ストリームホテル", d: "시부야역 직결 · 시부야강 뷰" },
+            { n: "시퀀스 미야시타파크", j: "sequence MIYASHITA PARK", d: "미야시타파크 직결 · 루프탑 테라스" },
+            { n: "시부야 엑셀 호텔 동", j: "渋谷エクセルホテル東急", d: "하치코 출구 앞 · 쇼핑몰과 직결" },
+            { n: "시부야 도큐 REI 호텔", j: "渋谷東急REIホテル", d: "시부야역 도보 3분 · 가성비" },
+            { n: "도미 인 프리미엄 시부야 징구마에", j: "ドーミーインPREMIUM渋谷神宮前", d: "하라주쿠 도보 5분 · 대욕장·조식" },
+            { n: "APA 호텔 시부야 도겐자카우에", j: "アパホテル渋谷道玄坂上", d: "도겐자카 위쪽 · 가성비" },
+            { n: "도큐 스테이 시부야", j: "東急ステイ渋谷", d: "신南구치 도보 3분 · 객실에 세탁기" }
           ],
-          [
-            { n: "리치몬드 프리미어 아사쿠사", j: "リッチモンドホテルプレミア浅草" },
-            { n: "미쓰이 가든 호텔 우에노", j: "三井ガーデンホテル上野" },
-            { n: "아사쿠사 뷰 호텔", j: "浅草ビューホテル" }
+          [ /* 아사쿠사·우에노 */
+            { n: "리치몬드 프리미어 아사쿠사", j: "リッチモンドホテルプレミア浅草", d: "아사쿠사역 도보 2분 · 스카이트리 뷰" },
+            { n: "미쓰이 가든 호텔 우에노", j: "三井ガーデンホテル上野", d: "우에노역 도보 2분 · 상층 전망" },
+            { n: "아사쿠사 뷰 호텔", j: "浅草ビューホテル", d: "스미다강 앞 · 스카이트리 뷰 객실" },
+            { n: "도미 인 익스프레스 아사쿠사", j: "ドーミーインEXPRESS浅草", d: "아사쿠사역 도보 3분 · 대욕장·무료 조식" },
+            { n: "APA 호텔 아사쿠사 역앞", j: "アパホテル浅草駅前", d: "아사쿠사역 앞 · 가성비" },
+            { n: "소테츠 프레사 인 우에노 오카치마치", j: "相鉄フレッサイン上野御徒町", d: "오카치마치역 도보 2분 · 가성비" },
+            { n: "리치몬드 호텔 아사쿠사", j: "リッチモンドホテル浅草", d: "아사쿠사역 도보 5분 · 넓은 객실" }
           ],
-          [
-            { n: "미쓰이 가든 호텔 긴자 프리미어", j: "三井ガーデンホテル銀座プレミア" },
-            { n: "호텔 몬테레이 라 스르 긴자", j: "ホテルモントレ ラ・スールギンザ" },
-            { n: "다이와 로이넷 호텔 긴자", j: "ダイワロイネットホテル銀座" }
+          [ /* 긴자·도쿄역 */
+            { n: "미쓰이 가든 호텔 긴자 프리미어", j: "三井ガーデンホテル銀座プレミア", d: "긴자역 도보 3분 · 상층 라운지" },
+            { n: "호텔 몬테레이 라 스르 긴자", j: "ホテルモントレ ラ・スールギンザ", d: "긴자 중심 · 유럽풍 객실" },
+            { n: "다이와 로이넷 호텔 긴자 프리미어", j: "ダイワロイネットホテル銀座プレミア", d: "긴자역 도보 4분 · 넓은 객실" },
+            { n: "호텔 메트로폴리탄 마루노우치", j: "ホテルメトロポリタン丸の内", d: "도쿄역 직결 · 사피아타워 27층" },
+            { n: "호텔 몬테레이 긴자", j: "ホテルモントレ銀座", d: "긴자 중심 · 조식 인기" },
+            { n: "호텔 류메이칸 도쿄", j: "ホテル龍名館東京", d: "도쿄역 야에스 도보 1분 · 일본식 조식" },
+            { n: "더 로열 파크 캔버스 긴자 8", j: "ザ ロイヤルパーク キャンバス 銀座8", d: "긴자 중심 · 소규모 부티크" }
           ],
-          [
-            { n: "그랜드 하얏트 도쿄", j: "グランドハイアット東京" },
-            { n: "호텔 그랜드 퍼시픽 르 다이바", j: "ホテルグランドパシフィック ル・ダイバ" }
+          [ /* 롯폰기·오다이바 */
+            { n: "그랜드 하얏트 도쿄", j: "グランドハイアット東京", d: "롯폰기힐즈 안 · 도쿄타워 뷰" },
+            { n: "호텔 빌라 폰테인 그랑드 도쿄 롯폰기", j: "ホテルヴィラフォンテーヌグランド東京六本木", d: "이즈미가든 타워 · 롯폰기 도보권" },
+            { n: "더 리츠칼튼 도쿄", j: "ザ・リッツ・カールトン東京", d: "도쿄 미드타운 최상층 · 도쿄타워 뷰" },
+            { n: "힐튼 도쿄 오다이바", j: "ヒルトン東京お台場", d: "오다이바 해변 앞 · 레인보우브리지 뷰" },
+            { n: "그랜드 닛코 도쿄 다이바", j: "グランドニッコー東京 台場", d: "오다이바 · 대욕장·실내수영장" },
+            { n: "더 프린스 파크 타워 도쿄", j: "ザ・プリンス パークタワー東京", d: "도쿄타워 바로 앞 · 시바공원" }
           ],
-          [
-            { n: "기치조지 다이이치 호텔", j: "吉祥寺第一ホテル" },
-            { n: "도큐 스테이 나카메구로", j: "東急ステイ中目黒" }
+          [ /* 기치조지·나카메구로 */
+            { n: "기치조지 엑셀 호텔 동", j: "吉祥寺エクセルホテル東急", d: "기치조지역 도보 2분 · 쇼핑몰 직결" },
+            { n: "기치조지 도큐 REI 호텔", j: "吉祥寺東急REIホテル", d: "기치조지역 도보 3분 · 가성비" },
+            { n: "도큐 스테이 메구로 유텐지", j: "東急ステイ目黒・祐天寺", d: "유텐지역 도보 1분 · 객실에 세탁기" },
+            { n: "호텔 가죠엔 도쿄", j: "ホテル雅叙園東京", d: "메구로역 도보 10분 · 정원·미술관" },
+            { n: "프린스 스마트 인 에비스", j: "プリンススマートイン恵比寿", d: "에비스역 도보 5분 · 가성비" }
           ]
         ],
         osaka: [
-          [
-            { n: "스위소텔 난카이 오사카", j: "スイスホテル南海大阪" },
-            { n: "크로스 호텔 오사카", j: "クロスホテル大阪" },
-            { n: "소테츠 그랜드 프레사 오사카 난바", j: "相鉄グランドフレッサ 大阪なんば" }
+          [ /* 난바·도톤보리 */
+            { n: "스위소텔 난카이 오사카", j: "スイスホテル南海大阪", d: "난바역 직결 · 공항특급 편리" },
+            { n: "크로스 호텔 오사카", j: "クロスホテル大阪", d: "신사이바시 도보 3분 · 감각적인 객실" },
+            { n: "소테츠 그랜드 프레사 오사카 난바", j: "相鉄グランドフレッサ 大阪なんば", d: "난바역 도보 2분 · 가성비" },
+            { n: "도미 인 프리미엄 난바", j: "ドーミーインPREMIUM難波", d: "도톤보리 도보 3분 · 대욕장·야식 라멘" },
+            { n: "APA 호텔&리조트 오사카 난바 역앞 타워", j: "アパホテル&リゾート大阪なんば駅前タワー", d: "난바역 앞 · 대욕장·수영장" },
+            { n: "메르큐어 도큐 스테이 오사카 난바", j: "メルキュール東急ステイ大阪なんば", d: "신사이바시 도보 3분 · 객실에 세탁기" },
+            { n: "호텔 몬테레이 그라스미어 오사카", j: "ホテルモントレ グラスミア大阪", d: "난바역 직결 · 유럽풍 객실" }
           ],
-          [
-            { n: "한큐 호텔 리스파이어 오사카", j: "ホテル阪急レスパイア大阪" },
-            { n: "호텔 한신", j: "ホテル阪神" }
+          [ /* 우메다·나카노시마 */
+            { n: "호텔 한큐 리스파이어 오사카", j: "ホテル阪急レスパイア大阪", d: "오사카역 도보 5분 · 고층 라운지" },
+            { n: "호텔 한신", j: "ホテル阪神", d: "후쿠시마역 앞 · 공항버스 정류장" },
+            { n: "미쓰이 가든 호텔 오사카 프리미어", j: "三井ガーデンホテル大阪プレミア", d: "나카노시마 강변 · 최상층 대욕장" },
+            { n: "도요코인 신오사카역 히가시구치", j: "東横INN新大阪駅東口", d: "신오사카역 도보 3분 · 무료 조식" },
+            { n: "APA 호텔&리조트 오사카 우메다 타워", j: "アパホテル&リゾート大阪梅田タワー", d: "우메다 · 대욕장·수영장" },
+            { n: "호텔 그란비아 오사카", j: "ホテルグランヴィア大阪", d: "오사카역 직결 · 백화점 직결" },
+            { n: "리가 로열 호텔 오사카", j: "リーガロイヤルホテル大阪", d: "나카노시마 강변 · 정원·수영장" }
           ],
-          [
-            { n: "미야코 시티 오사카 덴노지", j: "都シティ 大阪天王寺" },
-            { n: "리치몬드 호텔 텐노지", j: "リッチモンドホテル天王寺" }
+          [ /* 신세카이·텐노지 */
+            { n: "미야코 시티 오사카 텐노지", j: "都シティ 大阪天王寺", d: "텐노지역 도보 2분 · 하루카스 전망" },
+            { n: "오사카 마리오트 미야코 호텔", j: "大阪マリオット都ホテル", d: "하루카스 최상층 · 시내 전망" },
+            { n: "APA 호텔 텐노지 역앞", j: "アパホテル天王寺駅前", d: "텐노지역 앞 · 가성비" },
+            { n: "호텔 트러스티 오사카 아베노", j: "ホテルトラスティ大阪阿倍野", d: "아베노역 도보 2분 · 하루카스 앞" },
+            { n: "도요코인 오사카 츠텐카쿠 앞", j: "東横INN大阪通天閣前", d: "츠텐카쿠 앞 · 무료 조식" }
           ],
-          [
-            { n: "호텔 뉴 오타니 오사카", j: "ホテルニューオータニ大阪" },
-            { n: "오사카 캐슬 호텔", j: "大阪キャッスルホテル" }
+          [ /* 오사카성·쿄바시 */
+            { n: "호텔 뉴 오타니 오사카", j: "ホテルニューオータニ大阪", d: "오사카성 공원 옆 · 일본 정원" },
+            { n: "오사카 캐슬 호텔", j: "大阪キャッスルホテル", d: "오사카성 도보 5분 · 조용한 객실" },
+            { n: "호텔 게이한 텐마바시", j: "ホテル京阪天満橋", d: "텐마바시역 직결 · 대욕장" },
+            { n: "호텔 게이한 쿄바시 그랑데", j: "ホテル京阪京橋", d: "쿄바시역 직결 · 대욕장" },
+            { n: "호텔 몬테레이 라 스르 오사카", j: "ホテルモントレ ラ・スール大阪", d: "오사카성 앞 · 유럽풍 객실" }
           ]
         ],
         fukuoka: [
-          [
-            { n: "미야코 호텔 하카타", j: "都ホテル 博多" },
-            { n: "JR 큐슈 호텔 블라썸 하카타", j: "JR九州ホテルブラッサム博多中央" }
+          [ /* 하카타·나카스 */
+            { n: "미야코 호텔 하카타", j: "都ホテル 博多", d: "하카타역 앞 · 공항 지하철 환승" },
+            { n: "JR 큐슈 호텔 블라썸 하카타 츄오", j: "JR九州ホテルブラッサム博多中央", d: "하카타역 도보 3분 · 조식 인기" },
+            { n: "도미 인 프리미엄 하카타 캐널시티 앞", j: "ドーミーインPREMIUM博多・キャナルシティ前", d: "캐널시티 앞 · 대욕장" },
+            { n: "APA 호텔 하카타역 치쿠시구치", j: "アパホテル博多駅筑紫口", d: "하카타역 치쿠시구치 · 가성비" },
+            { n: "도요코인 하카타구치 역앞", j: "東横INN博多口駅前", d: "하카타역 도보 2분 · 무료 조식" },
+            { n: "호텔 오쿠라 후쿠오카", j: "ホテルオークラ福岡", d: "나카스 강변 · 캐널시티 도보 3분" },
+            { n: "캐널시티 후쿠오카 워싱턴 호텔", j: "キャナルシティ・福岡ワシントンホテル", d: "캐널시티 안 · 극장·쇼핑 직결" },
+            { n: "미쓰이 가든 호텔 후쿠오카 기온", j: "三井ガーデンホテル福岡祇園", d: "하카타역 도보 7분 · 대욕장" }
           ],
-          [
-            { n: "솔라리아 니시테츠 호텔", j: "ソラリア西鉄ホテル" },
-            { n: "리치몬드 호텔 텐진", j: "リッチモンドホテル天神" },
-            { n: "니시테츠 그랜드 호텔", j: "西鉄グランドホテル" }
+          [ /* 텐진·다이묘 */
+            { n: "솔라리아 니시테츠 호텔 후쿠오카", j: "ソラリア西鉄ホテル", d: "텐진역 직결 · 지하철 편리" },
+            { n: "리치몬드 호텔 후쿠오카 텐진", j: "リッチモンドホテル天神", d: "텐진 도보 2분 · 넓은 객실" },
+            { n: "니시테츠 그랜드 호텔", j: "西鉄グランドホテル", d: "텐진역 앞 · 클래식한 호텔" },
+            { n: "호텔 몬테레이 라 스르 후쿠오카", j: "ホテルモントレ ラ・スール福岡", d: "다이묘 중심 · 유럽풍 객실" },
+            { n: "APA 호텔 후쿠오카 텐진 니시도리", j: "アパホテル天神西通", d: "텐진 상점가 · 가성비" },
+            { n: "도큐 스테이 후쿠오카 텐진", j: "東急ステイ福岡天神", d: "텐진역 도보 3분 · 객실에 세탁기" },
+            { n: "후쿠오카 가든 팰리스", j: "福岡ガーデンパレス", d: "텐진 중심 · 조용한 객실" }
           ],
-          [
-            { n: "힐튼 후쿠오카 시호크", j: "ヒルトン福岡シーホーク" },
-            { n: "더 루이건스 스파 앤 리조트", j: "ザ・ルイガンズ" }
+          [ /* 오호리·모모치 */
+            { n: "힐튼 후쿠오카 시호크", j: "ヒルトン福岡シーホーク", d: "모모치 해변 · 후쿠오카타워 앞" },
+            { n: "더 루이건스 스파 앤 리조트", j: "ザ・ルイガンズ", d: "마리노아 · 리조트 온천" },
+            { n: "호텔 뉴 오타니 하카타", j: "ホテルニューオータニ博多", d: "와타나베도리 · 정원·야외수영장" },
+            { n: "KKR 호텔 하카타", j: "KKRホテル博多", d: "야쿠인역 도보 5분 · 오호리공원 가까움" },
+            { n: "프린스 호텔 후쿠오카 모모치하마", j: "プリンスホテル福岡百道", d: "모모치하마 해변 · 조용한 객실" },
+            { n: "알파베드 인 오호리공원", j: "アルファベッドイン大濠公園", d: "오호리공원 도보 3분 · 소규모 호텔" }
           ]
         ]
       };
+
       var CITY_ORDER = ["tokyo", "osaka", "fukuoka"];
 
       /* ── 모노톤 미니 아이콘 (이모지 대신) ── */
@@ -1449,7 +1704,9 @@
         clock: isvg('<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>'),
         pen: isvg('<path d="M4.2 19.8h3.9L19.4 8.5a2.1 2.1 0 0 0-2.9-2.9L5.2 16.6z"/><path d="M14.9 7.2l2.9 2.9"/>'),
         pin: isvg('<path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.1"/>'),
-        trash: isvg('<path d="M4.6 6.8h14.8"/><path d="M9.6 6.8V4.6h4.8v2.2"/><path d="M6.7 6.8l.9 12.6h8.8l.9-12.6"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/>')
+        trash: isvg('<path d="M4.6 6.8h14.8"/><path d="M9.6 6.8V4.6h4.8v2.2"/><path d="M6.7 6.8l.9 12.6h8.8l.9-12.6"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/>'),
+        bed: isvg('<path d="M2.8 18.8V7.4"/><path d="M2.8 13.6h18.4v5.2"/><path d="M21.2 18.8v-5.6a2.6 2.6 0 0 0-2.6-2.6h-7.2v3"/><path d="M5.4 11.4h3.4"/>'),
+        search: isvg('<circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4 20 20"/>')
       };
 
       /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
@@ -1680,35 +1937,6 @@
         if (mL && eL) return lodgeName(mL) + " 체크아웃 → " + lodgeName(eL) + " 체크인";
         if (mL) return lodgeName(mL) + " 체크아웃";
         return lodgeName(eL) + " 체크인";
-      }
-      /* 셀렉트·주소에 쓰는 숙소 값 */
-      function lodgeValue(l) {
-        if (!l) return "";
-        if (l.h !== null && l.h !== undefined) return "h:" + l.a + ":" + l.h;
-        if (l.n) return "c:" + l.a;
-        return "a:" + l.a;
-      }
-      function lodgeFromValue(v, name) {
-        if (!v) return null;
-        var m;
-        if (v.indexOf("h:") === 0) {
-          m = /^h:(\d+):(\d+)$/.exec(v);
-          if (!m) return null;
-          var a = parseInt(m[1], 10), hi = parseInt(m[2], 10);
-          if (!((HOTELS[state.city] || [])[a] || [])[hi]) return { a: a, h: null, n: null };
-          return { a: a, h: hi, n: null };
-        }
-        if (v.indexOf("a:") === 0) {
-          m = /^a:(\d+)$/.exec(v);
-          return m ? { a: parseInt(m[1], 10), h: null, n: null } : null;
-        }
-        if (v.indexOf("c:") === 0) {
-          m = /^c:(\d+)$/.exec(v);
-          if (!m) return null;
-          var nm = (name || "").replace(/\s+/g, " ").trim();
-          return { a: parseInt(m[1], 10), h: null, n: nm || null };
-        }
-        return null;
       }
       function lodgeKey(l) {
         return l ? l.a + "|" + (l.h === null || l.h === undefined ? "" : l.h) + "|" + (l.n || "") : "";
@@ -1958,69 +2186,212 @@
         });
         syncConds();
       }
-      function lodgeOptionsHTML() {
-        var html = '<option value="">미지정</option>';
-        (LODGES[state.city] || []).forEach(function (g) {
-          html += '<optgroup label="' + esc(g.label) + '">';
-          html += '<option value="a:' + g.a + '">동네만 지정 · ' + esc(g.label) + "</option>";
-          ((HOTELS[state.city] || [])[g.a] || []).forEach(function (h, hi) {
-            html += '<option value="h:' + g.a + ":" + hi + '">' + esc(h.n) + "</option>";
-          });
-          html += '<option value="c:' + g.a + '">직접 입력 · ' + esc(g.label) + "</option>";
-          html += "</optgroup>";
-        });
-        return html;
-      }
       function buildConds() {
         $("weatherSeg").innerHTML = WEATHERS.map(function (w) {
           return '<button type="button" data-weather="' + w.v + '">' + w.label + "</button>";
         }).join("");
-        $("lodgeSel").innerHTML = lodgeOptionsHTML();
-        buildNightLodges();
-      }
-      /* 날짜별로 숙소 다르게 — 박 수만큼 셀렉트를 만든다(2박 3일=2개, 3박 4일=3개, 4박 5일=4개) */
-      function buildNightLodges() {
-        var host = $("nightLodges");
-        ensureNights();
-        host.hidden = !state.perNight;
-        if (!state.perNight) { host.innerHTML = ""; return; }
-        host.innerHTML = state.nights.map(function (l, i) {
-          var custom = !!l && !l.h && !!l.n;
-          return '<div class="lodge-night" data-night="' + i + '">' +
-            '<span class="ln-when">' + (i + 1) + "일차 밤</span>" +
-            '<select class="lodge-sel" data-night="' + i + '" aria-label="' + (i + 1) + '일차 밤 숙소">' + lodgeOptionsHTML() + "</select>" +
-            '<input type="text" class="lodge-name" data-night="' + i + '" maxlength="40" placeholder="호텔명 직접 입력" value="' + esc(l && l.n ? l.n : "") + '"' + (custom ? "" : " hidden") + ">" +
-            "</div>";
-        }).join("");
-        Array.prototype.forEach.call(host.querySelectorAll("select[data-night]"), function (s) {
-          s.value = lodgeValue(state.nights[parseInt(s.getAttribute("data-night"), 10)]);
-        });
+        syncStayTrigger();
       }
       function syncConds() {
         Array.prototype.forEach.call($("weatherSeg").children, function (b) {
           b.setAttribute("aria-pressed", state.weather === b.getAttribute("data-weather"));
         });
-        $("lodgeSel").value = lodgeValue(state.lodge);
-        $("lodgeSel").style.display = state.perNight ? "none" : "";
-        $("lodgePerNight").checked = !!state.perNight;
-        var mainName = $("lodgeName");
-        if (mainName) {
-          var isCustom = !state.perNight && !!state.lodge && !state.lodge.h && !!state.lodge.n;
-          if (document.activeElement !== mainName) mainName.value = isCustom ? state.lodge.n : "";
-          mainName.hidden = !isCustom;
+        syncStayTrigger();
+      }
+
+      /* ── 숙소 고르기 (한 줄 트리거 · 카드형 모달) ── */
+      var stayOpen = false, stayNight = 0, stayHood = null, stayQuery = "", stayCustHood = 0, stayCustName = "";
+      function hoodList() { return LODGES[state.city] || []; }
+      function hoodLabel(a) {
+        var g = hoodList(), i;
+        for (i = 0; i < g.length; i++) if (g[i].a === a) return g[i].label;
+        return areaName(a);
+      }
+      function stayTarget() {
+        if (state.perNight) return state.nights[stayNight] || null;
+        return state.lodge;
+      }
+      function stayIsSel(l) { return lodgeKey(stayTarget()) === lodgeKey(l); }
+      function stayTriggerTxt() {
+        if (state.perNight) return nightsFilled() ? lodgeSummary() + " · 박별" : "숙소 고르기 (선택)";
+        return state.lodge ? lodgeName(state.lodge) + " · 전일" : "숙소 고르기 (선택)";
+      }
+      function syncStayTrigger() {
+        var btn = $("stayBtn");
+        if (!btn) return;
+        var set = anyLodge() || state.perNight;
+        $("stayBtnText").textContent = stayTriggerTxt();
+        $("stayBtnSub").textContent = state.perNight
+          ? (nightsFilled() ? "박별로 다르게 · 눌러서 바꾸기" : "밤마다 다른 숙소를 골라요")
+          : (state.lodge ? "여행 내내 같은 숙소 · 눌러서 바꾸기" : "동네나 호텔을 골라 동선에 반영해요");
+        btn.classList.toggle("is-set", set);
+        $("stayClear").hidden = !set;
+      }
+      function stayHit(a, h, q) {
+        var hay = (h.n + " " + h.j + " " + (h.d || "") + " " + hoodLabel(a)).toLowerCase();
+        var words = q.split(" ");
+        for (var i = 0; i < words.length; i++) if (words[i] && hay.indexOf(words[i]) < 0) return false;
+        return true;
+      }
+      function stayCardHTML(a, hi, h) {
+        var sel = stayIsSel({ a: a, h: hi, n: null });
+        return '<button type="button" class="sv-card' + (sel ? " is-sel" : "") + '" data-hood="' + a + '" data-hotel="' + hi + '" aria-pressed="' + sel + '">' +
+          '<span class="sc-ic" style="--c:' + areaColor(a) + '">' + ICON.bed + "</span>" +
+          '<span class="sc-txt"><span class="sc-name">' + esc(h.n) + "</span>" +
+            '<span class="sc-desc">' + esc(h.d || hoodLabel(a)) + "</span></span>" +
+          (sel ? '<span class="sc-badge">선택됨</span>' : "") +
+        "</button>";
+      }
+      function stayAreaCardHTML(a) {
+        var sel = stayIsSel({ a: a, h: null, n: null });
+        return '<button type="button" class="sv-card' + (sel ? " is-sel" : "") + '" data-hood="' + a + '" data-hotel="" aria-pressed="' + sel + '">' +
+          '<span class="sc-ic" style="--c:' + areaColor(a) + '">' + ICON.pin + "</span>" +
+          '<span class="sc-txt"><span class="sc-name">' + esc(hoodLabel(a)) + " 숙소 (호텔명 미지정)</span>" +
+            '<span class="sc-desc">동네만 정해 두고 호텔은 나중에 정해도 돼요</span></span>' +
+          (sel ? '<span class="sc-badge">선택됨</span>' : "") +
+        "</button>";
+      }
+      function stayCustChipsHTML() {
+        return hoodList().map(function (g) {
+          return '<button type="button" class="sv-chip is-mini" data-custhood="' + g.a + '" aria-pressed="' + (stayCustHood === g.a) + '">' + esc(g.label) + "</button>";
+        }).join("");
+      }
+      function stayCustomHTML() {
+        return '<div class="sv-custom">' +
+          "<h3>내 숙소 직접 입력</h3>" +
+          "<p>예약한 호텔·에어비앤비 이름을 그대로 넣으면 그곳이 출발지·도착지가 돼요.</p>" +
+          '<input type="text" id="stayCustName" maxlength="40" placeholder="예: 도쿄 스테이 신주쿠" value="' + esc(stayCustName) + '" aria-label="내 숙소 이름">' +
+          '<div class="sv-custhoods">' + stayCustChipsHTML() + "</div>" +
+          '<button type="button" class="sv-cust-apply" id="stayCustApply">이 숙소로 정하기</button>' +
+        "</div>";
+      }
+      function stayBodyHTML() {
+        var q = stayQuery.replace(/\s+/g, " ").trim().toLowerCase();
+        var hoods = hoodList();
+        var scope = q ? hoods.map(function (g) { return g.a; }) : (stayHood === null ? hoods.map(function (g) { return g.a; }) : [stayHood]);
+        var html = "", shown = 0;
+        scope.forEach(function (a) {
+          var hs = ((HOTELS[state.city] || [])[a] || []).map(function (h, i) { return { h: h, i: i }; });
+          if (q) hs = hs.filter(function (x) { return stayHit(a, x.h, q); });
+          if (q && !hs.length) return;
+          shown += hs.length;
+          html += '<div class="sv-group"><div class="sv-group-h"><i style="--c:' + areaColor(a) + '"></i>' + esc(hoodLabel(a)) +
+            '<span class="sg-n">' + (hs.length ? hs.length + "곳" : "동네만") + "</span></div>";
+          if (!q) html += stayAreaCardHTML(a);
+          hs.forEach(function (x) { html += stayCardHTML(a, x.i, x.h); });
+          html += "</div>";
+        });
+        if (q && !shown) {
+          html += '<div class="sv-empty"><b>리스트에 없는 숙소예요.</b><br>위의 ‘' + esc(stayQuery.trim()) +
+            "’ 으로 바로 숙소 지정하기를 누르면 그 이름 그대로 숙소로 넣어 드려요.</div>";
         }
-        var host = $("nightLodges");
-        if (!state.perNight) { host.hidden = true; return; }
-        if (host.hidden || !host.children.length) buildNightLodges();
-        Array.prototype.forEach.call(host.querySelectorAll("select[data-night]"), function (s) {
-          var i = parseInt(s.getAttribute("data-night"), 10);
-          s.value = lodgeValue(state.nights[i]);
+        html += stayCustomHTML();
+        return html;
+      }
+      function stayNightsHTML() {
+        ensureNights();
+        return state.nights.map(function (l, i) {
+          return '<button type="button" role="tab" data-night="' + i + '" aria-selected="' + (stayNight === i) + '">' +
+            '<span class="sn-d">' + (i + 1) + "일차 밤</span>" +
+            '<span class="sn-l">' + esc(l ? lodgeName(l) : "미지정") + "</span>" +
+          "</button>";
+        }).join("");
+      }
+      function stayHoodsHTML() {
+        var html = '<button type="button" class="sv-chip" data-hood-filter="" aria-pressed="' + (stayHood === null) + '">전체</button>';
+        hoodList().forEach(function (g) {
+          html += '<button type="button" class="sv-chip" data-hood-filter="' + g.a + '" aria-pressed="' + (stayHood === g.a) + '">' + esc(g.label) + "</button>";
         });
-        Array.prototype.forEach.call(host.querySelectorAll("input[data-night]"), function (inp) {
-          var i = parseInt(inp.getAttribute("data-night"), 10), l = state.nights[i];
-          if (document.activeElement === inp) return;
-          inp.value = l && l.n ? l.n : "";
+        return html;
+      }
+      function staySearchOutHTML() {
+        var q = stayQuery.replace(/\s+/g, " ").trim();
+        if (!q) return "";
+        return '<button type="button" class="sv-apply" id="stayQuickApply">' +
+            '<span class="sa-ic">' + ICON.plus + "</span>" +
+            '<span class="sa-txt">‘<b>' + esc(q) + "</b>’ 으로 바로 숙소 지정하기" +
+              "<span>" + esc(hoodLabel(stayCustHood)) + " 숙소로 넣고 동선에 반영해요</span></span>" +
+          "</button>" +
+          '<div class="sv-applyhoods">' + stayCustChipsHTML() + "</div>";
+      }
+      function syncStay() {
+        if (!stayOpen) return;
+        ensureNights();
+        if (stayHood !== null && !hoodList().some(function (g) { return g.a === stayHood; })) stayHood = null;
+        if (!hoodList().some(function (g) { return g.a === stayCustHood; })) stayCustHood = 0;
+        Array.prototype.forEach.call($("stayModes").children, function (b) {
+          b.setAttribute("aria-pressed", (b.getAttribute("data-mode") === "night") === !!state.perNight);
         });
+        var nh = $("stayNights");
+        nh.hidden = !state.perNight;
+        if (state.perNight) {
+          if (stayNight >= state.nights.length) stayNight = Math.max(0, state.nights.length - 1);
+          nh.innerHTML = stayNightsHTML();
+          var cur = nh.querySelector('button[data-night="' + stayNight + '"]');
+          if (cur) { try { cur.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
+        } else {
+          nh.innerHTML = "";
+        }
+        $("stayHoods").innerHTML = stayHoodsHTML();
+        var out = $("staySearchOut"), q = stayQuery.trim();
+        out.hidden = !q;
+        out.innerHTML = q ? staySearchOutHTML() : "";
+        var body = $("stayBody"), keep = body.scrollTop;
+        body.innerHTML = stayBodyHTML();
+        body.scrollTop = keep;
+        $("stayTip").textContent = state.perNight
+          ? "카드를 누르면 그 밤에 바로 반영되고, 비어 있는 다음 밤으로 넘어가요."
+          : "카드를 누르면 바로 반영되고 창이 닫혀요.";
+      }
+      function openStay() {
+        stayOpen = true;
+        stayNight = 0;
+        stayQuery = "";
+        var t = stayTarget();
+        stayHood = t ? t.a : null;
+        stayCustHood = t ? t.a : 0;
+        stayCustName = (t && (t.h === null || t.h === undefined) && t.n) ? t.n : "";
+        $("staySearch").value = "";
+        $("staySearchClear").hidden = true;
+        syncStay();
+        $("stayModal").hidden = false;
+        document.body.classList.add("sv-open");
+        if (!isMobile()) { try { $("staySearch").focus(); } catch (e) {} }
+      }
+      function closeStay(refocus) {
+        if (!stayOpen) return;
+        stayOpen = false;
+        $("stayModal").hidden = true;
+        document.body.classList.remove("sv-open");
+        if (refocus) { try { $("stayBtn").focus(); } catch (e) {} }
+      }
+      function applyStay(l) {
+        if (!l) return;
+        if (state.perNight) {
+          setNightLodge(stayNight, l);
+          var next = -1;
+          for (var i = stayNight + 1; i < state.nights.length; i++) if (!state.nights[i]) { next = i; break; }
+          if (next >= 0) stayNight = next;
+          syncStay();
+        } else {
+          setLodge(l);
+          closeStay(true);
+        }
+      }
+      function setCustHood(a) {
+        stayCustHood = a;
+        if (stayHood === null && stayQuery.trim()) { /* 검색 중에는 동네 칩만 바뀐다 */ }
+        syncStay();
+      }
+      function applyCustName(name) {
+        var nm = String(name || "").replace(/\s+/g, " ").trim();
+        if (!nm) { toast("숙소 이름을 먼저 입력해 주세요"); var el = $("stayCustName"); if (el) el.focus(); return; }
+        applyStay({ a: stayCustHood, h: null, n: nm.slice(0, 40) });
+      }
+      function setStayHood(a) {
+        stayHood = a;
+        if (a !== null) stayCustHood = a;
+        syncStay();
       }
       function setWeather(v) {
         if (v === state.weather) return;
@@ -2067,9 +2438,9 @@
           state.lodge = state.nights[0];
         }
         if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
-        buildNightLodges();
         if (isMobile()) closeSheet();
         render();
+        if (stayOpen) syncStay();
         toast(on ? "날짜별로 숙소를 따로 고를 수 있어요 — 체크아웃·체크인도 동선에 반영돼요" : "숙소를 한 곳으로 다시 맞췄어요");
       }
       function resetPlan(quiet) {
@@ -2084,7 +2455,6 @@
         state.area = 0;
         state.view = null;
         if (isMobile()) closeSheet();
-        buildNightLodges();
         render();
         if (!quiet) toast((isCustom() ? "빈 칸부터 다시 시작해요" : styleLabel(state.style) + " 기준으로 초안을 다시 짰어요") +
           (had ? ". 시간·날씨·숙소도 기본으로 돌렸어요" : ""));
@@ -2122,7 +2492,6 @@
           state.plan = rows;
           state.sel = null;
           ensureTimes();
-          buildNightLodges();
           render();
           toast(durLabel(v) + "로 맞췄어요. 고른 곳은 그대로 뒀어요");
         } else {
@@ -2130,7 +2499,6 @@
           alignTimesToPlan();
           state.sel = null;
           state.area = 0;
-          buildNightLodges();
           render();
           toast(durLabel(v) + "로 맞췄어요" + (state.weather === "rain" || anyLodge() ? " 조건은 그대로 뒀어요" : ""));
         }
@@ -2415,6 +2783,8 @@
         renderPanel();
         updateSideCopy();
         syncURL();
+        syncStayTrigger();
+        if (stayOpen) syncStay();
         if (routeOpen) renderRoute();
       }
 
@@ -2811,49 +3181,90 @@
         var b = e.target.closest("button[data-weather]");
         if (b) setWeather(b.getAttribute("data-weather"));
       });
-      $("lodgeSel").addEventListener("change", function () {
-        var v = this.value, nameEl = $("lodgeName");
-        var custom = v.indexOf("c:") === 0;
-        nameEl.hidden = !custom;
-        if (custom) {
-          if (document.activeElement !== nameEl) nameEl.value = "";
-          try { nameEl.focus(); } catch (e) {}
-        }
-        setLodge(lodgeFromValue(v, custom ? nameEl.value : ""));
-        syncConds();
+      $("stayBtn").addEventListener("click", openStay);
+      $("stayClear").addEventListener("click", function (e) {
+        e.stopPropagation();
+        state.lodge = null;
+        state.perNight = false;
+        state.nights = [];
+        if (!isCustom()) { state.plan = presetPlan(); alignTimesToPlan(); state.sel = null; state.area = 0; }
+        if (isMobile()) closeSheet();
+        render();
+        toast("숙소 지정을 지웠어요");
       });
-      $("lodgeName").addEventListener("change", function () {
-        if ($("lodgeSel").value.indexOf("c:") !== 0) return;
-        setLodge(lodgeFromValue($("lodgeSel").value, this.value));
+      $("stayClose").addEventListener("click", function () { closeStay(true); });
+      $("stayDone").addEventListener("click", function () { closeStay(true); });
+      $("stayModal").addEventListener("click", function (e) { if (e.target === $("stayModal")) closeStay(true); });
+      $("staySearch").addEventListener("input", function () {
+        stayQuery = this.value;
+        $("staySearchClear").hidden = !this.value;
+        if (this.value.trim() && stayHood !== null) { /* 검색은 모든 동네에서 찾는다 */ }
+        syncStay();
       });
-      $("lodgeName").addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); this.blur(); }
+      $("staySearch").addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var q = this.value.replace(/\s+/g, " ").trim();
+        if (q) applyCustName(q);
       });
-      $("lodgePerNight").addEventListener("change", function () { setPerNight(this.checked); });
-      /* 박별 숙소 셀렉트·직접 입력 */
-      $("nightLodges").addEventListener("change", function (e) {
-        var t = e.target;
-        var ni = t.getAttribute("data-night");
-        if (ni === null) return;
-        var i = parseInt(ni, 10);
-        ensureNights();
-        if (t.classList.contains("lodge-name")) {
-          var cur = state.nights[i] || { a: 0, h: null, n: null };
-          var nm = (t.value || "").replace(/\s+/g, " ").trim();
-          setNightLodge(i, { a: cur.a, h: null, n: nm || null });
+      $("staySearchClear").addEventListener("click", function () {
+        $("staySearch").value = "";
+        stayQuery = "";
+        this.hidden = true;
+        syncStay();
+        try { $("staySearch").focus(); } catch (e) {}
+      });
+      $("stayModes").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-mode]");
+        if (!b) return;
+        var night = b.getAttribute("data-mode") === "night";
+        if (night === !!state.perNight) return;
+        setPerNight(night);
+        stayNight = 0;
+        syncStay();
+      });
+      $("stayNights").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-night]");
+        if (!b) return;
+        stayNight = parseInt(b.getAttribute("data-night"), 10);
+        var t = state.nights[stayNight];
+        if (t) { stayHood = t.a; stayCustHood = t.a; }
+        syncStay();
+      });
+      $("stayHoods").addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-hood-filter]");
+        if (!b) return;
+        var v = b.getAttribute("data-hood-filter");
+        setStayHood(v === "" ? null : parseInt(v, 10));
+      });
+      $("staySearchOut").addEventListener("click", function (e) {
+        var ch = e.target.closest("button[data-custhood]");
+        if (ch) { setCustHood(parseInt(ch.getAttribute("data-custhood"), 10)); return; }
+        if (e.target.closest("#stayQuickApply")) applyCustName(stayQuery.trim());
+      });
+      $("stayBody").addEventListener("click", function (e) {
+        var ch = e.target.closest("button[data-custhood]");
+        if (ch) { setCustHood(parseInt(ch.getAttribute("data-custhood"), 10)); return; }
+        var card = e.target.closest("button.sv-card");
+        if (card) {
+          var a = parseInt(card.getAttribute("data-hood"), 10);
+          var hi = card.getAttribute("data-hotel");
+          applyStay(hi === "" ? { a: a, h: null, n: null } : { a: a, h: parseInt(hi, 10), n: null });
           return;
         }
-        var v = t.value, custom = v.indexOf("c:") === 0;
-        var nameEl = t.parentNode.querySelector(".lodge-name");
-        if (nameEl) {
-          nameEl.hidden = !custom;
-          if (custom) {
-            if (document.activeElement !== nameEl) nameEl.value = "";
-            try { nameEl.focus(); } catch (e2) {}
-          }
+        if (e.target.closest("#stayCustApply")) {
+          var inp = $("stayCustName");
+          applyCustName(inp ? inp.value : stayCustName);
         }
-        setNightLodge(i, lodgeFromValue(v, custom && nameEl ? nameEl.value : ""));
-        syncConds();
+      });
+      $("stayBody").addEventListener("input", function (e) {
+        if (e.target && e.target.id === "stayCustName") stayCustName = e.target.value;
+      });
+      $("stayBody").addEventListener("keydown", function (e) {
+        if (e.target && e.target.id === "stayCustName" && e.key === "Enter") {
+          e.preventDefault();
+          applyCustName(e.target.value);
+        }
       });
       $("dayTabs").addEventListener("click", function (e) {
         var b = e.target.closest("button[data-view]");
@@ -2965,6 +3376,7 @@
         if (e.key !== "Escape") return;
         if (!$("timePop").hidden) closeTimePop(false);
         else if (routeOpen) closeRoute();
+        else if (stayOpen) closeStay(true);
         else if ($("panel").classList.contains("open")) closeSheet();
       });
       window.addEventListener("resize", function () {
@@ -2981,6 +3393,8 @@
       if (!state.plan.length) state.plan = presetPlan();
       ensureTimes();
       ensureNights();
+      $("stayBtnIcon").innerHTML = ICON.bed;
+      $("stayModal").querySelector(".sv-sic").innerHTML = ICON.search;
       buildSegs();
       buildConds();
       if (isMobile()) {
