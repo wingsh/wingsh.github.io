@@ -12,9 +12,11 @@
 <iframe src="/tourcheck/?c=tokyo&amp;d=3&amp;s=first&amp;p=sh-gyoen.sh-fuunji.sb-takeshita.sb-miyashita.sb-ichiran.sb-scramble~as-sensoji.as-daikokuya.as-skytree.as-imahan~gz-tsukiji.gz-kagari.gz-ginza.gz-rengatei&amp;t=0900.1200.1430.1830.2030.2200~0900.1200.1430.1830~0900.1200.1430.1830&amp;_=3#days"></iframe>
 <script>
   var f = document.querySelector('iframe');
-  f.addEventListener('load', function () {
-    try { f.contentWindow.scrollTo(0, 1128); } catch (e) {}
-  });
+  function jump() { try { f.contentWindow.scrollTo(0, 1128); } catch (e) {} }
+  f.addEventListener('load', function () { setTimeout(jump, 250); });
+  setTimeout(jump, 700);
+  setTimeout(jump, 1500);
+  setTimeout(jump, 2500);
 </script>
 </body>
 </html>
