@@ -324,6 +324,12 @@
       .s-area, .s-kind { font-size: 11px; font-weight: 700; color: var(--muted); }
       .s-name { display: block; font-size: 19px; line-height: 1.28; margin-top: 1px; }
       .s-desc { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
+      .s-closed, .c-closed { display: inline-block; align-self: flex-start; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: var(--ink); background: var(--pink); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; box-shadow: 2px 2px 0 var(--ink); line-height: 1.4; }
+      .c-closed { margin: 0 0 0 6px; font-size: 9.5px; padding: 0 6px; }
+      .day-date { font-size: 12px; font-weight: 800; color: var(--muted); }
+      .date-in { width: 100%; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: var(--r-sm); box-shadow: var(--sh-sm); padding: 6px 10px; }
+      .start-note, .yn-note { margin: 6px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+      .yn-note { color: var(--ink); background: var(--sun); border: 2px solid var(--ink); border-radius: var(--r-sm); padding: 6px 10px; }
       .s-tip { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
       .free-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
       .swap {
@@ -1042,6 +1048,12 @@
                 <span class="flabel" id="weatherLabel">날씨</span>
                 <div class="seg conds" id="weatherSeg" role="group" aria-labelledby="weatherLabel"></div>
               </div>
+              <div class="field">
+                <label class="flabel" for="startInput">첫날 (선택)</label>
+                <input type="date" id="startInput" class="date-in" aria-describedby="startNote">
+                <p class="start-note" id="startNote">날짜를 넣으면 요일별 휴관일과 연말연시 휴관을 칸에 표시해요. 공휴일·임시 휴관은 방문 전에 확인하세요.</p>
+                <p class="yn-note" id="ynNote" hidden>12/28~1/4 무렵에는 쉬는 상점·시설이 많아요. 칸에 휴관 표시가 없어도 방문 전에 확인하세요.</p>
+              </div>
               <div class="field lodge-field">
                 <span class="flabel" id="lodgeLabel">숙소</span>
                 <div class="stay-pick">
@@ -1322,7 +1334,7 @@
 
       var PLACES = {
         /* ── 도쿄 ─────────────────────────────── */
-        "sh-gyoen": { c: "tokyo", a: 0, n: "신주쿠 교엔", j: "新宿御苑", k: "정원", s: "ma", d: "도심 한가운데 58만㎡ 정원. 잔디밭에 앉아 쉬기 좋고 봄 벚꽃·가을 단풍이 특히 좋아요.", t: "약 1시간 30분 · 입장 500엔 · 월요일 휴원(3/25~4/24, 11/1~15는 무휴) · 12/28~1/4 휴원", ph: "shinjuku-gyoen"},
+        "sh-gyoen": { c: "tokyo", a: 0, n: "신주쿠 교엔", j: "新宿御苑", k: "정원", s: "ma", d: "도심 한가운데 58만㎡ 정원. 잔디밭에 앉아 쉬기 좋고 봄 벚꽃·가을 단풍이 특히 좋아요.", t: "약 1시간 30분 · 입장 500엔 · 월요일 휴원(3/25~4/24, 11/1~15는 무휴) · 12/28~1/4 휴원", ph: "shinjuku-gyoen", cl: [1], cx: [["03-25", "04-24"], ["11-01", "11-15"]], ny: ["12-28", "01-04"]},
         "sh-tocho": { in: 1, c: "tokyo", a: 0, n: "도쿄도청 남전망실", j: "東京都庁展望室", k: "전망대", s: "ma", d: "202m 무료 전망실. 날이 맑으면 멀리 후지산까지 보여요.", t: "약 40분 · 무료 · 9시 30분부터 · 남전망실 21:30까지 입장(제1·3 화요일 휴실), 북전망실 17시까지(제2·4 월요일 휴실)", ph: "night-view"},
         "sh-iseitan": { in: 1, c: "tokyo", a: 0, n: "이세탄 신주쿠 본점", j: "伊勢丹新宿店", k: "백화점", s: "a", d: "지하 식품관 디저트가 유명해요. 쇼핑을 마지막 날 몰아서 하기 좋아요.", t: "약 1시간 · 20시 마감", ph: "shopping-arcade"},
         "sh-fuunji": { in: 1, c: "tokyo", a: 0, n: "후운지", j: "風雲児", k: "라멘", s: "l", d: "신주쿠 대표 츠케멘. 진한 닭·멸치 육수에 굵은 면을 찍어 먹어요.", t: "약 40분 · 오픈 전부터 줄서요", ph: "tsukemen"},
@@ -1340,7 +1352,7 @@
         "sb-takeshita": { c: "tokyo", a: 1, n: "다케시타 거리", j: "竹下通り", k: "거리", s: "a", d: "하라주쿠 특유의 10대 문화 거리. 크레페·잡화점이 끝없이 이어져요.", t: "약 40분 · 주말엔 매우 붐벼요", ph: "shopping-arcade"},
         "sb-omotesando": { c: "tokyo", a: 1, n: "오모테산도", j: "表参道", k: "거리", s: "a", d: "가로수를 따라 브랜드숍과 건축이 늘어선 거리. 걷기만 해도 좋아요.", t: "약 1시간", ph: "shopping-arcade"},
         "sb-scramble": { c: "tokyo", a: 1, n: "시부야 스크램블 교차로", j: "渋谷スクランブル交差点", k: "명소", s: "ad", d: "한 번에 3천 명이 건넌다는 교차로. 주변 2층 카페에서 내려다보면 더 좋아요.", t: "약 20분", ph: "shibuya-scramble"},
-        "sb-sky": { in: 1, c: "tokyo", a: 1, n: "SHIBUYA SKY", j: "渋谷スカイ", k: "전망대", s: "a", d: "229m 루프탑. 해질 무렵에 올라가면 낮과 야경을 한 번에 봐요.", t: "약 1시간 · 사전 예약 권장 · 1/1 휴관", ph: "night-view"},
+        "sb-sky": { in: 1, c: "tokyo", a: 1, n: "SHIBUYA SKY", j: "渋谷スカイ", k: "전망대", s: "a", d: "229m 루프탑. 해질 무렵에 올라가면 낮과 야경을 한 번에 봐요.", t: "약 1시간 · 사전 예약 권장 · 1/1 휴관", ph: "night-view", ny: ["01-01", "01-01"]},
         "sb-afuri": { in: 1, c: "tokyo", a: 1, n: "아후리 하라주쿠", j: "阿夫利", k: "라멘", s: "l", d: "유자 향이 도는 시오 라멘. 담백해서 아이도 먹기 편해요.", t: "약 40분", ph: "ramen"},
         "sb-eggs": { in: 1, c: "tokyo", a: 1, n: "에그스앤띵스 하라주쿠", j: "エッグスンシングス", k: "카페", s: "l", d: "하와이식 팬케이크. 마카다미아 크림이 두툼해요.", t: "약 50분 · 웨이팅 있어요", ph: "matcha"},
         "sb-maisen": { in: 1, c: "tokyo", a: 1, n: "마이센 오모테산도", j: "まい泉", k: "돈카츠", s: "l", d: "돈카츠 노포. 점심 세트가 무난해요.", t: "약 50분", ph: "tonkatsu"},
@@ -1351,7 +1363,7 @@
         "as-sensoji": { c: "tokyo", a: 2, n: "센소지", j: "浅草寺", k: "사찰", s: "ma", d: "도쿄에서 가장 오래된 절. 커다란 홍등 앞에서 사진 한 장은 필수예요.", t: "약 50분 · 이른 아침이 한산", ph: "sensoji"},
         "as-nakamise": { c: "tokyo", a: 2, n: "나카미세 상점가", j: "仲見世通り", k: "거리", s: "ma", d: "센소지로 이어지는 250m 상점가. 센베이·기념품이 끝까지 이어져요.", t: "약 40분", ph: "shopping-arcade"},
         "as-skytree": { in: 1, c: "tokyo", a: 2, n: "도쿄 스카이트리", j: "東京スカイツリー", k: "전망대", s: "a", d: "전망대는 350m 천망데크와 450m 천망회랑 두 곳(타워 높이는 634m). 아래 상점가도 커서 비 오는 날 대안이 돼요.", t: "약 1시간 30분 · 요금 변동제(데크 2,000엔~, 데크+회랑 3,000엔~) · 예약하면 대기가 짧아요", ph: "skytree"},
-        "as-imahan": { in: 1, c: "tokyo", a: 2, n: "이마한 아사쿠사", j: "今半", k: "스키야키", s: "ld", d: "얇게 썬 소고기를 달콤짭짤하게 익혀 먹는 스키야키. 점심 세트가 부담이 적어요.", t: "약 1시간 · 예약 권장 · 화요일 휴무 · 15~17시 브레이크", ph: "motsunabe"},
+        "as-imahan": { in: 1, c: "tokyo", a: 2, n: "이마한 아사쿠사", j: "今半", k: "스키야키", s: "ld", d: "얇게 썬 소고기를 달콤짭짤하게 익혀 먹는 스키야키. 점심 세트가 부담이 적어요.", t: "약 1시간 · 예약 권장 · 화요일 휴무 · 15~17시 브레이크", ph: "motsunabe", cl: [2]},
         "as-daikokuya": { in: 1, c: "tokyo", a: 2, n: "다이코쿠야 텐동", j: "大黒家天麩羅", k: "텐동", s: "l", d: "바삭하게 튀긴 튀김을 밥 위에 올린 텐동 노포. 줄이 길어요.", t: "약 40분 · 11시 오픈 · 20시까지 · 연중무휴", ph: "tempura"},
         "as-sushizanmai": { in: 1, c: "tokyo", a: 2, n: "스시잔마이 아사쿠사", j: "すしざんまい", k: "스시", s: "ld", d: "참치로 유명한 스시 체인. 아사쿠사역 1번 출구에서 걸어서 1분이라 찾기 쉬워요.", t: "약 50분 · 11~22시(L.O. 21:30)", ph: "sushi"},
         "as-amayoko": { in: 1, c: "tokyo", a: 2, n: "아메요코", j: "アメ横", k: "시장", s: "a", d: "우에노역 아래 시장 골목. 건어물·과일·간식이 값싸요.", t: "약 40분", ph: "tsukiji"},
@@ -1359,20 +1371,20 @@
         "as-yanaka": { c: "tokyo", a: 2, n: "야나카 긴자", j: "谷中銀座", k: "거리", s: "a", d: "옛 정취가 남은 상점가. 고양이 가게와 간식집이 많아요.", t: "약 40분", ph: "shopping-arcade"},
         "as-kappabashi": { c: "tokyo", a: 2, n: "가파바시 도구가", j: "かっぱ橋道具街", k: "거리", s: "ma", d: "주방용품·식칼 거리. 일본 그릇을 사 오기 좋아요.", t: "약 40분 · 10~17시 · 일요일·공휴일엔 약 7할 휴점", ph: "shopping-arcade"},
         "as-sumida": { c: "tokyo", a: 2, n: "스미다 강변", j: "隅田公園", k: "공원", s: "ad", d: "스카이트리를 강 건너에서 보는 산책로. 저녁 조명이 예뻐요.", t: "약 40분"},
-        "as-beer": { in: 1, c: "tokyo", a: 2, n: "가미야 바", j: "神谷バー", k: "이자카야", s: "d", d: "1880년부터 이어진 전기브란(브랜디 베이스 칵테일) 바. 아사쿠사 밤의 명물이에요.", t: "약 1시간 · 현금 결제 · 화요일 휴무", ph: "yakitori"},
-        "as-irokawa": { in: 1, c: "tokyo", a: 2, n: "이로카와", j: "うなぎ色川", k: "장어", s: "d", d: "아사쿠사 장어 노포. 겉은 바삭하고 속은 부드러워요.", t: "약 1시간 · 11:30~14:00 · 일요일·공휴일 휴무 · 재료 소진 시 마감", ph: "unagi"},
+        "as-beer": { in: 1, c: "tokyo", a: 2, n: "가미야 바", j: "神谷バー", k: "이자카야", s: "d", d: "1880년부터 이어진 전기브란(브랜디 베이스 칵테일) 바. 아사쿠사 밤의 명물이에요.", t: "약 1시간 · 현금 결제 · 화요일 휴무", ph: "yakitori", cl: [2]},
+        "as-irokawa": { in: 1, c: "tokyo", a: 2, n: "이로카와", j: "うなぎ色川", k: "장어", s: "d", d: "아사쿠사 장어 노포. 겉은 바삭하고 속은 부드러워요.", t: "약 1시간 · 11:30~14:00 · 일요일·공휴일 휴무 · 재료 소진 시 마감", ph: "unagi", cl: [0]},
 
         "gz-tsukiji": { c: "tokyo", a: 3, n: "츠키지 장외시장", j: "築地場外市場", k: "시장", s: "ml", d: "해산물 덮밥·타마고야키·건어물. 아침 일찍 갈수록 활기차요.", t: "약 1시간 30분 · 9~14시 방문 추천 · 수·일·공휴일엔 쉬는 가게 많아요", ph: "tsukiji"},
         "gz-imperial": { c: "tokyo", a: 3, n: "황거 외원", j: "皇居外苑", k: "공원", s: "ma", d: "넓은 잔디와 소나무. 천천히 걷기 좋아요.", t: "약 40분"},
         "gz-kabukiza": { in: 1, c: "tokyo", a: 3, n: "가부키자", j: "歌舞伎座", k: "극장", s: "ma", d: "가부키 전용 극장. 막별로 짧게 볼 수 있고 지하 상점가만 둘러봐도 좋아요.", t: "약 1시간 · 막별 좌석은 당일 판매", ph: "museum"},
         "gz-ginza": { c: "tokyo", a: 3, n: "긴자 주오도리", j: "銀座中央通り", k: "거리", s: "a", d: "백화점과 플래그십이 늘어선 거리. 주말엔 차 없는 거리로 바뀌어요.", t: "약 1시간", ph: "shopping-arcade"},
         "gz-itoya": { in: 1, c: "tokyo", a: 3, n: "이토야", j: "伊東屋", k: "문구", s: "a", d: "12층 문구점. 엽서·만년필·기념품 고르기 좋아요.", t: "약 40분", ph: "shopping-arcade"},
-        "gz-hamarikyu": { c: "tokyo", a: 3, n: "하마리큐 정원", j: "浜離宮恩賜庭園", k: "정원", s: "a", d: "바다에 접한 정원. 차실에서 말차 한 잔 마시고 오세요.", t: "약 1시간 · 입장 300엔 · 9~17시 · 12/29~1/1 휴원"},
+        "gz-hamarikyu": { c: "tokyo", a: 3, n: "하마리큐 정원", j: "浜離宮恩賜庭園", k: "정원", s: "a", d: "바다에 접한 정원. 차실에서 말차 한 잔 마시고 오세요.", t: "약 1시간 · 입장 300엔 · 9~17시 · 12/29~1/1 휴원", ny: ["12-29", "01-01"]},
         "gz-tokyo-st": { in: 1, c: "tokyo", a: 3, n: "도쿄역 마루노우치 역사", j: "東京駅丸の内駅舎", k: "건축", s: "a", d: "붉은 벽돌 역사. 앞 광장에서 사진 찍기 좋아요.", t: "약 30분", ph: "tokyo-station"},
         "gz-kagari": { in: 1, c: "tokyo", a: 3, n: "긴자 카가리", j: "銀座 篝", k: "라멘", s: "l", d: "닭 육수를 우유처럼 뽑아낸 토리파이탄 라멘.", t: "약 40분", ph: "ramen"},
         "gz-ramen-st": { in: 1, c: "tokyo", a: 3, n: "도쿄 라멘스트리트", j: "東京ラーメンストリート", k: "라멘", s: "l", d: "도쿄역 안에 유명 라멘집이 모여 있어요. 이동 중 점심에 편해요.", t: "약 40분", ph: "ramen"},
         "gz-mitsukoshi": { in: 1, c: "tokyo", a: 3, n: "긴자 미츠코시", j: "三越銀座", k: "백화점", s: "a", d: "지하 식품관이 특히 유명. 저녁 할인 시간대도 있어요.", t: "약 45분", ph: "shopping-arcade"},
-        "gz-rengatei": { in: 1, c: "tokyo", a: 3, n: "렌가테이", j: "煉瓦亭", k: "요쇼쿠", s: "d", d: "1895년 문을 연 양식당. 돈카츠·오므라이스의 원조 격이에요.", t: "약 1시간 · 예약 불가 · 일요일 휴무", ph: "tonkatsu"},
+        "gz-rengatei": { in: 1, c: "tokyo", a: 3, n: "렌가테이", j: "煉瓦亭", k: "요쇼쿠", s: "d", d: "1895년 문을 연 양식당. 돈카츠·오므라이스의 원조 격이에요.", t: "약 1시간 · 예약 불가 · 일요일 휴무", ph: "tonkatsu", cl: [0]},
         "gz-lion": { in: 1, c: "tokyo", a: 3, n: "긴자 라이온", j: "銀座ライオン", k: "맥주홀", s: "d", d: "1934년부터 이어진 맥주홀. 생맥주와 양식이 무난해요.", t: "약 1시간", ph: "yakitori"},
         "gz-corrido": { in: 1, c: "tokyo", a: 3, n: "긴자 코리도 거리", j: "コリドー街", k: "이자카야 골목", s: "d", d: "신바시 쪽 고가 아래로 이자카야·야키토리 집이 이어져요.", t: "약 1시간 30분", ph: "yakitori"},
 
@@ -1380,11 +1392,11 @@
         "rp-shiba": { c: "tokyo", a: 4, n: "시바 공원", j: "芝公園", k: "공원", s: "ma", d: "타워를 가장 가까이에서 보는 공원. 아침 산책이 좋아요.", t: "약 30분"},
         "rp-roppongi": { in: 1, c: "tokyo", a: 4, n: "롯폰기 힐스 전망대", j: "六本木ヒルズ展望台", k: "전망대", s: "ad", d: "도쿄시티뷰에서 도쿄 타워와 시내를 한눈에. 야경이 특히 좋아요.", t: "약 1시간", ph: "night-view"},
         "rp-mori": { in: 1, c: "tokyo", a: 4, n: "모리 미술관", j: "森美術館", k: "미술관", s: "a", d: "현대미술 전시. 전망대와 같은 건물이라 함께 보기 좋아요.", t: "약 1시간 30분 · 화요일은 17시까지 · 전시 기간 무휴(전시 사이 휴관)", ph: "museum"},
-        "rp-nact": { in: 1, c: "tokyo", a: 4, n: "국립신미술관", j: "国立新美術館", k: "미술관", s: "a", d: "유리 곡면이 인상적인 미술관. 큰 기획전을 열어요.", t: "약 1시간 · 화요일 휴관", ph: "museum"},
+        "rp-nact": { in: 1, c: "tokyo", a: 4, n: "국립신미술관", j: "国立新美術館", k: "미술관", s: "a", d: "유리 곡면이 인상적인 미술관. 큰 기획전을 열어요.", t: "약 1시간 · 화요일 휴관", ph: "museum", cl: [2]},
         "rp-teamlab": { in: 1, c: "tokyo", a: 4, n: "teamLab Planets", j: "チームラボプラネッツ", k: "체험", s: "ma", d: "맨발로 걷는 디지털 아트. 아이가 특히 좋아해요.", t: "약 2시간 · 사전 예약 필수", ph: "museum"},
         "rp-odaiba": { c: "tokyo", a: 4, n: "오다이바 해변공원", j: "お台場海浜公園", k: "공원", s: "ad", d: "레인보우 브리지가 보이는 해변. 노을 시간대가 좋아요.", t: "약 40분", ph: "night-view"},
         "rp-azabu": { c: "tokyo", a: 4, n: "아자부주반 상점가", j: "麻布十番商店街", k: "거리", s: "ld", d: "오래된 상점가. 타코야키·쌀과자·과일집이 뒤섞여 있어요.", t: "약 40분", ph: "shopping-arcade"},
-        "rp-nodaiwa": { in: 1, c: "tokyo", a: 4, n: "노다이와", j: "野田岩", k: "장어", s: "l", d: "200년 넘은 장어 노포. 쪄서 굽는 간토식 장어덮밥이에요.", t: "약 1시간 · 예약 권장 · 일요일 휴무(토용 우의 날 등 휴업 가능)", ph: "unagi"},
+        "rp-nodaiwa": { in: 1, c: "tokyo", a: 4, n: "노다이와", j: "野田岩", k: "장어", s: "l", d: "200년 넘은 장어 노포. 쪄서 굽는 간토식 장어덮밥이에요.", t: "약 1시간 · 예약 권장 · 일요일 휴무(토용 우의 날 등 휴업 가능)", ph: "unagi", cl: [0]},
         "rp-tsurutontan": { in: 1, c: "tokyo", a: 4, n: "츠루톤탄 롯폰기", j: "つるとんたん", k: "우동", s: "d", d: "롯폰기에서 늦게까지 하는 우동집. 야경 보고 들르기 좋아요.", t: "약 45분", ph: "udon"},
         "rp-midtown": { in: 1, c: "tokyo", a: 4, n: "도쿄 미드타운", j: "東京ミッドタウン", k: "쇼핑", s: "ma", d: "정원과 디자인숍, 21_21 디자인 사이트가 모여 있어요. 아침 산책로도 좋아요.", t: "약 1시간", ph: "shopping-arcade"},
         "rp-aquacity": { in: 1, c: "tokyo", a: 4, n: "아쿠아시티 오다이바", j: "アクアシティお台場", k: "쇼핑", s: "la", d: "오다이바 쇼핑몰. 푸드코트에서 바다를 보며 점심을 먹어요.", t: "약 1시간", ph: "shopping-arcade"},
@@ -1392,7 +1404,7 @@
         "kj-ghibli": { in: 1, c: "tokyo", a: 5, n: "미타카의 숲 지브리 미술관", j: "三鷹の森ジブリ美術館", k: "미술관", s: "ma", d: "지브리 작품 세계를 그대로 옮긴 미술관. 날짜·시간 지정 예약제예요.", t: "약 2시간 · 10시 개관 · 화요일 휴관 · 사전 예약 필수", ph: "museum"},
         "kj-inokashira": { c: "tokyo", a: 5, n: "이노카시라 공원", j: "井の頭公園", k: "공원", s: "ma", d: "호수와 숲이 있는 공원. 보트를 타거나 공원 안 동물원에도 갈 수 있어요.", t: "약 1시간"},
         "kj-sato": { in: 1, c: "tokyo", a: 5, n: "사토 멘치카츠", j: "吉祥寺さとう", k: "멘치카츠", s: "l", d: "기치조지 명물 멘치카츠. 고기 덩어리를 통째로 튀겨 소스에 찍어 먹어요.", t: "약 30분 · 줄이 길어요", ph: "tonkatsu"},
-        "kj-iseya": { in: 1, c: "tokyo", a: 5, n: "이세야 총본점", j: "いせや総本店", k: "야키토리", s: "ld", d: "기치조지에서 90년 넘은 야키토리 노포. 낮부터 연기가 납니다.", t: "약 1시간 · 현금 · 12~22시 · 화요일 휴무(본점)", ph: "yakitori"},
+        "kj-iseya": { in: 1, c: "tokyo", a: 5, n: "이세야 총본점", j: "いせや総本店", k: "야키토리", s: "ld", d: "기치조지에서 90년 넘은 야키토리 노포. 낮부터 연기가 납니다.", t: "약 1시간 · 현금 · 12~22시 · 화요일 휴무(본점)", ph: "yakitori", cl: [2]},
         "kj-starbucks": { in: 1, c: "tokyo", a: 5, n: "스타벅스 리저브 로스터리", j: "スターバックス リザーブ ロースタリー東京", k: "카페", s: "a", d: "메구로 강변 대형 로스터리. 4층 규모라 줄이 빨리 빠져요.", t: "약 50분", ph: "matcha"},
         "kj-tsutaya": { in: 1, c: "tokyo", a: 5, n: "다이칸야마 츠타야 서점", j: "代官山蔦屋書店", k: "서점", s: "ma", d: "서점·카페·잡화가 이어진 공간. 비 오는 날 산책 대안이에요.", t: "약 50분", ph: "shopping-arcade"},
         "kj-nakameguro": { c: "tokyo", a: 5, n: "나카메구로", j: "中目黒", k: "거리", s: "ad", d: "메구로 강을 따라 카페와 편집숍. 저녁엔 조용한 골목 산책이 좋아요.", t: "약 50분", ph: "shopping-arcade"},
@@ -1412,7 +1424,7 @@
         "nb-horai": { in: 1, c: "osaka", a: 0, n: "551蓬莱", j: "551蓬莱", k: "부타만", s: "l", d: "돼지고기 만두 '부타만'. 줄 서서 사서 길에서 먹는 맛이에요.", t: "약 15분", ph: "takoyaki"},
         "nb-kani": { in: 1, c: "osaka", a: 0, n: "카니도라쿠", j: "かに道楽", k: "게요리", s: "d", d: "도톤보리 큰 게 간판의 그 집. 게 코스가 여럿이에요.", t: "약 1시간 30분 · 예약 권장", ph: "sushi"},
         "nb-hozenji": { c: "osaka", a: 0, n: "호젠지 요코초", j: "法善寺横丁", k: "이자카야 골목", s: "d", d: "돌바닥 좁은 골목. 물을 뿌려 기도하는 미즈카케 후도가 있어요.", t: "약 1시간", ph: "yakitori"},
-        "nb-hariju": { in: 1, c: "osaka", a: 0, n: "하리주", j: "はり重", k: "스키야키", s: "d", d: "1919년 창업한 소고기 전문점. 스키야키가 대표예요.", t: "약 1시간 30분 · 화요일 휴무(12월은 영업)", ph: "motsunabe"},
+        "nb-hariju": { in: 1, c: "osaka", a: 0, n: "하리주", j: "はり重", k: "스키야키", s: "d", d: "1919년 창업한 소고기 전문점. 스키야키가 대표예요.", t: "약 1시간 30분 · 화요일 휴무(12월은 영업)", ph: "motsunabe", cl: [2], cx: [["12-01", "12-31"]]},
         "nb-parks": { in: 1, c: "osaka", a: 0, n: "난바 파크스", j: "なんばパークス", k: "쇼핑", s: "ma", d: "루프탑 정원이 있는 쇼핑몰. 저녁까지 편하게 시간을 보내요.", t: "약 1시간", ph: "shopping-arcade"},
         "nb-denden": { in: 1, c: "osaka", a: 0, n: "닛폰바시 덴덴타운", j: "でんでんタウン", k: "상점가", s: "ma", d: "전자제품·오타쿠 상가. 10시 이후 문을 열어요.", t: "약 1시간", ph: "shopping-arcade"},
 
@@ -1421,7 +1433,7 @@
         "um-hepfive": { in: 1, c: "osaka", a: 1, n: "HEP FIVE 관람차", j: "ヘップファイブ", k: "명소", s: "a", d: "건물 위 빨간 관람차. 15분쯤 천천히 돌아요.", t: "약 30분", ph: "night-view"},
         "um-grandfront": { in: 1, c: "osaka", a: 1, n: "그랜드 프론트 오사카", j: "グランフロント", k: "쇼핑", s: "a", d: "오사카역 위 대형 몰. 식당가가 넓어 저녁까지 해결돼요.", t: "약 1시간", ph: "shopping-arcade"},
         "um-nakanoshima": { c: "osaka", a: 1, n: "나카노시마", j: "中之島", k: "거리", s: "ma", d: "강 사이 섬에 클래식한 건물이 늘어선 산책로.", t: "약 50분", ph: "night-view"},
-        "um-nakanoshima-museum": { in: 1, c: "osaka", a: 1, n: "오사카 나카노시마 미술관", j: "大阪中之島美術館", k: "미술관", s: "a", d: "2022년 개관한 검은 건물 미술관. 기획전이 좋아요.", t: "약 1시간 30분 · 월요일 휴관", ph: "museum"},
+        "um-nakanoshima-museum": { in: 1, c: "osaka", a: 1, n: "오사카 나카노시마 미술관", j: "大阪中之島美術館", k: "미술관", s: "a", d: "2022년 개관한 검은 건물 미술관. 기획전이 좋아요.", t: "약 1시간 30분 · 월요일 휴관", ph: "museum", cl: [1]},
         "um-yukari": { in: 1, c: "osaka", a: 1, n: "유카리", j: "お好み焼きゆかり", k: "오코노미야키", s: "l", d: "오사카식 오코노미야키 전문점. 우메다에 지점이 여럿이에요.", t: "약 45분", ph: "okonomiyaki"},
         "um-mimiu": { in: 1, c: "osaka", a: 1, n: "미미우", j: "美々卯", k: "우동", s: "l", d: "우동스키(うどんすき)를 만든 오사카 노포. 우동 정식이 든든해요.", t: "약 50분", ph: "udon"},
         "um-hankyu": { in: 1, c: "osaka", a: 1, n: "한큐백화점 지하", j: "阪急百貨店", k: "백화점", s: "l", d: "지하 식품관 '한큐 푸드'가 유명. 도시락을 사서 나카노시마에서 먹어도 좋아요.", t: "약 40분", ph: "matcha"},
@@ -1439,17 +1451,17 @@
         "sn-sumiyoshi": { c: "osaka", a: 2, n: "스미요시타이샤", j: "住吉大社", k: "신사", s: "ma", d: "전국 스미요시 신사의 총본산. 붉은 도리이와 태고 다리가 유명해요.", t: "약 50분"},
         "sn-isshinji": { c: "osaka", a: 2, n: "잇신지", j: "一心寺", k: "사찰", s: "a", d: "납골된 유골을 모아 10년마다 아미타여래상(오코쓰부쓰, 뼈불상)을 만드는 절이에요.", t: "약 30분"},
         "sn-spaworld": { in: 1, c: "osaka", a: 2, n: "스파월드", j: "スパワールド", k: "온천", s: "ad", d: "세계의 대온천을 옮겨 놓은 온천 시설. 여행 중 하루 피로를 풀기 좋아요.", t: "약 2시간", ph: "onsen"},
-        "sn-zoo": { c: "osaka", a: 2, n: "텐노지 동물원", j: "天王寺動物園", k: "동물원", s: "ma", d: "텐노지 공원 안 동물원. 아이와 반나절 보내기 좋아요.", t: "약 2시간 · 월요일 휴관 · 입장 800엔 · 12/29~1/1 휴원(원칙)"},
+        "sn-zoo": { c: "osaka", a: 2, n: "텐노지 동물원", j: "天王寺動物園", k: "동물원", s: "ma", d: "텐노지 공원 안 동물원. 아이와 반나절 보내기 좋아요.", t: "약 2시간 · 월요일 휴관 · 입장 800엔 · 12/29~1/1 휴원(원칙)", cl: [1], ny: ["12-29", "01-01"]},
 
-        "ok-osakajo": { in: 1, c: "osaka", a: 3, n: "오사카성", j: "大阪城", k: "성", s: "ma", d: "천수각 8층 전망대에서 시내가 한눈에. 성 안에 역사 전시도 있어요.", t: "약 1시간 30분 · 입장 1,200엔 · 12/28~1/1 휴관", ph: "osaka-castle"},
+        "ok-osakajo": { in: 1, c: "osaka", a: 3, n: "오사카성", j: "大阪城", k: "성", s: "ma", d: "천수각 8층 전망대에서 시내가 한눈에. 성 안에 역사 전시도 있어요.", t: "약 1시간 30분 · 입장 1,200엔 · 12/28~1/1 휴관", ph: "osaka-castle", ny: ["12-28", "01-01"]},
         "ok-osakajo-park": { c: "osaka", a: 3, n: "오사카성 공원", j: "大阪城公園", k: "공원", s: "ma", d: "넓은 잔디와 해자. 봄 벚꽃 명소로 유명해요.", t: "약 1시간"},
         "ok-nishinomaru": { c: "osaka", a: 3, n: "니시노마루 정원", j: "西の丸庭園", k: "정원", s: "a", d: "성 옆 정원. 벚꽃철엔 야간 개장을 해요.", t: "약 40분", ph: "osaka-castle"},
-        "ok-history": { in: 1, c: "osaka", a: 3, n: "오사카 역사박물관", j: "大阪歴史博物館", k: "박물관", s: "a", d: "10층에서 고대 오사카 궁전을 실물 크기로 재현해요. 오사카성 바로 옆.", t: "약 1시간 · 화요일 휴관 · 12/28~1/4 휴관", ph: "museum"},
+        "ok-history": { in: 1, c: "osaka", a: 3, n: "오사카 역사박물관", j: "大阪歴史博物館", k: "박물관", s: "a", d: "10층에서 고대 오사카 궁전을 실물 크기로 재현해요. 오사카성 바로 옆.", t: "약 1시간 · 화요일 휴관 · 12/28~1/4 휴관", ph: "museum", cl: [2], ny: ["12-28", "01-04"]},
         "ok-joterrace": { in: 1, c: "osaka", a: 3, n: "JO-TERRACE OSAKA", j: "JO-TERRACE", k: "카페", s: "la", d: "성 앞 상업시설. 카페·식당이 모여 있어 쉬어 가기 좋아요.", t: "약 40분", ph: "matcha"},
         "ok-starbucks": { in: 1, c: "osaka", a: 3, n: "스타벅스 오사카성공원점", j: "スターバックス 大阪城公園", k: "카페", s: "l", d: "JO-TERRACE 안. 성을 보며 커피 한 잔 하기 좋아요.", t: "약 30분", ph: "matcha"},
         "ok-kyobashi": { c: "osaka", a: 3, n: "쿄바시", j: "京橋", k: "이자카야 골목", s: "ld", d: "오사카성에서 한 정거장. 퇴근 후 이자카야·야키니쿠가 몰려 있어요.", t: "약 1시간 30분", ph: "yakitori"},
         "ok-tsuruhashi": { in: 1, c: "osaka", a: 3, n: "츠루하시 시장", j: "鶴橋", k: "시장", s: "ad", d: "야키니쿠 골목과 재래시장. 오사카성에서 두 정거장이에요.", t: "약 1시간 30분 · 연기와 냄새 각오", ph: "tsukiji"},
-        "ok-cruise": { c: "osaka", a: 3, n: "오사카성 고자부네 유람선", j: "大阪城御座船", k: "체험", s: "a", d: "성 해자를 도는 20분 유람선. 성을 낮게 올려다보는 각도가 색달라요.", t: "약 30분 · 운항일 확인 · 12/28~1/3 운휴", ph: "osaka-castle"},
+        "ok-cruise": { c: "osaka", a: 3, n: "오사카성 고자부네 유람선", j: "大阪城御座船", k: "체험", s: "a", d: "성 해자를 도는 20분 유람선. 성을 낮게 올려다보는 각도가 색달라요.", t: "약 30분 · 운항일 확인 · 12/28~1/3 운휴", ph: "osaka-castle", ny: ["12-28", "01-03"]},
         "ok-temmangu": { c: "osaka", a: 3, n: "오사카 텐만구", j: "大阪天満宮", k: "신사", s: "ma", d: "텐진마쓰리 때 행렬이 지나가는 신사. 상점가와 붙어 있어요.", t: "약 30분"},
         "ok-temma": { c: "osaka", a: 3, n: "텐마 이자카야 골목", j: "天満", k: "이자카야 골목", s: "d", d: "오사카성에서 걸어서 20분. 서민적인 술집이 골목마다 이어져요.", t: "약 1시간 30분", ph: "yakitori"},
 
@@ -1471,33 +1483,33 @@
         "hk-tochoji": { c: "fukuoka", a: 0, n: "도초지", j: "東長寺", k: "사찰", s: "ma", d: "일본 최대 목조 좌불상. 지옥·극락 체험 코너도 있어요.", t: "약 40분 · 경내 무료 · 대불전은 별도 입장료"},
         "hk-kawabata": { in: 1, c: "fukuoka", a: 0, n: "카와바타 상점가", j: "川端商店街", k: "거리", s: "ma", d: "하카타에서 가장 오래된 상점가. 간식·기념품이 값싸요.", t: "약 40분", ph: "tsukiji"},
         "hk-canal": { in: 1, c: "fukuoka", a: 0, n: "캐널시티 하카타", j: "キャナルシティ博多", k: "쇼핑", s: "ad", d: "운하가 흐르는 대형 몰. 정해진 시간에 분수·빛 쇼를 해요.", t: "약 1시간", ph: "shopping-arcade"},
-        "hk-asia-art": { in: 1, c: "fukuoka", a: 0, n: "후쿠오카 아시아 미술관", j: "福岡アジア美術館", k: "미술관", s: "a", d: "아시아 현대미술. 캐널시티 바로 옆이라 함께 보기 좋아요.", t: "약 1시간 · 입장 무료, 상설 아시아 갤러리 200엔 · 수요일, 12/26~1/1 휴관 · 금·토 20시까지", ph: "museum"},
+        "hk-asia-art": { in: 1, c: "fukuoka", a: 0, n: "후쿠오카 아시아 미술관", j: "福岡アジア美術館", k: "미술관", s: "a", d: "아시아 현대미술. 캐널시티 바로 옆이라 함께 보기 좋아요.", t: "약 1시간 · 입장 무료, 상설 아시아 갤러리 200엔 · 수요일, 12/26~1/1 휴관 · 금·토 20시까지", ph: "museum", cl: [3], ny: ["12-26", "01-01"]},
         "hk-hakataza": { in: 1, c: "fukuoka", a: 0, n: "하카타좌", j: "博多座", k: "극장", s: "a", d: "가부키·뮤지컬을 하는 극장. 가부키 공연에 한해 한 막만 보는 '一幕見' 당일권이 있어요(공연에 따라 없음).", t: "약 1시간 · 한 막 관람권은 당일 10시부터 매표소에서만 판매", ph: "museum"},
         "hk-nakasu": { c: "fukuoka", a: 0, n: "나카스 강변", j: "中洲", k: "거리", s: "ad", d: "강 위에 네온이 비치는 밤 풍경. 야타이 거리가 이어져요.", t: "약 40분", ph: "nakasu-yatai"},
         "hk-yatai": { c: "fukuoka", a: 0, n: "나카스 야타이", j: "中洲屋台", k: "야타이", s: "d", d: "강변 포장마차. 라멘·꼬치·오뎅을 좁은 자리에서 나눠 먹어요.", t: "약 1시간 30분 · 18시 이후", ph: "nakasu-yatai"},
         "hk-shinshin": { in: 1, c: "fukuoka", a: 0, n: "Shin-Shin 하카타", j: "博多らーめんShin-Shin", k: "라멘", s: "l", d: "돼지 뼈 육수가 진한 하카타 라멘. 하카타 데이토스 안에 있어요.", t: "약 30분", ph: "ramen"},
-        "hk-nagahama": { in: 1, c: "fukuoka", a: 0, n: "나가하마야", j: "元祖長浜屋", k: "라멘", s: "l", d: "새벽부터 하는 하카타 라멘. 면 삶은 정도를 직접 골라요.", t: "약 30분 · 라멘 약 550엔 · 12/31~1/5 휴무", ph: "ramen"},
+        "hk-nagahama": { in: 1, c: "fukuoka", a: 0, n: "나가하마야", j: "元祖長浜屋", k: "라멘", s: "l", d: "새벽부터 하는 하카타 라멘. 면 삶은 정도를 직접 골라요.", t: "약 30분 · 라멘 약 550엔 · 12/31~1/5 휴무", ph: "ramen", ny: ["12-31", "01-05"]},
         "hk-ichiran": { in: 1, c: "fukuoka", a: 0, n: "이치란 본사 총본점", j: "一蘭 本社総本店", k: "라멘", s: "ld", d: "하카타에서 시작한 1인 좌석 라멘. 본점에서 한 번 먹어 볼 만해요.", t: "약 40분 · 24시간", ph: "ramen"},
         "hk-ooyama": { in: 1, c: "fukuoka", a: 0, n: "모츠나베 오오야마", j: "もつ鍋おおやま", k: "모츠나베", s: "ld", d: "곱창전골. 마지막에 면이나 죽을 넣어 마무리해요.", t: "약 1시간 30분 · 예약 권장", ph: "motsunabe"},
         "hk-isshin": { in: 1, c: "fukuoka", a: 0, n: "하카타 잇쇼", j: "博多一双", k: "라멘", s: "d", d: "거품이 낀 돈코츠 라멘. 진하고 짭짤해요.", t: "약 40분", ph: "ramen"},
         "hk-fukuya": { in: 1, c: "fukuoka", a: 0, n: "후쿠야", j: "ふくや", k: "명란", s: "al", d: "명란젓 전문점. 시식하고 기념품으로 사기 좋아요.", t: "약 30분 · 나카스 본점 9~22시(토·일·공휴일 9:30~18시), 무휴", ph: "sushi"},
-        "hk-machiya": { in: 1, c: "fukuoka", a: 0, n: "하카타 마치야 후루사토칸", j: "博多町家ふるさと館", k: "박물관", s: "a", d: "하카타 옛 생활과 공예 전시. 입장료가 있어요(초·중학생 무료).", t: "약 40분 · 입장 200엔 · 제4 월요일 휴관 · 12/29~31 휴관", ph: "museum"},
+        "hk-machiya": { in: 1, c: "fukuoka", a: 0, n: "하카타 마치야 후루사토칸", j: "博多町家ふるさと館", k: "박물관", s: "a", d: "하카타 옛 생활과 공예 전시. 입장료가 있어요(초·중학생 무료).", t: "약 40분 · 입장 200엔 · 제4 월요일 휴관 · 12/29~31 휴관", ph: "museum", ny: ["12-29", "12-31"]},
 
-        "tn-chikagai": { in: 1, c: "fukuoka", a: 1, n: "텐진 지하가", j: "天神地下街", k: "쇼핑", s: "ma", d: "지하 상점가. 비가 와도 젖지 않고 쇼핑할 수 있어요.", t: "약 50분 · 숍 10~20시 · 1/1 휴업", ph: "shopping-arcade"},
+        "tn-chikagai": { in: 1, c: "fukuoka", a: 1, n: "텐진 지하가", j: "天神地下街", k: "쇼핑", s: "ma", d: "지하 상점가. 비가 와도 젖지 않고 쇼핑할 수 있어요.", t: "약 50분 · 숍 10~20시 · 1/1 휴업", ph: "shopping-arcade", ny: ["01-01", "01-01"]},
         "tn-daimyo": { c: "fukuoka", a: 1, n: "다이묘", j: "大名", k: "거리", s: "mad", d: "카페·편집숍·이자카야가 섞인 골목. 아침엔 조용하고 저녁엔 활기차요.", t: "약 50분", ph: "night-view"},
-        "tn-iwataya": { in: 1, c: "fukuoka", a: 1, n: "이와타야", j: "岩田屋", k: "백화점", s: "a", d: "텐진 중심 백화점. 지하 식품관이 좋아요.", t: "약 50분 · 연말연시(2026-27): 12/31 10~18시, 1/1 휴업, 1/2 10~18시", ph: "shopping-arcade"},
-        "tn-acros": { in: 1, c: "fukuoka", a: 1, n: "아크로스 후쿠오카", j: "アクロス福岡", k: "건축", s: "a", d: "계단식 옥상 정원(스텝가든, 일명 '아크로스 산')이 있는 건물. 옥상 전망대에서 시내가 보여요.", t: "약 30분 · 정원 무료 · 옥상 전망대는 토·일·공휴일 10~16시만 · 우천·12/31~1/2 불가"},
+        "tn-iwataya": { in: 1, c: "fukuoka", a: 1, n: "이와타야", j: "岩田屋", k: "백화점", s: "a", d: "텐진 중심 백화점. 지하 식품관이 좋아요.", t: "약 50분 · 연말연시(2026-27): 12/31 10~18시, 1/1 휴업, 1/2 10~18시", ph: "shopping-arcade", ny: ["01-01", "01-01"]},
+        "tn-acros": { in: 1, c: "fukuoka", a: 1, n: "아크로스 후쿠오카", j: "アクロス福岡", k: "건축", s: "a", d: "계단식 옥상 정원(스텝가든, 일명 '아크로스 산')이 있는 건물. 옥상 전망대에서 시내가 보여요.", t: "약 30분 · 정원 무료 · 옥상 전망대는 토·일·공휴일 10~16시만 · 우천·12/31~1/2 불가", ny: ["12-31", "01-02"]},
         "tn-hyotan": { in: 1, c: "fukuoka", a: 1, n: "히요탄 스시", j: "ひょうたん寿司", k: "스시", s: "l", d: "줄 서는 스시집. 점심에 가면 조금 덜 붐벼요.", t: "약 1시간 · 11:30~15:00, 17:00~22:00 · 무휴", ph: "sushi"},
         "tn-hirao": { in: 1, c: "fukuoka", a: 1, n: "텐푸라 히라오", j: "天ぷらひらお", k: "텐푸라", s: "l", d: "값싼 텐푸라 정식. 튀겨서 바로 내줘요.", t: "약 40분 · 줄이 길어요 · 정식 약 1,140~1,290엔(아크로스점·다이묘점) · 10:30~20:30 · 연말연시 휴무 가능", ph: "tempura"},
         "tn-maki": { in: 1, c: "fukuoka", a: 1, n: "마키노 우동", j: "牧のうどん", k: "우동", s: "l", d: "면이 부드러운 후쿠오카식 우동. 국물을 더 넣어 먹어요.", t: "약 30분", ph: "udon"},
         "tn-ippudo": { in: 1, c: "fukuoka", a: 1, n: "잇푸도 다이묘 본점", j: "一風堂 大名本店", k: "라멘", s: "ld", d: "하카타 라멘을 세계에 알린 집. 본점이 다이묘에 있어요.", t: "약 40분", ph: "ramen"},
-        "tn-shinmira": { in: 1, c: "fukuoka", a: 1, n: "신미우라", j: "水炊き新三浦", k: "미즈타키", s: "d", d: "닭 육수 전골 '미즈타키'. 100년 넘은 집이에요.", t: "약 1시간 30분 · 일요일 휴무 · 점심 12~15시, 저녁 18~22시 · 예약 권장(전날까지)", ph: "motsunabe"},
+        "tn-shinmira": { in: 1, c: "fukuoka", a: 1, n: "신미우라", j: "水炊き新三浦", k: "미즈타키", s: "d", d: "닭 육수 전골 '미즈타키'. 100년 넘은 집이에요.", t: "약 1시간 30분 · 일요일 휴무 · 점심 12~15시, 저녁 18~22시 · 예약 권장(전날까지)", ph: "motsunabe", cl: [0]},
         "tn-yatai": { c: "fukuoka", a: 1, n: "텐진 야타이", j: "天神屋台", k: "야타이", s: "d", d: "와타나베도리 쪽 포장마차. 나카스보다 한산해요.", t: "약 1시간 30분", ph: "yakitori"},
         "tn-solaria": { in: 1, c: "fukuoka", a: 1, n: "솔라리아 플라자", j: "ソラリアプラザ", k: "쇼핑", s: "ma", d: "텐진 한복판 쇼핑몰. 지하가와 바로 이어져요.", t: "약 1시간", ph: "shopping-arcade"},
 
         "oh-ohori": { c: "fukuoka", a: 2, n: "오호리 공원", j: "大濠公園", k: "공원", s: "ma", d: "호수를 한 바퀴 도는 산책로. 보트도 빌려요.", t: "약 1시간"},
         "oh-castle": { c: "fukuoka", a: 2, n: "후쿠오카 성터", j: "福岡城跡", k: "성", s: "ma", d: "마이즈루 공원 안 성터. 돌담과 전망대가 남아 있어요.", t: "약 50분"},
-        "oh-art": { in: 1, c: "fukuoka", a: 2, n: "후쿠오카시 미술관", j: "福岡市美術館", k: "미술관", s: "a", d: "오호리 공원 옆. 규모는 작지만 소장품이 알차요.", t: "약 1시간 · 200엔 · 월요일, 12/28~1/4 휴관 · 9:30~17:30", ph: "museum"},
+        "oh-art": { in: 1, c: "fukuoka", a: 2, n: "후쿠오카시 미술관", j: "福岡市美術館", k: "미술관", s: "a", d: "오호리 공원 옆. 규모는 작지만 소장품이 알차요.", t: "약 1시간 · 200엔 · 월요일, 12/28~1/4 휴관 · 9:30~17:30", ph: "museum", cl: [1], ny: ["12-28", "01-04"]},
         "oh-tower": { in: 1, c: "fukuoka", a: 2, n: "후쿠오카 타워", j: "福岡タワー", k: "전망대", s: "ad", d: "바닷가 234m 타워. 노을과 야경이 좋아요.", t: "약 1시간 · 1,000엔 · 9:30~22:00 · 6월 마지막 주 월·화 휴관", ph: "fukuoka-tower"},
         "oh-dome": { in: 1, c: "fukuoka", a: 2, n: "미즈호 PayPay 돔 후쿠오카", j: "みずほPayPayドーム福岡", k: "명소", s: "a", d: "야구장. 경기가 없을 때도 둘러볼 수 있어요.", t: "약 30분", ph: "night-view"},
         "oh-beach": { c: "fukuoka", a: 2, n: "모모치 해변", j: "ももち浜", k: "공원", s: "ad", d: "인공 해변. 저녁 산책과 노을이 좋아요.", t: "약 40분"},
@@ -1512,8 +1524,8 @@
         "dt-daimyoin": { in: 1, c: "fukuoka", a: 3, n: "다이마루 별장", j: "大丸別荘", k: "온천", s: "d", d: "후쓰카이치 온천의 노포 료칸(1865년 창업). 당일 입욕도 가능해요.", t: "약 1시간 30분 · 입욕 2,000엔 · 7~23시(10:30~11:30 청소) · 예약 불필요, 혼잡 시 대기", ph: "onsen"},
         "it-sakurai": { c: "fukuoka", a: 3, n: "사쿠라이 후타미가우라", j: "桜井二見ヶ浦", k: "명소", s: "ad", d: "바다 위 부부바위와 흰 도리이. 노을 시간대가 압권이에요.", t: "약 40분 · 버스 필요"},
         "it-london": { in: 1, c: "fukuoka", a: 3, n: "런던버스 카페", j: "LONDON BUS CAFE", k: "카페", s: "a", d: "이토시마 해안 도로(노키타)의 빨간 2층 버스 카페. 2층 창으로 바다가 보여요.", t: "약 50분 · 11시~일몰 · 부정기 휴무 · 카드 불가", ph: "matcha"},
-        "it-kakigoya": { in: 1, c: "fukuoka", a: 3, n: "이토시마 굴구이 집", j: "糸島 牡蠣小屋", k: "해산물", s: "l", d: "겨울에만 여는 굴구이 집. 숯불에 굴을 직접 구워 먹어요.", t: "약 1시간 · 10월경~4월경 (가게마다 다름, 굴 소진 시 종료)", ph: "tsukiji"},
-        "dt-kyuhaku": { in: 1, c: "fukuoka", a: 3, n: "규슈 국립박물관", j: "九州国立博物館", k: "박물관", s: "mla", d: "다자이후역에서 에스컬레이터로 이어지는 박물관. 규슈 역사 전시가 알차요.", t: "약 1시간 30분 · 문화교류전 700엔 · 월요일(공휴일이면 다음 날)·연말 휴관 · 9:30~17:00(입장 16:30)", ph: "museum"}
+        "it-kakigoya": { in: 1, c: "fukuoka", a: 3, n: "이토시마 굴구이 집", j: "糸島 牡蠣小屋", k: "해산물", s: "l", d: "겨울에만 여는 굴구이 집. 숯불에 굴을 직접 구워 먹어요.", t: "약 1시간 · 10월경~4월경 (가게마다 다름, 굴 소진 시 종료)", ph: "tsukiji", sz: [10, 11, 12, 1, 2, 3, 4], szl: "10~4월경"},
+        "dt-kyuhaku": { in: 1, c: "fukuoka", a: 3, n: "규슈 국립박물관", j: "九州国立博物館", k: "박물관", s: "mla", d: "다자이후역에서 에스컬레이터로 이어지는 박물관. 규슈 역사 전시가 알차요.", t: "약 1시간 30분 · 문화교류전 700엔 · 월요일(공휴일이면 다음 날)·연말 휴관 · 9:30~17:00(입장 16:30)", ph: "museum", cl: [1]},
       };
       /* ── 초안 프리셋 (도시 × 스타일 × 최대 5일) ────────── */
       var PRESETS = {
@@ -1600,6 +1612,45 @@
       ];
       /* 기본 4칸 시간 — 사용자가 일차·칸별로 바꿀 수 있고, 바꾸면 state.times에 담긴다 */
       var DEF_TIMES = ["09:00", "12:00", "14:30", "18:30"];
+      /* ── 날짜·요일 (첫날을 넣었을 때만 동작) ── */
+      var WD = ["일", "월", "화", "수", "목", "금", "토"];
+      function startDateOf(s, di) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+        if (!m) return null;
+        var d = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10) + (di || 0));
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function dayDate(di) { return state.start ? startDateOf(state.start, di) : null; }
+      function dayDateLabel(di) {
+        var d = dayDate(di);
+        return d ? (d.getMonth() + 1) + "/" + d.getDate() + " " + WD[d.getDay()] : "";
+      }
+      function p2(n) { return (n < 10 ? "0" : "") + n; }
+      function mdOf(d) { return p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+      function mdLabel(md) { return parseInt(md.slice(0, 2), 10) + "/" + parseInt(md.slice(3), 10); }
+      function mdIn(md, a, b) { return a <= b ? (md >= a && md <= b) : (md >= a || md <= b); }
+      /* 그날 쉬는 곳이면 안내 문구, 아니면 빈 문자열 */
+      function closedNote(p, di) {
+        var d = dayDate(di);
+        if (!d || !p) return "";
+        var md = mdOf(d), i;
+        if (p.ny && mdIn(md, p.ny[0], p.ny[1])) {
+          return "연말연시 휴관·휴업 (" + (p.ny[0] === p.ny[1] ? mdLabel(p.ny[0]) : mdLabel(p.ny[0]) + "~" + mdLabel(p.ny[1])) + ")";
+        }
+        if (p.cl && p.cl.indexOf(d.getDay()) >= 0) {
+          for (i = 0; p.cx && i < p.cx.length; i++) if (mdIn(md, p.cx[i][0], p.cx[i][1])) return "";
+          return WD[d.getDay()] + "요일 휴관";
+        }
+        if (p.sz && p.sz.indexOf(d.getMonth() + 1) < 0) return "시즌이 아닐 수 있어요 (" + p.szl + ")";
+        return "";
+      }
+      function tripHasYearEnd() {
+        for (var di = 0; di < state.dur; di++) {
+          var d = dayDate(di);
+          if (d && mdIn(mdOf(d), "12-28", "01-04")) return true;
+        }
+        return false;
+      }
       var MAX_SLOTS = 8;   /* 하루에 넣을 수 있는 최대 칸 */
       var MIN_SLOTS = 1;   /* 한 칸은 남겨 둔다 */
       var DAY_END = 1410;  /* 23:30 — 칸을 더 붙일 수 있는 마지막 시간 */
@@ -1787,7 +1838,7 @@
       };
 
       /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
-      var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null };
+      var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null, start: null };
       /* 일정 뽀개기 — 완료 체크는 이 기기에만 저장, 공유 링크에는 넣지 않는다 */
       var doneMap = {};
       var lastStamp = null;
@@ -2190,6 +2241,7 @@
           if (state.lodge.n) url += "&hn=" + encodeURIComponent(state.lodge.n);
         }
         if (t) url += "&t=" + t;
+        if (state.start) url += "&dt=" + state.start;
         return url;
       }
       /* 바꾼 시간만 compact하게: 0900.1200.1430.1830~0900.1200.1610.1830.2030
@@ -2290,6 +2342,8 @@
             if (i < state.nights.length) state.nights[i] = readLodge(tk, hnList[i] || "");
           });
         }
+        var dt = q.get("dt");
+        state.start = (dt && /^\d{4}-\d{2}-\d{2}$/.test(dt) && startDateOf(dt)) ? dt : null;
         ensureTimes();
         var t = q.get("t");
         if (t) readTimes(t);
@@ -2326,7 +2380,14 @@
         }).join("");
         syncStayTrigger();
       }
+      function syncStart() {
+        var i = $("startInput");
+        if (i && i.value !== (state.start || "")) i.value = state.start || "";
+        var y = $("ynNote");
+        if (y) y.hidden = !tripHasYearEnd();
+      }
       function syncConds() {
+        syncStart();
         Array.prototype.forEach.call($("weatherSeg").children, function (b) {
           b.setAttribute("aria-pressed", state.weather === b.getAttribute("data-weather"));
         });
@@ -2691,6 +2752,7 @@
             (areaName(p.a) ? '<span class="s-area">' + esc(areaName(p.a)) + "</span>" : "") +
             '<span class="s-kind">' + esc(p.k) + "</span></span>" +
             '<span class="s-name">' + esc(p.n) + "</span>" +
+            (closedNote(p, di) ? '<span class="s-closed">' + esc(closedNote(p, di)) + "</span>" : "") +
             (p.d ? '<span class="s-desc">' + esc(p.d) + "</span>" : "") +
             (p.t ? '<span class="s-tip">' + esc(p.t) + "</span>" : "");
         } else if (invite) {
@@ -2811,6 +2873,7 @@
           html += '<article class="day' + (dayShown(di) ? " is-shown" : "") + '" data-day="' + di + '">' +
             '<div class="day-head">' +
               '<span class="day-n">Day ' + (di + 1) + "</span>" +
+              (dayDateLabel(di) ? '<span class="day-date">' + esc(dayDateLabel(di)) + "</span>" : "") +
               '<span class="day-areas">' + esc(areaTxt) + "</span>" +
               '<span class="day-badge ' + badge.tone + '">' + ICON.pin + badge.text + "</span>" +
               '<span class="day-right">' +
@@ -2886,6 +2949,7 @@
         }).join("");
 
         var ids = candidates(state.city, key, state.area, 5);
+        if (dayDate(di)) ids.sort(function (x, y) { return (closedNote(PLACES[x], di) ? 1 : 0) - (closedNote(PLACES[y], di) ? 1 : 0); });
         var cur = state.plan[di][si];
         var hint = "";
         if (isCustom() && !cur) {
@@ -2915,6 +2979,7 @@
               '<span class="c-thumb" aria-hidden="true">' + (p.ph ? '<img src="photos/' + p.ph + '.jpg" alt="" width="58" height="58" loading="lazy" decoding="async">' : '<span class="c-thumb-cat">' + esc(p.k) + '</span>') + '</span>' +
               '<span class="c-text">' +
                 '<span class="c-top"><span class="c-name">' + esc(p.n) + "</span>" +
+                  (closedNote(p, di) ? '<span class="c-closed">' + esc(closedNote(p, di)) + "</span>" : "") +
                   (state.weather === "rain" && p.in ? '<span class="c-in">실내</span>' : "") +
                   (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
                 '<span class="c-desc">' + esc(p.d) + "</span>" +
@@ -3227,7 +3292,7 @@
           if (lt) lines.push("· 숙소 — " + lt);
           row.forEach(function (id, si) {
             var p = place(id);
-            if (p) lines.push("· " + slotWhen(di, si) + " — " + p.n + (p.t ? " (" + p.t.split(" · ")[0] + ")" : ""));
+            if (p) lines.push("· " + slotWhen(di, si) + " — " + p.n + (p.t ? " (" + p.t.split(" · ")[0] + ")" : "") + (closedNote(p, di) ? " [" + closedNote(p, di) + "]" : ""));
             else lines.push("· " + slotWhen(di, si) + " — " + (isCustom() ? "(아직 안 골랐어요)" : "자유시간"));
           });
           lines.push("");
@@ -3524,6 +3589,10 @@
         if ($("timePop").hidden) return;
         if (e.target.closest("#timePop") || e.target.closest("[data-time-open]")) return;
         closeTimePop(false);
+      });
+      $("startInput").addEventListener("change", function () {
+        state.start = (this.value && startDateOf(this.value)) ? this.value : null;
+        render();
       });
       $("areaTabs").addEventListener("click", function (e) {
         var b = e.target.closest("button[data-area]");
