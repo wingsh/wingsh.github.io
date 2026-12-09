@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=24">
-<link rel="icon" type="image/svg+xml" href="../icon.svg?v=10">
+<link rel="stylesheet" href="../shared.css?v=25">
+<link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
 <!-- Google AdSense -->
@@ -39,7 +39,7 @@
   <div id="map-fallback" hidden></div>
 
   <header class="topbar">
-    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><defs><clipPath id="brand-starclip"><polygon points="120.0,58.0 128.2,80.7 152.3,81.5 133.3,96.3 140.0,119.5 120.0,106.0 100.0,119.5 106.7,96.3 87.7,81.5 111.8,80.7"/></clipPath></defs><path fill="#ffffff" d="M42 108 A78 64 0 0 0 198 108 Z"/><polygon fill="#ffffff" points="106,172 134,172 130,182 110,182"/><g clip-path="url(#brand-starclip)"><path fill="#CD2E3A" d="M87 92 A33 33 0 0 1 153 92 A16.5 16.5 0 0 1 120 92 A16.5 16.5 0 0 0 87 92 Z"/><path fill="#0047A0" d="M87 92 A33 33 0 0 0 153 92 A16.5 16.5 0 0 0 120 92 A16.5 16.5 0 0 1 87 92 Z"/></g></svg></span><span class="brand-text"><span class="brand-first">Nyamnyam</span> Check</span></a>
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0E7A5F" stroke="#2F3B34" stroke-width="3.5"/><path d="M13 38 C13 25 21 19 32 19 C43 19 51 25 51 38 C51 47 43 52 32 52 C21 52 13 47 13 38Z" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round"/><path d="M24 21 Q28 13 32 19 Q36 13 40 21" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="35" r="2.8" fill="#2F3B34"/><circle cx="39" cy="35" r="2.8" fill="#2F3B34"/><path d="M27 41 Q32 50 37 41Z" fill="#FF8FA3" stroke="#2F3B34" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="brand-text"><span class="brand-first">Nyamnyam</span> Check</span></a>
     <label class="search">
       <input id="q" type="search" autocomplete="off" placeholder="Search restaurant or menu" aria-label="Search restaurant or menu">
       <button class="search-clear" id="q-clear" type="button" aria-label="Clear search" hidden>✕</button>
@@ -59,6 +59,8 @@
     <button class="filter-btn" id="btn-reset" type="button" hidden>Reset filters</button>
     <button class="filter-btn" id="sort-distance" type="button" aria-pressed="false" hidden>By distance</button>
   </div>
+
+  <div class="map-mascot" aria-hidden="true"><span class="bubble">I'll pin a spot for you!</span><svg viewBox="0 0 140 150" aria-hidden="true"><ellipse cx="16" cy="108" rx="7" ry="10" transform="rotate(-20 16 108)" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="124" cy="108" rx="7" ry="10" transform="rotate(20 124 108)" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="52" cy="141" rx="10" ry="5" fill="#FFC857" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="88" cy="141" rx="10" ry="5" fill="#FFC857" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 100 C18 62 44 46 70 46 C96 46 122 62 122 100 C122 126 98 138 70 138 C42 138 18 126 18 100Z" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 114 C30 130 50 136 70 136 C90 136 110 130 116 114 C98 124 42 124 24 114Z" fill="#F2C27B"/><path d="M50 54 Q55 44 61 50 M63 50 Q70 38 77 50 M79 50 Q85 44 90 54" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 93 Q55 84 61 93 M79 93 Q85 84 91 93" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="106" rx="6" ry="4" fill="#FF8FA3" opacity=".6"/><ellipse cx="98" cy="106" rx="6" ry="4" fill="#FF8FA3" opacity=".6"/><path d="M57 101 Q70 123 83 101Z" fill="#FF8FA3" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 42 V8" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 8 H100 L92 17 L100 26 H70Z" fill="#0E7A5F" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82" cy="17" r="3" fill="#fff"/></svg></div>
 
   <section class="sheet" id="sheet" aria-label="Restaurant list">
     <div class="sheet-handle" id="sheet-handle" role="button" tabindex="0"></div>
@@ -84,7 +86,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "24"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "25"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "/nyamnyamcheck/";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -111,6 +113,7 @@ const STR = {
   expandList: "Expand list ▴",
   countUnit: "places",
   empty: "No restaurants match these filters.",
+  tagRegular: "Celeb regular",
   loading: "Loading the list…",
   loadError: "Couldn't load the list. Please check that data.json is in place.",
   mapFallback: "The map couldn't be loaded, so only the list is shown.",
@@ -418,7 +421,7 @@ function renderList() {
     prog.textContent = STR.progress + " " + done + "/" + stops.length;
   } else { prog.hidden = true; }
   if (!shown.length) {
-    ul.innerHTML = '<li class="empty">' + esc(STR.empty) + "</li>";
+    ul.innerHTML = '<li class="empty"><svg viewBox="0 0 140 150" aria-hidden="true"><ellipse cx="16" cy="108" rx="7" ry="10" transform="rotate(-20 16 108)" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="124" cy="108" rx="7" ry="10" transform="rotate(20 124 108)" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="52" cy="141" rx="10" ry="5" fill="#FFC857" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="88" cy="141" rx="10" ry="5" fill="#FFC857" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 100 C18 62 44 46 70 46 C96 46 122 62 122 100 C122 126 98 138 70 138 C42 138 18 126 18 100Z" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 114 C30 130 50 136 70 136 C90 136 110 130 116 114 C98 124 42 124 24 114Z" fill="#F2C27B"/><path d="M50 54 Q55 44 61 50 M63 50 Q70 38 77 50 M79 50 Q85 44 90 54" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 93 Q55 84 61 93 M79 93 Q85 84 91 93" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="106" rx="6" ry="4" fill="#FF8FA3" opacity=".6"/><ellipse cx="98" cy="106" rx="6" ry="4" fill="#FF8FA3" opacity=".6"/><path d="M57 101 Q70 123 83 101Z" fill="#FF8FA3" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 42 V8" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 8 H100 L92 17 L100 26 H70Z" fill="#0E7A5F" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="82" cy="17" r="3" fill="#fff"/></svg>' + esc(STR.empty) + "</li>";
   } else {
     ul.innerHTML = shown.map((p, i) => {
       const person = peopleById[p.person];
@@ -431,6 +434,7 @@ function renderList() {
         '<span class="card-name">' + esc(L(p, "name")) + "</span>" +
         '<span class="card-meta">' + esc(cardMeta(p, person)) + "</span>" +
         (has(L(p, "menu")) ? '<span class="card-menu">' + esc(L(p, "menu")) + "</span>" : "") +
+        (person ? '<span class="card-tag">' + esc(STR.tagRegular) + "</span>" : "") +
         (d != null ? '<span class="card-dist">' + fmtDist(d) + "</span>"
           : (userLoc ? '<span class="card-meta">' + esc(STR.noLocationYet) + "</span>" : "")) +
         (filterCourse && visited.has(p.id) ? '<span class="card-visited">✓ ' + esc(STR.visited) + "</span>" : "") +
