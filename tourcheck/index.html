@@ -2831,6 +2831,9 @@
         syncStayTrigger();
         if (stayOpen) syncStay();
         if (routeOpen) renderRoute();
+        saveState();
+      }
+      function saveState() {
         try { localStorage.setItem("tourcheck-state", shareURL().split("?")[1]); } catch (e) {}
       }
 
@@ -2899,6 +2902,7 @@
         var p = place(id);
         state.plan[di][si] = id;
         state.area = p.a;
+        saveState();
         renderDays();
         renderPanel();
         syncURL();
@@ -2910,6 +2914,7 @@
         if (!state.sel) return;
         var di = state.sel.d, si = state.sel.s;
         state.plan[di][si] = null;
+        saveState();
         renderDays();
         renderPanel();
         syncURL();
@@ -2934,6 +2939,7 @@
         state.sel = null;
         state.area = null;
         selectSlot(di, pos);
+        saveState();
         syncURL();
         updateSideCopy();
         toast("Day " + (di + 1) + " " + slotWhen(di, pos) + " 칸을 넣었어요 — 갈 곳을 골라 보세요");
@@ -3172,6 +3178,7 @@
         var pos = sortDay(di, si);
         tpop.si = pos;
         if (state.sel && state.sel.d === di) state.sel.s = pos;
+        saveState();
         renderDays();
         renderPanel();
         syncURL();
