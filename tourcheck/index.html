@@ -1650,7 +1650,7 @@
         state.area = 0;
         if (isMobile()) closeSheet();
         render();
-        toast(added ? "Day " + (di + 1) + "을 추천으로 채웠어요" : "Day " + (di + 1) + "에 넣을 후보를 찾지 못했어요");
+        toast(added ? "Day " + (di + 1) + "를 추천으로 채웠어요" : "Day " + (di + 1) + "에 넣을 후보를 찾지 못했어요");
       }
 
       /* ── 동선 보기 ───────────────────── */
@@ -1674,10 +1674,14 @@
           }
           drawn++;
           var sum = routeSummary(row);
-          var seqHTML = stops.map(function (s, i) {
-            return (i ? '<span class="arr">→</span>' : "") +
-              '<span class="ar"><i style="--c:' + areaColor(s.p.a) + '"></i>' + esc(areaName(s.p.a)) + "</span>";
-          }).join("");
+          var seqParts = [], lastA = -1;
+          stops.forEach(function (s) {
+            if (s.p.a === lastA) return;
+            lastA = s.p.a;
+            if (seqParts.length) seqParts.push('<span class="arr">→</span>');
+            seqParts.push('<span class="ar"><i style="--c:' + areaColor(s.p.a) + '"></i>' + esc(areaName(s.p.a)) + "</span>");
+          });
+          var seqHTML = seqParts.join("");
           html += '<section class="rd">' +
             '<div class="rd-head">' +
               '<span class="rd-day">Day ' + (di + 1) + "</span>" +
