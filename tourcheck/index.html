@@ -144,8 +144,12 @@
       .slot:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
       .slot.is-active { background: var(--pine-soft); box-shadow: inset 3px 0 0 var(--pine); }
       .slot.is-free .p-name { color: var(--ink-3); font-weight: 700; }
-      .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+      .slot-grid { display: grid; grid-template-columns: minmax(0, 1fr) 76px; gap: 10px; align-items: start; }
+      .slot.is-free .slot-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .s-body { display: block; min-width: 0; }
+      .s-thumb { display: block; width: 76px; }
+      .s-thumb .swap { margin-top: 4px; padding-right: 1px; justify-content: flex-end; }
+      .s-thumb .swap { display: flex; }
       .s-meta { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .01em; margin-bottom: 3px; }
       .s-meta .t { font-weight: 800; color: var(--pine-deep); font-variant-numeric: tabular-nums; }
       .s-meta span + span::before { content: "·"; margin: 0 6px; color: rgba(27,36,48,.3); }
@@ -205,9 +209,13 @@
       .cand-item:hover { border-color: var(--pine); }
       .cand-item.is-current { border-color: var(--pine); background: var(--pine-soft); }
       .cand {
-        display: block; width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer;
+        display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start;
+        width: 100%; text-align: left; appearance: none; font: inherit; cursor: pointer;
         background: transparent; border: 0; border-radius: 10px 10px 0 0; padding: 11px 12px 0;
       }
+      .c-thumb { display: block; }
+      .c-thumb img { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 8px; background: #ece9dd; }
+      .c-text { display: block; min-width: 0; }
       .cand:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
       .cand .c-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
       .cand .c-name { font-size: 14px; font-weight: 800; line-height: 1.35; }
@@ -319,6 +327,11 @@
       footer a { color: var(--pine-deep); font-weight: 700; }
       footer .policy-link { margin-top: 12px; }
       footer .policy-link a { display: inline-flex; align-items: center; min-height: 44px; }
+      details.credit { margin-top: 10px; font-size: 11px; color: var(--ink-3); }
+      details.credit summary { cursor: pointer; font-weight: 700; color: var(--ink-2); padding: 4px 0; }
+      details.credit .cr { margin: 4px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--ink-3); max-width: 74em; }
+      details.credit .cr a { color: var(--ink-3); font-weight: 400; text-decoration: underline; text-underline-offset: 2px; }
+      details.credit .cr span { white-space: nowrap; }
 
       /* ── 토스트 ─────────────────────────── */
       .toast {
@@ -366,7 +379,9 @@
         .day-areas { font-size: 12px; }
         .day-badge { font-size: 10px; padding: 1px 6px; }
         .slot { padding: 12px 13px 12px 48px; }
-        .slot-grid { gap: 6px; }
+        .slot-grid { gap: 8px; grid-template-columns: minmax(0, 1fr) 68px; }
+        .s-thumb { width: 68px; }
+        .s-thumb img { width: 68px; height: 68px; }
         .s-meta { font-size: 11px; margin-bottom: 2px; }
         .p-name { font-size: 15.5px; }
         .p-desc { font-size: 12.5px; }
@@ -401,6 +416,8 @@
         .day-badge { font-size: 7.5pt; padding: 0 6px; }
         .day-sum { font-size: 7.5pt; }
         .slot { padding: 1.3mm 14px 1.3mm 48px; min-height: 0; }
+        .slot-grid, .slot.is-free .slot-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0; }
+        .s-thumb { display: none !important; }
         .slot:hover, .slot.is-active { background: transparent; box-shadow: none; }
         .slot.is-active .s-mark { background: #fff; border-color: #1f6f5c; color: #1f6f5c; }
         .s-mark { left: 21px; top: 3.2mm; width: 17px; height: 17px; }
@@ -447,7 +464,7 @@
         <p class="hd">도쿄·오사카·후쿠오카, 2박 3일부터 4박 5일까지. 시간대 칸을 누르면 그 동네에서 갈 만한 곳이 열리고, 하나만 고르면 일정이 바로 바뀝니다.</p>
         <p class="hm">도쿄·오사카·후쿠오카 2박 3일~4박 5일. 칸을 누르면 그 동네 후보가 열리고, 하나만 고르면 바로 바뀝니다.</p>
         <div class="meta">
-          <span>지금 영업 중인 명소·식당 <b id="placeCount">178</b>곳</span>
+          <span>실존하는 명소·식당 <b id="placeCount">178</b>곳</span>
           <span>가입 없이 링크로 공유</span>
           <span>서버에 저장하지 않아요</span>
         </div>
@@ -617,6 +634,10 @@
         <p>일정 후보는 2026년 12월 기준으로 실제 운영 중인 장소만 골라 담았어요. 영업시간·휴무·요금은 바뀔 수 있으니 방문 전 지도 링크에서 확인하세요.</p>
         <p>기준일 2026-12-09 · 개인정보를 수집하지 않아요(일정은 주소에만 담기고 서버로 가지 않습니다).</p>
         <p>문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a> — 빠진 명소나 바뀐 정보를 알려주시면 반영할게요.</p>
+        <details class="credit">
+          <summary>사진 출처 (Wikimedia Commons · CC)</summary>
+          <p class="cr"><span><a href="https://commons.wikimedia.org/wiki/File:Footbridge_over_a_pond_in_Shinjuku_Gyoen_National_Garden_and_NTT_DoCoMo_Yoyogi_Building,_Tokyo,_Japan.jpg" target="_blank" rel="noopener">신주쿠 교엔</a> — Basile Morin, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Shibuya_Scramble_Crossing_(31000739560).jpg" target="_blank" rel="noopener">시부야 스크램블</a> — Yoshikazu TAKADA, CC BY 2.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Kaminarimon1.jpg" target="_blank" rel="noopener">센소지</a> — KENPEI, CC BY 3.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Asahi_Breweries_headquarters_building_with_the_Asahi_Flame_and_Skytree_at_blue_hour_with_full_moon,_Sumida-ku,_Tokyo,_Japan.jpg" target="_blank" rel="noopener">도쿄 스카이트리</a> — Basile Morin, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Japan-Tokyo-tower-1024.jpg" target="_blank" rel="noopener">도쿄타워</a> — Ermell, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Courtyard_of_Meiji_Shrine_20190717.jpg" target="_blank" rel="noopener">메이지 신궁</a> — Tokuzo in Edomura, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-02.jpg" target="_blank" rel="noopener">츠키지 장외시장</a> — Aimaimyi, CC BY-SA 3.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Glico_Man_Neon_Sign_and_Ebisubashi_Bridge_at_night.jpg" target="_blank" rel="noopener">도톤보리</a> — そらみみ, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3.jpg" target="_blank" rel="noopener">오사카성</a> — Mont Blank rich, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Shinsekai_and_Tsutenkaku_Tower.jpg" target="_blank" rel="noopener">츠텐카쿠</a> — Sakai Yayoi, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:%E9%BB%92%E9%96%80%E5%B8%82%E5%A0%B4_2024(1).jpg" target="_blank" rel="noopener">쿠로몬 시장</a> — ほっきー, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Hakata_yatai_and_yatai_food_-_2024_Sept_24_various_11_27_44_788000.jpeg" target="_blank" rel="noopener">나카스 야타이</a> — Nesnad, CC BY 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:View_of_Fukuoka_Tower_from_Seaside_Momochi_Seaside_Park_area_around_902-1_Momochihama-2-ch%C5%8Dme_Sawara-ku_Fukuoka_City_20221213.jpg" target="_blank" rel="noopener">후쿠오카타워</a> — Hirho, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:20100719_Dazaifu_Tenmangu_Shrine_3328.jpg" target="_blank" rel="noopener">다자이후 텐만구</a> — Jakub Hałun, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg" target="_blank" rel="noopener">후시미 이나리</a> — Basile Morin, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg" target="_blank" rel="noopener">기요미즈데라</a> — Martin Falbisoner, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:20190121_Nara_deer-4.jpg" target="_blank" rel="noopener">나라공원</a> — Balon Greyjoy, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg" target="_blank" rel="noopener">아라시야마 대나무숲</a> — Basile Morin, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Ramen_Bowl.jpg" target="_blank" rel="noopener">라멘</a> — Shisma, CC BY 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Tsukemen_at_a_Tokyo_restaurant.jpg" target="_blank" rel="noopener">츠케멘</a> — City Foodsters, CC BY 2.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Sushi_platter,_Nikko,_Japan.jpg" target="_blank" rel="noopener">스시</a> — Joli Rumi, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Tonkatsu_002.jpg" target="_blank" rel="noopener">돈카츠</a> — Ocdp, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Okonomiyaki_008.jpg" target="_blank" rel="noopener">오코노미야키</a> — Ocdp, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Takoyaki_dish.jpg" target="_blank" rel="noopener">타코야키</a> — sayo ts, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:%E3%81%86%E3%81%A9%E3%82%93%E3%81%A8%E8%A6%AA%E5%AD%90%E4%B8%BC_%E5%9F%8E%E5%B1%B1%E8%A3%BD%E9%BA%BA_01.jpg" target="_blank" rel="noopener">우동</a> — 経済特区, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E3%81%B7%E3%82%89%E3%81%AE%E7%9B%9B%E3%82%8A%E5%90%88%E3%82%8F%E3%81%9B---2023-11-15.jpg" target="_blank" rel="noopener">텐푸라</a> — RuinDig/Yuki Uchida, CC BY 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Unaju_by_Dai@dai-a-log_in_Tokyo.jpg" target="_blank" rel="noopener">장어</a> — Dai@dai-a-log, CC BY 2.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Yakitori_-_Tora.jpg" target="_blank" rel="noopener">야키토리</a> — Francesc Fort, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:%E8%9F%BB%E6%9C%88_%E3%82%82%E3%81%A4%E9%8D%8B.jpg" target="_blank" rel="noopener">모츠나베</a> — Indiana jo, CC0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Green_tea_ice_cream_and_tea_roll_cakes.jpg" target="_blank" rel="noopener">말차 디저트</a> — Norton Ip, CC BY-SA 2.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Sh%C5%8Dtengai_of_Nakano_Interior.jpg" target="_blank" rel="noopener">상점가</a> — Charlie fong, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Tokyo_National_Museum,_Honkan_2010.jpg" target="_blank" rel="noopener">미술관</a> — Wiiii, CC BY-SA 3.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Night_in_Tokyo_2014.JPG" target="_blank" rel="noopener">도쿄 야경</a> — Kakidai, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Outdoor_hot_spring_bath_in_Nigorigo_Onsen.jpg" target="_blank" rel="noopener">온천</a> — Alpsdake, CC BY-SA 4.0</span> · <span><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Station_(Marunouchi_Building).jpg" target="_blank" rel="noopener">도쿄역</a> — Alexandr3126, CC BY-SA 4.0</span></p>
+        </details>
         <p class="policy-link"><a href="/privacy/">개인정보처리방침</a></p>
       </footer>
     </div>
@@ -664,200 +685,200 @@
 
       var PLACES = {
         /* ── 도쿄 ─────────────────────────────── */
-        "sh-gyoen": { c: "tokyo", a: 0, n: "신주쿠 교엔", j: "新宿御苑", k: "정원", s: "ma", d: "도심 한가운데 58만㎡ 정원. 잔디밭에 앉아 쉬기 좋고 봄 벚꽃·가을 단풍이 특히 좋아요.", t: "약 1시간 30분 · 입장 500엔 · 월요일 휴원" },
-        "sh-tocho": { c: "tokyo", a: 0, n: "도쿄도청 남전망실", j: "東京都庁展望室", k: "전망대", s: "ma", d: "202m 무료 전망실. 날이 맑으면 멀리 후지산까지 보여요.", t: "약 40분 · 무료 · 9시 30분부터" },
-        "sh-iseitan": { c: "tokyo", a: 0, n: "이세탄 신주쿠 본점", j: "伊勢丹新宿店", k: "백화점", s: "a", d: "지하 식품관 디저트가 유명해요. 쇼핑을 마지막 날 몰아서 하기 좋아요.", t: "약 1시간 · 20시 마감" },
-        "sh-fuunji": { c: "tokyo", a: 0, n: "후운지", j: "風雲児", k: "라멘", s: "l", d: "신주쿠 대표 츠케멘. 진한 닭·멸치 육수에 굵은 면을 찍어 먹어요.", t: "약 40분 · 오픈 전부터 줄서요" },
-        "sh-udonshin": { c: "tokyo", a: 0, n: "우동 신", j: "うどん慎", k: "우동", s: "l", d: "쫄깃한 수타 우동. 계란·튀김 토핑이 인기예요.", t: "약 40분 · 대기가 길어 오픈 직후가 편해요" },
-        "sh-tsurutontan": { c: "tokyo", a: 0, n: "츠루톤탄 신주쿠", j: "つるとんたん", k: "우동", s: "ld", d: "그릇이 큰 우동집. 밤늦게까지 해서 저녁을 놓쳤을 때 편해요.", t: "약 45분 · 늦게까지 영업" },
-        "sh-omoide": { c: "tokyo", a: 0, n: "오모이데요코초", j: "思い出横丁", k: "이자카야 골목", s: "d", d: "신주쿠역 옆 골목에 야키토리·이자카야 60여 곳. 연기 자욱한 노포 분위기예요.", t: "약 1시간 30분 · 현금 준비" },
-        "sh-goldengai": { c: "tokyo", a: 0, n: "신주쿠 골든가이", j: "新宿ゴールデン街", k: "바 골목", s: "d", d: "6평 남짓한 바 200여 곳이 모인 골목. 초행은 층수가 적힌 간판 가게가 편해요.", t: "약 1시간 · 좌석이 좁아요" },
-        "sh-kabukicho": { c: "tokyo", a: 0, n: "가부키초", j: "歌舞伎町", k: "거리", s: "ad", d: "네온이 켜지는 거리. 낮엔 볼거리, 밤엔 야경이 볼만해요.", t: "약 40분 · 유흥 유도에 주의" },
-        "sh-nagi": { c: "tokyo", a: 0, n: "라멘 나기", j: "ラーメン凪", k: "라멘", s: "ld", d: "멸치 육수를 진하게 뽑은 니보시 라멘. 골든가이 안의 작은 가게예요.", t: "약 40분" },
-        "sh-takano": { c: "tokyo", a: 0, n: "타카노 프루츠팔러", j: "タカノフルーツパーラー", k: "카페", s: "a", d: "제철 과일 디저트 전문점. 걷다 지칠 때 쉬어 가기 좋아요.", t: "약 40분 · 신주쿠 3초메" },
-        "sh-chuopark": { c: "tokyo", a: 0, n: "신주쿠 중앙공원", j: "新宿中央公園", k: "공원", s: "ma", d: "고층 빌딩 사이 공원. 아침에 산책·조깅하는 사람이 많아요.", t: "약 30분" },
+        "sh-gyoen": { c: "tokyo", a: 0, n: "신주쿠 교엔", j: "新宿御苑", k: "정원", s: "ma", d: "도심 한가운데 58만㎡ 정원. 잔디밭에 앉아 쉬기 좋고 봄 벚꽃·가을 단풍이 특히 좋아요.", t: "약 1시간 30분 · 입장 500엔 · 월요일 휴원", ph: "shinjuku-gyoen"},
+        "sh-tocho": { c: "tokyo", a: 0, n: "도쿄도청 남전망실", j: "東京都庁展望室", k: "전망대", s: "ma", d: "202m 무료 전망실. 날이 맑으면 멀리 후지산까지 보여요.", t: "약 40분 · 무료 · 9시 30분부터", ph: "night-view"},
+        "sh-iseitan": { c: "tokyo", a: 0, n: "이세탄 신주쿠 본점", j: "伊勢丹新宿店", k: "백화점", s: "a", d: "지하 식품관 디저트가 유명해요. 쇼핑을 마지막 날 몰아서 하기 좋아요.", t: "약 1시간 · 20시 마감", ph: "shopping-arcade"},
+        "sh-fuunji": { c: "tokyo", a: 0, n: "후운지", j: "風雲児", k: "라멘", s: "l", d: "신주쿠 대표 츠케멘. 진한 닭·멸치 육수에 굵은 면을 찍어 먹어요.", t: "약 40분 · 오픈 전부터 줄서요", ph: "tsukemen"},
+        "sh-udonshin": { c: "tokyo", a: 0, n: "우동 신", j: "うどん慎", k: "우동", s: "l", d: "쫄깃한 수타 우동. 계란·튀김 토핑이 인기예요.", t: "약 40분 · 대기가 길어 오픈 직후가 편해요", ph: "udon"},
+        "sh-tsurutontan": { c: "tokyo", a: 0, n: "츠루톤탄 신주쿠", j: "つるとんたん", k: "우동", s: "ld", d: "그릇이 큰 우동집. 밤늦게까지 해서 저녁을 놓쳤을 때 편해요.", t: "약 45분 · 늦게까지 영업", ph: "udon"},
+        "sh-omoide": { c: "tokyo", a: 0, n: "오모이데요코초", j: "思い出横丁", k: "이자카야 골목", s: "d", d: "신주쿠역 옆 골목에 야키토리·이자카야 60여 곳. 연기 자욱한 노포 분위기예요.", t: "약 1시간 30분 · 현금 준비", ph: "yakitori"},
+        "sh-goldengai": { c: "tokyo", a: 0, n: "신주쿠 골든가이", j: "新宿ゴールデン街", k: "바 골목", s: "d", d: "6평 남짓한 바 200여 곳이 모인 골목. 초행은 층수가 적힌 간판 가게가 편해요.", t: "약 1시간 · 좌석이 좁아요", ph: "yakitori"},
+        "sh-kabukicho": { c: "tokyo", a: 0, n: "가부키초", j: "歌舞伎町", k: "거리", s: "ad", d: "네온이 켜지는 거리. 낮엔 볼거리, 밤엔 야경이 볼만해요.", t: "약 40분 · 유흥 유도에 주의", ph: "night-view"},
+        "sh-nagi": { c: "tokyo", a: 0, n: "라멘 나기", j: "ラーメン凪", k: "라멘", s: "ld", d: "멸치 육수를 진하게 뽑은 니보시 라멘. 골든가이 안의 작은 가게예요.", t: "약 40분", ph: "ramen"},
+        "sh-takano": { c: "tokyo", a: 0, n: "타카노 프루츠팔러", j: "タカノフルーツパーラー", k: "카페", s: "a", d: "제철 과일 디저트 전문점. 걷다 지칠 때 쉬어 가기 좋아요.", t: "약 40분 · 신주쿠 3초메", ph: "matcha"},
+        "sh-chuopark": { c: "tokyo", a: 0, n: "신주쿠 중앙공원", j: "新宿中央公園", k: "공원", s: "ma", d: "고층 빌딩 사이 공원. 아침에 산책·조깅하는 사람이 많아요.", t: "약 30분", ph: "shinjuku-gyoen"},
 
-        "sb-meiji": { c: "tokyo", a: 1, n: "메이지 신궁", j: "明治神宮", k: "신사", s: "ma", d: "원시림 같은 숲길을 15분쯤 걸어 들어가 참배하는 곳. 도심인데 공기가 달라요.", t: "약 1시간" },
-        "sb-yoyogi": { c: "tokyo", a: 1, n: "요요기 공원", j: "代々木公園", k: "공원", s: "ma", d: "넓은 잔디밭. 아이를 뛰어놀게 하거나 피크닉하기 좋아요.", t: "약 40분" },
-        "sb-takeshita": { c: "tokyo", a: 1, n: "다케시타 거리", j: "竹下通り", k: "거리", s: "a", d: "하라주쿠 특유의 10대 문화 거리. 크레페·잡화점이 끝없이 이어져요.", t: "약 40분 · 주말엔 매우 붐벼요" },
-        "sb-omotesando": { c: "tokyo", a: 1, n: "오모테산도", j: "表参道", k: "거리", s: "a", d: "가로수를 따라 브랜드숍과 건축이 늘어선 거리. 걷기만 해도 좋아요.", t: "약 1시간" },
-        "sb-scramble": { c: "tokyo", a: 1, n: "시부야 스크램블 교차로", j: "渋谷スクランブル交差点", k: "명소", s: "ad", d: "한 번에 3천 명이 건넌다는 교차로. 주변 2층 카페에서 내려다보면 더 좋아요.", t: "약 20분" },
-        "sb-sky": { c: "tokyo", a: 1, n: "SHIBUYA SKY", j: "渋谷スカイ", k: "전망대", s: "a", d: "229m 루프탑. 해질 무렵에 올라가면 낮과 야경을 한 번에 봐요.", t: "약 1시간 · 사전 예약 권장" },
-        "sb-afuri": { c: "tokyo", a: 1, n: "아후리 하라주쿠", j: "阿夫利", k: "라멘", s: "l", d: "유자 향이 도는 시오 라멘. 담백해서 아이도 먹기 편해요.", t: "약 40분" },
-        "sb-eggs": { c: "tokyo", a: 1, n: "에그스앤띵스 하라주쿠", j: "エッグスンシングス", k: "카페", s: "l", d: "하와이식 팬케이크. 마카다미아 크림이 두툼해요.", t: "약 50분 · 웨이팅 있어요" },
-        "sb-maisen": { c: "tokyo", a: 1, n: "마이센 오모테산도", j: "まい泉", k: "돈카츠", s: "l", d: "돈카츠 노포. 점심 세트가 무난해요.", t: "약 50분" },
-        "sb-miyashita": { c: "tokyo", a: 1, n: "미야시타 파크", j: "宮下パーク", k: "쇼핑", s: "ad", d: "루프탑 정원이 있는 복합 공간. 식당가가 넓어 저녁 고르기 쉬워요.", t: "약 1시간" },
-        "sb-ichiran": { c: "tokyo", a: 1, n: "이치란 시부야", j: "一蘭", k: "라멘", s: "d", d: "1인 좌석 라멘. 늦은 시간에도 문을 열어요.", t: "약 40분 · 24시간" },
-        "sb-hachiko": { c: "tokyo", a: 1, n: "하치코 동상", j: "ハチ公像", k: "명소", s: "ma", d: "시부야역 앞 충견 하치코 동상. 약속 장소로도 유명해요.", t: "약 10분" },
+        "sb-meiji": { c: "tokyo", a: 1, n: "메이지 신궁", j: "明治神宮", k: "신사", s: "ma", d: "원시림 같은 숲길을 15분쯤 걸어 들어가 참배하는 곳. 도심인데 공기가 달라요.", t: "약 1시간", ph: "meiji-jingu"},
+        "sb-yoyogi": { c: "tokyo", a: 1, n: "요요기 공원", j: "代々木公園", k: "공원", s: "ma", d: "넓은 잔디밭. 아이를 뛰어놀게 하거나 피크닉하기 좋아요.", t: "약 40분", ph: "shinjuku-gyoen"},
+        "sb-takeshita": { c: "tokyo", a: 1, n: "다케시타 거리", j: "竹下通り", k: "거리", s: "a", d: "하라주쿠 특유의 10대 문화 거리. 크레페·잡화점이 끝없이 이어져요.", t: "약 40분 · 주말엔 매우 붐벼요", ph: "shopping-arcade"},
+        "sb-omotesando": { c: "tokyo", a: 1, n: "오모테산도", j: "表参道", k: "거리", s: "a", d: "가로수를 따라 브랜드숍과 건축이 늘어선 거리. 걷기만 해도 좋아요.", t: "약 1시간", ph: "shopping-arcade"},
+        "sb-scramble": { c: "tokyo", a: 1, n: "시부야 스크램블 교차로", j: "渋谷スクランブル交差点", k: "명소", s: "ad", d: "한 번에 3천 명이 건넌다는 교차로. 주변 2층 카페에서 내려다보면 더 좋아요.", t: "약 20분", ph: "shibuya-scramble"},
+        "sb-sky": { c: "tokyo", a: 1, n: "SHIBUYA SKY", j: "渋谷スカイ", k: "전망대", s: "a", d: "229m 루프탑. 해질 무렵에 올라가면 낮과 야경을 한 번에 봐요.", t: "약 1시간 · 사전 예약 권장", ph: "night-view"},
+        "sb-afuri": { c: "tokyo", a: 1, n: "아후리 하라주쿠", j: "阿夫利", k: "라멘", s: "l", d: "유자 향이 도는 시오 라멘. 담백해서 아이도 먹기 편해요.", t: "약 40분", ph: "ramen"},
+        "sb-eggs": { c: "tokyo", a: 1, n: "에그스앤띵스 하라주쿠", j: "エッグスンシングス", k: "카페", s: "l", d: "하와이식 팬케이크. 마카다미아 크림이 두툼해요.", t: "약 50분 · 웨이팅 있어요", ph: "matcha"},
+        "sb-maisen": { c: "tokyo", a: 1, n: "마이센 오모테산도", j: "まい泉", k: "돈카츠", s: "l", d: "돈카츠 노포. 점심 세트가 무난해요.", t: "약 50분", ph: "tonkatsu"},
+        "sb-miyashita": { c: "tokyo", a: 1, n: "미야시타 파크", j: "宮下パーク", k: "쇼핑", s: "ad", d: "루프탑 정원이 있는 복합 공간. 식당가가 넓어 저녁 고르기 쉬워요.", t: "약 1시간", ph: "shibuya-scramble"},
+        "sb-ichiran": { c: "tokyo", a: 1, n: "이치란 시부야", j: "一蘭", k: "라멘", s: "d", d: "1인 좌석 라멘. 늦은 시간에도 문을 열어요.", t: "약 40분 · 24시간", ph: "ramen"},
+        "sb-hachiko": { c: "tokyo", a: 1, n: "하치코 동상", j: "ハチ公像", k: "명소", s: "ma", d: "시부야역 앞 충견 하치코 동상. 약속 장소로도 유명해요.", t: "약 10분", ph: "shibuya-scramble"},
 
-        "as-sensoji": { c: "tokyo", a: 2, n: "센소지", j: "浅草寺", k: "사찰", s: "ma", d: "도쿄에서 가장 오래된 절. 커다란 홍등 앞에서 사진 한 장은 필수예요.", t: "약 50분 · 이른 아침이 한산" },
-        "as-nakamise": { c: "tokyo", a: 2, n: "나카미세 상점가", j: "仲見世通り", k: "거리", s: "ma", d: "센소지로 이어지는 250m 상점가. 센베이·기념품이 끝까지 이어져요.", t: "약 40분" },
-        "as-skytree": { c: "tokyo", a: 2, n: "도쿄 스카이트리", j: "東京スカイツリー", k: "전망대", s: "a", d: "634m 전망대. 아래 상점가도 커서 비 오는 날 대안이 돼요.", t: "약 1시간 30분 · 예약하면 대기가 짧아요" },
-        "as-imahan": { c: "tokyo", a: 2, n: "이마한 아사쿠사", j: "今半", k: "스키야키", s: "ld", d: "얇게 썬 소고기를 달콤짭짤하게 익혀 먹는 스키야키. 점심 세트가 부담이 적어요.", t: "약 1시간 · 예약 권장" },
-        "as-daikokuya": { c: "tokyo", a: 2, n: "다이코쿠야 텐동", j: "大黒屋", k: "텐동", s: "l", d: "바삭하게 튀긴 튀김을 밥 위에 올린 텐동 노포. 줄이 길어요.", t: "약 40분 · 11시 오픈" },
-        "as-sushizanmai": { c: "tokyo", a: 2, n: "스시잔마이 아사쿠사", j: "すしざんまい", k: "스시", s: "ld", d: "24시간 스시. 늦은 저녁에도 부담 없어요.", t: "약 50분" },
-        "as-amayoko": { c: "tokyo", a: 2, n: "아메요코", j: "アメ横", k: "시장", s: "a", d: "우에노역 아래 시장 골목. 건어물·과일·간식이 값싸요.", t: "약 40분" },
-        "as-ueno": { c: "tokyo", a: 2, n: "우에노 공원·박물관", j: "上野公園", k: "공원", s: "a", d: "공원 안에 국립박물관·서양미술관·동물원이 모여 있어요. 비 오는 날 특히 좋아요.", t: "약 2시간 · 월요일 휴관이 많아요" },
-        "as-yanaka": { c: "tokyo", a: 2, n: "야나카 긴자", j: "谷中銀座", k: "거리", s: "a", d: "옛 정취가 남은 상점가. 고양이 가게와 간식집이 많아요.", t: "약 40분" },
-        "as-kappabashi": { c: "tokyo", a: 2, n: "가파바시 도구가", j: "かっぱ橋道具街", k: "거리", s: "ma", d: "주방용품·식칼 거리. 일본 그릇을 사 오기 좋아요.", t: "약 40분 · 10시 이후" },
-        "as-sumida": { c: "tokyo", a: 2, n: "스미다 강변", j: "隅田公園", k: "공원", s: "ad", d: "스카이트리를 강 건너에서 보는 산책로. 저녁 조명이 예뻐요.", t: "약 40분" },
-        "as-beer": { c: "tokyo", a: 2, n: "가미야 바", j: "神谷バー", k: "이자카야", s: "d", d: "1880년부터 이어진 전기브란(브랜디+진) 바. 아사쿠사 밤의 명물이에요.", t: "약 1시간 · 현금 결제" },
-        "as-irokawa": { c: "tokyo", a: 2, n: "이로카와", j: "うなぎ色川", k: "장어", s: "d", d: "아사쿠사 장어 노포. 겉은 바삭하고 속은 부드러워요.", t: "약 1시간 · 재료 소진 시 마감" },
+        "as-sensoji": { c: "tokyo", a: 2, n: "센소지", j: "浅草寺", k: "사찰", s: "ma", d: "도쿄에서 가장 오래된 절. 커다란 홍등 앞에서 사진 한 장은 필수예요.", t: "약 50분 · 이른 아침이 한산", ph: "sensoji"},
+        "as-nakamise": { c: "tokyo", a: 2, n: "나카미세 상점가", j: "仲見世通り", k: "거리", s: "ma", d: "센소지로 이어지는 250m 상점가. 센베이·기념품이 끝까지 이어져요.", t: "약 40분", ph: "shopping-arcade"},
+        "as-skytree": { c: "tokyo", a: 2, n: "도쿄 스카이트리", j: "東京スカイツリー", k: "전망대", s: "a", d: "634m 전망대. 아래 상점가도 커서 비 오는 날 대안이 돼요.", t: "약 1시간 30분 · 예약하면 대기가 짧아요", ph: "skytree"},
+        "as-imahan": { c: "tokyo", a: 2, n: "이마한 아사쿠사", j: "今半", k: "스키야키", s: "ld", d: "얇게 썬 소고기를 달콤짭짤하게 익혀 먹는 스키야키. 점심 세트가 부담이 적어요.", t: "약 1시간 · 예약 권장", ph: "motsunabe"},
+        "as-daikokuya": { c: "tokyo", a: 2, n: "다이코쿠야 텐동", j: "大黒屋", k: "텐동", s: "l", d: "바삭하게 튀긴 튀김을 밥 위에 올린 텐동 노포. 줄이 길어요.", t: "약 40분 · 11시 오픈", ph: "tempura"},
+        "as-sushizanmai": { c: "tokyo", a: 2, n: "스시잔마이 아사쿠사", j: "すしざんまい", k: "스시", s: "ld", d: "24시간 스시. 늦은 저녁에도 부담 없어요.", t: "약 50분", ph: "sushi"},
+        "as-amayoko": { c: "tokyo", a: 2, n: "아메요코", j: "アメ横", k: "시장", s: "a", d: "우에노역 아래 시장 골목. 건어물·과일·간식이 값싸요.", t: "약 40분", ph: "tsukiji"},
+        "as-ueno": { c: "tokyo", a: 2, n: "우에노 공원·박물관", j: "上野公園", k: "공원", s: "a", d: "공원 안에 국립박물관·서양미술관·동물원이 모여 있어요. 비 오는 날 특히 좋아요.", t: "약 2시간 · 월요일 휴관이 많아요", ph: "shinjuku-gyoen"},
+        "as-yanaka": { c: "tokyo", a: 2, n: "야나카 긴자", j: "谷中銀座", k: "거리", s: "a", d: "옛 정취가 남은 상점가. 고양이 가게와 간식집이 많아요.", t: "약 40분", ph: "shopping-arcade"},
+        "as-kappabashi": { c: "tokyo", a: 2, n: "가파바시 도구가", j: "かっぱ橋道具街", k: "거리", s: "ma", d: "주방용품·식칼 거리. 일본 그릇을 사 오기 좋아요.", t: "약 40분 · 10시 이후", ph: "shopping-arcade"},
+        "as-sumida": { c: "tokyo", a: 2, n: "스미다 강변", j: "隅田公園", k: "공원", s: "ad", d: "스카이트리를 강 건너에서 보는 산책로. 저녁 조명이 예뻐요.", t: "약 40분", ph: "shinjuku-gyoen"},
+        "as-beer": { c: "tokyo", a: 2, n: "가미야 바", j: "神谷バー", k: "이자카야", s: "d", d: "1880년부터 이어진 전기브란(브랜디+진) 바. 아사쿠사 밤의 명물이에요.", t: "약 1시간 · 현금 결제", ph: "yakitori"},
+        "as-irokawa": { c: "tokyo", a: 2, n: "이로카와", j: "うなぎ色川", k: "장어", s: "d", d: "아사쿠사 장어 노포. 겉은 바삭하고 속은 부드러워요.", t: "약 1시간 · 재료 소진 시 마감", ph: "unagi"},
 
-        "gz-tsukiji": { c: "tokyo", a: 3, n: "츠키지 장외시장", j: "築地場外市場", k: "시장", s: "ml", d: "해산물 덮밥·타마고야키·건어물. 아침 일찍 갈수록 활기차요.", t: "약 1시간 30분 · 대부분 5~14시" },
-        "gz-imperial": { c: "tokyo", a: 3, n: "황거 외원", j: "皇居外苑", k: "공원", s: "ma", d: "넓은 잔디와 소나무. 천천히 걷기 좋아요.", t: "약 40분" },
-        "gz-kabukiza": { c: "tokyo", a: 3, n: "가부키자", j: "歌舞伎座", k: "극장", s: "ma", d: "가부키 전용 극장. 막별로 짧게 볼 수 있고 지하 상점가만 둘러봐도 좋아요.", t: "약 1시간 · 막별 좌석은 당일 판매" },
-        "gz-ginza": { c: "tokyo", a: 3, n: "긴자 주오도리", j: "銀座中央通り", k: "거리", s: "a", d: "백화점과 플래그십이 늘어선 거리. 주말엔 차 없는 거리로 바뀌어요.", t: "약 1시간" },
-        "gz-itoya": { c: "tokyo", a: 3, n: "이토야", j: "伊東屋", k: "문구", s: "a", d: "12층 문구점. 엽서·만년필·기념품 고르기 좋아요.", t: "약 40분" },
-        "gz-hamarikyu": { c: "tokyo", a: 3, n: "하마리큐 정원", j: "浜離宮恩賜庭園", k: "정원", s: "a", d: "바다에 접한 정원. 차실에서 말차 한 잔 마시고 오세요.", t: "약 1시간 · 입장 300엔" },
-        "gz-tokyo-st": { c: "tokyo", a: 3, n: "도쿄역 마루노우치 역사", j: "東京駅丸の内駅舎", k: "건축", s: "a", d: "붉은 벽돌 역사. 앞 광장에서 사진 찍기 좋아요.", t: "약 30분" },
-        "gz-kagari": { c: "tokyo", a: 3, n: "긴자 카가리", j: "銀座 篝", k: "라멘", s: "l", d: "닭 육수를 우유처럼 뽑아낸 토리파이탄 라멘.", t: "약 40분" },
-        "gz-ramen-st": { c: "tokyo", a: 3, n: "도쿄 라멘스트리트", j: "東京ラーメンストリート", k: "라멘", s: "l", d: "도쿄역 안에 유명 라멘집이 모여 있어요. 이동 중 점심에 편해요.", t: "약 40분" },
-        "gz-mitsukoshi": { c: "tokyo", a: 3, n: "긴자 미츠코시", j: "三越銀座", k: "백화점", s: "a", d: "지하 식품관이 특히 유명. 저녁 할인 시간대도 있어요.", t: "약 45분" },
-        "gz-rengatei": { c: "tokyo", a: 3, n: "렌가테이", j: "煉瓦亭", k: "요쇼쿠", s: "d", d: "1895년 문을 연 양식당. 돈카츠·오므라이스의 원조 격이에요.", t: "약 1시간 · 예약 불가" },
-        "gz-lion": { c: "tokyo", a: 3, n: "긴자 라이온", j: "銀座ライオン", k: "맥주홀", s: "d", d: "1934년부터 이어진 맥주홀. 생맥주와 양식이 무난해요.", t: "약 1시간" },
-        "gz-corrido": { c: "tokyo", a: 3, n: "긴자 코리도 거리", j: "コリドー街", k: "이자카야 골목", s: "d", d: "신바시 쪽 고가 아래로 이자카야·야키토리 집이 이어져요.", t: "약 1시간 30분" },
+        "gz-tsukiji": { c: "tokyo", a: 3, n: "츠키지 장외시장", j: "築地場外市場", k: "시장", s: "ml", d: "해산물 덮밥·타마고야키·건어물. 아침 일찍 갈수록 활기차요.", t: "약 1시간 30분 · 대부분 5~14시", ph: "tsukiji"},
+        "gz-imperial": { c: "tokyo", a: 3, n: "황거 외원", j: "皇居外苑", k: "공원", s: "ma", d: "넓은 잔디와 소나무. 천천히 걷기 좋아요.", t: "약 40분", ph: "shinjuku-gyoen"},
+        "gz-kabukiza": { c: "tokyo", a: 3, n: "가부키자", j: "歌舞伎座", k: "극장", s: "ma", d: "가부키 전용 극장. 막별로 짧게 볼 수 있고 지하 상점가만 둘러봐도 좋아요.", t: "약 1시간 · 막별 좌석은 당일 판매", ph: "museum"},
+        "gz-ginza": { c: "tokyo", a: 3, n: "긴자 주오도리", j: "銀座中央通り", k: "거리", s: "a", d: "백화점과 플래그십이 늘어선 거리. 주말엔 차 없는 거리로 바뀌어요.", t: "약 1시간", ph: "shopping-arcade"},
+        "gz-itoya": { c: "tokyo", a: 3, n: "이토야", j: "伊東屋", k: "문구", s: "a", d: "12층 문구점. 엽서·만년필·기념품 고르기 좋아요.", t: "약 40분", ph: "shopping-arcade"},
+        "gz-hamarikyu": { c: "tokyo", a: 3, n: "하마리큐 정원", j: "浜離宮恩賜庭園", k: "정원", s: "a", d: "바다에 접한 정원. 차실에서 말차 한 잔 마시고 오세요.", t: "약 1시간 · 입장 300엔", ph: "shinjuku-gyoen"},
+        "gz-tokyo-st": { c: "tokyo", a: 3, n: "도쿄역 마루노우치 역사", j: "東京駅丸の内駅舎", k: "건축", s: "a", d: "붉은 벽돌 역사. 앞 광장에서 사진 찍기 좋아요.", t: "약 30분", ph: "tokyo-station"},
+        "gz-kagari": { c: "tokyo", a: 3, n: "긴자 카가리", j: "銀座 篝", k: "라멘", s: "l", d: "닭 육수를 우유처럼 뽑아낸 토리파이탄 라멘.", t: "약 40분", ph: "ramen"},
+        "gz-ramen-st": { c: "tokyo", a: 3, n: "도쿄 라멘스트리트", j: "東京ラーメンストリート", k: "라멘", s: "l", d: "도쿄역 안에 유명 라멘집이 모여 있어요. 이동 중 점심에 편해요.", t: "약 40분", ph: "ramen"},
+        "gz-mitsukoshi": { c: "tokyo", a: 3, n: "긴자 미츠코시", j: "三越銀座", k: "백화점", s: "a", d: "지하 식품관이 특히 유명. 저녁 할인 시간대도 있어요.", t: "약 45분", ph: "shopping-arcade"},
+        "gz-rengatei": { c: "tokyo", a: 3, n: "렌가테이", j: "煉瓦亭", k: "요쇼쿠", s: "d", d: "1895년 문을 연 양식당. 돈카츠·오므라이스의 원조 격이에요.", t: "약 1시간 · 예약 불가", ph: "tonkatsu"},
+        "gz-lion": { c: "tokyo", a: 3, n: "긴자 라이온", j: "銀座ライオン", k: "맥주홀", s: "d", d: "1934년부터 이어진 맥주홀. 생맥주와 양식이 무난해요.", t: "약 1시간", ph: "yakitori"},
+        "gz-corrido": { c: "tokyo", a: 3, n: "긴자 코리도 거리", j: "コリドー街", k: "이자카야 골목", s: "d", d: "신바시 쪽 고가 아래로 이자카야·야키토리 집이 이어져요.", t: "약 1시간 30분", ph: "yakitori"},
 
-        "rp-tokyotower": { c: "tokyo", a: 4, n: "도쿄 타워", j: "東京タワー", k: "전망대", s: "ad", d: "333m 빨간 타워. 밤 조명이 켜지면 아래에서 올려다보는 게 더 예뻐요.", t: "약 1시간 · 전망대는 입장료 있음" },
-        "rp-shiba": { c: "tokyo", a: 4, n: "시바 공원", j: "芝公園", k: "공원", s: "ma", d: "타워를 가장 가까이에서 보는 공원. 아침 산책이 좋아요.", t: "약 30분" },
-        "rp-roppongi": { c: "tokyo", a: 4, n: "롯폰기 힐스 전망대", j: "六本木ヒルズ展望台", k: "전망대", s: "ad", d: "도쿄시티뷰에서 도쿄 타워와 시내를 한눈에. 야경이 특히 좋아요.", t: "약 1시간" },
-        "rp-mori": { c: "tokyo", a: 4, n: "모리 미술관", j: "森美術館", k: "미술관", s: "a", d: "현대미술 전시. 전망대와 같은 건물이라 함께 보기 좋아요.", t: "약 1시간 30분 · 화요일 휴관" },
-        "rp-nact": { c: "tokyo", a: 4, n: "국립신미술관", j: "国立新美術館", k: "미술관", s: "a", d: "유리 곡면이 인상적인 미술관. 큰 기획전을 열어요.", t: "약 1시간 · 화요일 휴관" },
-        "rp-teamlab": { c: "tokyo", a: 4, n: "teamLab Planets", j: "チームラボプラネッツ", k: "체험", s: "ma", d: "맨발로 걷는 디지털 아트. 아이가 특히 좋아해요.", t: "약 2시간 · 사전 예약 필수" },
-        "rp-odaiba": { c: "tokyo", a: 4, n: "오다이바 해변공원", j: "お台場海浜公園", k: "공원", s: "ad", d: "레인보우 브리지가 보이는 해변. 노을 시간대가 좋아요.", t: "약 40분" },
-        "rp-gundam": { c: "tokyo", a: 4, n: "유니콘 건담상", j: "ユニコーンガンダム像", k: "명소", s: "a", d: "다이버시티 도쿄 플라자 앞 20m 건담. 정해진 시간에 움직여요.", t: "약 20분" },
-        "rp-azabu": { c: "tokyo", a: 4, n: "아자부주반 상점가", j: "麻布十番商店街", k: "거리", s: "ld", d: "오래된 상점가. 타코야키·쌀과자·과일집이 뒤섞여 있어요.", t: "약 40분" },
-        "rp-nodaiwa": { c: "tokyo", a: 4, n: "노다이와", j: "野田岩", k: "장어", s: "l", d: "200년 넘은 장어 노포. 쪄서 굽는 간토식 장어덮밥이에요.", t: "약 1시간 · 예약 권장" },
-        "rp-tsurutontan": { c: "tokyo", a: 4, n: "츠루톤탄 롯폰기", j: "つるとんたん", k: "우동", s: "d", d: "롯폰기에서 늦게까지 하는 우동집. 야경 보고 들르기 좋아요.", t: "약 45분" },
-        "rp-midtown": { c: "tokyo", a: 4, n: "도쿄 미드타운", j: "東京ミッドタウン", k: "쇼핑", s: "ma", d: "정원과 디자인숍, 21_21 디자인 사이트가 모여 있어요. 아침 산책로도 좋아요.", t: "약 1시간" },
-        "rp-aquacity": { c: "tokyo", a: 4, n: "아쿠아시티 오다이바", j: "アクアシティお台場", k: "쇼핑", s: "la", d: "오다이바 쇼핑몰. 푸드코트에서 바다를 보며 점심을 먹어요.", t: "약 1시간" },
+        "rp-tokyotower": { c: "tokyo", a: 4, n: "도쿄 타워", j: "東京タワー", k: "전망대", s: "ad", d: "333m 빨간 타워. 밤 조명이 켜지면 아래에서 올려다보는 게 더 예뻐요.", t: "약 1시간 · 전망대는 입장료 있음", ph: "tokyo-tower"},
+        "rp-shiba": { c: "tokyo", a: 4, n: "시바 공원", j: "芝公園", k: "공원", s: "ma", d: "타워를 가장 가까이에서 보는 공원. 아침 산책이 좋아요.", t: "약 30분", ph: "shinjuku-gyoen"},
+        "rp-roppongi": { c: "tokyo", a: 4, n: "롯폰기 힐스 전망대", j: "六本木ヒルズ展望台", k: "전망대", s: "ad", d: "도쿄시티뷰에서 도쿄 타워와 시내를 한눈에. 야경이 특히 좋아요.", t: "약 1시간", ph: "night-view"},
+        "rp-mori": { c: "tokyo", a: 4, n: "모리 미술관", j: "森美術館", k: "미술관", s: "a", d: "현대미술 전시. 전망대와 같은 건물이라 함께 보기 좋아요.", t: "약 1시간 30분 · 화요일 휴관", ph: "museum"},
+        "rp-nact": { c: "tokyo", a: 4, n: "국립신미술관", j: "国立新美術館", k: "미술관", s: "a", d: "유리 곡면이 인상적인 미술관. 큰 기획전을 열어요.", t: "약 1시간 · 화요일 휴관", ph: "museum"},
+        "rp-teamlab": { c: "tokyo", a: 4, n: "teamLab Planets", j: "チームラボプラネッツ", k: "체험", s: "ma", d: "맨발로 걷는 디지털 아트. 아이가 특히 좋아해요.", t: "약 2시간 · 사전 예약 필수", ph: "museum"},
+        "rp-odaiba": { c: "tokyo", a: 4, n: "오다이바 해변공원", j: "お台場海浜公園", k: "공원", s: "ad", d: "레인보우 브리지가 보이는 해변. 노을 시간대가 좋아요.", t: "약 40분", ph: "night-view"},
+        "rp-gundam": { c: "tokyo", a: 4, n: "유니콘 건담상", j: "ユニコーンガンダム像", k: "명소", s: "a", d: "다이버시티 도쿄 플라자 앞 20m 건담. 정해진 시간에 움직여요.", t: "약 20분", ph: "night-view"},
+        "rp-azabu": { c: "tokyo", a: 4, n: "아자부주반 상점가", j: "麻布十番商店街", k: "거리", s: "ld", d: "오래된 상점가. 타코야키·쌀과자·과일집이 뒤섞여 있어요.", t: "약 40분", ph: "shopping-arcade"},
+        "rp-nodaiwa": { c: "tokyo", a: 4, n: "노다이와", j: "野田岩", k: "장어", s: "l", d: "200년 넘은 장어 노포. 쪄서 굽는 간토식 장어덮밥이에요.", t: "약 1시간 · 예약 권장", ph: "unagi"},
+        "rp-tsurutontan": { c: "tokyo", a: 4, n: "츠루톤탄 롯폰기", j: "つるとんたん", k: "우동", s: "d", d: "롯폰기에서 늦게까지 하는 우동집. 야경 보고 들르기 좋아요.", t: "약 45분", ph: "udon"},
+        "rp-midtown": { c: "tokyo", a: 4, n: "도쿄 미드타운", j: "東京ミッドタウン", k: "쇼핑", s: "ma", d: "정원과 디자인숍, 21_21 디자인 사이트가 모여 있어요. 아침 산책로도 좋아요.", t: "약 1시간", ph: "shopping-arcade"},
+        "rp-aquacity": { c: "tokyo", a: 4, n: "아쿠아시티 오다이바", j: "アクアシティお台場", k: "쇼핑", s: "la", d: "오다이바 쇼핑몰. 푸드코트에서 바다를 보며 점심을 먹어요.", t: "약 1시간", ph: "shopping-arcade"},
 
-        "kj-ghibli": { c: "tokyo", a: 5, n: "미타카의 숲 지브리 미술관", j: "三鷹の森ジブリ美術館", k: "미술관", s: "ma", d: "지브리 작품 세계를 그대로 옮긴 미술관. 날짜·시간 지정 예약제예요.", t: "약 2시간 · 사전 예약 필수" },
-        "kj-inokashira": { c: "tokyo", a: 5, n: "이노카시라 공원", j: "井の頭公園", k: "공원", s: "ma", d: "호수와 숲이 있는 공원. 보트를 타거나 공원 안 동물원에도 갈 수 있어요.", t: "약 1시간" },
-        "kj-sato": { c: "tokyo", a: 5, n: "사토 멘치카츠", j: "吉祥寺さとう", k: "멘치카츠", s: "l", d: "기치조지 명물 멘치카츠. 고기 덩어리를 통째로 튀겨 소스에 찍어 먹어요.", t: "약 30분 · 줄이 길어요" },
-        "kj-iseya": { c: "tokyo", a: 5, n: "이세야 총본점", j: "いせや総本店", k: "야키토리", s: "ld", d: "기치조지에서 90년 넘은 야키토리 노포. 낮부터 연기가 납니다.", t: "약 1시간 · 현금" },
-        "kj-starbucks": { c: "tokyo", a: 5, n: "스타벅스 리저브 로스터리", j: "スターバックス リザーブ ロースタリー東京", k: "카페", s: "a", d: "메구로 강변 대형 로스터리. 4층 규모라 줄이 빨리 빠져요.", t: "약 50분" },
-        "kj-tsutaya": { c: "tokyo", a: 5, n: "다이칸야마 츠타야 서점", j: "代官山蔦屋書店", k: "서점", s: "ma", d: "서점·카페·잡화가 이어진 공간. 비 오는 날 산책 대안이에요.", t: "약 50분" },
-        "kj-nakameguro": { c: "tokyo", a: 5, n: "나카메구로", j: "中目黒", k: "거리", s: "ad", d: "메구로 강을 따라 카페와 편집숍. 저녁엔 조용한 골목 산책이 좋아요.", t: "약 50분" },
-        "kj-harmonica": { c: "tokyo", a: 5, n: "하모니카 요코초", j: "ハーモニカ横丁", k: "이자카야 골목", s: "d", d: "기치조지역 옆 골목. 작은 가게가 빽빽하게 붙어 있어요.", t: "약 1시간 30분" },
-        "kj-atre": { c: "tokyo", a: 5, n: "아트레 기치조지", j: "アトレ吉祥寺", k: "쇼핑", s: "la", d: "기치조지역과 바로 이어진 상점가. 식당가가 있어 비 오는 날 편해요.", t: "약 50분" },
+        "kj-ghibli": { c: "tokyo", a: 5, n: "미타카의 숲 지브리 미술관", j: "三鷹の森ジブリ美術館", k: "미술관", s: "ma", d: "지브리 작품 세계를 그대로 옮긴 미술관. 날짜·시간 지정 예약제예요.", t: "약 2시간 · 사전 예약 필수", ph: "museum"},
+        "kj-inokashira": { c: "tokyo", a: 5, n: "이노카시라 공원", j: "井の頭公園", k: "공원", s: "ma", d: "호수와 숲이 있는 공원. 보트를 타거나 공원 안 동물원에도 갈 수 있어요.", t: "약 1시간", ph: "shinjuku-gyoen"},
+        "kj-sato": { c: "tokyo", a: 5, n: "사토 멘치카츠", j: "吉祥寺さとう", k: "멘치카츠", s: "l", d: "기치조지 명물 멘치카츠. 고기 덩어리를 통째로 튀겨 소스에 찍어 먹어요.", t: "약 30분 · 줄이 길어요", ph: "tonkatsu"},
+        "kj-iseya": { c: "tokyo", a: 5, n: "이세야 총본점", j: "いせや総本店", k: "야키토리", s: "ld", d: "기치조지에서 90년 넘은 야키토리 노포. 낮부터 연기가 납니다.", t: "약 1시간 · 현금", ph: "yakitori"},
+        "kj-starbucks": { c: "tokyo", a: 5, n: "스타벅스 리저브 로스터리", j: "スターバックス リザーブ ロースタリー東京", k: "카페", s: "a", d: "메구로 강변 대형 로스터리. 4층 규모라 줄이 빨리 빠져요.", t: "약 50분", ph: "matcha"},
+        "kj-tsutaya": { c: "tokyo", a: 5, n: "다이칸야마 츠타야 서점", j: "代官山蔦屋書店", k: "서점", s: "ma", d: "서점·카페·잡화가 이어진 공간. 비 오는 날 산책 대안이에요.", t: "약 50분", ph: "shopping-arcade"},
+        "kj-nakameguro": { c: "tokyo", a: 5, n: "나카메구로", j: "中目黒", k: "거리", s: "ad", d: "메구로 강을 따라 카페와 편집숍. 저녁엔 조용한 골목 산책이 좋아요.", t: "약 50분", ph: "shopping-arcade"},
+        "kj-harmonica": { c: "tokyo", a: 5, n: "하모니카 요코초", j: "ハーモニカ横丁", k: "이자카야 골목", s: "d", d: "기치조지역 옆 골목. 작은 가게가 빽빽하게 붙어 있어요.", t: "약 1시간 30분", ph: "yakitori"},
+        "kj-atre": { c: "tokyo", a: 5, n: "아트레 기치조지", j: "アトレ吉祥寺", k: "쇼핑", s: "la", d: "기치조지역과 바로 이어진 상점가. 식당가가 있어 비 오는 날 편해요.", t: "약 50분", ph: "shopping-arcade"},
 
         /* ── 오사카 ───────────────────────────── */
-        "nb-kuromon": { c: "osaka", a: 0, n: "쿠로몬 시장", j: "黒門市場", k: "시장", s: "ml", d: "해산물 꼬치·과일·타코야키. 아침에 갈수록 활기가 넘쳐요.", t: "약 1시간 · 9~17시" },
-        "nb-dotonbori": { c: "osaka", a: 0, n: "도톤보리", j: "道頓堀", k: "거리", s: "ad", d: "운하 양쪽으로 간판이 겹겹이. 저녁에 불이 켜지면 사진이 잘 나와요.", t: "약 40분" },
-        "nb-gllico": { c: "osaka", a: 0, n: "글리코 사인", j: "グリコ看板", k: "명소", s: "a", d: "도톤보리의 상징. 에비스바시 다리에서 정면으로 보여요.", t: "약 10분" },
-        "nb-shinsaibashi": { c: "osaka", a: 0, n: "신사이바시스지 상점가", j: "心斎橋筋商店街", k: "거리", s: "a", d: "600m 아케이드. 비가 와도 쇼핑할 수 있어요.", t: "약 1시간" },
-        "nb-amerikamura": { c: "osaka", a: 0, n: "아메리카무라", j: "アメリカ村", k: "거리", s: "a", d: "빈티지숍과 스트리트 패션. 신사이바시에서 걸어서 10분이에요.", t: "약 40분" },
-        "nb-mizuno": { c: "osaka", a: 0, n: "미즈노", j: "美津の", k: "오코노미야키", s: "l", d: "도톤보리 오코노미야키 노포. 돼지고기·해산물이 든 '미즈노야키'가 대표예요.", t: "약 50분 · 줄이 길어요" },
-        "nb-wanaka": { c: "osaka", a: 0, n: "와나카 타코야키", j: "たこ焼きわなか", k: "타코야키", s: "l", d: "겉은 바삭, 속은 촉촉한 타코야키. 도톤보리에서 한 줄 세우면 돼요.", t: "약 20분" },
-        "nb-ichiran": { c: "osaka", a: 0, n: "이치란 도톤보리", j: "一蘭 道頓堀", k: "라멘", s: "ld", d: "하카타식 돈코츠 라멘. 1인 좌석이라 혼자서도 편해요.", t: "약 40분 · 24시간" },
-        "nb-jiyuken": { c: "osaka", a: 0, n: "지유켄", j: "自由軒", k: "카레", s: "l", d: "1912년 창업. 달걀을 비벼 먹는 명물 카레라이스예요.", t: "약 30분" },
-        "nb-horai": { c: "osaka", a: 0, n: "551蓬莱", j: "551蓬莱", k: "부타만", s: "l", d: "돼지고기 만두 '부타만'. 줄 서서 사서 길에서 먹는 맛이에요.", t: "약 15분" },
-        "nb-kani": { c: "osaka", a: 0, n: "카니도라쿠", j: "かに道楽", k: "게요리", s: "d", d: "도톤보리 큰 게 간판의 그 집. 게 코스가 여럿이에요.", t: "약 1시간 30분 · 예약 권장" },
-        "nb-hozenji": { c: "osaka", a: 0, n: "호젠지 요코초", j: "法善寺横丁", k: "이자카야 골목", s: "d", d: "돌바닥 좁은 골목. 물을 뿌려 기도하는 미즈카케 후도가 있어요.", t: "약 1시간" },
-        "nb-hariju": { c: "osaka", a: 0, n: "하리주", j: "はり重", k: "스키야키", s: "d", d: "1919년 창업한 소고기 전문점. 스키야키와 규동이 대표예요.", t: "약 1시간 30분" },
-        "nb-parks": { c: "osaka", a: 0, n: "난바 파크스", j: "なんばパークス", k: "쇼핑", s: "ma", d: "루프탑 정원이 있는 쇼핑몰. 저녁까지 편하게 시간을 보내요.", t: "약 1시간" },
-        "nb-denden": { c: "osaka", a: 0, n: "닛폰바시 덴덴타운", j: "でんでんタウン", k: "상점가", s: "ma", d: "전자제품·오타쿠 상가. 10시 이후 문을 열어요.", t: "약 1시간" },
+        "nb-kuromon": { c: "osaka", a: 0, n: "쿠로몬 시장", j: "黒門市場", k: "시장", s: "ml", d: "해산물 꼬치·과일·타코야키. 아침에 갈수록 활기가 넘쳐요.", t: "약 1시간 · 9~17시", ph: "kuromon"},
+        "nb-dotonbori": { c: "osaka", a: 0, n: "도톤보리", j: "道頓堀", k: "거리", s: "ad", d: "운하 양쪽으로 간판이 겹겹이. 저녁에 불이 켜지면 사진이 잘 나와요.", t: "약 40분", ph: "dotonbori"},
+        "nb-gllico": { c: "osaka", a: 0, n: "글리코 사인", j: "グリコ看板", k: "명소", s: "a", d: "도톤보리의 상징. 에비스바시 다리에서 정면으로 보여요.", t: "약 10분", ph: "dotonbori"},
+        "nb-shinsaibashi": { c: "osaka", a: 0, n: "신사이바시스지 상점가", j: "心斎橋筋商店街", k: "거리", s: "a", d: "600m 아케이드. 비가 와도 쇼핑할 수 있어요.", t: "약 1시간", ph: "shopping-arcade"},
+        "nb-amerikamura": { c: "osaka", a: 0, n: "아메리카무라", j: "アメリカ村", k: "거리", s: "a", d: "빈티지숍과 스트리트 패션. 신사이바시에서 걸어서 10분이에요.", t: "약 40분", ph: "shopping-arcade"},
+        "nb-mizuno": { c: "osaka", a: 0, n: "미즈노", j: "美津の", k: "오코노미야키", s: "l", d: "도톤보리 오코노미야키 노포. 돼지고기·해산물이 든 '미즈노야키'가 대표예요.", t: "약 50분 · 줄이 길어요", ph: "okonomiyaki"},
+        "nb-wanaka": { c: "osaka", a: 0, n: "와나카 타코야키", j: "たこ焼きわなか", k: "타코야키", s: "l", d: "겉은 바삭, 속은 촉촉한 타코야키. 도톤보리에서 한 줄 세우면 돼요.", t: "약 20분", ph: "takoyaki"},
+        "nb-ichiran": { c: "osaka", a: 0, n: "이치란 도톤보리", j: "一蘭 道頓堀", k: "라멘", s: "ld", d: "하카타식 돈코츠 라멘. 1인 좌석이라 혼자서도 편해요.", t: "약 40분 · 24시간", ph: "ramen"},
+        "nb-jiyuken": { c: "osaka", a: 0, n: "지유켄", j: "自由軒", k: "카레", s: "l", d: "1912년 창업. 달걀을 비벼 먹는 명물 카레라이스예요.", t: "약 30분", ph: "tonkatsu"},
+        "nb-horai": { c: "osaka", a: 0, n: "551蓬莱", j: "551蓬莱", k: "부타만", s: "l", d: "돼지고기 만두 '부타만'. 줄 서서 사서 길에서 먹는 맛이에요.", t: "약 15분", ph: "takoyaki"},
+        "nb-kani": { c: "osaka", a: 0, n: "카니도라쿠", j: "かに道楽", k: "게요리", s: "d", d: "도톤보리 큰 게 간판의 그 집. 게 코스가 여럿이에요.", t: "약 1시간 30분 · 예약 권장", ph: "sushi"},
+        "nb-hozenji": { c: "osaka", a: 0, n: "호젠지 요코초", j: "法善寺横丁", k: "이자카야 골목", s: "d", d: "돌바닥 좁은 골목. 물을 뿌려 기도하는 미즈카케 후도가 있어요.", t: "약 1시간", ph: "yakitori"},
+        "nb-hariju": { c: "osaka", a: 0, n: "하리주", j: "はり重", k: "스키야키", s: "d", d: "1919년 창업한 소고기 전문점. 스키야키와 규동이 대표예요.", t: "약 1시간 30분", ph: "motsunabe"},
+        "nb-parks": { c: "osaka", a: 0, n: "난바 파크스", j: "なんばパークス", k: "쇼핑", s: "ma", d: "루프탑 정원이 있는 쇼핑몰. 저녁까지 편하게 시간을 보내요.", t: "약 1시간", ph: "shopping-arcade"},
+        "nb-denden": { c: "osaka", a: 0, n: "닛폰바시 덴덴타운", j: "でんでんタウン", k: "상점가", s: "ma", d: "전자제품·오타쿠 상가. 10시 이후 문을 열어요.", t: "약 1시간", ph: "shopping-arcade"},
 
-        "um-osaka-st": { c: "osaka", a: 1, n: "오사카역", j: "大阪駅", k: "건축", s: "ma", d: "역 위로 거대한 지붕과 광장. 그랜드 프론트와 이어져 있어요.", t: "약 30분" },
-        "um-skybuilding": { c: "osaka", a: 1, n: "우메다 스카이빌딩 공중정원", j: "梅田スカイビル空中庭園", k: "전망대", s: "ad", d: "173m 공중정원. 두 빌딩을 잇는 다리에서 야경을 봐요.", t: "약 1시간" },
-        "um-hepfive": { c: "osaka", a: 1, n: "HEP FIVE 관람차", j: "ヘップファイブ", k: "명소", s: "a", d: "건물 위 빨간 관람차. 15분쯤 천천히 돌아요.", t: "약 30분" },
-        "um-grandfront": { c: "osaka", a: 1, n: "그랜드 프론트 오사카", j: "グランフロント", k: "쇼핑", s: "a", d: "오사카역 위 대형 몰. 식당가가 넓어 저녁까지 해결돼요.", t: "약 1시간" },
-        "um-nakanoshima": { c: "osaka", a: 1, n: "나카노시마", j: "中之島", k: "거리", s: "ma", d: "강 사이 섬에 클래식한 건물이 늘어선 산책로.", t: "약 50분" },
-        "um-nakanoshima-museum": { c: "osaka", a: 1, n: "오사카 나카노시마 미술관", j: "大阪中之島美術館", k: "미술관", s: "a", d: "2022년 개관한 검은 건물 미술관. 기획전이 좋아요.", t: "약 1시간 30분 · 월요일 휴관" },
-        "um-yukari": { c: "osaka", a: 1, n: "유카리", j: "お好み焼きゆかり", k: "오코노미야키", s: "l", d: "오사카식 오코노미야키 전문점. 우메다에 지점이 여럿이에요.", t: "약 45분" },
-        "um-mimiu": { c: "osaka", a: 1, n: "미미우", j: "美々卯", k: "우동", s: "l", d: "오사카 우동·우스타니 노포. 점심 정식이 든든해요.", t: "약 50분" },
-        "um-hankyu": { c: "osaka", a: 1, n: "한큐백화점 지하", j: "阪急百貨店", k: "백화점", s: "l", d: "지하 식품관 '한큐 푸드'가 유명. 도시락을 사서 나카노시마에서 먹어도 좋아요.", t: "약 40분" },
-        "um-shokudogai": { c: "osaka", a: 1, n: "신우메다 식도가이", j: "新梅田食道街", k: "이자카야 골목", s: "d", d: "오사카역 옆 좁은 골목에 가게 수십 곳. 서서 먹는 집도 많아요.", t: "약 1시간" },
-        "um-science": { c: "osaka", a: 1, n: "오사카시 과학관", j: "大阪市立科学館", k: "박물관", s: "ma", d: "나카노시마 과학관. 플라네타리움과 체험 전시가 있어요.", t: "약 1시간 30분 · 월요일 휴관" },
-        "um-kitashinchi": { c: "osaka", a: 1, n: "기타신치", j: "北新地", k: "이자카야 골목", s: "d", d: "오사카역 남쪽의 요리·술집 거리. 예약하고 가는 집이 많아요.", t: "약 1시간 30분" },
+        "um-osaka-st": { c: "osaka", a: 1, n: "오사카역", j: "大阪駅", k: "건축", s: "ma", d: "역 위로 거대한 지붕과 광장. 그랜드 프론트와 이어져 있어요.", t: "약 30분", ph: "tokyo-station"},
+        "um-skybuilding": { c: "osaka", a: 1, n: "우메다 스카이빌딩 공중정원", j: "梅田スカイビル空中庭園", k: "전망대", s: "ad", d: "173m 공중정원. 두 빌딩을 잇는 다리에서 야경을 봐요.", t: "약 1시간", ph: "night-view"},
+        "um-hepfive": { c: "osaka", a: 1, n: "HEP FIVE 관람차", j: "ヘップファイブ", k: "명소", s: "a", d: "건물 위 빨간 관람차. 15분쯤 천천히 돌아요.", t: "약 30분", ph: "night-view"},
+        "um-grandfront": { c: "osaka", a: 1, n: "그랜드 프론트 오사카", j: "グランフロント", k: "쇼핑", s: "a", d: "오사카역 위 대형 몰. 식당가가 넓어 저녁까지 해결돼요.", t: "약 1시간", ph: "shopping-arcade"},
+        "um-nakanoshima": { c: "osaka", a: 1, n: "나카노시마", j: "中之島", k: "거리", s: "ma", d: "강 사이 섬에 클래식한 건물이 늘어선 산책로.", t: "약 50분", ph: "night-view"},
+        "um-nakanoshima-museum": { c: "osaka", a: 1, n: "오사카 나카노시마 미술관", j: "大阪中之島美術館", k: "미술관", s: "a", d: "2022년 개관한 검은 건물 미술관. 기획전이 좋아요.", t: "약 1시간 30분 · 월요일 휴관", ph: "museum"},
+        "um-yukari": { c: "osaka", a: 1, n: "유카리", j: "お好み焼きゆかり", k: "오코노미야키", s: "l", d: "오사카식 오코노미야키 전문점. 우메다에 지점이 여럿이에요.", t: "약 45분", ph: "okonomiyaki"},
+        "um-mimiu": { c: "osaka", a: 1, n: "미미우", j: "美々卯", k: "우동", s: "l", d: "오사카 우동·우스타니 노포. 점심 정식이 든든해요.", t: "약 50분", ph: "udon"},
+        "um-hankyu": { c: "osaka", a: 1, n: "한큐백화점 지하", j: "阪急百貨店", k: "백화점", s: "l", d: "지하 식품관 '한큐 푸드'가 유명. 도시락을 사서 나카노시마에서 먹어도 좋아요.", t: "약 40분", ph: "matcha"},
+        "um-shokudogai": { c: "osaka", a: 1, n: "신우메다 식도가이", j: "新梅田食道街", k: "이자카야 골목", s: "d", d: "오사카역 옆 좁은 골목에 가게 수십 곳. 서서 먹는 집도 많아요.", t: "약 1시간", ph: "yakitori"},
+        "um-science": { c: "osaka", a: 1, n: "오사카시 과학관", j: "大阪市立科学館", k: "박물관", s: "ma", d: "나카노시마 과학관. 플라네타리움과 체험 전시가 있어요.", t: "약 1시간 30분 · 월요일 휴관", ph: "museum"},
+        "um-kitashinchi": { c: "osaka", a: 1, n: "기타신치", j: "北新地", k: "이자카야 골목", s: "d", d: "오사카역 남쪽의 요리·술집 거리. 예약하고 가는 집이 많아요.", t: "약 1시간 30분", ph: "yakitori"},
 
-        "sn-tsutenkaku": { c: "osaka", a: 2, n: "츠텐카쿠", j: "通天閣", k: "전망대", s: "ad", d: "신세카이의 상징. 전망대에서 시내가 내려다보여요.", t: "약 50분" },
-        "sn-shinsekai": { c: "osaka", a: 2, n: "신세카이", j: "新世界", k: "거리", s: "ld", d: "쿠시카츠 집과 간판이 빽빽한 거리. 밤이 더 활기차요.", t: "약 1시간" },
-        "sn-janjan": { c: "osaka", a: 2, n: "잔잔 요코초", j: "ジャンジャン横丁", k: "이자카야 골목", s: "ld", d: "신세카이의 옛 골목. 서서 먹는 쿠시카츠·삿포로 라멘집이 있어요.", t: "약 1시간" },
-        "sn-daruma": { c: "osaka", a: 2, n: "다루마 쿠시카츠", j: "串カツだるま", k: "쿠시카츠", s: "ld", d: "신세카이 쿠시카츠 본점. 소스를 두 번 찍으면 안 되는 규칙이 있어요.", t: "약 50분 · 현금" },
-        "sn-abeno": { c: "osaka", a: 2, n: "아베노 하루카스", j: "あべのハルカス", k: "전망대", s: "a", d: "300m 전망대 '하루카스 300'. 오사카 시내를 통째로 내려다봐요.", t: "약 1시간" },
-        "sn-tennoji": { c: "osaka", a: 2, n: "텐노지 공원", j: "天王寺公園", k: "공원", s: "a", d: "공원·동물원·미술관이 한데 모여 있어요. 가족이면 여기서 반나절.", t: "약 1시간 30분" },
-        "sn-shitennoji": { c: "osaka", a: 2, n: "시텐노지", j: "四天王寺", k: "사찰", s: "ma", d: "593년 창건. 일본에서 가장 오래된 관사 가운데 하나예요.", t: "약 40분" },
-        "sn-sumiyoshi": { c: "osaka", a: 2, n: "스미요시타이샤", j: "住吉大社", k: "신사", s: "ma", d: "전국 스미요시 신사의 총본산. 붉은 도리이와 태고 다리가 유명해요.", t: "약 50분" },
-        "sn-isshinji": { c: "osaka", a: 2, n: "잇신지", j: "一心寺", k: "사찰", s: "a", d: "시신을 뼈로 모시는 절. '뼈불상'으로 알려져 있어요.", t: "약 30분" },
-        "sn-spaworld": { c: "osaka", a: 2, n: "스파월드", j: "スパワールド", k: "온천", s: "ad", d: "세계의 대온천을 옮겨 놓은 온천 시설. 여행 중 하루 피로를 풀기 좋아요.", t: "약 2시간" },
-        "sn-zoo": { c: "osaka", a: 2, n: "텐노지 동물원", j: "天王寺動物園", k: "동물원", s: "ma", d: "텐노지 공원 안 동물원. 아이와 반나절 보내기 좋아요.", t: "약 2시간 · 월요일 휴관" },
+        "sn-tsutenkaku": { c: "osaka", a: 2, n: "츠텐카쿠", j: "通天閣", k: "전망대", s: "ad", d: "신세카이의 상징. 전망대에서 시내가 내려다보여요.", t: "약 50분", ph: "tsutenkaku"},
+        "sn-shinsekai": { c: "osaka", a: 2, n: "신세카이", j: "新世界", k: "거리", s: "ld", d: "쿠시카츠 집과 간판이 빽빽한 거리. 밤이 더 활기차요.", t: "약 1시간", ph: "tsutenkaku"},
+        "sn-janjan": { c: "osaka", a: 2, n: "잔잔 요코초", j: "ジャンジャン横丁", k: "이자카야 골목", s: "ld", d: "신세카이의 옛 골목. 서서 먹는 쿠시카츠·삿포로 라멘집이 있어요.", t: "약 1시간", ph: "yakitori"},
+        "sn-daruma": { c: "osaka", a: 2, n: "다루마 쿠시카츠", j: "串カツだるま", k: "쿠시카츠", s: "ld", d: "신세카이 쿠시카츠 본점. 소스를 두 번 찍으면 안 되는 규칙이 있어요.", t: "약 50분 · 현금", ph: "tonkatsu"},
+        "sn-abeno": { c: "osaka", a: 2, n: "아베노 하루카스", j: "あべのハルカス", k: "전망대", s: "a", d: "300m 전망대 '하루카스 300'. 오사카 시내를 통째로 내려다봐요.", t: "약 1시간", ph: "night-view"},
+        "sn-tennoji": { c: "osaka", a: 2, n: "텐노지 공원", j: "天王寺公園", k: "공원", s: "a", d: "공원·동물원·미술관이 한데 모여 있어요. 가족이면 여기서 반나절.", t: "약 1시간 30분", ph: "shinjuku-gyoen"},
+        "sn-shitennoji": { c: "osaka", a: 2, n: "시텐노지", j: "四天王寺", k: "사찰", s: "ma", d: "593년 창건. 일본에서 가장 오래된 관사 가운데 하나예요.", t: "약 40분", ph: "sensoji"},
+        "sn-sumiyoshi": { c: "osaka", a: 2, n: "스미요시타이샤", j: "住吉大社", k: "신사", s: "ma", d: "전국 스미요시 신사의 총본산. 붉은 도리이와 태고 다리가 유명해요.", t: "약 50분", ph: "meiji-jingu"},
+        "sn-isshinji": { c: "osaka", a: 2, n: "잇신지", j: "一心寺", k: "사찰", s: "a", d: "시신을 뼈로 모시는 절. '뼈불상'으로 알려져 있어요.", t: "약 30분", ph: "kiyomizu"},
+        "sn-spaworld": { c: "osaka", a: 2, n: "스파월드", j: "スパワールド", k: "온천", s: "ad", d: "세계의 대온천을 옮겨 놓은 온천 시설. 여행 중 하루 피로를 풀기 좋아요.", t: "약 2시간", ph: "onsen"},
+        "sn-zoo": { c: "osaka", a: 2, n: "텐노지 동물원", j: "天王寺動物園", k: "동물원", s: "ma", d: "텐노지 공원 안 동물원. 아이와 반나절 보내기 좋아요.", t: "약 2시간 · 월요일 휴관", ph: "shinjuku-gyoen"},
 
-        "ok-osakajo": { c: "osaka", a: 3, n: "오사카성", j: "大阪城", k: "성", s: "ma", d: "천수각 8층 전망대에서 시내가 한눈에. 성 안에 역사 전시도 있어요.", t: "약 1시간 30분 · 입장 600엔" },
-        "ok-osakajo-park": { c: "osaka", a: 3, n: "오사카성 공원", j: "大阪城公園", k: "공원", s: "ma", d: "넓은 잔디와 해자. 봄 벚꽃 명소로 유명해요.", t: "약 1시간" },
-        "ok-nishinomaru": { c: "osaka", a: 3, n: "니시노마루 정원", j: "西の丸庭園", k: "정원", s: "a", d: "성 옆 정원. 벚꽃철엔 야간 개장을 해요.", t: "약 40분" },
-        "ok-history": { c: "osaka", a: 3, n: "오사카 역사박물관", j: "大阪歴史博物館", k: "박물관", s: "a", d: "10층에서 고대 오사카 궁전을 실물 크기로 재현해요. 오사카성 바로 옆.", t: "약 1시간 · 화요일 휴관" },
-        "ok-joterrace": { c: "osaka", a: 3, n: "JO-TERRACE OSAKA", j: "JO-TERRACE", k: "카페", s: "la", d: "성 앞 상업시설. 카페·식당이 모여 있어 쉬어 가기 좋아요.", t: "약 40분" },
-        "ok-starbucks": { c: "osaka", a: 3, n: "스타벅스 오사카성공원점", j: "スターバックス 大阪城公園", k: "카페", s: "l", d: "JO-TERRACE 안. 성을 보며 커피 한 잔 하기 좋아요.", t: "약 30분" },
-        "ok-kyobashi": { c: "osaka", a: 3, n: "쿄바시", j: "京橋", k: "이자카야 골목", s: "ld", d: "오사카성에서 한 정거장. 퇴근 후 이자카야·야키니쿠가 몰려 있어요.", t: "약 1시간 30분" },
-        "ok-tsuruhashi": { c: "osaka", a: 3, n: "츠루하시 시장", j: "鶴橋", k: "시장", s: "ad", d: "야키니쿠 골목과 재래시장. 오사카성에서 두 정거장이에요.", t: "약 1시간 30분 · 연기와 냄새 각오" },
-        "ok-cruise": { c: "osaka", a: 3, n: "오사카성 고우라이 유람선", j: "大阪城豪快", k: "체험", s: "a", d: "성 해자를 도는 20분 유람선. 성을 낮게 올려다보는 각도가 색달라요.", t: "약 30분 · 운항일 확인" },
-        "ok-temmangu": { c: "osaka", a: 3, n: "오사카 텐만구", j: "大阪天満宮", k: "신사", s: "ma", d: "텐진마쓰리 때 행렬이 지나가는 신사. 상점가와 붙어 있어요.", t: "약 30분" },
-        "ok-temma": { c: "osaka", a: 3, n: "텐마 이자카야 골목", j: "天満", k: "이자카야 골목", s: "d", d: "오사카성에서 걸어서 20분. 서민적인 술집이 골목마다 이어져요.", t: "약 1시간 30분" },
+        "ok-osakajo": { c: "osaka", a: 3, n: "오사카성", j: "大阪城", k: "성", s: "ma", d: "천수각 8층 전망대에서 시내가 한눈에. 성 안에 역사 전시도 있어요.", t: "약 1시간 30분 · 입장 600엔", ph: "osaka-castle"},
+        "ok-osakajo-park": { c: "osaka", a: 3, n: "오사카성 공원", j: "大阪城公園", k: "공원", s: "ma", d: "넓은 잔디와 해자. 봄 벚꽃 명소로 유명해요.", t: "약 1시간", ph: "shinjuku-gyoen"},
+        "ok-nishinomaru": { c: "osaka", a: 3, n: "니시노마루 정원", j: "西の丸庭園", k: "정원", s: "a", d: "성 옆 정원. 벚꽃철엔 야간 개장을 해요.", t: "약 40분", ph: "osaka-castle"},
+        "ok-history": { c: "osaka", a: 3, n: "오사카 역사박물관", j: "大阪歴史博物館", k: "박물관", s: "a", d: "10층에서 고대 오사카 궁전을 실물 크기로 재현해요. 오사카성 바로 옆.", t: "약 1시간 · 화요일 휴관", ph: "museum"},
+        "ok-joterrace": { c: "osaka", a: 3, n: "JO-TERRACE OSAKA", j: "JO-TERRACE", k: "카페", s: "la", d: "성 앞 상업시설. 카페·식당이 모여 있어 쉬어 가기 좋아요.", t: "약 40분", ph: "matcha"},
+        "ok-starbucks": { c: "osaka", a: 3, n: "스타벅스 오사카성공원점", j: "スターバックス 大阪城公園", k: "카페", s: "l", d: "JO-TERRACE 안. 성을 보며 커피 한 잔 하기 좋아요.", t: "약 30분", ph: "matcha"},
+        "ok-kyobashi": { c: "osaka", a: 3, n: "쿄바시", j: "京橋", k: "이자카야 골목", s: "ld", d: "오사카성에서 한 정거장. 퇴근 후 이자카야·야키니쿠가 몰려 있어요.", t: "약 1시간 30분", ph: "yakitori"},
+        "ok-tsuruhashi": { c: "osaka", a: 3, n: "츠루하시 시장", j: "鶴橋", k: "시장", s: "ad", d: "야키니쿠 골목과 재래시장. 오사카성에서 두 정거장이에요.", t: "약 1시간 30분 · 연기와 냄새 각오", ph: "tsukiji"},
+        "ok-cruise": { c: "osaka", a: 3, n: "오사카성 고우라이 유람선", j: "大阪城豪快", k: "체험", s: "a", d: "성 해자를 도는 20분 유람선. 성을 낮게 올려다보는 각도가 색달라요.", t: "약 30분 · 운항일 확인", ph: "osaka-castle"},
+        "ok-temmangu": { c: "osaka", a: 3, n: "오사카 텐만구", j: "大阪天満宮", k: "신사", s: "ma", d: "텐진마쓰리 때 행렬이 지나가는 신사. 상점가와 붙어 있어요.", t: "약 30분", ph: "meiji-jingu"},
+        "ok-temma": { c: "osaka", a: 3, n: "텐마 이자카야 골목", j: "天満", k: "이자카야 골목", s: "d", d: "오사카성에서 걸어서 20분. 서민적인 술집이 골목마다 이어져요.", t: "약 1시간 30분", ph: "yakitori"},
 
-        "kt-fushimi": { c: "osaka", a: 4, n: "후시미 이나리", j: "伏見稲荷大社", k: "신사", s: "m", d: "도리이가 터널을 이루는 산길. 중턱까지 40분, 정상까지 2시간이에요.", t: "약 1시간 · 이른 아침이 한산" },
-        "kt-kiyomizu": { c: "osaka", a: 4, n: "기요미즈데라", j: "清水寺", k: "사찰", s: "ma", d: "절벽에 세운 본당 '기요미즈노부타이'에서 교토 시내가 내려다보여요.", t: "약 1시간 30분" },
-        "kt-arashiyama": { c: "osaka", a: 4, n: "아라시야마 대나무숲", j: "嵐山竹林", k: "거리", s: "a", d: "대나무 숲길. 아침 일찍 가면 사람이 훨씬 적어요.", t: "약 1시간" },
-        "kt-nishiki": { c: "osaka", a: 4, n: "니시키 시장", j: "錦市場", k: "시장", s: "l", d: "교토의 부엌. 절임·생선·간식 가게가 400m 이어져요.", t: "약 1시간" },
-        "kt-gion": { c: "osaka", a: 4, n: "기온", j: "祇園", k: "거리", s: "ad", d: "하나미코지 돌길. 저녁엔 등불이 켜져 분위기가 확 달라져요.", t: "약 50분 · 사진 예의 주의" },
-        "kt-pontocho": { c: "osaka", a: 4, n: "폰토초", j: "先斗町", k: "골목", s: "d", d: "가모 강변의 좁은 골목. 저녁에 등불 켜진 거리가 예뻐요.", t: "약 40분" },
-        "kt-kyoto-st": { c: "osaka", a: 4, n: "교토역", j: "京都駅", k: "건축", s: "lad", d: "거대한 유리 역사. 이세탄 식당가와 전망 통로가 있어요.", t: "약 30분" },
-        "kt-nara": { c: "osaka", a: 4, n: "나라공원", j: "奈良公園", k: "공원", s: "ma", d: "사슴이 돌아다니는 공원. 아이가 제일 좋아하는 곳이에요.", t: "약 1시간 30분 · 오사카에서 45분" },
-        "kt-todaiji": { c: "osaka", a: 4, n: "도다이지", j: "東大寺", k: "사찰", s: "ma", d: "15m 높이의 대불. 규모에 말문이 막혀요.", t: "약 1시간" },
-        "kt-yudofu": { c: "osaka", a: 4, n: "난젠지 순쇼", j: "南禅寺 順正", k: "유도후", s: "l", d: "교토 두부 요리 '유도후' 전문점. 정원을 보며 먹어요.", t: "약 1시간" },
-        "kt-naramachi": { c: "osaka", a: 4, n: "나라 히가시무키 상점가", j: "東向商店街", k: "상점가", s: "la", d: "나라역 앞 아케이드 상점가. 점심·간식·기념품을 한 번에 해결해요.", t: "약 40분" },
+        "kt-fushimi": { c: "osaka", a: 4, n: "후시미 이나리", j: "伏見稲荷大社", k: "신사", s: "m", d: "도리이가 터널을 이루는 산길. 중턱까지 40분, 정상까지 2시간이에요.", t: "약 1시간 · 이른 아침이 한산", ph: "fushimi-inari"},
+        "kt-kiyomizu": { c: "osaka", a: 4, n: "기요미즈데라", j: "清水寺", k: "사찰", s: "ma", d: "절벽에 세운 본당 '기요미즈노부타이'에서 교토 시내가 내려다보여요.", t: "약 1시간 30분", ph: "kiyomizu"},
+        "kt-arashiyama": { c: "osaka", a: 4, n: "아라시야마 대나무숲", j: "嵐山竹林", k: "거리", s: "a", d: "대나무 숲길. 아침 일찍 가면 사람이 훨씬 적어요.", t: "약 1시간", ph: "arashiyama"},
+        "kt-nishiki": { c: "osaka", a: 4, n: "니시키 시장", j: "錦市場", k: "시장", s: "l", d: "교토의 부엌. 절임·생선·간식 가게가 400m 이어져요.", t: "약 1시간", ph: "kuromon"},
+        "kt-gion": { c: "osaka", a: 4, n: "기온", j: "祇園", k: "거리", s: "ad", d: "하나미코지 돌길. 저녁엔 등불이 켜져 분위기가 확 달라져요.", t: "약 50분 · 사진 예의 주의", ph: "shopping-arcade"},
+        "kt-pontocho": { c: "osaka", a: 4, n: "폰토초", j: "先斗町", k: "골목", s: "d", d: "가모 강변의 좁은 골목. 저녁에 등불 켜진 거리가 예뻐요.", t: "약 40분", ph: "yakitori"},
+        "kt-kyoto-st": { c: "osaka", a: 4, n: "교토역", j: "京都駅", k: "건축", s: "lad", d: "거대한 유리 역사. 이세탄 식당가와 전망 통로가 있어요.", t: "약 30분", ph: "tokyo-station"},
+        "kt-nara": { c: "osaka", a: 4, n: "나라공원", j: "奈良公園", k: "공원", s: "ma", d: "사슴이 돌아다니는 공원. 아이가 제일 좋아하는 곳이에요.", t: "약 1시간 30분 · 오사카에서 45분", ph: "nara-deer"},
+        "kt-todaiji": { c: "osaka", a: 4, n: "도다이지", j: "東大寺", k: "사찰", s: "ma", d: "15m 높이의 대불. 규모에 말문이 막혀요.", t: "약 1시간", ph: "kiyomizu"},
+        "kt-yudofu": { c: "osaka", a: 4, n: "난젠지 순쇼", j: "南禅寺 順正", k: "유도후", s: "l", d: "교토 두부 요리 '유도후' 전문점. 정원을 보며 먹어요.", t: "약 1시간", ph: "motsunabe"},
+        "kt-naramachi": { c: "osaka", a: 4, n: "나라 히가시무키 상점가", j: "東向商店街", k: "상점가", s: "la", d: "나라역 앞 아케이드 상점가. 점심·간식·기념품을 한 번에 해결해요.", t: "약 40분", ph: "shopping-arcade"},
 
         /* ── 후쿠오카 ─────────────────────────── */
-        "hk-hakata-st": { c: "fukuoka", a: 0, n: "하카타역", j: "博多駅", k: "건축", s: "ma", d: "신칸센·지하철이 모이는 역. 데이토스에 라멘·기념품이 몰려 있어요.", t: "약 30분" },
-        "hk-kushida": { c: "fukuoka", a: 0, n: "쿠시다 신사", j: "櫛田神社", k: "신사", s: "ma", d: "하카타 기온 야마카사의 본거지. 거대한 야마카사 장식이 상시 전시돼요.", t: "약 40분" },
-        "hk-tochoji": { c: "fukuoka", a: 0, n: "도초지", j: "東長寺", k: "사찰", s: "ma", d: "일본 최대 목조 좌불상. 지옥·극락 체험 코너도 있어요.", t: "약 40분" },
-        "hk-kawabata": { c: "fukuoka", a: 0, n: "카와바타 상점가", j: "川端商店街", k: "거리", s: "ma", d: "하카타에서 가장 오래된 상점가. 간식·기념품이 값싸요.", t: "약 40분" },
-        "hk-canal": { c: "fukuoka", a: 0, n: "캐널시티 하카타", j: "キャナルシティ博多", k: "쇼핑", s: "ad", d: "운하가 흐르는 대형 몰. 정해진 시간에 분수·빛 쇼를 해요.", t: "약 1시간" },
-        "hk-asia-art": { c: "fukuoka", a: 0, n: "후쿠오카 아시아 미술관", j: "福岡アジア美術館", k: "미술관", s: "a", d: "아시아 현대미술. 캐널시티 바로 옆이라 함께 보기 좋아요.", t: "약 1시간 · 수요일 휴관" },
-        "hk-hakataza": { c: "fukuoka", a: 0, n: "하카타좌", j: "博多座", k: "극장", s: "a", d: "가부키·뮤지컬을 하는 극장. 한 막만 보는 좌석도 있어요.", t: "약 1시간" },
-        "hk-nakasu": { c: "fukuoka", a: 0, n: "나카스 강변", j: "中洲", k: "거리", s: "ad", d: "강 위에 네온이 비치는 밤 풍경. 야타이 거리가 이어져요.", t: "약 40분" },
-        "hk-yatai": { c: "fukuoka", a: 0, n: "나카스 야타이", j: "中洲屋台", k: "야타이", s: "d", d: "강변 포장마차. 라멘·꼬치·오뎅을 좁은 자리에서 나눠 먹어요.", t: "약 1시간 30분 · 18시 이후" },
-        "hk-shinshin": { c: "fukuoka", a: 0, n: "Shin-Shin 하카타", j: "博多らーめんShin-Shin", k: "라멘", s: "l", d: "돼지 뼈 육수가 진한 하카타 라멘. 하카타 데이토스 안에 있어요.", t: "약 30분" },
-        "hk-nagahama": { c: "fukuoka", a: 0, n: "나가하마야", j: "元祖長浜屋", k: "라멘", s: "l", d: "새벽부터 하는 하카타 라멘. 면 삶은 정도를 직접 골라요.", t: "약 30분" },
-        "hk-ichiran": { c: "fukuoka", a: 0, n: "이치란 본점", j: "一蘭 本店", k: "라멘", s: "ld", d: "하카타에서 시작한 1인 좌석 라멘. 본점에서 한 번 먹어 볼 만해요.", t: "약 40분 · 24시간" },
-        "hk-ooyama": { c: "fukuoka", a: 0, n: "모츠나베 오오야마", j: "もつ鍋おおやま", k: "모츠나베", s: "ld", d: "곱창전골. 마지막에 면이나 죽을 넣어 마무리해요.", t: "약 1시간 30분 · 예약 권장" },
-        "hk-isshin": { c: "fukuoka", a: 0, n: "하카타 잇쇼", j: "博多一双", k: "라멘", s: "d", d: "거품이 낀 돈코츠 라멘. 진하고 짭짤해요.", t: "약 40분" },
-        "hk-fukuya": { c: "fukuoka", a: 0, n: "후쿠야", j: "ふくや", k: "명란", s: "al", d: "명란젓 전문점. 시식하고 기념품으로 사기 좋아요.", t: "약 30분" },
-        "hk-machiya": { c: "fukuoka", a: 0, n: "하카타 마치야 후루사토칸", j: "博多町家ふるさと館", k: "박물관", s: "a", d: "하카타 옛 생활과 공예 전시. 무료예요.", t: "약 40분" },
+        "hk-hakata-st": { c: "fukuoka", a: 0, n: "하카타역", j: "博多駅", k: "건축", s: "ma", d: "신칸센·지하철이 모이는 역. 데이토스에 라멘·기념품이 몰려 있어요.", t: "약 30분", ph: "tokyo-station"},
+        "hk-kushida": { c: "fukuoka", a: 0, n: "쿠시다 신사", j: "櫛田神社", k: "신사", s: "ma", d: "하카타 기온 야마카사의 본거지. 거대한 야마카사 장식이 상시 전시돼요.", t: "약 40분", ph: "meiji-jingu"},
+        "hk-tochoji": { c: "fukuoka", a: 0, n: "도초지", j: "東長寺", k: "사찰", s: "ma", d: "일본 최대 목조 좌불상. 지옥·극락 체험 코너도 있어요.", t: "약 40분", ph: "sensoji"},
+        "hk-kawabata": { c: "fukuoka", a: 0, n: "카와바타 상점가", j: "川端商店街", k: "거리", s: "ma", d: "하카타에서 가장 오래된 상점가. 간식·기념품이 값싸요.", t: "약 40분", ph: "tsukiji"},
+        "hk-canal": { c: "fukuoka", a: 0, n: "캐널시티 하카타", j: "キャナルシティ博多", k: "쇼핑", s: "ad", d: "운하가 흐르는 대형 몰. 정해진 시간에 분수·빛 쇼를 해요.", t: "약 1시간", ph: "shopping-arcade"},
+        "hk-asia-art": { c: "fukuoka", a: 0, n: "후쿠오카 아시아 미술관", j: "福岡アジア美術館", k: "미술관", s: "a", d: "아시아 현대미술. 캐널시티 바로 옆이라 함께 보기 좋아요.", t: "약 1시간 · 수요일 휴관", ph: "museum"},
+        "hk-hakataza": { c: "fukuoka", a: 0, n: "하카타좌", j: "博多座", k: "극장", s: "a", d: "가부키·뮤지컬을 하는 극장. 한 막만 보는 좌석도 있어요.", t: "약 1시간", ph: "museum"},
+        "hk-nakasu": { c: "fukuoka", a: 0, n: "나카스 강변", j: "中洲", k: "거리", s: "ad", d: "강 위에 네온이 비치는 밤 풍경. 야타이 거리가 이어져요.", t: "약 40분", ph: "nakasu-yatai"},
+        "hk-yatai": { c: "fukuoka", a: 0, n: "나카스 야타이", j: "中洲屋台", k: "야타이", s: "d", d: "강변 포장마차. 라멘·꼬치·오뎅을 좁은 자리에서 나눠 먹어요.", t: "약 1시간 30분 · 18시 이후", ph: "nakasu-yatai"},
+        "hk-shinshin": { c: "fukuoka", a: 0, n: "Shin-Shin 하카타", j: "博多らーめんShin-Shin", k: "라멘", s: "l", d: "돼지 뼈 육수가 진한 하카타 라멘. 하카타 데이토스 안에 있어요.", t: "약 30분", ph: "ramen"},
+        "hk-nagahama": { c: "fukuoka", a: 0, n: "나가하마야", j: "元祖長浜屋", k: "라멘", s: "l", d: "새벽부터 하는 하카타 라멘. 면 삶은 정도를 직접 골라요.", t: "약 30분", ph: "ramen"},
+        "hk-ichiran": { c: "fukuoka", a: 0, n: "이치란 본점", j: "一蘭 本店", k: "라멘", s: "ld", d: "하카타에서 시작한 1인 좌석 라멘. 본점에서 한 번 먹어 볼 만해요.", t: "약 40분 · 24시간", ph: "ramen"},
+        "hk-ooyama": { c: "fukuoka", a: 0, n: "모츠나베 오오야마", j: "もつ鍋おおやま", k: "모츠나베", s: "ld", d: "곱창전골. 마지막에 면이나 죽을 넣어 마무리해요.", t: "약 1시간 30분 · 예약 권장", ph: "motsunabe"},
+        "hk-isshin": { c: "fukuoka", a: 0, n: "하카타 잇쇼", j: "博多一双", k: "라멘", s: "d", d: "거품이 낀 돈코츠 라멘. 진하고 짭짤해요.", t: "약 40분", ph: "ramen"},
+        "hk-fukuya": { c: "fukuoka", a: 0, n: "후쿠야", j: "ふくや", k: "명란", s: "al", d: "명란젓 전문점. 시식하고 기념품으로 사기 좋아요.", t: "약 30분", ph: "sushi"},
+        "hk-machiya": { c: "fukuoka", a: 0, n: "하카타 마치야 후루사토칸", j: "博多町家ふるさと館", k: "박물관", s: "a", d: "하카타 옛 생활과 공예 전시. 무료예요.", t: "약 40분", ph: "museum"},
 
-        "tn-chikagai": { c: "fukuoka", a: 1, n: "텐진 지하가", j: "天神地下街", k: "쇼핑", s: "ma", d: "지하 상점가. 비가 와도 젖지 않고 쇼핑할 수 있어요.", t: "약 50분" },
-        "tn-daimyo": { c: "fukuoka", a: 1, n: "다이묘", j: "大名", k: "거리", s: "mad", d: "카페·편집숍·이자카야가 섞인 골목. 아침엔 조용하고 저녁엔 활기차요.", t: "약 50분" },
-        "tn-iwataya": { c: "fukuoka", a: 1, n: "이와타야", j: "岩田屋", k: "백화점", s: "a", d: "텐진 중심 백화점. 지하 식품관이 좋아요.", t: "약 50분" },
-        "tn-acros": { c: "fukuoka", a: 1, n: "아크로스 후쿠오카", j: "アクロス福岡", k: "건축", s: "a", d: "계단식 녹지가 있는 건물. 전망 홀에서 시내가 보여요.", t: "약 30분" },
-        "tn-hyotan": { c: "fukuoka", a: 1, n: "히요탄 스시", j: "ひょうたん寿司", k: "스시", s: "l", d: "줄 서는 스시집. 점심에 가면 조금 덜 붐벼요.", t: "약 1시간" },
-        "tn-hirao": { c: "fukuoka", a: 1, n: "텐푸라 히라오", j: "天ぷらひらお", k: "텐푸라", s: "l", d: "값싼 텐푸라 정식. 튀겨서 바로 내줘요.", t: "약 40분 · 줄이 길어요" },
-        "tn-maki": { c: "fukuoka", a: 1, n: "마키노 우동", j: "牧のうどん", k: "우동", s: "l", d: "면이 부드러운 후쿠오카식 우동. 국물을 더 넣어 먹어요.", t: "약 30분" },
-        "tn-ippudo": { c: "fukuoka", a: 1, n: "잇푸도 본점", j: "一風堂本店", k: "라멘", s: "ld", d: "하카타 라멘을 세계에 알린 집. 본점이 다이묘에 있어요.", t: "약 40분" },
-        "tn-shinmira": { c: "fukuoka", a: 1, n: "신미우라", j: "水炊き新三浦", k: "미즈타키", s: "d", d: "닭 육수 전골 '미즈타키'. 100년 넘은 집이에요.", t: "약 1시간 30분 · 예약 권장" },
-        "tn-yatai": { c: "fukuoka", a: 1, n: "텐진 야타이", j: "天神屋台", k: "야타이", s: "d", d: "와타나베도리 쪽 포장마차. 나카스보다 한산해요.", t: "약 1시간 30분" },
-        "tn-solaria": { c: "fukuoka", a: 1, n: "솔라리아 플라자", j: "ソラリアプラザ", k: "쇼핑", s: "ma", d: "텐진 한복판 쇼핑몰. 지하가와 바로 이어져요.", t: "약 1시간" },
+        "tn-chikagai": { c: "fukuoka", a: 1, n: "텐진 지하가", j: "天神地下街", k: "쇼핑", s: "ma", d: "지하 상점가. 비가 와도 젖지 않고 쇼핑할 수 있어요.", t: "약 50분", ph: "shopping-arcade"},
+        "tn-daimyo": { c: "fukuoka", a: 1, n: "다이묘", j: "大名", k: "거리", s: "mad", d: "카페·편집숍·이자카야가 섞인 골목. 아침엔 조용하고 저녁엔 활기차요.", t: "약 50분", ph: "night-view"},
+        "tn-iwataya": { c: "fukuoka", a: 1, n: "이와타야", j: "岩田屋", k: "백화점", s: "a", d: "텐진 중심 백화점. 지하 식품관이 좋아요.", t: "약 50분", ph: "shopping-arcade"},
+        "tn-acros": { c: "fukuoka", a: 1, n: "아크로스 후쿠오카", j: "アクロス福岡", k: "건축", s: "a", d: "계단식 녹지가 있는 건물. 전망 홀에서 시내가 보여요.", t: "약 30분", ph: "tokyo-station"},
+        "tn-hyotan": { c: "fukuoka", a: 1, n: "히요탄 스시", j: "ひょうたん寿司", k: "스시", s: "l", d: "줄 서는 스시집. 점심에 가면 조금 덜 붐벼요.", t: "약 1시간", ph: "sushi"},
+        "tn-hirao": { c: "fukuoka", a: 1, n: "텐푸라 히라오", j: "天ぷらひらお", k: "텐푸라", s: "l", d: "값싼 텐푸라 정식. 튀겨서 바로 내줘요.", t: "약 40분 · 줄이 길어요", ph: "tempura"},
+        "tn-maki": { c: "fukuoka", a: 1, n: "마키노 우동", j: "牧のうどん", k: "우동", s: "l", d: "면이 부드러운 후쿠오카식 우동. 국물을 더 넣어 먹어요.", t: "약 30분", ph: "udon"},
+        "tn-ippudo": { c: "fukuoka", a: 1, n: "잇푸도 본점", j: "一風堂本店", k: "라멘", s: "ld", d: "하카타 라멘을 세계에 알린 집. 본점이 다이묘에 있어요.", t: "약 40분", ph: "ramen"},
+        "tn-shinmira": { c: "fukuoka", a: 1, n: "신미우라", j: "水炊き新三浦", k: "미즈타키", s: "d", d: "닭 육수 전골 '미즈타키'. 100년 넘은 집이에요.", t: "약 1시간 30분 · 예약 권장", ph: "motsunabe"},
+        "tn-yatai": { c: "fukuoka", a: 1, n: "텐진 야타이", j: "天神屋台", k: "야타이", s: "d", d: "와타나베도리 쪽 포장마차. 나카스보다 한산해요.", t: "약 1시간 30분", ph: "yakitori"},
+        "tn-solaria": { c: "fukuoka", a: 1, n: "솔라리아 플라자", j: "ソラリアプラザ", k: "쇼핑", s: "ma", d: "텐진 한복판 쇼핑몰. 지하가와 바로 이어져요.", t: "약 1시간", ph: "shopping-arcade"},
 
-        "oh-ohori": { c: "fukuoka", a: 2, n: "오호리 공원", j: "大濠公園", k: "공원", s: "ma", d: "호수를 한 바퀴 도는 산책로. 보트도 빌려요.", t: "약 1시간" },
-        "oh-castle": { c: "fukuoka", a: 2, n: "후쿠오카 성터", j: "福岡城跡", k: "성", s: "ma", d: "마이즈루 공원 안 성터. 돌담과 전망대가 남아 있어요.", t: "약 50분" },
-        "oh-art": { c: "fukuoka", a: 2, n: "후쿠오카시 미술관", j: "福岡市美術館", k: "미술관", s: "a", d: "오호리 공원 옆. 규모는 작지만 소장품이 알차요.", t: "약 1시간 · 월요일 휴관" },
-        "oh-tower": { c: "fukuoka", a: 2, n: "후쿠오카 타워", j: "福岡タワー", k: "전망대", s: "ad", d: "바닷가 234m 타워. 노을과 야경이 좋아요.", t: "약 1시간" },
-        "oh-dome": { c: "fukuoka", a: 2, n: "PayPay 돔", j: "福岡PayPayドーム", k: "명소", s: "a", d: "야구장. 경기가 없을 때도 둘러볼 수 있어요.", t: "약 30분" },
-        "oh-beach": { c: "fukuoka", a: 2, n: "모모치 해변", j: "ももち浜", k: "공원", s: "ad", d: "인공 해변. 저녁 산책과 노을이 좋아요.", t: "약 40분" },
-        "oh-marizon": { c: "fukuoka", a: 2, n: "마리존", j: "マリゾン", k: "카페", s: "l", d: "바다 위 웨딩·카페 건물. 점심과 커피를 함께 해결해요.", t: "약 50분" },
-        "oh-markis": { c: "fukuoka", a: 2, n: "Mark is 후쿠오카 모모치", j: "MARK IS 福岡ももち", k: "쇼핑", s: "lad", d: "쇼핑몰. 푸드코트와 슈퍼가 있어 저녁에 편해요.", t: "약 1시간" },
-        "oh-cafe": { c: "fukuoka", a: 2, n: "오호리 공원 카페", j: "大濠公園", k: "카페", s: "la", d: "호수를 보는 카페. 보트장 옆이라 쉬기 좋아요.", t: "약 40분" },
-        "oh-nokonoshima": { c: "fukuoka", a: 2, n: "노코노시마", j: "能古島", k: "섬", s: "ma", d: "10분 배를 타고 가는 섬. 꽃밭과 바다가 있어요.", t: "약 3시간 · 페리 10분" },
+        "oh-ohori": { c: "fukuoka", a: 2, n: "오호리 공원", j: "大濠公園", k: "공원", s: "ma", d: "호수를 한 바퀴 도는 산책로. 보트도 빌려요.", t: "약 1시간", ph: "shinjuku-gyoen"},
+        "oh-castle": { c: "fukuoka", a: 2, n: "후쿠오카 성터", j: "福岡城跡", k: "성", s: "ma", d: "마이즈루 공원 안 성터. 돌담과 전망대가 남아 있어요.", t: "약 50분", ph: "osaka-castle"},
+        "oh-art": { c: "fukuoka", a: 2, n: "후쿠오카시 미술관", j: "福岡市美術館", k: "미술관", s: "a", d: "오호리 공원 옆. 규모는 작지만 소장품이 알차요.", t: "약 1시간 · 월요일 휴관", ph: "museum"},
+        "oh-tower": { c: "fukuoka", a: 2, n: "후쿠오카 타워", j: "福岡タワー", k: "전망대", s: "ad", d: "바닷가 234m 타워. 노을과 야경이 좋아요.", t: "약 1시간", ph: "fukuoka-tower"},
+        "oh-dome": { c: "fukuoka", a: 2, n: "PayPay 돔", j: "福岡PayPayドーム", k: "명소", s: "a", d: "야구장. 경기가 없을 때도 둘러볼 수 있어요.", t: "약 30분", ph: "night-view"},
+        "oh-beach": { c: "fukuoka", a: 2, n: "모모치 해변", j: "ももち浜", k: "공원", s: "ad", d: "인공 해변. 저녁 산책과 노을이 좋아요.", t: "약 40분", ph: "fukuoka-tower"},
+        "oh-marizon": { c: "fukuoka", a: 2, n: "마리존", j: "マリゾン", k: "카페", s: "l", d: "바다 위 웨딩·카페 건물. 점심과 커피를 함께 해결해요.", t: "약 50분", ph: "matcha"},
+        "oh-markis": { c: "fukuoka", a: 2, n: "Mark is 후쿠오카 모모치", j: "MARK IS 福岡ももち", k: "쇼핑", s: "lad", d: "쇼핑몰. 푸드코트와 슈퍼가 있어 저녁에 편해요.", t: "약 1시간", ph: "shopping-arcade"},
+        "oh-cafe": { c: "fukuoka", a: 2, n: "오호리 공원 카페", j: "大濠公園", k: "카페", s: "la", d: "호수를 보는 카페. 보트장 옆이라 쉬기 좋아요.", t: "약 40분", ph: "matcha"},
+        "oh-nokonoshima": { c: "fukuoka", a: 2, n: "노코노시마", j: "能古島", k: "섬", s: "ma", d: "10분 배를 타고 가는 섬. 꽃밭과 바다가 있어요.", t: "약 3시간 · 페리 10분", ph: "fukuoka-tower"},
 
-        "dt-dazaifu": { c: "fukuoka", a: 3, n: "다자이후 텐만구", j: "太宰府天満宮", k: "신사", s: "ma", d: "학문의 신을 모신 신사. 참배로를 따라 매화와 솔잎이 이어져요.", t: "약 1시간 · 텐진에서 30분" },
-        "dt-umegae": { c: "fukuoka", a: 3, n: "우메가에모치 상점가", j: "梅ヶ枝餅", k: "간식 거리", s: "la", d: "참배로를 따라 우메가에모치(매화떡) 집이 이어져요.", t: "약 40분" },
-        "dt-komyozenji": { c: "fukuoka", a: 3, n: "코묘젠지", j: "光明禅寺", k: "사찰", s: "ma", d: "이끼 정원이 아름다운 작은 절. 조용히 앉아 있기 좋아요.", t: "약 30분" },
-        "dt-daimyoin": { c: "fukuoka", a: 3, n: "다이마루 별장", j: "大丸別荘", k: "온천", s: "d", d: "후쓰카이치 온천의 옛 별장. 당일 입욕도 가능해요.", t: "약 1시간 30분 · 예약 확인" },
-        "it-sakurai": { c: "fukuoka", a: 3, n: "사쿠라이 니혼마츠", j: "桜井二見ヶ浦", k: "명소", s: "ad", d: "바다 위 부부바위와 흰 도리이. 노을 시간대가 압권이에요.", t: "약 40분 · 버스 필요" },
-        "it-shiraito": { c: "fukuoka", a: 3, n: "시라이토 해변", j: "白糸海岸", k: "공원", s: "ad", d: "얕은 백사장. 여름엔 해수욕, 저녁엔 노을을 봐요.", t: "약 40분" },
-        "it-london": { c: "fukuoka", a: 3, n: "런던버스 카페", j: "LONDON BUS CAFE", k: "카페", s: "a", d: "이토시마 언덕의 빨간 2층 버스 카페. 바다가 내려다보여요.", t: "약 50분" },
-        "it-kakigoya": { c: "fukuoka", a: 3, n: "이토시마 굴구이 집", j: "糸島 牡蠣小屋", k: "해산물", s: "l", d: "겨울에만 여는 굴구이 집. 숯불에 굴을 직접 구워 먹어요.", t: "약 1시간 · 11~3월 한정" },
-        "dt-kyuhaku": { c: "fukuoka", a: 3, n: "규슈 국립박물관", j: "九州国立博物館", k: "박물관", s: "mla", d: "다자이후역에서 에스컬레이터로 이어지는 박물관. 규슈 역사 전시가 알차요.", t: "약 1시간 30분 · 월요일 휴관" }
+        "dt-dazaifu": { c: "fukuoka", a: 3, n: "다자이후 텐만구", j: "太宰府天満宮", k: "신사", s: "ma", d: "학문의 신을 모신 신사. 참배로를 따라 매화와 솔잎이 이어져요.", t: "약 1시간 · 텐진에서 30분", ph: "dazaifu"},
+        "dt-umegae": { c: "fukuoka", a: 3, n: "우메가에모치 상점가", j: "梅ヶ枝餅", k: "간식 거리", s: "la", d: "참배로를 따라 우메가에모치(매화떡) 집이 이어져요.", t: "약 40분", ph: "takoyaki"},
+        "dt-komyozenji": { c: "fukuoka", a: 3, n: "코묘젠지", j: "光明禅寺", k: "사찰", s: "ma", d: "이끼 정원이 아름다운 작은 절. 조용히 앉아 있기 좋아요.", t: "약 30분", ph: "shinjuku-gyoen"},
+        "dt-daimyoin": { c: "fukuoka", a: 3, n: "다이마루 별장", j: "大丸別荘", k: "온천", s: "d", d: "후쓰카이치 온천의 옛 별장. 당일 입욕도 가능해요.", t: "약 1시간 30분 · 예약 확인", ph: "onsen"},
+        "it-sakurai": { c: "fukuoka", a: 3, n: "사쿠라이 니혼마츠", j: "桜井二見ヶ浦", k: "명소", s: "ad", d: "바다 위 부부바위와 흰 도리이. 노을 시간대가 압권이에요.", t: "약 40분 · 버스 필요", ph: "shinjuku-gyoen"},
+        "it-shiraito": { c: "fukuoka", a: 3, n: "시라이토 해변", j: "白糸海岸", k: "공원", s: "ad", d: "얕은 백사장. 여름엔 해수욕, 저녁엔 노을을 봐요.", t: "약 40분", ph: "fukuoka-tower"},
+        "it-london": { c: "fukuoka", a: 3, n: "런던버스 카페", j: "LONDON BUS CAFE", k: "카페", s: "a", d: "이토시마 언덕의 빨간 2층 버스 카페. 바다가 내려다보여요.", t: "약 50분", ph: "matcha"},
+        "it-kakigoya": { c: "fukuoka", a: 3, n: "이토시마 굴구이 집", j: "糸島 牡蠣小屋", k: "해산물", s: "l", d: "겨울에만 여는 굴구이 집. 숯불에 굴을 직접 구워 먹어요.", t: "약 1시간 · 11~3월 한정", ph: "tsukiji"},
+        "dt-kyuhaku": { c: "fukuoka", a: 3, n: "규슈 국립박물관", j: "九州国立博物館", k: "박물관", s: "mla", d: "다자이후역에서 에스컬레이터로 이어지는 박물관. 규슈 역사 전시가 알차요.", t: "약 1시간 30분 · 월요일 휴관", ph: "museum"}
       };
       /* ── 초안 프리셋 (도시 × 스타일 × 최대 5일) ────────── */
       var PRESETS = {
@@ -1115,11 +1136,13 @@
             '<span class="free-note">눌러서 채우거나, 그대로 쉬어도 좋아요.</span>';
         }
         var label = "Day " + (di + 1) + " " + S.label + " — " + (p ? esc(p.n) + ", 눌러서 바꾸기" : "자유시간, 눌러서 채우기");
+        var thumb = p ? '<span class="s-thumb" aria-hidden="true">' +
+            '<img src="photos/' + p.ph + '.jpg" alt="" width="76" height="64" loading="lazy" decoding="async">' +
+            '<span class="swap">' + ICON.swap + "바꾸기</span></span>" : "";
         return '<button type="button" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
           '<span class="s-mark" aria-hidden="true">' + ICON[S.k] + "</span>" +
           '<span class="slot-grid">' +
-            '<span class="s-body">' + body + "</span>" +
-            '<span class="swap" aria-hidden="true">' + ICON.swap + "바꾸기</span>" +
+            '<span class="s-body">' + body + "</span>" + thumb +
           "</span>" +
         "</button>";
       }
@@ -1235,9 +1258,12 @@
             var p = PLACES[id];
             return '<li class="cand-item' + (id === cur ? " is-current" : "") + '">' +
               '<button type="button" class="cand" data-pick="' + id + '">' +
-              '<span class="c-top"><span class="c-name">' + esc(p.n) + "</span>" + (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
-              '<span class="c-desc">' + esc(p.d) + "</span>" +
-              '<span class="c-tip">' + esc(p.t) + "</span>" +
+              '<span class="c-thumb" aria-hidden="true"><img src="photos/' + p.ph + '.jpg" alt="" width="64" height="64" loading="lazy" decoding="async"></span>' +
+              '<span class="c-text">' +
+                '<span class="c-top"><span class="c-name">' + esc(p.n) + "</span>" + (id === cur ? '<span class="c-now">지금</span>' : "") + "</span>" +
+                '<span class="c-desc">' + esc(p.d) + "</span>" +
+                '<span class="c-tip">' + esc(p.t) + "</span>" +
+              "</span>" +
               "</button>" +
               '<div class="cand-foot">' +
                 '<span class="cand-kt"><span>' + esc(areaName(p.a)) + "</span><span>" + esc(p.k) + "</span></span>" +
