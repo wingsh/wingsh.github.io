@@ -880,7 +880,7 @@
             + (state.city === "tokyo" ? "&s=" + state.dist + "&m=" + (state.metroOnly ? 1 : 0) : "")
             + (state.city === "osaka" ? "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&x=" + x : "")
             + (state.city === "fukuoka" ? "&t=" + state.trainTrips : "")
-            + (state.airport ? "&ap=" + state.airportFrom : "");
+            + "&ap=" + state.airportFrom;
         }
         function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
         function syncUrl() {
@@ -1023,7 +1023,7 @@
               desc: "공항선 포함" + (s.trainTrips > 0 ? " · 근교 기차는 따로" : ""),
               cost: s.days * 640,
               jr: jrValue,
-              coversAirport: true
+              coversAirport: s.airportFrom === "fukuoka"
             });
             if (s.trainTrips > 0 && s.days >= 3) {
               add({
@@ -1031,7 +1031,7 @@
                 name: "지하철 1일권 + JR 북큐슈 3일권",
                 desc: "근교 왕복 " + s.trainTrips + "회를 JR 패스로 · ¥15,000",
                 cost: s.days * 640 + 15000,
-                coversAirport: true
+                coversAirport: s.airportFrom === "fukuoka"
               });
             }
             if (s.trainTrips > 0 && s.days >= 5) {
@@ -1040,7 +1040,7 @@
                 name: "지하철 1일권 + JR 북큐슈 5일권",
                 desc: "근교 왕복 " + s.trainTrips + "회를 JR 패스로 · ¥17,000",
                 cost: s.days * 640 + 17000,
-                coversAirport: true
+                coversAirport: s.airportFrom === "fukuoka"
               });
             }
             add({
