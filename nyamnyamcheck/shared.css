@@ -393,8 +393,8 @@ img { display: block; max-width: 100%; }
   }
   .detail-photo { border-radius: var(--r-lg) var(--r-lg) 0 0; }
 }
-@media (max-width: 640px) {
-  :root { --topbar-h: 122px; } /* two rows: brand+actions, then full-width search */
+@media (max-width: 899px) {
+  :root { --topbar-h: 122px; } /* two rows: brand+actions, then full-width search (641-899px fix: topbar wrapped to 2 rows but --topbar-h stayed 56px, so chips covered the search) */
   .topbar { flex-wrap: wrap; gap: 6px; }
   .search { flex: 1 1 100%; order: 3; }
   .brand { padding: 8px 10px; }
