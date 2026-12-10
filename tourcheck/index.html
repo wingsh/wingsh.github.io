@@ -155,6 +155,8 @@ transition: background .12s ease, transform .12s ease, box-shadow .12s ease;
 .seg.cities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .seg.durs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .seg.durs button { padding: 5px 4px; font-size: 12px; }
+.seg.airports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg.airports button { padding: 5px 4px; font-size: 12px; }
 .seg.styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .seg.styles button { padding: 7px 6px; }
 .seg.conds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -329,7 +331,7 @@ background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap;
 .df-fee { font-size: 10.5px; font-weight: 800; color: var(--muted); }
 .day-date { font-size: 12px; font-weight: 800; color: var(--muted); }
 .date-in { width: 100%; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: var(--r-sm); box-shadow: var(--sh-sm); padding: 6px 10px; }
-.start-note, .yn-note { margin: 6px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+.start-note, .yn-note, .ap-note { margin: 6px 0 0; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.5; }
 .yn-note { color: var(--ink); background: var(--sun); border: 2px solid var(--ink); border-radius: var(--r-sm); padding: 6px 10px; }
 .s-tip { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
 .free-note { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
@@ -1031,6 +1033,14 @@ crossorigin="anonymous"></script>
 },
 {
 "@type": "Question",
+"name": "교토에는 공항이 있나요?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "없어요. 간사이공항으로 와서 하루카 지정석 편도 ¥3,590(약 75~80분)으로 교토역까지 가면 돼요."
+}
+},
+{
+"@type": "Question",
 "name": "만든 일정을 친구에게 보내려면?",
 "acceptedAnswer": {
 "@type": "Answer",
@@ -1073,6 +1083,11 @@ crossorigin="anonymous"></script>
 <div class="field">
 <span class="flabel" id="cityLabel">도시</span>
 <div class="seg cities" id="citySeg" role="group" aria-labelledby="cityLabel"></div>
+</div>
+<div class="field">
+<span class="flabel" id="apLabel">도착 공항</span>
+<div class="seg airports" id="apSeg" role="group" aria-labelledby="apLabel"></div>
+<p class="ap-note" id="apNote" hidden></p>
 </div>
 <div class="field">
 <span class="flabel" id="durLabel">기간</span>
@@ -1296,6 +1311,10 @@ crossorigin="anonymous"></script>
 <details class="faq">
 <summary>2박 3일인데 하루에 몇 곳이 적당한가요?</summary>
 <div class="a">도쿄처럼 넓은 곳은 하루 3~4곳, 오사카·후쿠오카는 4곳까지도 괜찮아요. 초안도 그 기준으로 짜여 있어요. 더 넣고 싶으면 <b>+ 일정 추가</b>로 한 칸 더 만들거나, 저녁을 그 동네에서 먹는 쪽이 편해요. 시간을 바꾸면 그날 안에서 시간순으로 다시 정리돼요.</div>
+</details>
+<details class="faq">
+<summary>교토에는 공항이 있나요?</summary>
+<div class="a">없어요. 간사이공항으로 와서 하루카 지정석 편도 ¥3,590(약 75~80분)으로 교토역까지 가면 돼요. 도착 공항은 도시와 따로 고르니까, 오사카 일정에 교토 가는 날이 있어도 공항이 헷갈리지 않아요.</div>
 </details>
 <details class="faq">
 <summary>만든 일정을 친구에게 보내려면?</summary>
@@ -1853,6 +1872,19 @@ fukuoka: [
 
 var CITY_ORDER = ["tokyo", "osaka", "fukuoka"];
 
+/* 도착 공항 — 도시와 따로 고른다. 교토에는 공항이 없어 간사이공항으로 온다 */
+var AIRPORTS = [
+{ v: "kix", label: "간사이공항", region: "kansai" },
+{ v: "ukb", label: "고베공항", region: "kansai" },
+{ v: "itm", label: "이타미공항", region: "kansai" },
+{ v: "nrt", label: "나리타공항", region: "kanto" },
+{ v: "hnd", label: "하네다공항", region: "kanto" },
+{ v: "fuk", label: "후쿠오카공항", region: "kyushu" }
+];
+var CITY_REGION = { tokyo: "kanto", osaka: "kansai", fukuoka: "kyushu" };
+var CITY_DEFAULT_AP = { tokyo: "nrt", osaka: "kix", fukuoka: "fuk" };
+function airport(v) { for (var i = 0; i < AIRPORTS.length; i++) if (AIRPORTS[i].v === v) return AIRPORTS[i]; return null; }
+
 /* ── 모노톤 미니 아이콘 (이모지 대신) ── */
 function isvg(paths) {
 return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
@@ -1877,7 +1909,7 @@ search: isvg('<circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4 20 20"/>'
 };
 
 /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
-var state = { city: "tokyo", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null, start: null };
+var state = { city: "tokyo", ap: "nrt", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null, start: null };
 /* 일정 뽀개기 — 완료 체크는 이 기기에만 저장, 공유 링크에는 넣지 않는다 */
 var doneMap = {};
 var lastStamp = null;
@@ -2266,7 +2298,7 @@ return row.map(function (id) { return id || "x"; }).join(".");
 }).join("~");
 }
 function shareURL() {
-var url = location.origin + location.pathname + "?c=" + state.city + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
+var url = location.origin + location.pathname + "?c=" + state.city + "&ap=" + state.ap + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
 var t = timeParam();
 if (state.weather === "rain") url += "&w=rain";
 if (state.perNight) {
@@ -2338,6 +2370,9 @@ var q;
 try { q = new URLSearchParams(search || location.search); } catch (e) { return; }
 var c = q.get("c");
 if (c && CITIES[c]) state.city = c;
+var ap = q.get("ap");
+if (ap && airport(ap)) state.ap = ap;
+else state.ap = CITY_DEFAULT_AP[state.city];
 var d = parseInt(q.get("d"), 10);
 if (d === 3 || d === 4 || d === 5) state.dur = d;
 var s = q.get("s");
@@ -2390,7 +2425,10 @@ if (t) readTimes(t);
 
 /* ── 설정 UI ─────────────────────────── */
 function buildSegs() {
-var cs = $("citySeg"), ds = $("durSeg"), ss = $("styleSeg");
+var cs = $("citySeg"), ds = $("durSeg"), ss = $("styleSeg"), as = $("apSeg");
+as.innerHTML = AIRPORTS.map(function (a) {
+return '<button type="button" data-ap="' + a.v + '">' + esc(a.label) + "</button>";
+}).join("");
 cs.innerHTML = CITY_ORDER.map(function (c) {
 return '<button type="button" data-city="' + c + '">' + esc(CITIES[c].name) + "</button>";
 }).join("");
@@ -2411,7 +2449,27 @@ b.setAttribute("aria-pressed", state.dur === parseInt(b.getAttribute("data-dur")
 Array.prototype.forEach.call($("styleSeg").children, function (b) {
 b.setAttribute("aria-pressed", state.style === b.getAttribute("data-style"));
 });
+Array.prototype.forEach.call($("apSeg").children, function (b) {
+b.setAttribute("aria-pressed", state.ap === b.getAttribute("data-ap"));
+});
+syncApNote();
 syncConds();
+}
+function syncApNote() {
+var n = $("apNote");
+if (!n) return;
+var a = airport(state.ap);
+if (!a) { n.textContent = ""; n.hidden = true; return; }
+if (a.region !== CITY_REGION[state.city]) {
+n.textContent = "선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요.";
+n.hidden = false;
+} else if (state.city === "osaka" && state.ap === "kix") {
+n.textContent = "교토로 가는 날은 간사이공항으로 와서 하루카 지정석 편도 \u00a53,590(약 75~80분)으로 교토역까지 가요. 교토에는 공항이 없어요.";
+n.hidden = false;
+} else {
+n.textContent = "";
+n.hidden = true;
+}
 }
 function buildConds() {
 $("weatherSeg").innerHTML = WEATHERS.map(function (w) {
@@ -3121,7 +3179,7 @@ var moveTxt = !total
 : "하루 평균 <b>" + (Math.round(perDay * 10) / 10) + "번</b> 동네를 옮겨요.";
 $("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " " + moveTxt;
 var rides = Math.max(3, Math.round(perDay) + 1);
-$("passLink").setAttribute("href", "/nekocheck/?c=" + state.city + "&d=" + state.dur + "&r=" + rides);
+$("passLink").setAttribute("href", "/nekocheck/?c=" + state.city + "&ap=" + state.ap + "&d=" + state.dur + "&r=" + rides);
 var pc = $("placeCount");
 if (pc) pc.textContent = Object.keys(PLACES).length;
 var pt = $("printTitle");
@@ -3475,6 +3533,15 @@ toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
 $("citySeg").addEventListener("click", function (e) {
 var b = e.target.closest("button[data-city]");
 if (b) setCity(b.getAttribute("data-city"));
+});
+function setAirport(v) {
+if (!airport(v) || v === state.ap) return;
+state.ap = v;
+render();
+}
+$("apSeg").addEventListener("click", function (e) {
+var b = e.target.closest("button[data-ap]");
+if (b) setAirport(b.getAttribute("data-ap"));
 });
 $("durSeg").addEventListener("click", function (e) {
 var b = e.target.closest("button[data-dur]");
