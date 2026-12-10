@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/nekocheck/favicon.png" />
     <link rel="apple-touch-icon" href="/nekocheck/apple-touch.png" />
     <title>일본 교통패스 계산기 — 오사카 주유패스·도쿄 지하철패스, 살까? | 네코체크</title>
-    <meta name="description" content="도쿄·오사카·후쿠오카 여행, 교통패스가 이득인지 3초 만에 계산해요. 오사카 주유패스 1일권 3,500엔, Tokyo Subway Ticket 24시간권 1,000엔 등 2026년 12월 최신 요금으로 패스와 교통카드를 비교합니다." />
+    <meta name="description" content="도쿄·오사카·교토·후쿠오카 여행, 교통패스가 이득인지 3초 만에 계산해요. 오사카 주유패스 1일권 3,500엔, Tokyo Subway Ticket 24시간권 1,000엔 등 2026년 12월 최신 요금으로 패스와 교통카드를 비교합니다." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://wingsh.github.io/nekocheck/" />
     <!-- 공유 미리보기 (카카오톡·페이스북 등) -->
@@ -351,8 +351,24 @@
             <div class="seg city" role="group" aria-label="도시 선택">
               <button type="button" data-city="tokyo" aria-pressed="true"><span class="t">도쿄</span><span class="d">나리타·하네다</span></button>
               <button type="button" data-city="osaka" aria-pressed="false"><span class="t">오사카</span><span class="d">간사이공항</span></button>
+              <button type="button" data-city="kyoto" aria-pressed="false"><span class="t">교토</span><span class="d">공항 없음 · 간사이공항+하루카</span></button>
               <button type="button" data-city="fukuoka" aria-pressed="false"><span class="t">후쿠오카</span><span class="d">후쿠오카공항</span></button>
             </div>
+          </div>
+
+          <div class="field" id="apField">
+            <span class="flabel">어느 공항으로 와요?</span>
+            <div class="seg ap" role="group" aria-label="공항 선택" id="apAll">
+              <button type="button" data-ap="kix" aria-pressed="true"><span class="t">간사이공항</span><span class="d">한국 직항 · 라피트 왕복 ¥3,340</span></button>
+              <button type="button" data-ap="kobe" aria-pressed="false"><span class="t">고베공항</span><span class="d">인천 직항 · 왕복 ¥1,520</span></button>
+              <button type="button" data-ap="itami" aria-pressed="false"><span class="t">이타미공항</span><span class="d">국내선 전용 · 왕복 ¥880</span></button>
+              <button type="button" data-ap="narita" aria-pressed="false"><span class="t">나리타공항</span><span class="d">스카이라이너 왕복 ¥4,500</span></button>
+              <button type="button" data-ap="haneda" aria-pressed="false"><span class="t">하네다공항</span><span class="d">모노레일 왕복 ¥1,000</span></button>
+              <button type="button" data-ap="fukuoka" aria-pressed="false"><span class="t">후쿠오카공항</span><span class="d">지하철 왕복 ¥520</span></button>
+            </div>
+            <p class="hint" id="apHint"></p>
+            <p class="hint" id="kyotoNote" hidden>교토에는 공항이 없어요. 간사이공항으로 와서 하루카로 교토역까지 가요(지정석 편도 ¥3,590 · 약 75~80분).</p>
+            <p class="hint" id="regionNote" hidden>선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요.</p>
           </div>
 
           <div class="two-col">
@@ -400,19 +416,6 @@
           </div>
           <details class="more" id="moreDetails">
             <summary>더 자세히 설정하기</summary>
-          <div class="field" id="apField" hidden>
-            <span class="flabel">어느 공항으로 와요?</span>
-            <div class="seg ap ap-osaka" role="group" aria-label="오사카 공항 선택" id="apOsaka">
-              <button type="button" data-ap="kix" aria-pressed="true"><span class="t">간사이공항</span><span class="d">한국 직항 · 라피트 왕복 ¥3,340</span></button>
-              <button type="button" data-ap="kobe" aria-pressed="false"><span class="t">고베공항</span><span class="d">인천 직항 · 왕복 ¥1,520</span></button>
-              <button type="button" data-ap="itami" aria-pressed="false"><span class="t">이타미공항</span><span class="d">국내선 전용 · 왕복 ¥880</span></button>
-            </div>
-            <div class="seg two ap ap-tokyo" role="group" aria-label="도쿄 공항 선택" id="apTokyo" hidden>
-              <button type="button" data-ap="narita" aria-pressed="true"><span class="t">나리타공항</span><span class="d">스카이라이너 왕복 ¥4,500</span></button>
-              <button type="button" data-ap="haneda" aria-pressed="false"><span class="t">하네다공항</span><span class="d">모노레일 왕복 ¥1,000</span></button>
-            </div>
-            <p class="hint" id="apHint"></p>
-          </div>
 
             <div class="field" id="metroField">
             <div class="checks" >
@@ -534,6 +537,7 @@
         <div class="fare-tabs" role="tablist" aria-label="도시별 요금표" id="fareTabs">
           <button type="button" role="tab" id="ftab-tokyo" data-city="tokyo" aria-controls="fpanel-tokyo" aria-selected="true" tabindex="0">도쿄</button>
           <button type="button" role="tab" id="ftab-osaka" data-city="osaka" aria-controls="fpanel-osaka" aria-selected="false" tabindex="-1">오사카</button>
+          <button type="button" role="tab" id="ftab-kyoto" data-city="kyoto" aria-controls="fpanel-kyoto" aria-selected="false" tabindex="-1">교토</button>
           <button type="button" role="tab" id="ftab-fukuoka" data-city="fukuoka" aria-controls="fpanel-fukuoka" aria-selected="false" tabindex="-1">후쿠오카</button>
         </div>
         <div class="fare-wrap">
@@ -566,10 +570,22 @@
                 <tr><td>난카이 라피트 (간사이공항↔난바)</td><td class="num">¥1,670</td><td class="memo">운임 970 + 특급 700 · 디지털 티켓 ¥1,410 · 공항급행은 ¥970</td></tr>
                 <tr><td>고베공항↔오사카 (포트라이너+JR)</td><td class="num">¥760</td><td class="memo">포트라이너 ¥340 + JR 산노미야↔오사카 ¥420 · 왕복 ¥1,520</td></tr>
                 <tr><td>이타미공항↔우메다 (모노레일+한큐)</td><td class="num">¥440</td><td class="memo">모노레일 ¥200 + 한큐 ¥240 · 왕복 ¥880 · 국내선 전용</td></tr>
-                <tr><td>하루카 (간사이공항↔오사카·교토)</td><td class="num">¥2,910</td><td class="memo">오사카 기준 · 교토 ¥3,590 · 외국 여권 할인 있음</td></tr>
+                <tr><td>하루카 (간사이공항↔오사카·교토)</td><td class="num">¥2,910</td><td class="memo">오사카 기준(지정석) · 교토 지정석 ¥3,590 · 자유석 ¥3,060 · 외국 여권 편도권 ¥2,700</td></tr>
                 <tr><td>교토 지하철·버스 1일권</td><td class="num">¥1,100</td><td class="memo">교토시 버스·지하철 전 노선</td></tr>
                 <tr><td>오사카 메트로 기본운임</td><td class="num">¥190</td><td class="memo">3km까지 · 3~7km ¥240</td></tr>
                 <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥190</b></td><td class="memo">3km까지(1구간) 기준 · 난바↔우메다처럼 길게 타면 ¥240</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="fare-scroll" role="tabpanel" id="fpanel-kyoto" aria-labelledby="ftab-kyoto" hidden>
+            <table class="fare">
+              <caption>교토 <span>Kyoto</span></caption>
+              <thead><tr><th scope="col">권종</th><th scope="col">요금</th><th scope="col">메모</th></tr></thead>
+              <tbody>
+                <tr><td>교토 지하철·버스 1일권</td><td class="num">¥1,100</td><td class="memo">교토시 버스·지하철 전 노선 · <a href="https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html" target="_blank" rel="noopener">출처</a></td></tr>
+                <tr><td>하루카 (간사이공항↔교토)</td><td class="num">¥3,590</td><td class="memo">지정석 · 자유석 ¥3,060 · 외국 여권 편도권 ¥2,700 · 약 75~80분</td></tr>
+                <tr><td>교토에는 공항이 없어요</td><td class="num">—</td><td class="memo">간사이공항으로 와서 하루카로 교토역까지 · 고베·이타미공항은 직행 없음</td></tr>
+                <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥190</b></td><td class="memo">오사카와 같은 기준(1구간)으로 비교해요</td></tr>
               </tbody>
             </table>
           </div>
@@ -627,6 +643,10 @@
         <details>
           <summary>나리타공항에서 도쿄 시내까지 뭐가 싸요?</summary>
           <p>스카이라이너가 2,580엔(온라인 2,310엔)으로 빠르고 저렴해요. 도쿄역·신주쿠·시부야로 바로 가려면 N'EX(도쿄 3,140엔)가 편하고, 외국 여권 왕복 5,200엔도 있어요.</p>
+        </details>
+        <details>
+          <summary>교토에는 공항이 있나요?</summary>
+          <p>없어요. 간사이공항으로 와서 하루카로 교토역까지 가요. 지정석 편도 ¥3,590, 자유석 ¥3,060, 외국 여권 하루카 편도권은 ¥2,700이에요. 약 75~80분 걸려요. 고베·이타미공항으로 오면 교토 직행이 없어서 간사이공항으로 오는 게 편해요.</p>
         </details>
         <details>
           <summary>이 계산기 요금은 언제 기준인가요?</summary>
@@ -761,6 +781,14 @@
           },
           {
             "@type": "Question",
+            "name": "교토에는 공항이 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "교토에는 공항이 없습니다. 간사이공항으로 와서 하루카로 교토역까지 갑니다. 지정석 편도 3,590엔, 자유석 3,060엔, 외국 여권 하루카 편도권은 2,700엔이며 약 75~80분 걸립니다."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "이 계산기 요금은 언제 기준인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -778,14 +806,20 @@
         var RATE = 820; /* 원/100엔, 2026-12-07 참고 환율 */
         var JR_TRIP = 11000; /* 하카타↔유후인 왕복 약 ¥11,000 */
 
-        var CITY_NAME = { tokyo: "도쿄", osaka: "오사카", fukuoka: "후쿠오카" };
+        var CITY_NAME = { tokyo: "도쿄", osaka: "오사카", kyoto: "교토", fukuoka: "후쿠오카" };
+        /* 권역: 도쿄권 / 간사이권(오사카·교토) / 후쿠오카권. 공항과 도시 권역이 다르면
+           도시까지 가는 교통은 별도라는 안내를 띄우고, 없는 요금은 만들지 않는다. */
+        var CITY_REGION = { tokyo: "tokyo", osaka: "kansai", kyoto: "kansai", fukuoka: "fukuoka" };
+        var AIR_REGION = { narita: "tokyo", haneda: "tokyo", kix: "kansai", kobe: "kansai", itami: "kansai", fukuoka: "fukuoka" };
+        function crossRegion(s) { return CITY_REGION[s.city] !== AIR_REGION[s.airportFrom]; }
         var AIR = {
           narita: { round: 4500, one: 2580, label: "스카이라이너 왕복", note: "나리타↔우에노 스카이라이너 온라인 왕복 ¥4,500으로 계산했어요. 편도 ¥2,580, N'EX 도쿄는 ¥3,140이에요." },
           haneda: { round: 1000, one: 500, label: "하네다 모노레일 왕복", note: "하네다↔하마마츠초 모노레일 편도 ¥500, 왕복 ¥1,000으로 계산했어요. 13~18분이에요." },
           itami: { round: 880, one: 440, label: "이타미공항 왕복", note: "이타미공항↔우메다 모노레일 ¥200 + 한큐 ¥240, 편도 ¥440 · 왕복 ¥880으로 계산했어요. 국내선 전용 공항이에요." },
           osaka: { round: 3340, one: 1670, label: "라피트 왕복", note: "간사이공항↔난바 라피트 편도 ¥1,670, 왕복 ¥3,340으로 계산했어요. 공항급행(¥970)이나 하루카(오사카 ¥2,910)도 있어요." },
           kobe: { round: 1520, one: 760, label: "고베공항 왕복", note: "고베공항↔산노미야 포트라이너 ¥340 + JR 산노미야↔오사카 ¥420, 편도 ¥760 · 왕복 ¥1,520으로 계산했어요." },
-          fukuoka: { round: 520, one: 260, label: "지하철 공항 왕복", note: "하카타↔공항 지하철 편도 ¥260, 왕복 ¥520이에요. 1일권을 쓰는 날이면 이 구간도 무료예요." }
+          fukuoka: { round: 520, one: 260, label: "지하철 공항 왕복", note: "하카타↔공항 지하철 편도 ¥260, 왕복 ¥520이에요. 1일권을 쓰는 날이면 이 구간도 무료예요." },
+          kyotoHarukaKix: { round: 7180, one: 3590, label: "하루카 왕복", note: "간사이공항↔교토 하루카 지정석 편도 ¥3,590, 왕복 ¥7,180으로 계산했어요. 자유석은 편도 ¥3,060, 외국 여권 하루카 편도권은 ¥2,700이에요." }
         };
 
         var ATTR = [
@@ -825,12 +859,14 @@
             return (isFinite(n) && n >= lo && n <= hi) ? n : cur;
           }
           if (CITY_NAME[q.c]) state.city = q.c;
+          var apGiven = !!q.ap;
           state.days = num("d", 1, 7, state.days);
           state.rides = num("r", 1, 8, state.rides);
           state.trainTrips = num("t", 0, 3, state.trainTrips);
           if (q.a === "0" || q.a === "1") state.airport = q.a === "1";
           if (q.w === "0" || q.w === "1" || q.w === "2") state.weekend = q.w === "2" ? "mix" : q.w === "1";
-          if (q.ap === "kobe" || q.ap === "kix" || q.ap === "itami" || q.ap === "narita" || q.ap === "haneda") state.airportFrom = q.ap;
+          if (q.ap === "kobe" || q.ap === "kix" || q.ap === "itami" || q.ap === "narita" || q.ap === "haneda" || q.ap === "fukuoka") state.airportFrom = q.ap;
+          if (!apGiven) state.airportFrom = state.city === "tokyo" ? "narita" : (state.city === "osaka" || state.city === "kyoto") ? "kix" : "fukuoka";
           if (q.m === "0" || q.m === "1") state.metroOnly = q.m === "1";
           if ([178, 209, 252].indexOf(parseInt(q.s, 10)) >= 0) state.dist = parseInt(q.s, 10);
           if (q.x !== undefined) {
@@ -844,7 +880,7 @@
             + (state.city === "tokyo" ? "&s=" + state.dist + "&m=" + (state.metroOnly ? 1 : 0) : "")
             + (state.city === "osaka" ? "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&x=" + x : "")
             + (state.city === "fukuoka" ? "&t=" + state.trainTrips : "")
-            + (state.airport && state.city !== "fukuoka" ? "&ap=" + state.airportFrom : "");
+            + (state.airport ? "&ap=" + state.airportFrom : "");
         }
         function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
         function syncUrl() {
@@ -858,19 +894,26 @@
         function yen(y) { return "¥" + Math.round(y).toLocaleString("ko-KR"); }
 
         function airInfo(s) {
-          if (s.city === "osaka") {
-            if (s.airportFrom === "kobe") return AIR.kobe;
-            if (s.airportFrom === "itami") return AIR.itami;
-            return AIR.osaka;
+          /* 교토: 공항이 없어 간사이공항 하루카가 기본. 고베·이타미로 와도 교토 직행이
+             없어 간사이공항 하루카 기준으로 계산하고 안내에 명시한다. */
+          if (s.city === "kyoto") {
+            if (s.airportFrom === "kix") return AIR.kyotoHarukaKix;
+            if (s.airportFrom === "kobe" || s.airportFrom === "itami") return {
+              round: 7180, one: 3590, label: "하루카 왕복",
+              note: "고베·이타미공항에서 교토까지 직행이 없어요. 간사이공항 하루카(지정석 편도 ¥3,590, 왕복 ¥7,180) 기준으로 계산했어요. 간사이공항으로 오는 게 편해요."
+            };
+            return AIR[s.airportFrom];
           }
-          if (s.city === "tokyo") return s.airportFrom === "haneda" ? AIR.haneda : AIR.narita;
-          return AIR[s.city];
+          if (s.airportFrom === "kobe") return AIR.kobe;
+          if (s.airportFrom === "itami") return AIR.itami;
+          if (s.airportFrom === "kix") return AIR.osaka;
+          return AIR[s.airportFrom];
         }
 
         /* ── 계산 ───────────────────────────── */
         function calc(sIn) {
           var s = sIn || state;
-          var unit = (s.city === "osaka") ? 190 : (s.city === "tokyo" ? s.dist : 210);
+          var unit = (s.city === "osaka" || s.city === "kyoto") ? 190 : (s.city === "tokyo" ? s.dist : 210);
           var cardPerDay = unit * s.rides;
           var cardTransit = cardPerDay * s.days;
 
@@ -940,7 +983,7 @@
               name: "오사카 주유패스 28시간권",
               desc: "간사이공항판 · 난바행 난카이 1회 포함(공항급행 ¥970 상당) · 관광지 " + attrCount + "곳 무료" + (s.days > 1 ? " (나머지 " + (s.days - 1) + "일은 교통카드)" : ""),
               cost: 5300 + (s.days - 1) * cardPerDay,
-              airSave: (s.airport && s.airportFrom === "kix") ? 970 : 0
+              airSave: (s.airport && s.city === "osaka" && s.airportFrom === "kix") ? 970 : 0
             });
             add({
               key: "eco",
@@ -955,6 +998,21 @@
               desc: "1일 " + s.rides + "회 × " + s.days + "일, " + yen(unit) + " 기준 + 관광지 입장료",
               cost: cardTransit,
               entry: attrValue
+            });
+          }
+
+          if (s.city === "kyoto") {
+            add({
+              key: "kyoto1day",
+              name: s.days === 1 ? "교토 지하철·버스 1일권" : "교토 지하철·버스 1일권 × " + s.days + "일",
+              desc: "교토시 버스·지하철 전 노선 무제한 · 공항 이동은 하루카 따로",
+              cost: s.days * 1100
+            });
+            add({
+              key: "card",
+              name: "이코카 교통카드만",
+              desc: "1일 " + s.rides + "회 × " + s.days + "일, " + yen(unit) + " 기준",
+              cost: cardTransit
             });
           }
 
@@ -1072,6 +1130,11 @@
             "시간은 종이권이 처음 개찰을 지날 때부터, IC권은 산 시각부터 흘러요. 24·48·72시간이에요.",
             "도쿄 메트로와 도에이 노선만 돼요. JR·사철은 따로 내야 해요."
           ],
+          kyoto: [
+            "교토에는 공항이 없어요. 간사이공항으로 와서 하루카(지정석 ¥3,590 · 자유석 ¥3,060 · 외국 여권 편도권 ¥2,700)로 교토역까지 약 75~80분이에요.",
+            "교토 지하철·버스 1일권은 ¥1,100이에요. 버스·지하철 전 노선을 하루 종일 탈 수 있어요.",
+            "하루카는 교토역까지 직행이에요. 고베·이타미공항으로 오면 교토 직행이 없어 간사이공항으로 오는 게 편해요."
+          ],
           osaka: [
             "주유패스는 산 날부터 3개월 안에 사용을 시작해야 해요.",
             "하루는 새벽 3시부터 다음 날 2시 59분까지예요. 24시간·48시간권이 아니라서 ‘사용 시작’은 3시 이후에 누르세요.",
@@ -1091,6 +1154,10 @@
             t.push("Tokyo Subway Ticket은 메트로·도에이만 돼요. JR 야마노테선은 따로 내야 해요.");
             if (state.metroOnly) t.push("메트로 24시간권은 도에이·JR이 안 돼요. 아사쿠사·신주쿠·오에도선(도에이)을 타면 따로 내야 해요.");
             t.push("하루 2회 이하로 타면 스이카가 나아요. 위 횟수를 낮춰서 확인해 보세요.");
+          } else if (state.city === "kyoto") {
+            t.push("교토에는 공항이 없어요. 간사이공항 하루카가 기본이에요.");
+            if (state.airportFrom === "kobe" || state.airportFrom === "itami") t.push("고베·이타미공항에서 교토까지 직행이 없어요. 간사이공항으로 오는 게 편해요.");
+            t.push("교토 지하철·버스 1일권 ¥1,100은 버스·지하철 전 노선이에요. 하루 5회 이상 타면 본전이에요.");
           } else if (state.city === "osaka") {
             if (state.attr.umeda) t.push("우메다 스카이빌딩은 주유패스로 15시까지만 무료예요. 야경 보러 갈 거면 입장료를 따로 내야 해요.");
             if (state.attr.cruise) t.push("도톤보리 리버크루즈는 당일 현장에서 시간 지정 승선권으로 바꿔야 해요. 저녁 배는 일찍 마감돼요.");
@@ -1156,7 +1223,7 @@
           if (needPick) $("moreDetails").open = true;
 
           $("airNote").textContent = state.airport
-            ? airInfo(state).label + " " + yen(r.air) + " 포함 · " + airInfo(state).note
+            ? airInfo(state).label + " " + yen(r.air) + " 포함 · " + airInfo(state).note + (crossRegion(state) ? " 선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요." : "")
             : "공항↔시내 이동은 빼고 시내 교통만 비교했어요.";
 
           $("bigNum").className = "n " + v.cls;
@@ -1221,15 +1288,17 @@
           $("ridesCap").hidden = state.rides < 8;
           $("trainCap").hidden = state.trainTrips < 3;
           $("osakaField").hidden = state.city !== "osaka";
-          $("apField").hidden = !(state.airport && (state.city === "osaka" || state.city === "tokyo"));
-          $("apOsaka").hidden = state.city !== "osaka";
-          $("apTokyo").hidden = state.city !== "tokyo";
+          /* 공항 선택은 도시와 완전히 따로: 6개 공항을 항상 다 보여준다. */
+          $("apField").hidden = false;
+          $("kyotoNote").hidden = state.city !== "kyoto";
+          $("regionNote").hidden = !(state.airport && crossRegion(state));
           var AP_HINT = {
             kix: "한국에서 오는 직항은 대부분 간사이공항으로 와요. 교토 숙소면 하루카(¥3,590)로 가요.",
             kobe: "고베공항은 2025년 4월부터 인천 직항이 있어요. 산노미야까지 포트라이너 18분이에요.",
             itami: "이타미는 국내선 전용이에요. 도쿄·삿포로에서 국내선으로 올 때 써요.",
             narita: "나리타는 스카이라이너가 빨라요. 왕복 할인권은 온라인 전용이에요.",
-            haneda: "하네다는 시내가 가까워요. 모노레일로 하마마츠초까지 13분이에요."
+            haneda: "하네다는 시내가 가까워요. 모노레일로 하마마츠초까지 13분이에요.",
+            fukuoka: "후쿠오카공항은 지하철로 하카타까지 5분이에요. 편도 ¥260, 왕복 ¥520이에요."
           };
           $("apHint").textContent = AP_HINT[state.airportFrom] || "";
           all(".seg.ap button").forEach(function (b) {
@@ -1249,7 +1318,7 @@
         all(".seg.city button").forEach(function (b) {
           b.addEventListener("click", function () {
             state.city = b.getAttribute("data-city");
-            state.airportFrom = state.city === "tokyo" ? "narita" : state.city === "osaka" ? "kix" : state.airportFrom;
+            /* 도시와 공항은 완전히 따로: 도시를 바꿔도 공항 선택은 유지한다. */
             fareCity = state.city;
         render();
           });
@@ -1364,9 +1433,7 @@
         $("trainInc").addEventListener("click", function () { if (state.trainTrips < 3) { state.trainTrips++; render(); } });
 
         /* 공유 주소 읽기 + 공유·복사 버튼 */
-        readUrl();
-        if (state.city === "tokyo" && state.airportFrom !== "narita" && state.airportFrom !== "haneda") state.airportFrom = "narita";
-        if (state.city === "osaka" && state.airportFrom !== "kix" && state.airportFrom !== "kobe" && state.airportFrom !== "itami") state.airportFrom = "kix";
+        readUrl(); /* ap가 없는 옛 링크는 readUrl 안에서 도시 권역 기본값으로 채운다. */
         $("metroOnly").checked = state.metroOnly;
         $("metroOnlyLabel").classList.toggle("is-on", state.metroOnly);
 
