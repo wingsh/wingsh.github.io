@@ -37,6 +37,8 @@
   --panel-w: 400px;
   --topbar-h: 56px;
 }
+html[lang="en"] { --topbar-h: 178px; } /* EN: brand+actions wrap to 2 rows + search row = 3 rows */
+}
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
@@ -370,7 +372,8 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Desktop: left panel ---------- */
 @media (min-width: 900px) {
-  :root { --topbar-h: 122px; } /* two rows: brand+actions, then full-width search */
+  :root { --topbar-h: 122px; }
+  html[lang="en"] { --topbar-h: 178px; } /* two rows: brand+actions, then full-width search */
   .topbar { right: auto; width: var(--panel-w); flex-wrap: wrap; gap: 6px; }
   .search { flex: 1 1 100%; order: 3; } /* search gets the full panel width (1280px fix) */
   .chips { right: auto; width: var(--panel-w); }
