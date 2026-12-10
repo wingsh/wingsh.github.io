@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=28">
+<link rel="stylesheet" href="../shared.css?v=29">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -735,6 +735,29 @@ $("#q-clear").addEventListener("click", () => {
   visibleCount = PAGE_SIZE; renderList(); renderPins();
 });
 $("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
+/* Chips drag-to-scroll: the chip row hides its scrollbar, so mouse users had
+   no way to reach people past the visible end except keyboard. Dragging the
+   row scrolls it horizontally; a drag does not trigger a chip click. */
+(function () {
+  const nav = $("#chips");
+  let down = false, startX = 0, startScroll = 0, moved = false;
+  nav.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") return; /* touch scrolls natively */
+    down = true; moved = false; startX = e.clientX; startScroll = nav.scrollLeft;
+    nav.setPointerCapture(e.pointerId);
+  });
+  nav.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) moved = true;
+    nav.scrollLeft = startScroll - dx;
+  });
+  const up = () => { down = false; };
+  nav.addEventListener("pointerup", up);
+  nav.addEventListener("pointercancel", up);
+  nav.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
+
 window.addEventListener("resize", syncChipsFade);
 $("#region").addEventListener("change", (e) => {
   filterRegion = e.target.value;
