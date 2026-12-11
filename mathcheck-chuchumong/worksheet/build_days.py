@@ -11,6 +11,7 @@
   4) check 수식이 있으면 계산 결과가 적힌 정답과 같은지
   5) 받아올림/받아내림(1학년 1학기 범위 밖) 없음, 수 범위 100 이하
   6) 금지 개념(곱셈·나눗셈·구구단) 문자열 없음
+  7) 숫자 뒤 조사 '과/와' 표기 (2·4·5·9 → 와, 0·1·3·6·7·8 → 과)
 """
 import json
 import random
@@ -27,6 +28,19 @@ AREA_TARGET = {"calc": 6, "concept": 5, "literacy": 5, "thinking": 4}
 AREA_LABEL = {"calc": "연산", "concept": "개념", "literacy": "문해", "thinking": "사고력"}
 FORBIDDEN = ["×", "÷", "*", "/", "구구", "곱셈", "나눗셈", "나누기"]
 NUM_RE = re.compile(r"-?\d+")
+JOSA_RE = re.compile(r"(?<![/\d.])(\d+)\s*([과와])")
+JOSA_GA = {0, 1, 3, 6, 7, 8}  # 영·일·삼·육·칠·팔·십 → 과, 나머지(이·사·오·구) → 와
+
+
+def josa_problems(text):
+    """숫자 뒤 '과/와'가 끝자리 받침에 맞는지 본다. (분수 '1/2과'는 건너뛴다)"""
+    problems = []
+    for m in JOSA_RE.finditer(text):
+        num, josa = m.group(1), m.group(2)
+        want = "과" if int(num[-1]) in JOSA_GA else "와"
+        if josa != want:
+            problems.append(f"'{num}{josa}' → '{num}{want}'")
+    return problems
 
 
 def num_of(text):
@@ -131,6 +145,10 @@ def main():
                     if bad in text:
                         errors.append(f"{qid}: 금지 개념 '{bad}' 포함 — {text}")
 
+            for text in [prompt] + choices + [it["exp"].strip()]:
+                for p in josa_problems(text):
+                    errors.append(f"{qid}: 조사 표기 {p} — {text}")
+
             expr = it.get("check")
             if expr:
                 try:
@@ -199,7 +217,7 @@ def main():
         for e in errors:
             print("  -", e)
         return 1
-    print("\n✅ 검산 통과: 구조·보기·정답 인덱스·받아올림·금지개념 위반 0건")
+    print("\n✅ 검산 통과: 구조·보기·정답 인덱스·받아올림·금지개념·조사(과/와) 위반 0건")
     return 0
 
 
