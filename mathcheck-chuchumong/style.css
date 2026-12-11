@@ -455,6 +455,20 @@ select:focus {
   flex-shrink: 0;
 }
 
+.choice-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.choice-btn.is-selected .choice-num {
+  background: var(--accent);
+  color: #fff;
+}
+
+.choice-btn:disabled:not(.is-selected) {
+  opacity: 0.55;
+}
+
 .choice-btn.is-correct {
   border-color: var(--success);
   background: #eafaf2;
@@ -592,6 +606,16 @@ select:focus {
   display: flex;
   gap: 8px;
   margin-top: 12px;
+}
+
+.share-box input {
+  min-width: 0;
+  flex: 1;
+}
+
+#btnCopyShare {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .book-cards {

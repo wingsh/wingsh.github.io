@@ -228,6 +228,9 @@ function handleAnswer(choiceIndex, clickedBtn) {
   for (const b of $('choicesGrid').querySelectorAll('button')) b.disabled = true;
   $('btnDunno').disabled = true;
 
+  // 고른 보기를 하이라이트로 표시 (정답/오답은 보여주지 않음).
+  if (clickedBtn) clickedBtn.classList.add('is-selected');
+
   state.answers.push({
     questionId: q.id,
     choiceIndex,
