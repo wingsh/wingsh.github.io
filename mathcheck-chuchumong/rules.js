@@ -393,6 +393,8 @@ function recommendTracks(data, input) {
   /* 2) 기본교과 — 종합 band (주 추천) */
   const basicKey = band === 3 && litScore <= 1 ? 'lit3' : band;
   const basicPlan = BASIC_PLAN[g][basicKey];
+  // 쎈B는 초3에만 출간 → 초3 4단계에서 '응용·서술형' 고민일 때만 병행으로 (B단계 유형 반복)
+  const useSenB = g === '3' && band === 4 && need === 'apply';
   let basicReason;
   if (band <= 1) {
     basicReason = litScore <= 1
@@ -408,14 +410,18 @@ function recommendTracks(data, input) {
       : '기본은 되어요. 유형을 넓혀 응용으로 넘어가요.';
   } else if (g === '1') {
     basicReason = '4단계지만 초1 쎈은 무거워 보조로 두고 기본+응용을 풀어요.';
+  } else if (useSenB) {
+    basicReason = '4단계·응용이 고민이라 쎈 B단계만 모은 쎈B로 유형을 반복해요.';
   } else {
     basicReason = '4단계예요. 유형서 쎈으로 응용 문제를 넓혀요.';
   }
   if (band >= 4 && litScore <= 1) {
-    basicReason = '문장제가 약점이라 긴 문제를 짧게 끊어 읽으며 풀어요.';
+    basicReason = useSenB
+      ? '응용과 문장제가 고민이라 쎈B로 유형을 반복하고 짧게 끊어 읽어요.'
+      : '문장제가 약점이라 긴 문제를 짧게 끊어 읽으며 풀어요.';
   }
   const basicCard = mk('basic', bookById(data, g, 'basic', basicPlan.main), {
-    companion: bookById(data, g, 'basic', basicPlan.comp),
+    companion: bookById(data, g, 'basic', useSenB ? 'g3_basic_senB' : basicPlan.comp),
     reason: basicReason
   });
 
