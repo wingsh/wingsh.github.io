@@ -15,11 +15,20 @@ const AREA_LABELS = {
   thinking: '사고력'
 };
 
+/** 4갈래 교재 트랙 (학년 사다리와 별개) */
+const TRACKS = ['calc', 'basic', 'deep', 'thinking'];
+const TRACK_LABELS = {
+  calc: '연산',
+  basic: '기본교과',
+  deep: '심화·준심화',
+  thinking: '사고력'
+};
+
 const SLOW_MS = 25000;
 const FAST_MS = 4000;
 
 /**
- * books.json 스키마 검증 (학년 1~3, 난이도 단계 0~5, 학년당 12문항)
+ * books.json 스키마 검증 (학년 1~3, 난이도 단계 0~5, 학년당 12문항, 4갈래 트랙)
  */
 function validateData(data) {
   if (!data || typeof data !== 'object') {
@@ -55,6 +64,17 @@ function validateData(data) {
     for (const b of group.ladder) {
       if (typeof b.level !== 'number' || b.level < 0 || b.level > 5) {
         throw new Error(`교재 ${b.id}의 난이도 단계는 0~5 사이여야 합니다.`);
+      }
+    }
+    for (const t of TRACKS) {
+      const books = group.tracks?.[t]?.books;
+      if (!Array.isArray(books) || books.length === 0) {
+        throw new Error(`${g}학년 ${t} 갈래 교재 목록이 필요합니다.`);
+      }
+      for (const b of books) {
+        if (!b.id || !b.title || !b.publisher) {
+          throw new Error(`${g}학년 ${t} 갈래 교재에 id/title/publisher가 빠졌습니다.`);
+        }
       }
     }
   }
@@ -179,105 +199,290 @@ function evaluateLevelCheck(data, grade, answers) {
   };
 }
 
-/**
- * 현재 교재 기준선(baseline)과 진단 단계(tested)를 비교하되
- * 한 번에 최대 ±1단계까지만 이동하도록 클램핑하고, 막히는 지점(need)과 하루 학습 시간(dailyMinutes)을 반영해 교재 추천
- */
-function recommend(data, { grade, testedBand, currentBookId, need, dailyMinutes }) {
-  const g = String(grade);
-  const group = data.grades?.[g];
-  if (!group) {
-    throw new Error(`지원하지 않는 학년입니다: ${grade}`);
+/* ------------------------------------------------------------------
+ * 4갈래 교재 추천 (2026-12-11 팩트체크 반영)
+ *  - 연산     : calc 3문항 점수 기준. 낮으면 한 권 아래/기초 연산, 정상이면 현 학년 권.
+ *  - 기본교과 : 종합 band 기준. band 1~2 원리·개념 / 3 기본·우공비 / 4 쎈·응용·유형.
+ *  - 심화     : band 4에서만 최상위S → (사고력 3/3 또는 '더 어려운 문제') 최상위, 도전 점프왕.
+ *  - 사고력   : 학년이 아니라 교과 이수 기준(1031 Pre/입문/초급, 팩토, 필즈).
+ *  - dailyMinutes < 30 이면 병행 교재 없이 주 교재 1권만.
+ * ------------------------------------------------------------------ */
+
+const CALC_PLAN = {
+  '1': {
+    low: 'g1_calc_somaA', normal: 'g1_calc_gi1', strong: 'g1_calc_gi2',
+    comp: { low: 'g1_calc_victor1A', normal: 'g1_calc_sen1', strong: 'g1_calc_sen2' }
+  },
+  '2': {
+    low: 'g2_calc_gi2', normal: 'g2_calc_gi3', strong: 'g2_calc_gi4',
+    comp: { low: 'g2_calc_somaB', normal: 'g2_calc_sen3', strong: 'g2_calc_sen4' }
+  },
+  '3': {
+    low: 'g3_calc_gi4', normal: 'g3_calc_gi5', strong: 'g3_calc_gi6',
+    comp: { low: 'g3_calc_somaC', normal: 'g3_calc_sen5', strong: 'g3_calc_sen6' }
   }
+};
 
-  const tested = Math.max(1, Math.min(4, Number(testedBand) || 2));
-  const currentBook = group.ladder.find((b) => b.id === currentBookId) || null;
-  const baseline = currentBook ? currentBook.level : null;
-
-  let targetLevel = tested;
-  let clampNote = '진단 결과를 기준으로 바로 알맞은 단계를 골랐어요.';
-
-  if (baseline !== null) {
-    // 현재 책 기준에서 한 번에 최대 ±1단계까지만 이동
-    const clamped = Math.max(baseline - 1, Math.min(baseline + 1, tested));
-    targetLevel = Math.max(1, Math.min(5, clamped));
-    if (tested > baseline + 1) {
-      clampNote = `진단 점수가 높지만 현재 교재(${currentBook.title})에서 급격히 뛰지 않도록 +1단계로 안정적으로 올렸어요.`;
-    } else if (tested < baseline - 1) {
-      clampNote = `부담을 줄이면서 자신감을 되찾을 수 있도록 현재 교재(${currentBook.title})에서 -1단계로 부드럽게 조정했어요.`;
-    } else if (targetLevel === baseline) {
-      clampNote = `현재 교재(${currentBook.title})와 비슷한 단계에서 취약 유형을 탄탄히 다지는 구성이에요.`;
-    } else {
-      clampNote = `현재 교재(${currentBook.title})에서 자연스럽게 다음 단계로 이어지도록 맞췄어요.`;
-    }
+const BASIC_PLAN = {
+  '1': {
+    1: { main: 'g1_basic_wonri', comp: 'g1_basic_cube' },
+    2: { main: 'g1_basic_cube', comp: 'g1_basic_gi' },
+    3: { main: 'g1_basic_gi', comp: 'g1_basic_woo' },
+    4: { main: 'g1_basic_app', comp: 'g1_basic_sen' },
+    lit3: { main: 'g1_basic_app', comp: 'g1_basic_woo' }
+  },
+  '2': {
+    1: { main: 'g2_basic_wonri', comp: 'g2_basic_cube' },
+    2: { main: 'g2_basic_cube', comp: 'g2_basic_gi' },
+    3: { main: 'g2_basic_gi', comp: 'g2_basic_woo' },
+    4: { main: 'g2_basic_sen', comp: 'g2_basic_app' },
+    lit3: { main: 'g2_basic_app', comp: 'g2_basic_woo' }
+  },
+  '3': {
+    1: { main: 'g3_basic_wonri', comp: 'g3_basic_cube' },
+    2: { main: 'g3_basic_cube', comp: 'g3_basic_gi' },
+    3: { main: 'g3_basic_gi', comp: 'g3_basic_woo' },
+    4: { main: 'g3_basic_sen', comp: 'g3_basic_apply' },
+    lit3: { main: 'g3_basic_apply', comp: 'g3_basic_woo' }
   }
+};
 
-  // 막히는 지점(need) 반영: 'harder'는 +1(최대 5), 'concept'/'calc'는 보조 교재 매칭
-  if (need === 'harder' && targetLevel < 5 && (baseline === null || targetLevel < baseline + 1)) {
-    targetLevel += 1;
+const DEEP_PLAN = {
+  '1': { semi: 'g1_deep_advS', hard: 'g1_deep_adv', challenge: 'g1_deep_jump' },
+  '2': { semi: 'g2_deep_advS', hard: 'g2_deep_adv', challenge: 'g2_deep_jump' },
+  '3': { semi: 'g3_deep_advS', hard: 'g3_deep_adv', challenge: 'g3_deep_jump' }
+};
+
+const THINK_PLAN = {
+  '1': { base: 'g1_think_1031pre', baseComp: 'g1_think_factoK', up: 'g1_think_facto1', upComp: 'g1_think_fieldsB' },
+  '2': { base: 'g2_think_1031pre', baseComp: 'g2_think_facto1', up: 'g2_think_1031ipmun', upComp: 'g2_think_facto2' },
+  '3': { base: 'g3_think_1031ipmun', baseComp: 'g3_think_fieldsCho', up: 'g3_think_1031chogeup', upComp: 'g3_think_facto3' }
+};
+
+function bookById(data, grade, track, id) {
+  const books = data.grades?.[String(grade)]?.tracks?.[track]?.books || [];
+  const found = books.find((b) => b.id === id);
+  if (!found) {
+    throw new Error(`${grade}학년 ${track} 갈래에서 교재 ${id}를 찾지 못했습니다.`);
   }
+  return found;
+}
 
-  // 주 교재 선정: targetLevel에 가장 가까운 ladder 항목 (현재 책과 겹치지 않는 것 우선)
-  const sortedByDist = [...group.ladder].sort((a, b) => {
-    const da = Math.abs(a.level - targetLevel);
-    const db = Math.abs(b.level - targetLevel);
-    if (da !== db) return da - db;
-    // need 태그 매칭 우선
-    const na = a.focus?.includes(need) ? 0 : 1;
-    const nb = b.focus?.includes(need) ? 0 : 1;
-    if (na !== nb) return na - nb;
-    // 현재 교재와 다른 책 우선
-    const ca = a.id === currentBookId ? 1 : 0;
-    const cb = b.id === currentBookId ? 1 : 0;
-    return ca - cb;
-  });
+function bookRef(b) {
+  return { id: b.id, title: b.title, publisher: b.publisher, level: b.level, desc: b.desc };
+}
 
-  const primary = sortedByDist[0];
-  const secondary =
-    sortedByDist.find((b) => b.id !== primary.id && b.focus?.includes(need)) ||
-    sortedByDist.find((b) => b.id !== primary.id) ||
-    null;
+function areaScore(areaScores, area) {
+  const item = (areaScores || []).find((a) => a.area === area);
+  if (!item) return 0;
+  return Number(item.correct) || 0;
+}
 
-  // 하루 학습 시간(20, 30, 60분)에 따른 권장 학습량
+function studyPlanFor(dailyMinutes) {
   const mins = Number(dailyMinutes) || 30;
-  let studyPlan;
   if (mins <= 20) {
-    studyPlan = {
+    return {
       dailyMinutes: 20,
       volume: '하루 2쪽 (주 4~5회)',
       tip: '짧게 집중해서 매일 끝내는 성공 경험을 만드는 것이 가장 중요해요. 주 교재 1권에만 집중하세요.'
     };
-  } else if (mins <= 30) {
-    studyPlan = {
+  }
+  if (mins <= 30) {
+    return {
       dailyMinutes: 30,
       volume: '하루 3~4쪽 (주 5회)',
-      tip: '주 교재 2~3쪽 + 취약 영역(오답 다시 풀기) 1쪽 구성으로 리듬을 잡으면 좋아요.'
-    };
-  } else {
-    studyPlan = {
-      dailyMinutes: 60,
-      volume: '하루 4~6쪽 + 보조 교재 병행 (주 5회)',
-      tip: '주 교재로 진도를 나가면서 보조 교재로 연산·서술형 감각을 함께 키우기 좋은 시간이에요.'
+      tip: '주 교재 2~3쪽 + 병행 교재 1쪽 구성으로 리듬을 잡으면 좋아요.'
     };
   }
-
-  const needAdviceMap = {
-    calc: '계산 실수를 줄이기 위해 풀이 과정을 줄 맞춰 쓰고, 하루 5분 연산 워밍업을 추천해요.',
-    concept: '새로운 단원은 예제 2문제를 소리 내어 설명해 본 뒤 본 문제로 넘어가면 훨씬 단단해져요.',
-    apply: '문장제·응용 문제는 구하는 것에 밑줄을 긋고, 조건을 숫자나 그림으로 옮겨 적어 보세요.',
-    harder: '기본 문제는 빠르게 통과하고, 한 문제에 5분 이상 생각하는 심화·사고력 비중을 늘려 보세요.'
+  return {
+    dailyMinutes: 60,
+    volume: '하루 4~6쪽 + 병행 교재 (주 5회)',
+    tip: '주 교재로 진도를 나가면서 병행 교재로 연산·문장제 감각을 함께 키우기 좋은 시간이에요.'
   };
+}
+
+const NEED_ADVICE = {
+  calc: '계산 실수를 줄이기 위해 풀이 과정을 줄 맞춰 쓰고, 하루 5분 연산 워밍업을 추천해요.',
+  concept: '새로운 단원은 예제 2문제를 소리 내어 설명해 본 뒤 본 문제로 넘어가면 훨씬 단단해져요.',
+  apply: '문장제·응용 문제는 구하는 것에 밑줄을 긋고, 조건을 숫자나 그림으로 옮겨 적어 보세요.',
+  harder: '기본 문제는 빠르게 통과하고, 한 문제에 5분 이상 생각하는 심화·사고력 비중을 늘려 보세요.'
+};
+
+/**
+ * 4갈래 카드 추천.
+ * @param {object} data books.json (BOOKS_DATA)
+ * @param {object} input { grade, band, areaScores, currentBookId, need, dailyMinutes }
+ * @returns {{cards: Array, summary: string, studyPlan: object, needAdvice: string}}
+ */
+function recommendTracks(data, input) {
+  const g = String(input?.grade ?? '1');
+  const group = data.grades?.[g];
+  if (!group) {
+    throw new Error(`지원하지 않는 학년입니다: ${input?.grade}`);
+  }
+  const band = Math.max(1, Math.min(4, Number(input?.band) || 2));
+  const need = input?.need || 'concept';
+  const mins = Number(input?.dailyMinutes) || 30;
+  const withCompanion = mins >= 30;
+  const currentBookId = input?.currentBookId || '';
+  const calcScore = areaScore(input?.areaScores, 'calc');
+  const thinkScore = areaScore(input?.areaScores, 'thinking');
+  const litScore = areaScore(input?.areaScores, 'literacy');
+
+  // 현재 책이 어느 갈래인지 (지금 책 이어 풀기 표시용)
+  const currentBook = currentBookId
+    ? (group.ladder || []).find((b) => b.id === currentBookId) || null
+    : null;
+
+  const mk = (track, primary, opts = {}) => {
+    const same = !!(primary && currentBookId && primary.id === currentBookId);
+    const sameTrackCurrent = !!(currentBook && currentBook.track === track && !same);
+    const tags = [];
+    if (track === 'basic') tags.push('주 추천');
+    if (same) tags.push('지금 책 이어 풀기');
+    let reason = opts.reason || '';
+    if (same) {
+      reason = `지금 책이에요. 끝까지 마무리해요. ${reason}`;
+    } else if (sameTrackCurrent) {
+      reason = `지금 책(${currentBook.title}) 다음으로 ${reason}`;
+    }
+    const companion = withCompanion && opts.companion ? bookRef(opts.companion) : null;
+    return {
+      track,
+      label: TRACK_LABELS[track],
+      mode: 'book',
+      tags,
+      primary: bookRef(primary),
+      companion,
+      companionTag: opts.companionTag || '병행',
+      reason
+    };
+  };
+
+  const guide = (track, headline, reason, opts = {}) => ({
+    track,
+    label: TRACK_LABELS[track],
+    mode: 'guide',
+    tags: opts.tags || [],
+    primary: null,
+    headline,
+    companion: withCompanion && opts.companion ? bookRef(opts.companion) : null,
+    companionTag: opts.companionTag || '선택',
+    reason
+  });
+
+  /* 1) 연산 — calc 3문항 */
+  const calcTier = calcScore >= 3 ? 'strong' : calcScore === 2 ? 'normal' : 'low';
+  const calcPlan = CALC_PLAN[g];
+  let calcReason;
+  if (calcTier === 'strong') {
+    calcReason = '계산 3/3이에요. 학년 권을 마저 풀며 속도까지 붙여요.';
+  } else if (calcTier === 'normal') {
+    calcReason = '계산 2/3이에요. 학년 권 반복으로 잔실수를 줄여요.';
+  } else if (g === '1') {
+    calcReason = '계산이 아직 서툴러요. 기초 연산 책으로 감각부터 다시 잡아요.';
+  } else {
+    calcReason = '계산 점수가 낮아 한 권 아래에서 다시 감각을 잡아요.';
+  }
+  if (need === 'calc') calcReason += ' 하루 5분 워밍업을 더해요.';
+  const calcCard = mk('calc', bookById(data, g, 'calc', calcPlan[calcTier]), {
+    companion: bookById(data, g, 'calc', calcPlan.comp[calcTier]),
+    reason: calcReason
+  });
+
+  /* 2) 기본교과 — 종합 band (주 추천) */
+  const basicKey = band === 3 && litScore <= 1 ? 'lit3' : band;
+  const basicPlan = BASIC_PLAN[g][basicKey];
+  let basicReason;
+  if (band <= 1) {
+    basicReason = litScore <= 1
+      ? '기초 개념을 그림으로 짚고, 문장제는 짧게 끊어 읽어요.'
+      : '기초 개념을 그림으로 다시 짚고 시작해요.';
+  } else if (band === 2) {
+    basicReason = litScore <= 1
+      ? '개념을 잡은 뒤 문장제를 짧게 끊어 읽으며 확인해요.'
+      : '개념을 잡고 기본 문제로 확인해요.';
+  } else if (band === 3) {
+    basicReason = litScore <= 1
+      ? '기본은 되어요. 긴 문장제를 짧게 끊어 읽으며 응용으로 가요.'
+      : '기본은 되어요. 유형을 넓혀 응용으로 넘어가요.';
+  } else if (g === '1') {
+    basicReason = '4단계지만 초1 쎈은 무거워 보조로 두고 기본+응용을 풀어요.';
+  } else {
+    basicReason = '4단계예요. 유형서 쎈으로 응용 문제를 넓혀요.';
+  }
+  if (band >= 4 && litScore <= 1) {
+    basicReason = '문장제가 약점이라 긴 문제를 짧게 끊어 읽으며 풀어요.';
+  }
+  const basicCard = mk('basic', bookById(data, g, 'basic', basicPlan.main), {
+    companion: bookById(data, g, 'basic', basicPlan.comp),
+    reason: basicReason
+  });
+
+  /* 3) 심화·준심화 — band 4에서만 실제 교재, 그 아래는 준비 안내 */
+  const deepPlan = DEEP_PLAN[g];
+  let deepCard;
+  if (band <= 2) {
+    deepCard = guide(
+      'deep',
+      '준비 단계 · 기본교과 먼저',
+      '심화는 기본교과가 안정된 뒤에 시작해요. 지금은 기본교과 책 한 권에 집중해요.',
+      { tags: ['준비 단계'] }
+    );
+  } else if (band === 3) {
+    deepCard = guide(
+      'deep',
+      '지금은 기본교과 다지기 우선',
+      '기본교과가 3단계예요. 최상위S는 1~2단원만 맛보기로 써 보세요.',
+      { companion: bookById(data, g, 'deep', deepPlan.semi), companionTag: '선택 · 맛보기', tags: ['준비 단계'] }
+    );
+  } else {
+    const goHard = thinkScore >= 3 || need === 'harder';
+    const main = bookById(data, g, 'deep', goHard ? deepPlan.hard : deepPlan.semi);
+    const comp = bookById(data, g, 'deep', goHard ? deepPlan.challenge : deepPlan.hard);
+    const reason = goHard
+      ? (thinkScore >= 3
+        ? '종합 4단계에 사고력도 3/3이라 심화 최상위로 들어가요.'
+        : '더 어려운 문제를 원해서 심화 최상위로 들어가요.')
+      : '종합 4단계예요. 준심화 최상위S로 심화 문장제를 처음 열어요.';
+    deepCard = mk('deep', main, {
+      companion: comp,
+      companionTag: goHard ? '도전' : '병행',
+      reason
+    });
+  }
+
+  /* 4) 사고력 — 학년이 아니라 교과 이수 기준 */
+  const thinkPlan = THINK_PLAN[g];
+  const thinkUp = thinkScore >= 3;
+  const thinkMain = bookById(data, g, 'thinking', thinkUp ? thinkPlan.up : thinkPlan.base);
+  const thinkComp = bookById(data, g, 'thinking', thinkUp ? thinkPlan.upComp : thinkPlan.baseComp);
+  const thinkReason = thinkUp
+    ? '사고력 3/3이라 한 단계 위 단계로 올려요.'
+    : '사고력은 학년이 아니라 배운 과정 기준으로 골라요.';
+  const thinkCard = mk('thinking', thinkMain, { companion: thinkComp, reason: thinkReason });
+
+  const cards = [calcCard, basicCard, deepCard, thinkCard];
+
+  const summary = `12문항 ${band}단계 · 연산 ${calcScore}/3 · 사고력 ${thinkScore}/3 기준으로 네 갈래를 골랐어요.`;
 
   return {
+    version: 2,
     grade: g,
-    testedBand: String(tested),
-    baselineLevel: baseline,
-    targetLevel,
-    clampNote,
-    primary,
-    secondary,
-    studyPlan,
+    band: String(band),
+    calcScore,
+    thinkingScore: thinkScore,
+    literacyScore: litScore,
+    dailyMinutes: mins,
     need,
-    needAdvice: needAdviceMap[need] || needAdviceMap.concept
+    cards,
+    summary,
+    studyPlan: studyPlanFor(mins),
+    needAdvice: NEED_ADVICE[need] || NEED_ADVICE.concept
   };
+}
+
+/* 예전 이름 호환 (테스트/외부 호출용) */
+function recommend(data, opts) {
+  return recommendTracks(data, opts);
 }

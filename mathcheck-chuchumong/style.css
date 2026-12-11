@@ -683,43 +683,104 @@ select:focus {
   flex-shrink: 0;
 }
 
-.book-cards {
+.track-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  align-items: start;
+  gap: 14px;
   margin-bottom: 18px;
 }
 
-.book-card.is-primary {
-  border: 2px solid var(--accent);
-  background: linear-gradient(180deg, var(--tint), #fff 42%);
+.track-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  min-width: 0;
 }
 
-.book-badge {
-  display: inline-block;
-  padding: 4px 10px;
+.track-card.is-main {
+  border: 2px solid var(--accent);
+  background: linear-gradient(180deg, var(--tint), #fff 46%);
+}
+
+.track-card.is-guide {
+  border-style: dashed;
+  background: var(--ground);
+}
+
+.track-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.track-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+
+.track-tag {
+  padding: 2px 8px;
   border-radius: 999px;
+  background: #efeaf6;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.track-tag.is-main {
   background: var(--accent);
   color: #fff;
+}
+
+.track-tag.is-current {
+  background: var(--success);
+  color: #fff;
+}
+
+.track-book {
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.track-card.is-guide .track-book {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.track-pub {
+  margin: 0;
   font-size: 0.78rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.book-badge.secondary {
-  background: #6f6780;
-}
-
-.book-pub {
-  margin: 0 0 8px;
-  font-size: 0.86rem;
   font-weight: 700;
   color: var(--muted);
 }
 
-.book-desc {
-  margin: 0;
-  font-size: 0.94rem;
+.track-comp {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--ground);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.track-reason {
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  word-break: keep-all;
 }
 
 .coaching-grid {
@@ -832,7 +893,7 @@ select:focus {
   .quiz-layout,
   .result-hero,
   .final-hero,
-  .book-cards,
+  .track-cards,
   .coaching-grid,
   .choices-grid,
   .radio-grid {
@@ -856,5 +917,10 @@ select:focus {
 
   .char-card span {
     word-break: keep-all;
+  }
+
+  /* 상단 부제가 320px에서 3줄로 꺾여 로고를 밀어내지 않게 */
+  .brand-sub {
+    display: none;
   }
 }

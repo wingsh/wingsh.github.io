@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>츄츄몽 수학 난이도 체크 · MathCheck</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -29,7 +29,7 @@
             <span class="pill">12문항 · 약 3~5분</span>
             <h1>나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?</h1>
             <p class="lead">
-              연산·개념·문해·사고력 4개 영역 12문항을 풀면, 현재 실력 단계와 지금 딱 맞는 다음 수학 문제집을 추천해 드려요.
+              연산·개념·문해·사고력 12문항을 풀면, 연산·기본교과·심화·사고력 네 갈래로 지금 딱 맞는 교재를 골라 드려요.
             </p>
             <div class="intro-form">
               <div class="field">
@@ -142,7 +142,7 @@
         <div class="card">
           <div class="section-head">
             <h2>맞춤 교재 추천을 위한 3가지 질문</h2>
-            <span class="muted">현재 교재 기준에서 한 번에 최대 ±1단계씩 무리 없이 이어 드려요</span>
+            <span class="muted">지금 쓰는 책과 같은 책이 최선이면 '지금 책 이어 풀기'로 표시해 드려요</span>
           </div>
 
           <form id="surveyForm" class="survey-form">
@@ -204,7 +204,7 @@
           <div class="final-copy">
             <span class="pill" id="finalMetaBadge">초등 1학년 · 3단계</span>
             <h2 id="finalHeadline">민수 탐험가를 위한 맞춤 수학 처방</h2>
-            <p class="lead" id="finalClampNote"></p>
+            <p class="lead" id="finalSummaryNote"></p>
             <div class="share-box">
               <input type="text" id="shareUrlInput" readonly aria-label="결과 공유 링크" />
               <button type="button" class="btn-secondary" id="btnCopyShare">링크 복사</button>
@@ -212,21 +212,7 @@
           </div>
         </div>
 
-        <div class="book-cards">
-          <article class="card book-card is-primary">
-            <span class="book-badge">메인 추천 교재</span>
-            <h3 id="primaryBookTitle"></h3>
-            <p class="book-pub" id="primaryBookPub"></p>
-            <p class="book-desc" id="primaryBookDesc"></p>
-          </article>
-
-          <article class="card book-card" id="secondaryBookCard">
-            <span class="book-badge secondary">함께 보면 좋은 보조 교재</span>
-            <h3 id="secondaryBookTitle"></h3>
-            <p class="book-pub" id="secondaryBookPub"></p>
-            <p class="book-desc" id="secondaryBookDesc"></p>
-          </article>
-        </div>
+        <div class="track-cards" id="trackCards"></div>
 
         <div class="card coaching-card">
           <h3>권장 학습 루틴 &amp; 코칭</h3>
@@ -260,9 +246,9 @@
     </div>
   </div>
 
-  <script src="books.js?v=3"></script>
-  <script src="rules.js?v=3"></script>
-  <script src="characters.js?v=3"></script>
-  <script src="app.js?v=4"></script>
+  <script src="books.js?v=5"></script>
+  <script src="rules.js?v=5"></script>
+  <script src="characters.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

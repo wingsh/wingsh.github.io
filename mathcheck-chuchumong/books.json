@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2.0.0",
-    "note": "조이 검증표 books.json(2026-12-11, wingsh.github.io/mathcheck)을 서버 스키마로 변환한 것. 문항 36개·단계 기준·교재 계단표는 검증본 그대로. 출처: 국립중앙의료원 아님 — 교재 정보는 출판사 공개 자료 기준(검증표 note 참조)."
+    "version": "3.0.0",
+    "note": "4갈래(연산·기본교과·심화/준심화·사고력) 교재 카탈로그. 2026-12-11 팩트체크(factcheck.md)에서 실출간이 확인된 교재만 수록. 쎈B는 초3만, 큐브 실력·심화/최상위쎈/필즈 라인 혼동 제외."
   },
   "level_check": {
     "1": {
@@ -545,817 +545,1696 @@
   "grades": {
     "1": {
       "label": "초등 1학년",
+      "tracks": {
+        "calc": {
+          "label": "연산",
+          "books": [
+            {
+              "id": "g1_calc_gi1",
+              "title": "기적의 계산법 1권",
+              "publisher": "길벗스쿨",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g1_calc_gi2",
+              "title": "기적의 계산법 2권",
+              "publisher": "길벗스쿨",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g1_calc_somaA",
+              "title": "소마셈 A1~A8",
+              "publisher": "소마사고력수학연구소",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "원리·수감각 중심"
+            },
+            {
+              "id": "g1_calc_wonri",
+              "title": "원리셈 1권",
+              "publisher": "천종현수학연구소",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "교과 원리와 여러 계산법을 함께"
+            },
+            {
+              "id": "g1_calc_sen1",
+              "title": "쎈연산 1권 (1-1)",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "학기 진도에 맞춰 하루 1장"
+            },
+            {
+              "id": "g1_calc_sen2",
+              "title": "쎈연산 2권 (1-2)",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "학기 진도에 맞춰 하루 1장"
+            },
+            {
+              "id": "g1_calc_victor1A",
+              "title": "빅터연산 1A",
+              "publisher": "천재교육",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "만화·퀴즈로 흥미 있게"
+            },
+            {
+              "id": "g1_calc_victor1B",
+              "title": "빅터연산 1B",
+              "publisher": "천재교육",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "만화·퀴즈로 흥미 있게"
+            }
+          ]
+        },
+        "basic": {
+          "label": "기본교과",
+          "books": [
+            {
+              "id": "g1_basic_wonri",
+              "title": "디딤돌 초등수학 원리 1학년",
+              "publisher": "디딤돌",
+              "level": 0,
+              "focus": [
+                "concept"
+              ],
+              "desc": "교과서 개념을 그림과 함께 원리부터"
+            },
+            {
+              "id": "g1_basic_cube",
+              "title": "큐브 개념 초등 수학 1학년",
+              "publisher": "동아출판",
+              "level": 0,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념을 그림과 함께 차근차근"
+            },
+            {
+              "id": "g1_basic_gi",
+              "title": "디딤돌 초등수학 기본 1학년",
+              "publisher": "디딤돌",
+              "level": 1,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념 + 기본 문제, 기본탄탄북 복습"
+            },
+            {
+              "id": "g1_basic_woo",
+              "title": "우공비 초등수학 1학년",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념+유형 기본서"
+            },
+            {
+              "id": "g1_basic_app",
+              "title": "디딤돌 초등수학 기본+응용 1학년",
+              "publisher": "디딤돌",
+              "level": 2,
+              "focus": [
+                "apply",
+                "concept"
+              ],
+              "desc": "개념에서 응용 문제까지 한 권"
+            },
+            {
+              "id": "g1_basic_cubeType",
+              "title": "큐브 유형 초등 수학 1학년",
+              "publisher": "동아출판",
+              "level": 2,
+              "focus": [
+                "apply"
+              ],
+              "desc": "유형별 반복 훈련"
+            },
+            {
+              "id": "g1_basic_gaenyeom",
+              "title": "개념+유형 기본 완성 1학년",
+              "publisher": "비상교육",
+              "level": 2,
+              "focus": [
+                "apply",
+                "concept"
+              ],
+              "desc": "개념책·유형책으로 나눈 구성"
+            },
+            {
+              "id": "g1_basic_sen",
+              "title": "쎈 초등수학 1학년",
+              "publisher": "좋은책신사고",
+              "level": 3,
+              "focus": [
+                "apply"
+              ],
+              "desc": "A 기본·B 유형·C 심화 유형서"
+            }
+          ]
+        },
+        "deep": {
+          "label": "심화·준심화",
+          "books": [
+            {
+              "id": "g1_deep_advS",
+              "title": "디딤돌 최상위S 1학년",
+              "publisher": "디딤돌",
+              "level": 4,
+              "focus": [
+                "apply",
+                "harder"
+              ],
+              "desc": "심화 개념을 잘게 나눈 준심화 입문"
+            },
+            {
+              "id": "g1_deep_adv",
+              "title": "디딤돌 최상위 초등수학 1학년",
+              "publisher": "디딤돌",
+              "level": 5,
+              "focus": [
+                "harder"
+              ],
+              "desc": "한 문제를 오래 생각하는 심화·경시"
+            },
+            {
+              "id": "g1_deep_jump",
+              "title": "점프왕수학 최상위 1학년",
+              "publisher": "에듀왕",
+              "level": 5,
+              "focus": [
+                "harder"
+              ],
+              "desc": "교과 밖 유형까지 다루는 가장 어려운 최상위"
+            }
+          ]
+        },
+        "thinking": {
+          "label": "사고력",
+          "books": [
+            {
+              "id": "g1_think_1031pre",
+              "title": "1031 Pre (A~D)",
+              "publisher": "시매쓰",
+              "level": 0,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초1 과정을 이수한 단계 · A~D 4권"
+            },
+            {
+              "id": "g1_think_factoK",
+              "title": "팩토 킨더",
+              "publisher": "매스티안",
+              "level": 0,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "7세~초1 킨더 레벨"
+            },
+            {
+              "id": "g1_think_facto1",
+              "title": "팩토 Lv.1",
+              "publisher": "매스티안",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초1~2 레벨 · 영역별 A·B·C"
+            },
+            {
+              "id": "g1_think_fieldsB",
+              "title": "영재사고력수학 필즈 베이직",
+              "publisher": "씨투엠에듀",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "영재사고력수학 필즈 · 1학년 베이직"
+            }
+          ]
+        }
+      },
       "ladder": [
         {
-          "id": "calc",
-          "level": 0,
+          "id": "g1_calc_gi1",
           "title": "기적의 계산법 1권",
           "publisher": "길벗스쿨",
+          "level": 0,
           "focus": [
             "calc"
           ],
-          "desc": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 3,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 3,
-              "days_per_week": 5
-            }
-          }
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
         },
         {
-          "id": "principles",
+          "id": "g1_calc_gi2",
+          "title": "기적의 계산법 2권",
+          "publisher": "길벗스쿨",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
+        },
+        {
+          "id": "g1_calc_somaA",
+          "title": "소마셈 A1~A8",
+          "publisher": "소마사고력수학연구소",
           "level": 0,
+          "focus": [
+            "calc"
+          ],
+          "desc": "원리·수감각 중심",
+          "track": "calc"
+        },
+        {
+          "id": "g1_calc_wonri",
+          "title": "원리셈 1권",
+          "publisher": "천종현수학연구소",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "교과 원리와 여러 계산법을 함께",
+          "track": "calc"
+        },
+        {
+          "id": "g1_calc_sen1",
+          "title": "쎈연산 1권 (1-1)",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "학기 진도에 맞춰 하루 1장",
+          "track": "calc"
+        },
+        {
+          "id": "g1_calc_sen2",
+          "title": "쎈연산 2권 (1-2)",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "학기 진도에 맞춰 하루 1장",
+          "track": "calc"
+        },
+        {
+          "id": "g1_calc_victor1A",
+          "title": "빅터연산 1A",
+          "publisher": "천재교육",
+          "level": 0,
+          "focus": [
+            "calc"
+          ],
+          "desc": "만화·퀴즈로 흥미 있게",
+          "track": "calc"
+        },
+        {
+          "id": "g1_calc_victor1B",
+          "title": "빅터연산 1B",
+          "publisher": "천재교육",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "만화·퀴즈로 흥미 있게",
+          "track": "calc"
+        },
+        {
+          "id": "g1_basic_wonri",
           "title": "디딤돌 초등수학 원리 1학년",
           "publisher": "디딤돌",
+          "level": 0,
           "focus": [
             "concept"
           ],
-          "desc": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "교과서 개념을 그림과 함께 원리부터",
+          "track": "basic"
         },
         {
-          "id": "basic",
-          "level": 1,
+          "id": "g1_basic_cube",
+          "title": "큐브 개념 초등 수학 1학년",
+          "publisher": "동아출판",
+          "level": 0,
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념을 그림과 함께 차근차근",
+          "track": "basic"
+        },
+        {
+          "id": "g1_basic_gi",
           "title": "디딤돌 초등수학 기본 1학년",
           "publisher": "디딤돌",
-          "focus": [
-            "concept"
-          ],
-          "desc": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "gaenyeomBasic",
           "level": 1,
-          "title": "개념+유형 기본 완성 1학년",
-          "publisher": "비상교육",
           "focus": [
             "concept"
           ],
-          "desc": "개념책과 복습책을 1:1로 맞춰 같은 문제를 두 번 풀게 하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "개념 + 기본 문제, 기본탄탄북 복습",
+          "track": "basic"
         },
         {
-          "id": "basicApp",
-          "level": 2,
+          "id": "g1_basic_woo",
+          "title": "우공비 초등수학 1학년",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념+유형 기본서",
+          "track": "basic"
+        },
+        {
+          "id": "g1_basic_app",
           "title": "디딤돌 초등수학 기본+응용 1학년",
           "publisher": "디딤돌",
-          "focus": [
-            "apply",
-            "concept"
-          ],
-          "desc": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "basicType",
           "level": 2,
-          "title": "디딤돌 초등수학 기본+유형 1학년",
-          "publisher": "디딤돌",
           "focus": [
             "apply",
             "concept"
           ],
-          "desc": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "개념에서 응용 문제까지 한 권",
+          "track": "basic"
         },
         {
-          "id": "ssen",
-          "level": 3,
-          "title": "쎈 초등수학 1학년",
-          "publisher": "좋은책신사고",
+          "id": "g1_basic_cubeType",
+          "title": "큐브 유형 초등 수학 1학년",
+          "publisher": "동아출판",
+          "level": 2,
           "focus": [
             "apply"
           ],
-          "desc": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "유형별 반복 훈련",
+          "track": "basic"
         },
         {
-          "id": "advancedS",
-          "level": 4,
+          "id": "g1_basic_gaenyeom",
+          "title": "개념+유형 기본 완성 1학년",
+          "publisher": "비상교육",
+          "level": 2,
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념책·유형책으로 나눈 구성",
+          "track": "basic"
+        },
+        {
+          "id": "g1_basic_sen",
+          "title": "쎈 초등수학 1학년",
+          "publisher": "좋은책신사고",
+          "level": 3,
+          "focus": [
+            "apply"
+          ],
+          "desc": "A 기본·B 유형·C 심화 유형서",
+          "track": "basic"
+        },
+        {
+          "id": "g1_deep_advS",
           "title": "디딤돌 최상위S 1학년",
           "publisher": "디딤돌",
+          "level": 4,
           "focus": [
             "apply",
             "harder"
           ],
-          "desc": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "심화 개념을 잘게 나눈 준심화 입문",
+          "track": "deep"
         },
         {
-          "id": "advanced",
-          "level": 5,
+          "id": "g1_deep_adv",
           "title": "디딤돌 최상위 초등수학 1학년",
           "publisher": "디딤돌",
+          "level": 5,
           "focus": [
             "harder"
           ],
-          "desc": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "한 문제를 오래 생각하는 심화·경시",
+          "track": "deep"
         },
         {
-          "id": "jump",
-          "level": 5,
+          "id": "g1_deep_jump",
           "title": "점프왕수학 최상위 1학년",
           "publisher": "에듀왕",
+          "level": 5,
           "focus": [
             "harder"
           ],
-          "desc": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "교과 밖 유형까지 다루는 가장 어려운 최상위",
+          "track": "deep"
+        },
+        {
+          "id": "g1_think_1031pre",
+          "title": "1031 Pre (A~D)",
+          "publisher": "시매쓰",
+          "level": 0,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초1 과정을 이수한 단계 · A~D 4권",
+          "track": "thinking"
+        },
+        {
+          "id": "g1_think_factoK",
+          "title": "팩토 킨더",
+          "publisher": "매스티안",
+          "level": 0,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "7세~초1 킨더 레벨",
+          "track": "thinking"
+        },
+        {
+          "id": "g1_think_facto1",
+          "title": "팩토 Lv.1",
+          "publisher": "매스티안",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초1~2 레벨 · 영역별 A·B·C",
+          "track": "thinking"
+        },
+        {
+          "id": "g1_think_fieldsB",
+          "title": "영재사고력수학 필즈 베이직",
+          "publisher": "씨투엠에듀",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "영재사고력수학 필즈 · 1학년 베이직",
+          "track": "thinking"
         }
       ]
     },
     "2": {
       "label": "초등 2학년",
+      "tracks": {
+        "calc": {
+          "label": "연산",
+          "books": [
+            {
+              "id": "g2_calc_gi2",
+              "title": "기적의 계산법 2권",
+              "publisher": "길벗스쿨",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g2_calc_gi3",
+              "title": "기적의 계산법 3권",
+              "publisher": "길벗스쿨",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g2_calc_gi4",
+              "title": "기적의 계산법 4권",
+              "publisher": "길벗스쿨",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g2_calc_somaB",
+              "title": "소마셈 B1~B8",
+              "publisher": "소마사고력수학연구소",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "원리·수감각 중심"
+            },
+            {
+              "id": "g2_calc_wonri",
+              "title": "원리셈 2권",
+              "publisher": "천종현수학연구소",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "교과 원리와 여러 계산법을 함께"
+            },
+            {
+              "id": "g2_calc_sen3",
+              "title": "쎈연산 3권 (2-1)",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "학기 진도에 맞춰 하루 1장"
+            },
+            {
+              "id": "g2_calc_sen4",
+              "title": "쎈연산 4권 (2-2)",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "학기 진도에 맞춰 하루 1장"
+            },
+            {
+              "id": "g2_calc_victor2A",
+              "title": "빅터연산 2A",
+              "publisher": "천재교육",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "만화·퀴즈로 흥미 있게"
+            },
+            {
+              "id": "g2_calc_victor2B",
+              "title": "빅터연산 2B",
+              "publisher": "천재교육",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "만화·퀴즈로 흥미 있게"
+            }
+          ]
+        },
+        "basic": {
+          "label": "기본교과",
+          "books": [
+            {
+              "id": "g2_basic_wonri",
+              "title": "디딤돌 초등수학 원리 2학년",
+              "publisher": "디딤돌",
+              "level": 0,
+              "focus": [
+                "concept"
+              ],
+              "desc": "교과서 개념을 그림과 함께 원리부터"
+            },
+            {
+              "id": "g2_basic_cube",
+              "title": "큐브 개념 초등 수학 2학년",
+              "publisher": "동아출판",
+              "level": 0,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념을 그림과 함께 차근차근"
+            },
+            {
+              "id": "g2_basic_gi",
+              "title": "디딤돌 초등수학 기본 2학년",
+              "publisher": "디딤돌",
+              "level": 1,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념 + 기본 문제, 기본탄탄북 복습"
+            },
+            {
+              "id": "g2_basic_woo",
+              "title": "우공비 초등수학 2학년",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념+유형 기본서"
+            },
+            {
+              "id": "g2_basic_app",
+              "title": "디딤돌 초등수학 기본+응용 2학년",
+              "publisher": "디딤돌",
+              "level": 2,
+              "focus": [
+                "apply",
+                "concept"
+              ],
+              "desc": "개념에서 응용 문제까지 한 권"
+            },
+            {
+              "id": "g2_basic_cubeType",
+              "title": "큐브 유형 초등 수학 2학년",
+              "publisher": "동아출판",
+              "level": 2,
+              "focus": [
+                "apply"
+              ],
+              "desc": "유형별 반복 훈련"
+            },
+            {
+              "id": "g2_basic_gaenyeom",
+              "title": "개념+유형 기본 완성 2학년",
+              "publisher": "비상교육",
+              "level": 2,
+              "focus": [
+                "apply",
+                "concept"
+              ],
+              "desc": "개념책·유형책으로 나눈 구성"
+            },
+            {
+              "id": "g2_basic_sen",
+              "title": "쎈 초등수학 2학년",
+              "publisher": "좋은책신사고",
+              "level": 3,
+              "focus": [
+                "apply"
+              ],
+              "desc": "A 기본·B 유형·C 심화 유형서"
+            }
+          ]
+        },
+        "deep": {
+          "label": "심화·준심화",
+          "books": [
+            {
+              "id": "g2_deep_advS",
+              "title": "디딤돌 최상위S 2학년",
+              "publisher": "디딤돌",
+              "level": 4,
+              "focus": [
+                "apply",
+                "harder"
+              ],
+              "desc": "심화 개념을 잘게 나눈 준심화 입문"
+            },
+            {
+              "id": "g2_deep_adv",
+              "title": "디딤돌 최상위 초등수학 2학년",
+              "publisher": "디딤돌",
+              "level": 5,
+              "focus": [
+                "harder"
+              ],
+              "desc": "한 문제를 오래 생각하는 심화·경시"
+            },
+            {
+              "id": "g2_deep_jump",
+              "title": "점프왕수학 최상위 2학년",
+              "publisher": "에듀왕",
+              "level": 5,
+              "focus": [
+                "harder"
+              ],
+              "desc": "교과 밖 유형까지 다루는 가장 어려운 최상위"
+            }
+          ]
+        },
+        "thinking": {
+          "label": "사고력",
+          "books": [
+            {
+              "id": "g2_think_1031pre",
+              "title": "1031 Pre (A~D)",
+              "publisher": "시매쓰",
+              "level": 0,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초1 과정을 이수한 단계 · A~D 4권"
+            },
+            {
+              "id": "g2_think_1031ipmun",
+              "title": "1031 입문 (A~D)",
+              "publisher": "시매쓰",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초2 과정을 이수한 단계 · A~D 4권"
+            },
+            {
+              "id": "g2_think_facto1",
+              "title": "팩토 Lv.1",
+              "publisher": "매스티안",
+              "level": 0,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초1~2 레벨 · 영역별 A·B·C"
+            },
+            {
+              "id": "g2_think_facto2",
+              "title": "팩토 Lv.2",
+              "publisher": "매스티안",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초2~3 레벨 · 영역별 A·B·C"
+            },
+            {
+              "id": "g2_think_fieldsIp",
+              "title": "영재사고력수학 필즈 입문",
+              "publisher": "씨투엠에듀",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "영재사고력수학 필즈 · 2학년 입문"
+            }
+          ]
+        }
+      },
       "ladder": [
         {
-          "id": "calc",
-          "level": 0,
-          "title": "기적의 계산법 3권",
+          "id": "g2_calc_gi2",
+          "title": "기적의 계산법 2권",
           "publisher": "길벗스쿨",
+          "level": 0,
           "focus": [
             "calc"
           ],
-          "desc": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 3,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 3,
-              "days_per_week": 5
-            }
-          }
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
         },
         {
-          "id": "principles",
+          "id": "g2_calc_gi3",
+          "title": "기적의 계산법 3권",
+          "publisher": "길벗스쿨",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_gi4",
+          "title": "기적의 계산법 4권",
+          "publisher": "길벗스쿨",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_somaB",
+          "title": "소마셈 B1~B8",
+          "publisher": "소마사고력수학연구소",
           "level": 0,
+          "focus": [
+            "calc"
+          ],
+          "desc": "원리·수감각 중심",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_wonri",
+          "title": "원리셈 2권",
+          "publisher": "천종현수학연구소",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "교과 원리와 여러 계산법을 함께",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_sen3",
+          "title": "쎈연산 3권 (2-1)",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "학기 진도에 맞춰 하루 1장",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_sen4",
+          "title": "쎈연산 4권 (2-2)",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "학기 진도에 맞춰 하루 1장",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_victor2A",
+          "title": "빅터연산 2A",
+          "publisher": "천재교육",
+          "level": 0,
+          "focus": [
+            "calc"
+          ],
+          "desc": "만화·퀴즈로 흥미 있게",
+          "track": "calc"
+        },
+        {
+          "id": "g2_calc_victor2B",
+          "title": "빅터연산 2B",
+          "publisher": "천재교육",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "만화·퀴즈로 흥미 있게",
+          "track": "calc"
+        },
+        {
+          "id": "g2_basic_wonri",
           "title": "디딤돌 초등수학 원리 2학년",
           "publisher": "디딤돌",
+          "level": 0,
           "focus": [
             "concept"
           ],
-          "desc": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "교과서 개념을 그림과 함께 원리부터",
+          "track": "basic"
         },
         {
-          "id": "basic",
-          "level": 1,
+          "id": "g2_basic_cube",
+          "title": "큐브 개념 초등 수학 2학년",
+          "publisher": "동아출판",
+          "level": 0,
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념을 그림과 함께 차근차근",
+          "track": "basic"
+        },
+        {
+          "id": "g2_basic_gi",
           "title": "디딤돌 초등수학 기본 2학년",
           "publisher": "디딤돌",
-          "focus": [
-            "concept"
-          ],
-          "desc": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "gaenyeomBasic",
           "level": 1,
-          "title": "개념+유형 기본 완성 2학년",
-          "publisher": "비상교육",
           "focus": [
             "concept"
           ],
-          "desc": "개념책과 복습책을 1:1로 맞춰 같은 문제를 두 번 풀게 하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "개념 + 기본 문제, 기본탄탄북 복습",
+          "track": "basic"
         },
         {
-          "id": "basicApp",
-          "level": 2,
+          "id": "g2_basic_woo",
+          "title": "우공비 초등수학 2학년",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념+유형 기본서",
+          "track": "basic"
+        },
+        {
+          "id": "g2_basic_app",
           "title": "디딤돌 초등수학 기본+응용 2학년",
           "publisher": "디딤돌",
-          "focus": [
-            "apply",
-            "concept"
-          ],
-          "desc": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "basicType",
           "level": 2,
-          "title": "디딤돌 초등수학 기본+유형 2학년",
-          "publisher": "디딤돌",
           "focus": [
             "apply",
             "concept"
           ],
-          "desc": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "개념에서 응용 문제까지 한 권",
+          "track": "basic"
         },
         {
-          "id": "ssen",
-          "level": 3,
-          "title": "쎈 초등수학 2학년",
-          "publisher": "좋은책신사고",
+          "id": "g2_basic_cubeType",
+          "title": "큐브 유형 초등 수학 2학년",
+          "publisher": "동아출판",
+          "level": 2,
           "focus": [
             "apply"
           ],
-          "desc": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "유형별 반복 훈련",
+          "track": "basic"
         },
         {
-          "id": "advancedS",
-          "level": 4,
+          "id": "g2_basic_gaenyeom",
+          "title": "개념+유형 기본 완성 2학년",
+          "publisher": "비상교육",
+          "level": 2,
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념책·유형책으로 나눈 구성",
+          "track": "basic"
+        },
+        {
+          "id": "g2_basic_sen",
+          "title": "쎈 초등수학 2학년",
+          "publisher": "좋은책신사고",
+          "level": 3,
+          "focus": [
+            "apply"
+          ],
+          "desc": "A 기본·B 유형·C 심화 유형서",
+          "track": "basic"
+        },
+        {
+          "id": "g2_deep_advS",
           "title": "디딤돌 최상위S 2학년",
           "publisher": "디딤돌",
+          "level": 4,
           "focus": [
             "apply",
             "harder"
           ],
-          "desc": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "심화 개념을 잘게 나눈 준심화 입문",
+          "track": "deep"
         },
         {
-          "id": "advanced",
-          "level": 5,
+          "id": "g2_deep_adv",
           "title": "디딤돌 최상위 초등수학 2학년",
           "publisher": "디딤돌",
+          "level": 5,
           "focus": [
             "harder"
           ],
-          "desc": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "한 문제를 오래 생각하는 심화·경시",
+          "track": "deep"
         },
         {
-          "id": "jump",
-          "level": 5,
+          "id": "g2_deep_jump",
           "title": "점프왕수학 최상위 2학년",
           "publisher": "에듀왕",
+          "level": 5,
           "focus": [
             "harder"
           ],
-          "desc": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "교과 밖 유형까지 다루는 가장 어려운 최상위",
+          "track": "deep"
+        },
+        {
+          "id": "g2_think_1031pre",
+          "title": "1031 Pre (A~D)",
+          "publisher": "시매쓰",
+          "level": 0,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초1 과정을 이수한 단계 · A~D 4권",
+          "track": "thinking"
+        },
+        {
+          "id": "g2_think_1031ipmun",
+          "title": "1031 입문 (A~D)",
+          "publisher": "시매쓰",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초2 과정을 이수한 단계 · A~D 4권",
+          "track": "thinking"
+        },
+        {
+          "id": "g2_think_facto1",
+          "title": "팩토 Lv.1",
+          "publisher": "매스티안",
+          "level": 0,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초1~2 레벨 · 영역별 A·B·C",
+          "track": "thinking"
+        },
+        {
+          "id": "g2_think_facto2",
+          "title": "팩토 Lv.2",
+          "publisher": "매스티안",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초2~3 레벨 · 영역별 A·B·C",
+          "track": "thinking"
+        },
+        {
+          "id": "g2_think_fieldsIp",
+          "title": "영재사고력수학 필즈 입문",
+          "publisher": "씨투엠에듀",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "영재사고력수학 필즈 · 2학년 입문",
+          "track": "thinking"
         }
       ]
     },
     "3": {
       "label": "초등 3학년",
+      "tracks": {
+        "calc": {
+          "label": "연산",
+          "books": [
+            {
+              "id": "g3_calc_gi4",
+              "title": "기적의 계산법 4권",
+              "publisher": "길벗스쿨",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g3_calc_gi5",
+              "title": "기적의 계산법 5권",
+              "publisher": "길벗스쿨",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g3_calc_gi6",
+              "title": "기적의 계산법 6권",
+              "publisher": "길벗스쿨",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "같은 유형 4일 반복 + 5일차 문장연산"
+            },
+            {
+              "id": "g3_calc_somaC",
+              "title": "소마셈 C1~C8",
+              "publisher": "소마사고력수학연구소",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "원리·수감각 중심"
+            },
+            {
+              "id": "g3_calc_wonri",
+              "title": "원리셈 3권",
+              "publisher": "천종현수학연구소",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "교과 원리와 여러 계산법을 함께"
+            },
+            {
+              "id": "g3_calc_sen5",
+              "title": "쎈연산 5권 (3-1)",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "학기 진도에 맞춰 하루 1장"
+            },
+            {
+              "id": "g3_calc_sen6",
+              "title": "쎈연산 6권 (3-2)",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "학기 진도에 맞춰 하루 1장"
+            },
+            {
+              "id": "g3_calc_victor3A",
+              "title": "빅터연산 3A",
+              "publisher": "천재교육",
+              "level": 0,
+              "focus": [
+                "calc"
+              ],
+              "desc": "만화·퀴즈로 흥미 있게"
+            },
+            {
+              "id": "g3_calc_victor3B",
+              "title": "빅터연산 3B",
+              "publisher": "천재교육",
+              "level": 1,
+              "focus": [
+                "calc"
+              ],
+              "desc": "만화·퀴즈로 흥미 있게"
+            }
+          ]
+        },
+        "basic": {
+          "label": "기본교과",
+          "books": [
+            {
+              "id": "g3_basic_wonri",
+              "title": "디딤돌 초등수학 원리 3학년",
+              "publisher": "디딤돌",
+              "level": 0,
+              "focus": [
+                "concept"
+              ],
+              "desc": "교과서 개념을 그림과 함께 원리부터"
+            },
+            {
+              "id": "g3_basic_cube",
+              "title": "큐브 개념 초등 수학 3학년",
+              "publisher": "동아출판",
+              "level": 0,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념을 그림과 함께 차근차근"
+            },
+            {
+              "id": "g3_basic_gi",
+              "title": "디딤돌 초등수학 기본 3학년",
+              "publisher": "디딤돌",
+              "level": 1,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념 + 기본 문제, 기본탄탄북 복습"
+            },
+            {
+              "id": "g3_basic_woo",
+              "title": "우공비 초등수학 3학년",
+              "publisher": "좋은책신사고",
+              "level": 1,
+              "focus": [
+                "concept"
+              ],
+              "desc": "개념+유형 기본서"
+            },
+            {
+              "id": "g3_basic_app",
+              "title": "디딤돌 초등수학 기본+응용 3학년",
+              "publisher": "디딤돌",
+              "level": 2,
+              "focus": [
+                "apply",
+                "concept"
+              ],
+              "desc": "개념에서 응용 문제까지 한 권"
+            },
+            {
+              "id": "g3_basic_cubeType",
+              "title": "큐브 유형 초등 수학 3학년",
+              "publisher": "동아출판",
+              "level": 2,
+              "focus": [
+                "apply"
+              ],
+              "desc": "유형별 반복 훈련"
+            },
+            {
+              "id": "g3_basic_gaenyeom",
+              "title": "개념+유형 응용 파워 3학년",
+              "publisher": "비상교육",
+              "level": 2,
+              "focus": [
+                "apply",
+                "concept"
+              ],
+              "desc": "개념책·유형책으로 나눈 구성"
+            },
+            {
+              "id": "g3_basic_sen",
+              "title": "쎈 초등수학 3학년",
+              "publisher": "좋은책신사고",
+              "level": 3,
+              "focus": [
+                "apply"
+              ],
+              "desc": "A 기본·B 유형·C 심화 유형서"
+            },
+            {
+              "id": "g3_basic_senB",
+              "title": "쎈B 초등 수학 3학년",
+              "publisher": "좋은책신사고",
+              "level": 3,
+              "focus": [
+                "apply"
+              ],
+              "desc": "B단계와 닮은 유형만 반복"
+            },
+            {
+              "id": "g3_basic_apply",
+              "title": "디딤돌 초등수학 응용 3학년",
+              "publisher": "디딤돌",
+              "level": 3,
+              "focus": [
+                "apply"
+              ],
+              "desc": "기본에서 응용으로 넘어가는 문제만"
+            }
+          ]
+        },
+        "deep": {
+          "label": "심화·준심화",
+          "books": [
+            {
+              "id": "g3_deep_advS",
+              "title": "디딤돌 최상위S 3학년",
+              "publisher": "디딤돌",
+              "level": 4,
+              "focus": [
+                "apply",
+                "harder"
+              ],
+              "desc": "심화 개념을 잘게 나눈 준심화 입문"
+            },
+            {
+              "id": "g3_deep_adv",
+              "title": "디딤돌 최상위 초등수학 3학년",
+              "publisher": "디딤돌",
+              "level": 5,
+              "focus": [
+                "harder"
+              ],
+              "desc": "한 문제를 오래 생각하는 심화·경시"
+            },
+            {
+              "id": "g3_deep_jump",
+              "title": "점프왕수학 최상위 3학년",
+              "publisher": "에듀왕",
+              "level": 5,
+              "focus": [
+                "harder"
+              ],
+              "desc": "교과 밖 유형까지 다루는 가장 어려운 최상위"
+            }
+          ]
+        },
+        "thinking": {
+          "label": "사고력",
+          "books": [
+            {
+              "id": "g3_think_1031ipmun",
+              "title": "1031 입문 (A~D)",
+              "publisher": "시매쓰",
+              "level": 0,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초2 과정을 이수한 단계 · A~D 4권"
+            },
+            {
+              "id": "g3_think_1031chogeup",
+              "title": "1031 초급 (A~D)",
+              "publisher": "시매쓰",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초3 과정을 이수한 단계 · A~D 4권"
+            },
+            {
+              "id": "g3_think_facto2",
+              "title": "팩토 Lv.2",
+              "publisher": "매스티안",
+              "level": 0,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초2~3 레벨 · 영역별 A·B·C"
+            },
+            {
+              "id": "g3_think_facto3",
+              "title": "팩토 Lv.3",
+              "publisher": "매스티안",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "초3~4 레벨 · 영역별 A·B·C"
+            },
+            {
+              "id": "g3_think_fieldsIp",
+              "title": "영재사고력수학 필즈 입문",
+              "publisher": "씨투엠에듀",
+              "level": 1,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "영재사고력수학 필즈 · 2학년 입문"
+            },
+            {
+              "id": "g3_think_fieldsCho",
+              "title": "필즈수학 초급",
+              "publisher": "매쓰러닝",
+              "level": 2,
+              "focus": [
+                "thinking"
+              ],
+              "desc": "매쓰러닝 필즈수학 · 3~4학년 초급"
+            }
+          ]
+        }
+      },
       "ladder": [
         {
-          "id": "calc",
-          "level": 0,
-          "title": "기적의 계산법 5권",
+          "id": "g3_calc_gi4",
+          "title": "기적의 계산법 4권",
           "publisher": "길벗스쿨",
+          "level": 0,
           "focus": [
             "calc"
           ],
-          "desc": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 3,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 3,
-              "days_per_week": 5
-            }
-          }
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
         },
         {
-          "id": "principles",
+          "id": "g3_calc_gi5",
+          "title": "기적의 계산법 5권",
+          "publisher": "길벗스쿨",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_gi6",
+          "title": "기적의 계산법 6권",
+          "publisher": "길벗스쿨",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 유형 4일 반복 + 5일차 문장연산",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_somaC",
+          "title": "소마셈 C1~C8",
+          "publisher": "소마사고력수학연구소",
           "level": 0,
+          "focus": [
+            "calc"
+          ],
+          "desc": "원리·수감각 중심",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_wonri",
+          "title": "원리셈 3권",
+          "publisher": "천종현수학연구소",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "교과 원리와 여러 계산법을 함께",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_sen5",
+          "title": "쎈연산 5권 (3-1)",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "학기 진도에 맞춰 하루 1장",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_sen6",
+          "title": "쎈연산 6권 (3-2)",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "학기 진도에 맞춰 하루 1장",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_victor3A",
+          "title": "빅터연산 3A",
+          "publisher": "천재교육",
+          "level": 0,
+          "focus": [
+            "calc"
+          ],
+          "desc": "만화·퀴즈로 흥미 있게",
+          "track": "calc"
+        },
+        {
+          "id": "g3_calc_victor3B",
+          "title": "빅터연산 3B",
+          "publisher": "천재교육",
+          "level": 1,
+          "focus": [
+            "calc"
+          ],
+          "desc": "만화·퀴즈로 흥미 있게",
+          "track": "calc"
+        },
+        {
+          "id": "g3_basic_wonri",
           "title": "디딤돌 초등수학 원리 3학년",
           "publisher": "디딤돌",
+          "level": 0,
           "focus": [
             "concept"
           ],
-          "desc": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "교과서 개념을 그림과 함께 원리부터",
+          "track": "basic"
         },
         {
-          "id": "basic",
-          "level": 1,
+          "id": "g3_basic_cube",
+          "title": "큐브 개념 초등 수학 3학년",
+          "publisher": "동아출판",
+          "level": 0,
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념을 그림과 함께 차근차근",
+          "track": "basic"
+        },
+        {
+          "id": "g3_basic_gi",
           "title": "디딤돌 초등수학 기본 3학년",
           "publisher": "디딤돌",
-          "focus": [
-            "concept"
-          ],
-          "desc": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "gaenyeomLight",
           "level": 1,
-          "title": "개념+유형 기본 라이트 3학년",
-          "publisher": "비상교육",
           "focus": [
             "concept"
           ],
-          "desc": "개념책·복습책·평가책으로 나눠 유형을 반복하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "개념 + 기본 문제, 기본탄탄북 복습",
+          "track": "basic"
         },
         {
-          "id": "basicApp",
-          "level": 2,
+          "id": "g3_basic_woo",
+          "title": "우공비 초등수학 3학년",
+          "publisher": "좋은책신사고",
+          "level": 1,
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념+유형 기본서",
+          "track": "basic"
+        },
+        {
+          "id": "g3_basic_app",
           "title": "디딤돌 초등수학 기본+응용 3학년",
           "publisher": "디딤돌",
-          "focus": [
-            "apply",
-            "concept"
-          ],
-          "desc": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "basicType",
           "level": 2,
-          "title": "디딤돌 초등수학 기본+유형 3학년",
-          "publisher": "디딤돌",
           "focus": [
             "apply",
             "concept"
           ],
-          "desc": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "개념에서 응용 문제까지 한 권",
+          "track": "basic"
         },
         {
-          "id": "ssen",
-          "level": 3,
-          "title": "쎈 초등수학 3학년",
-          "publisher": "좋은책신사고",
+          "id": "g3_basic_cubeType",
+          "title": "큐브 유형 초등 수학 3학년",
+          "publisher": "동아출판",
+          "level": 2,
           "focus": [
             "apply"
           ],
-          "desc": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "유형별 반복 훈련",
+          "track": "basic"
         },
         {
-          "id": "ssenB",
-          "level": 3,
-          "title": "쎈B 초등 수학 3학년",
-          "publisher": "좋은책신사고",
-          "focus": [
-            "apply"
-          ],
-          "desc": "쎈의 B단계와 닮은 문제만 모아 유형을 반복하는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "application",
-          "level": 3,
-          "title": "디딤돌 초등수학 응용 3학년",
-          "publisher": "디딤돌",
-          "focus": [
-            "apply"
-          ],
-          "desc": "기본에서 응용으로 넘어가는 문제만 따로 모은 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
-        },
-        {
-          "id": "power",
-          "level": 3,
+          "id": "g3_basic_gaenyeom",
           "title": "개념+유형 응용 파워 3학년",
           "publisher": "비상교육",
+          "level": 2,
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념책·유형책으로 나눈 구성",
+          "track": "basic"
+        },
+        {
+          "id": "g3_basic_sen",
+          "title": "쎈 초등수학 3학년",
+          "publisher": "좋은책신사고",
+          "level": 3,
           "focus": [
             "apply"
           ],
-          "desc": "개념책과 유형책으로 응용 유형을 넓게 다루는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "A 기본·B 유형·C 심화 유형서",
+          "track": "basic"
         },
         {
-          "id": "advancedS",
-          "level": 4,
+          "id": "g3_basic_senB",
+          "title": "쎈B 초등 수학 3학년",
+          "publisher": "좋은책신사고",
+          "level": 3,
+          "focus": [
+            "apply"
+          ],
+          "desc": "B단계와 닮은 유형만 반복",
+          "track": "basic"
+        },
+        {
+          "id": "g3_basic_apply",
+          "title": "디딤돌 초등수학 응용 3학년",
+          "publisher": "디딤돌",
+          "level": 3,
+          "focus": [
+            "apply"
+          ],
+          "desc": "기본에서 응용으로 넘어가는 문제만",
+          "track": "basic"
+        },
+        {
+          "id": "g3_deep_advS",
           "title": "디딤돌 최상위S 3학년",
           "publisher": "디딤돌",
+          "level": 4,
           "focus": [
             "apply",
             "harder"
           ],
-          "desc": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "심화 개념을 잘게 나눈 준심화 입문",
+          "track": "deep"
         },
         {
-          "id": "advanced",
-          "level": 5,
+          "id": "g3_deep_adv",
           "title": "디딤돌 최상위 초등수학 3학년",
           "publisher": "디딤돌",
+          "level": 5,
           "focus": [
             "harder"
           ],
-          "desc": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "한 문제를 오래 생각하는 심화·경시",
+          "track": "deep"
         },
         {
-          "id": "jump",
-          "level": 5,
+          "id": "g3_deep_jump",
           "title": "점프왕수학 최상위 3학년",
           "publisher": "에듀왕",
+          "level": 5,
           "focus": [
             "harder"
           ],
-          "desc": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
-          "dose": {
-            "20": {
-              "pages_per_day": 2,
-              "days_per_week": 5
-            },
-            "30": {
-              "pages_per_day": 4,
-              "days_per_week": 5
-            },
-            "60": {
-              "pages_per_day": 6,
-              "days_per_week": 5
-            }
-          }
+          "desc": "교과 밖 유형까지 다루는 가장 어려운 최상위",
+          "track": "deep"
+        },
+        {
+          "id": "g3_think_1031ipmun",
+          "title": "1031 입문 (A~D)",
+          "publisher": "시매쓰",
+          "level": 0,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초2 과정을 이수한 단계 · A~D 4권",
+          "track": "thinking"
+        },
+        {
+          "id": "g3_think_1031chogeup",
+          "title": "1031 초급 (A~D)",
+          "publisher": "시매쓰",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초3 과정을 이수한 단계 · A~D 4권",
+          "track": "thinking"
+        },
+        {
+          "id": "g3_think_facto2",
+          "title": "팩토 Lv.2",
+          "publisher": "매스티안",
+          "level": 0,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초2~3 레벨 · 영역별 A·B·C",
+          "track": "thinking"
+        },
+        {
+          "id": "g3_think_facto3",
+          "title": "팩토 Lv.3",
+          "publisher": "매스티안",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "초3~4 레벨 · 영역별 A·B·C",
+          "track": "thinking"
+        },
+        {
+          "id": "g3_think_fieldsIp",
+          "title": "영재사고력수학 필즈 입문",
+          "publisher": "씨투엠에듀",
+          "level": 1,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "영재사고력수학 필즈 · 2학년 입문",
+          "track": "thinking"
+        },
+        {
+          "id": "g3_think_fieldsCho",
+          "title": "필즈수학 초급",
+          "publisher": "매쓰러닝",
+          "level": 2,
+          "focus": [
+            "thinking"
+          ],
+          "desc": "매쓰러닝 필즈수학 · 3~4학년 초급",
+          "track": "thinking"
         }
       ]
     }

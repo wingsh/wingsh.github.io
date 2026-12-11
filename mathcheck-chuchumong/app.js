@@ -5,7 +5,7 @@
    - /api/check-answer -> NEVER called (Joy rule: no instant correct/wrong
      during diagnosis; neutral encouragement only, same as the fixed server app)
    - /api/evaluate  -> evaluateLevelCheck() (rules.js)
-   - /api/recommend -> recommend() (rules.js) + localStorage save + #r= share hash
+   - /api/recommend -> recommendTracks() (rules.js, 4갈래) + localStorage save + #r= share hash
    - /api/results   -> localStorage (key chuchumong-mathcheck-results, max 20)
 */
 const LS_KEY = 'chuchumong-mathcheck-results';
@@ -120,9 +120,20 @@ function b64urlDecode(b64) {
 function compactRecord(r) {
   const lr = r.levelResult;
   const rec = r.recommendation;
-  const book = (b) => (b ? { title: b.title, publisher: b.publisher, level: b.level, desc: b.desc } : null);
+  const book = (b) => (b ? { title: b.title, publisher: b.publisher } : null);
+  const card = (c) => ({
+    track: c.track,
+    label: c.label,
+    mode: c.mode || 'book',
+    tags: c.tags || [],
+    headline: c.headline || '',
+    primary: book(c.primary),
+    companion: book(c.companion),
+    companionTag: c.companionTag || '',
+    reason: c.reason || ''
+  });
   return {
-    v: 1,
+    v: 2,
     id: r.id,
     createdAt: r.createdAt,
     studentName: r.studentName,
@@ -138,9 +149,8 @@ function compactRecord(r) {
       areaScores: (lr.areaScores || []).map((a) => ({ label: a.label, correct: a.correct, total: a.total }))
     },
     recommendation: {
-      clampNote: rec.clampNote,
-      primary: book(rec.primary),
-      secondary: book(rec.secondary),
+      summary: rec.summary || rec.clampNote || '',
+      cards: (rec.cards || []).map(card),
       studyPlan: { volume: rec.studyPlan.volume, tip: rec.studyPlan.tip },
       needAdvice: rec.needAdvice
     }
@@ -311,12 +321,84 @@ function populateCurrentBookOptions(grade) {
   noneOpt.textContent = '아직 없음 / 처음 시작해요';
   select.appendChild(noneOpt);
 
-  const ladder = state.grades[grade]?.ladder || [];
-  for (const book of ladder) {
-    const opt = document.createElement('option');
-    opt.value = book.id;
-    opt.textContent = `[${book.level}단계] ${book.title} (${book.publisher})`;
-    select.appendChild(opt);
+  // 4갈래(연산·기본교과·심화·사고력)별로 묶어서, 지금 쓰는 책을 갈래 상관없이 고를 수 있게
+  const tracks = state.grades[grade]?.tracks || {};
+  for (const track of Object.keys(tracks)) {
+    const group = document.createElement('optgroup');
+    group.label = tracks[track].label;
+    for (const book of tracks[track].books) {
+      const opt = document.createElement('option');
+      opt.value = book.id;
+      opt.textContent = `${book.title} (${book.publisher})`;
+      group.appendChild(opt);
+    }
+    select.appendChild(group);
+  }
+}
+
+/* 예전(v1) 공유 링크·저장 기록은 한 장 카드로만 풀어서 보여줌 */
+function legacyCards(rec) {
+  if (!rec || !rec.primary) return [];
+  return [{
+    track: 'basic',
+    label: '기본교과',
+    mode: 'book',
+    tags: ['주 추천'],
+    primary: rec.primary,
+    companion: rec.secondary || null,
+    companionTag: '병행',
+    reason: rec.clampNote || ''
+  }];
+}
+
+function renderTrackCards(cards) {
+  const wrap = $('trackCards');
+  wrap.innerHTML = '';
+  for (const c of cards) {
+    const card = document.createElement('article');
+    card.className = `card track-card track-${c.track}${c.track === 'basic' ? ' is-main' : ''}${c.mode === 'guide' ? ' is-guide' : ''}`;
+
+    const head = document.createElement('div');
+    head.className = 'track-head';
+    const name = document.createElement('span');
+    name.className = 'track-name';
+    name.textContent = c.label || '';
+    head.appendChild(name);
+    for (const tag of c.tags || []) {
+      const pill = document.createElement('span');
+      pill.className = `track-tag${tag === '주 추천' ? ' is-main' : ''}${tag === '지금 책 이어 풀기' ? ' is-current' : ''}`;
+      pill.textContent = tag;
+      head.appendChild(pill);
+    }
+    card.appendChild(head);
+
+    const title = document.createElement('h3');
+    title.className = 'track-book';
+    title.textContent = c.primary ? c.primary.title : (c.headline || '준비 단계');
+    card.appendChild(title);
+
+    if (c.primary && c.primary.publisher) {
+      const pub = document.createElement('p');
+      pub.className = 'track-pub';
+      pub.textContent = c.primary.publisher;
+      card.appendChild(pub);
+    }
+
+    if (c.companion) {
+      const comp = document.createElement('p');
+      comp.className = 'track-comp';
+      comp.textContent = `${c.companionTag || '병행'} · ${c.companion.title} (${c.companion.publisher})`;
+      card.appendChild(comp);
+    }
+
+    if (c.reason) {
+      const reason = document.createElement('p');
+      reason.className = 'track-reason';
+      reason.textContent = c.reason;
+      card.appendChild(reason);
+    }
+
+    wrap.appendChild(card);
   }
 }
 
@@ -325,27 +407,17 @@ function renderFinalReport(record, shareUrl) {
   applyCharacterTheme(ch);
 
   const lr = record.levelResult;
-  const rec = record.recommendation;
+  const rec = record.recommendation || {};
 
   $('finalMascotImg').src = ch.sprites.happy;
   $('finalSpeech').textContent = ch.lines.result;
   $('finalMetaBadge').textContent = `${state.grades[record.grade]?.label || `${record.grade}학년`} · ${lr.bandLabel} (${lr.score}/${lr.total}점)`;
-  $('finalHeadline').textContent = `${record.studentName || '수학 탐험가'}님을 위한 맞춤 교재 추천`;
-  $('finalClampNote').textContent = rec.clampNote;
+  $('finalHeadline').textContent = `${record.studentName || '수학 탐험가'}님을 위한 4갈래 교재 추천`;
+  $('finalSummaryNote').textContent = rec.summary || rec.clampNote || '';
   $('shareUrlInput').value = shareUrl;
 
-  $('primaryBookTitle').textContent = rec.primary.title;
-  $('primaryBookPub').textContent = `${rec.primary.publisher} · 난이도 ${rec.primary.level}단계`;
-  $('primaryBookDesc').textContent = rec.primary.desc;
-
-  if (rec.secondary) {
-    $('secondaryBookCard').hidden = false;
-    $('secondaryBookTitle').textContent = rec.secondary.title;
-    $('secondaryBookPub').textContent = `${rec.secondary.publisher} · 난이도 ${rec.secondary.level}단계`;
-    $('secondaryBookDesc').textContent = rec.secondary.desc;
-  } else {
-    $('secondaryBookCard').hidden = true;
-  }
+  const cards = Array.isArray(rec.cards) && rec.cards.length ? rec.cards : legacyCards(rec);
+  renderTrackCards(cards);
 
   $('studyVolumeTitle').textContent = `권장 학습량: ${rec.studyPlan.volume}`;
   $('studyVolumeTip').textContent = rec.studyPlan.tip;
@@ -374,9 +446,10 @@ function submitRecommendation(e) {
   }
   state.levelResult = levelResult;
 
-  const recommendation = recommend(window.BOOKS_DATA, {
+  const recommendation = recommendTracks(window.BOOKS_DATA, {
     grade,
-    testedBand: levelResult.band,
+    band: levelResult.band,
+    areaScores: levelResult.areaScores,
     currentBookId: currentBookId || '',
     need: need || 'concept',
     dailyMinutes: state.dailyMinutes || 30
@@ -428,7 +501,8 @@ function openHistoryModal() {
     const score = item.levelResult?.score;
     const total = item.levelResult?.total;
     const bandLabel = item.levelResult?.bandLabel || '';
-    const primaryBook = item.recommendation?.primary?.title || '';
+    const basicCard = (item.recommendation?.cards || []).find((c) => c.track === 'basic');
+    const primaryBook = basicCard?.primary?.title || item.recommendation?.primary?.title || '';
     row.innerHTML = `
       <div class="history-left">
         <img src="${ch.sprites.avatar}" alt="${ch.name}" />
@@ -556,7 +630,20 @@ function init() {
           level,
           title,
           publisher
-        }))
+        })),
+        tracks: Object.fromEntries(
+          TRACKS.map((t) => [
+            t,
+            {
+              label: window.BOOKS_DATA.grades[g].tracks[t].label,
+              books: window.BOOKS_DATA.grades[g].tracks[t].books.map(({ id, title, publisher }) => ({
+                id,
+                title,
+                publisher
+              }))
+            }
+          ])
+        )
       }
     ])
   );
