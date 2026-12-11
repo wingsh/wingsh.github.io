@@ -317,7 +317,15 @@ function finishLevelCheck() {
 
   $('levelMascotImg').src = ch.sprites[reactionPose] || ch.sprites.happy;
   $('levelSpeech').textContent = ch.lines.result;
-  $('levelGradeBadge').textContent = `초${state.grade} · 레벨 체크 결과`;
+  // 배지: 최종 리포트와 같은 기준(학년 / 무엇) 2개 알약 + 같은 간격
+  const levelBadge = $('levelGradeBadge');
+  levelBadge.textContent = '';
+  [`초${state.grade}`, '레벨 체크 결과'].forEach((text, idx) => {
+    const span = document.createElement('span');
+    span.className = 'pill' + (idx > 0 ? ' pill-soft' : '');
+    span.textContent = text;
+    levelBadge.appendChild(span);
+  });
   $('levelBandTitle').textContent = state.levelResult.bandLabel;
   $('levelScoreNum').textContent = String(state.levelResult.score);
   $('levelBandSummary').textContent = state.levelResult.bandSummary;
