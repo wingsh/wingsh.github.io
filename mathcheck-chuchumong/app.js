@@ -196,6 +196,7 @@ function renderCurrentQuestion() {
   state.qStartedAt = performance.now();
 
   $('qCounter').textContent = `${state.qIndex + 1} / ${state.questions.length}`;
+  $('qNumChip').textContent = `Q${state.qIndex + 1}`;
   $('qAreaTag').textContent = q.areaLabel;
   $('qProgressFill').style.width = `${((state.qIndex + 1) / state.questions.length) * 100}%`;
   $('qPrompt').textContent = q.prompt;
@@ -220,7 +221,7 @@ function renderCurrentQuestion() {
   // 답을 안 한 문제는 다음 버튼을 숨겨서, 답을 고르기 전에는 앞으로 못 넘어감.
   if (prev) {
     $('feedbackText').textContent = prev.choiceIndex === 'dunno' ? '괜찮아요, 다음 문제로 가요!' : '잘했어! 다음 문제로 가자!';
-    $('btnNextQuestion').textContent = state.qIndex + 1 < state.questions.length ? '다음 문제 →' : '결과 확인하기 →';
+    $('btnNextQuestion').textContent = state.qIndex + 1 < state.questions.length ? '다음 문제 →' : '결과 확인';
     $('feedbackBar').hidden = false;
   } else {
     $('feedbackBar').hidden = true;
@@ -248,7 +249,7 @@ function handleAnswer(choiceIndex, clickedBtn) {
   // 중립적인 응원만 보여주고 다음 문제로 넘어감. (서버의 /api/check-answer는 정적 버전에도 없음)
   setQuizMascotPose('idle', '잘했어! 다음 문제로 가자!', 'anim-pop');
   $('feedbackText').textContent = choiceIndex === 'dunno' ? '괜찮아요, 다음 문제로 가요!' : '잘했어! 다음 문제로 가자!';
-  $('btnNextQuestion').textContent = state.qIndex + 1 < state.questions.length ? '다음 문제 →' : '결과 확인하기 →';
+  $('btnNextQuestion').textContent = state.qIndex + 1 < state.questions.length ? '다음 문제 →' : '결과 확인';
   $('feedbackBar').hidden = false;
 }
 

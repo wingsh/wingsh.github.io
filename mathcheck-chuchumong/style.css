@@ -35,6 +35,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 12px;
   padding: 10px 14px;
   background: rgba(255, 255, 255, 0.9);
@@ -49,6 +50,19 @@ body {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+  min-width: 0;
+}
+
+.brand > div {
+  min-width: 0;
+}
+
+.topbar-actions {
+  flex-shrink: 0;
+}
+
+#btnHistory {
+  white-space: nowrap;
 }
 
 .brand-avatar {
@@ -184,6 +198,7 @@ select:focus {
   font-weight: 700;
   cursor: pointer;
   transition: all 0.16s ease;
+  word-break: keep-all;
 }
 
 .grade-btn.is-active,
@@ -314,6 +329,8 @@ select:focus {
   cursor: pointer;
   font-size: 0.95rem;
   padding: 11px 18px;
+  word-break: keep-all;
+  max-width: 100%;
   transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease;
 }
 
@@ -409,6 +426,29 @@ select:focus {
   font-size: 0.92rem;
 }
 
+.question-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.q-num-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: clamp(1.4rem, 4.6vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
 .question-prompt {
   font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   margin-bottom: 18px;
@@ -495,6 +535,10 @@ select:focus {
   cursor: default;
 }
 
+.feedback-bar[hidden] {
+  display: none !important;
+}
+
 .feedback-bar {
   margin-top: 16px;
   padding: 12px 14px;
@@ -505,6 +549,17 @@ select:focus {
   align-items: center;
   gap: 12px;
   font-weight: 700;
+}
+
+/* 버튼 글자·화살표가 좁은 화면에서 꺾이지 않게 */
+#btnNextQuestion,
+#btnPrevQuestion {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#feedbackText {
+  min-width: 0;
 }
 
 .result-hero,
@@ -790,5 +845,16 @@ select:focus {
 
   .char-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 320px급 좁은 화면: 파트너 카드 3열이면 가로로 넘쳐 2열로 */
+@media (max-width: 420px) {
+  .char-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .char-card span {
+    word-break: keep-all;
   }
 }
