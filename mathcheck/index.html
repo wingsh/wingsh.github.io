@@ -36,8 +36,12 @@
     </section>
     <section id="levelcheck" class="panel" hidden>
       <button class="back" type="button" id="back-grade2" aria-label="학년 선택으로 돌아가기">‹ 학년 다시 고르기</button>
+      <div class="counter-bar">
+        <p class="counter-text" id="level-reaction" role="status">0/12 문제 골랐어요</p>
+        <span class="counter-track" aria-hidden="true"><i id="level-bar"></i></span>
+      </div>
       <header class="banner">
-        <div><p class="eyebrow" data-team></p><h2 id="level-title" tabindex="-1">레벨 체크</h2><p id="level-lede">12문제만 풀면 지금 단계를 알려 줄게요.</p><p class="reaction" id="level-reaction" role="status"></p></div>
+        <div><p class="eyebrow" data-team></p><h2 id="level-title" tabindex="-1">레벨 체크</h2><p id="level-lede">12문제만 풀면 지금 단계를 알려 줄게요.</p></div>
         <svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg>
       </header>
       <form id="level-form">
@@ -85,14 +89,18 @@
           <h3 id="pick-title"></h3>
           <p id="pick-reason"></p><p class="dose-line" id="pick-dose" hidden></p>
         </div>
-        <p class="hint note">검수용 임시 추천표입니다. 구매 전 현재 풀 단원과 학기를 확인해 주세요.</p>
+        <details class="sample" data-slot="sample" aria-label="샘플 문제 보기">
+          <summary><span class="sample-title">샘플 문제 보기</span><span class="sample-meta">10문항 · 준비 중</span></summary>
+          <div class="sample-body"><p>지금 단계에 맞는 샘플 문제 10문항을 준비하고 있어요. 준비되면 여기에서 바로 풀어 볼 수 있어요.</p></div>
+        </details>
         <!-- Muse: replace this section's presentation without changing recommendation logic. -->
         <aside class="premium" data-slot="paid-placeholder" aria-label="준비 중인 유료 학습 플랜">
-          <div><p class="eyebrow">준비 중</p><h3>12주 학습 플랜</h3></div>
+          <div><p class="eyebrow">유료 학습 플랜 · 준비 중</p><h3>12주 학습 플랜</h3></div>
           <!-- Replace with the approved Kmong link after launch authorization. -->
           <button type="button" disabled>크몽 링크 준비 중</button>
           <p>플랜에는 진도표, 대안 2권, 막힐 때 대처법이 담길 예정이에요.</p>
         </aside>
+        <p class="hint note">검수용 임시 추천표입니다. 구매 전 현재 풀 단원과 학기를 확인해 주세요.</p>
         <div class="actions"><button type="button" class="back" id="edit">‹ 답 다시 고르기</button><button type="button" class="back" id="restart">처음부터 ↻</button></div>
       </div>
     </section>

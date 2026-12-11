@@ -94,12 +94,18 @@ function buildLevel() {
     box.appendChild(wrap);
   });
   levelForm.reset();
-  $('level-reaction').textContent = '';
+  setCounter(0);
+}
+
+function setCounter(done) {
+  $('level-reaction').textContent = `${done}/12 문제 골랐어요`;
+  const bar = $('level-bar');
+  if (bar) bar.style.width = `${Math.round(done / 12 * 100)}%`;
 }
 
 levelForm.addEventListener('change', () => {
   const done = data.level_check[grade].questions.filter((_, i) => levelForm.elements[`lq${i}`].value).length;
-  $('level-reaction').textContent = `${done}/12 문제 골랐어요`;
+  setCounter(done);
 });
 
 levelForm.addEventListener('submit', event => {
@@ -141,7 +147,7 @@ function reset() {
   grade = undefined;
   result = null;
   $('reaction').textContent = '';
-  $('level-reaction').textContent = '';
+  setCounter(0);
   $('pick-title').textContent = '';
   $('pick-reason').textContent = '';
   $('pick-level').textContent = '';
