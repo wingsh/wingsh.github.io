@@ -107,8 +107,9 @@ export function recommend(data, {grade, book, level = 'unsure', bookLevel = null
   const id = preferred ?? pool[t === 20 ? 0 : t === 60 ? pool.length - 1 : Math.floor(pool.length / 2)];
   const grains = data.books[id].grains;
 
-  // 이유 문구는 실제로 움직인 방향(내려감·같음·올라감)과 맞춰 쓴다.
-  const dir = target < base ? 'down' : target > base ? 'up' : 'same';
+  // 이유 문구는 부모가 보는 실제 이동(지금 책 → 추천 책)과 맞춰 쓴다.
+  const fromTier = baseline ?? base;
+  const dir = target < fromTier ? 'down' : target > fromTier ? 'up' : 'same';
   const reason = {
     concept: {
       down: `${grains}이라 지금 단계보다 한 칸 내려 개념을 처음부터 다시 짚기 좋아요.`,
