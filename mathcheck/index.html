@@ -21,7 +21,7 @@
   <main class="shell">
     <header class="top"><span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>수학 탐험대</span><span class="pilot">검수용 파일럿</span></header>
     <nav aria-label="진행 단계" class="progress"><ol>
-      <li aria-current="step"><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>1</i></span>학년 선택</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>2</i></span>레벨 체크</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>3</i></span>지금 책</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>4</i></span>막힌 곳</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>5</i></span>공부 시간</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>6</i></span>추천</li>
+      <li aria-current="step"><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>1</i></span>학년 선택</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>2</i></span>레벨 체크</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>3</i></span>진단 결과</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>4</i></span>맞춤 설문</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>5</i></span>추천</li>
     </ol></nav>
     <section id="intro" class="panel">
       <div class="intro-head"><p class="eyebrow">초등 1~3학년</p><h1 tabindex="-1">다음 한 권 추천</h1><p class="lede">지금 나에게 맞는 수학 문제집을 찾아봐요.</p></div>
@@ -48,8 +48,25 @@
         <div id="level-questions" aria-live="polite"></div>
       </form>
     </section>
+    <section id="levelresult" class="panel" hidden>
+      <button class="back" type="button" id="back-level" aria-label="레벨 체크 다시 보기">‹ 레벨 체크 다시 보기</button>
+      <header class="banner result-banner" data-slot="level">
+        <div><p class="eyebrow" data-team></p><h2 id="lr-title" tabindex="-1">지금 단계</h2><p class="level-badge" id="lr-level"></p><p id="lr-band-line" class="band-line"></p><p class="weak-line" id="lr-weak"></p><ul class="area-scores" id="lr-areas"></ul><p class="bubble result-speech" id="lr-speech">12문제 다 풀었어요! 먼저 지금 단계부터 볼까요?</p></div>
+        <div class="sticker" aria-hidden="true"><svg class="mascot"><use data-mascot href="#rabbit"/></svg><svg class="star"><use href="#star"/></svg></div>
+      </header>
+      <div class="result-details" data-slot="guardian">
+        <p class="pace-line" id="lr-pace"></p>
+        <details class="sample" data-slot="sample" aria-label="샘플 문제 보기">
+          <summary><span class="sample-title">무료 샘플 문제 보기</span><span class="sample-meta">10문항 · 준비 중</span></summary>
+          <div class="sample-body"><p>지금 단계에 맞는 샘플 문제 10문항을 준비하고 있어요. 준비되면 여기에서 바로 풀어 볼 수 있어요.</p></div>
+        </details>
+        <button class="primary cta" type="button" id="to-survey">내 아이에게 딱 맞는 다음 문제집 추천받기 <span aria-hidden="true">→</span></button>
+        <p class="hint note">세 가지만 더 고르면 지금 단계에 맞는 다음 한 권을 골라 드려요. 선택한 답은 저장하지 않아요.</p>
+        <div class="actions"><button type="button" class="back" id="lr-restart">처음부터 ↻</button></div>
+      </div>
+    </section>
     <section id="quiz" class="panel" hidden>
-      <button class="back" type="button" id="back-grade" aria-label="학년 선택으로 돌아가기">‹ 학년 다시 고르기</button>
+      <button class="back" type="button" id="back-levelresult" aria-label="진단 결과로 돌아가기">‹ 진단 결과로</button>
       <header class="banner">
         <div><p class="eyebrow" data-team></p><h2 id="quiz-title" tabindex="-1">수학 탐험대 출발!</h2><p>딱 세 가지만 골라 주세요.</p><p id="reaction" class="reaction" role="status"></p></div>
         <svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg>
@@ -79,19 +96,15 @@
     </section>
     <section id="result" class="panel" hidden>
       <header class="banner result-banner" data-slot="child">
-        <div><p class="eyebrow" data-team></p><h2 id="result-title" tabindex="-1">탐험 성공!</h2><p class="level-badge" id="pick-level" hidden></p><p class="weak-line" id="pick-weak" hidden></p><ul class="area-scores" id="pick-areas" hidden></ul><p class="bubble result-speech">끝까지 골라 줘서 고마워요! 내가 찾은 다음 한 권이야.</p></div>
+        <div><p class="eyebrow" data-team></p><h2 id="result-title" tabindex="-1">탐험 성공!</h2><p class="level-badge" id="pick-level" hidden></p><p class="bubble result-speech">끝까지 골라 줘서 고마워요! 내가 찾은 다음 한 권이야.</p></div>
         <div class="sticker" aria-hidden="true"><svg class="mascot"><use data-mascot href="#rabbit"/></svg><svg class="star"><use href="#star"/></svg></div>
       </header>
       <div class="result-details" data-slot="guardian">
         <div class="recommendation" data-slot="free">
           <p class="eyebrow">다음 한 권</p>
           <h3 id="pick-title"></h3>
-          <p id="pick-reason"></p><p class="dose-line" id="pick-dose" hidden></p><p class="pace-line" id="pick-pace" hidden></p>
+          <p id="pick-reason"></p><p class="dose-line" id="pick-dose" hidden></p>
         </div>
-        <details class="sample" data-slot="sample" aria-label="샘플 문제 보기">
-          <summary><span class="sample-title">샘플 문제 보기</span><span class="sample-meta">10문항 · 준비 중</span></summary>
-          <div class="sample-body"><p>지금 단계에 맞는 샘플 문제 10문항을 준비하고 있어요. 준비되면 여기에서 바로 풀어 볼 수 있어요.</p></div>
-        </details>
         <!-- Muse: replace this section's presentation without changing recommendation logic. -->
         <aside class="premium" data-slot="paid-placeholder" aria-label="준비 중인 유료 학습 플랜">
           <div><p class="eyebrow">유료 학습 플랜 · 준비 중</p><h3>12주 학습 플랜</h3></div>

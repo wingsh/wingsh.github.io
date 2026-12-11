@@ -7,7 +7,7 @@ const teams = {
 };
 const form = $('answers');
 const levelForm = $('level-form');
-const areas = ['intro', 'levelcheck', 'quiz', 'result'];
+const areas = ['intro', 'levelcheck', 'levelresult', 'quiz', 'result'];
 const stops = [...document.querySelectorAll('.progress li')];
 const buttons = [...document.querySelectorAll('[data-grade]')];
 let data, grade, result = null;
@@ -32,9 +32,6 @@ function theme() {
   document.querySelectorAll('[data-mascot]').forEach(el => el.setAttribute('href', `#${team?.mascot || 'rabbit'}`));
   document.querySelectorAll('[data-team]').forEach(el => {el.textContent = team ? `초${grade} · ${team.name}` : '';});
   $('quiz-title').textContent = team?.title || '수학 탐험대 출발!';
-}
-function step() {
-  return !$('book').value ? 2 : !form.elements.need.value ? 3 : 4;
 }
 function selectBook() {
   const list = $('book');
@@ -169,6 +166,37 @@ export function paceText({score, totalMs, avgMs}) {
   return base;
 }
 
+// 약점 문구: 가장 낮은 영역이 여럿이면 하나만 찍지 않고 함께 보여 준다.
+function weakText() {
+  if (!result) return '';
+  const names = result.weakAreas.map(k => data.level_check.areas[k]);
+  if (names.length === 0) return '약점 없음 — 네 영역 모두 맞았어요. 지금 단계에서 위로 올라가면 돼요.';
+  if (names.length === 1) return `약점 · ${names[0]} — ${data.level_check.weakness_lines[result.weakAreas[0]]}`;
+  const line = (data.level_check.tie_line || '{areas} 고르게 다지기 필요').replace('{areas}', names.join('·'));
+  return `약점 · ${line}`;
+}
+function areaChips() {
+  return Object.keys(data.level_check.areas).map(k => {
+    const li = document.createElement('li');
+    li.className = 'area-chip';
+    li.innerHTML = `${data.level_check.areas[k]} <b>${result?.perArea[k] ?? 0}/${result?.total[k] ?? 3}</b>`;
+    return li;
+  });
+}
+
+/* ── Step 3: 레벨 진단 결과 먼저 공개 ── */
+function renderLevelResult() {
+  const band = result.band;
+  const info = data.level_check.levels[String(band.band)] || {};
+  $('lr-title').textContent = `지금 단계는 ${band.name}`;
+  $('lr-level').textContent = `${band.band}단계 ${band.name} · 12문제 중 ${result.score}문제 정답`;
+  $('lr-band-line').textContent = band.line || info.line || '';
+  $('lr-weak').textContent = weakText();
+  $('lr-areas').replaceChildren(...areaChips());
+  $('lr-pace').textContent = paceText(result);
+  $('lr-speech').textContent = `12문제 다 풀었어요! 지금은 ${band.name} 단계예요.`;
+}
+
 levelForm.addEventListener('change', event => {
   const input = event.target;
   if (!input?.name?.startsWith('lq') || !input.dataset?.pick) return;
@@ -198,7 +226,6 @@ levelForm.addEventListener('submit', event => {
   const keys = Object.keys(perArea);
   const allMax = keys.every(k => perArea[k] === total[k]);
   const low = Math.min(...keys.map(k => perArea[k]));
-  // 가장 낮은 영역이 여럿이면 하나만 약점으로 찍지 않고 함께 보여 준다.
   const weakAreas = allMax ? [] : keys.filter(k => perArea[k] === low);
   const band = levelBand(data.level_check, score);
   // 풀이 시간은 화면 안에서만 재서 보조 신호로 쓴다(단계는 바꾸지 않는다).
@@ -206,12 +233,26 @@ levelForm.addEventListener('submit', event => {
   const perQuestionMs = lqTimes.map(ms => Math.round(ms));
   const avgMs = totalMs / LQ;
   result = {score, perArea, total, weakAreas, band, totalMs, perQuestionMs, avgMs};
+  // 책·시간·목표 설문보다 진단 결과를 먼저 보여 준다.
+  renderLevelResult();
+  show('levelresult', 2);
+});
+
+$('to-survey').addEventListener('click', () => {
+  if (!result) return;
   selectBook();
   form.reset();
-  $('reaction').textContent = `${score}점 · ${band.name}!`;
-  show('quiz', 2);
-  setMap(step());
+  $('reaction').textContent = '';
+  show('quiz', 3);
 });
+$('back-level').addEventListener('click', () => {
+  if (!data || !grade) return;
+  clearTimeout(lqAdvance);
+  lqIndex = Math.max(0, Math.min(LQ - 1, lqIndex));
+  renderQuestion();
+  show('levelcheck', 1);
+});
+$('back-levelresult').addEventListener('click', () => { if (result) show('levelresult', 2); });
 
 function start(nextGrade) {
   form.reset();
@@ -223,6 +264,7 @@ function start(nextGrade) {
   show('levelcheck', 1);
 }
 function reset() {
+  clearTimeout(lqAdvance);
   form.reset();
   grade = undefined;
   result = null;
@@ -234,20 +276,20 @@ function reset() {
   $('pick-level').hidden = true;
   $('pick-dose').textContent = '';
   $('pick-dose').hidden = true;
-  $('pick-pace').textContent = '';
-  $('pick-pace').hidden = true;
-  $('pick-weak').textContent = '';
-  $('pick-weak').hidden = true;
-  $('pick-areas').replaceChildren();
-  $('pick-areas').hidden = true;
+  $('lr-title').textContent = '지금 단계';
+  $('lr-level').textContent = '';
+  $('lr-band-line').textContent = '';
+  $('lr-weak').textContent = '';
+  $('lr-areas').replaceChildren();
+  $('lr-pace').textContent = '';
   theme();
   show('intro', 0);
 }
 buttons.forEach(btn => btn.addEventListener('click', () => {if (data) start(btn.dataset.grade);}));
-$('back-grade').addEventListener('click', reset);
 $('back-grade2').addEventListener('click', reset);
+$('lr-restart').addEventListener('click', reset);
 $('restart').addEventListener('click', reset);
-$('edit').addEventListener('click', () => show('quiz', step()));
+$('edit').addEventListener('click', () => show('quiz', 3));
 form.addEventListener('change', ({target}) => {
   if (target.name === 'book') {
     const extra = target.value === 'other';
@@ -261,23 +303,22 @@ form.addEventListener('change', ({target}) => {
   } else if (target.name === 'minutes') {
     $('reaction').textContent = '좋아! 이제 다음 책을 찾아보자.';
   }
-  setMap(step());
+  setMap(3);
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!grade || !data) return;
+  if (!grade || !data || !result) return;
   const answers = Object.fromEntries(new FormData(form));
   // 목록에 없는 책은 사용자가 고른 단계를 출발 칸 판정에 그대로 쓴다.
-  const singleWeak = result && result.weakAreas.length === 1 ? result.weakAreas[0] : null;
+  const singleWeak = result.weakAreas.length === 1 ? result.weakAreas[0] : null;
   const pick = recommend(data, {
     ...answers, grade,
-    level: String(result?.band?.band ?? 'unsure'),
+    level: String(result.band?.band ?? 'unsure'),
     bookLevel: answers.book === 'other' ? answers.level : null,
     weak: singleWeak,
-    score: result?.score ?? null
+    score: result.score
   });
-  const set = data.level_check;
-  const band = result?.band ?? levelBand(set, 0);
+  const band = result.band;
   $('pick-title').textContent = pick.name;
   $('pick-reason').textContent = pick.reason;
   const dose = $('pick-dose');
@@ -285,30 +326,10 @@ form.addEventListener('submit', event => {
     dose.textContent = `하루 ${pick.dose.pages_per_day}쪽 · 주 ${pick.dose.days_per_week}회`;
     dose.hidden = false;
   } else { dose.hidden = true; }
-  const pace = result ? paceText(result) : '';
-  $('pick-pace').textContent = pace;
-  $('pick-pace').hidden = !pace;
   const badge = $('pick-level');
-  badge.textContent = `지금 단계 · ${band.band}단계 ${band.name} (${result?.score ?? 0}/12)`;
+  badge.textContent = `지금 단계 · ${band.band}단계 ${band.name} (${result.score}/12)`;
   badge.hidden = false;
-  const weak = $('pick-weak');
-  const weakNames = result?.weakAreas?.map(k => data.level_check.areas[k]) ?? [];
-  weak.textContent = !result || result.weakAreas.length === 0
-    ? '약점 없음 — 네 영역 모두 맞았어요. 지금 단계에서 위로 올라가면 돼요.'
-    : result.weakAreas.length === 1
-      ? `약점 · ${weakNames[0]} — ${data.level_check.weakness_lines[result.weakAreas[0]]}`
-      : `약점 · ${(data.level_check.tie_line || '{areas} 고르게 다지기 필요').replace('{areas}', weakNames.join('·'))}`;
-  weak.hidden = false;
-  const chips = $('pick-areas');
-  chips.replaceChildren();
-  Object.keys(data.level_check.areas).forEach(k => {
-    const li = document.createElement('li');
-    li.className = 'area-chip';
-    li.innerHTML = `${data.level_check.areas[k]} <b>${result?.perArea[k] ?? 0}/${result?.total[k] ?? 3}</b>`;
-    chips.appendChild(li);
-  });
-  chips.hidden = false;
-  show('result', 5);
+  show('result', 4);
 });
 try {
   const response = await fetch('./books.json', {cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer'});
