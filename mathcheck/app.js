@@ -143,6 +143,8 @@ function reset() {
   $('pick-reason').textContent = '';
   $('pick-level').textContent = '';
   $('pick-level').hidden = true;
+  $('pick-dose').textContent = '';
+  $('pick-dose').hidden = true;
   $('pick-weak').textContent = '';
   $('pick-weak').hidden = true;
   $('pick-areas').replaceChildren();
@@ -185,6 +187,11 @@ form.addEventListener('submit', event => {
   const weakName = data.level_check.areas[result?.weak] ?? '';
   $('pick-title').textContent = pick.name;
   $('pick-reason').textContent = pick.reason;
+  const dose = $('pick-dose');
+  if (pick.dose) {
+    dose.textContent = `하루 ${pick.dose.pages_per_day}쪽 · 주 ${pick.dose.days_per_week}회`;
+    dose.hidden = false;
+  } else { dose.hidden = true; }
   const badge = $('pick-level');
   badge.textContent = `지금 단계 · ${band.band}단계 ${band.name} (${result?.score ?? 0}/12)`;
   badge.hidden = false;

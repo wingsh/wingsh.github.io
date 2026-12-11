@@ -60,7 +60,8 @@ export function recommend(data, {grade, book, level = 'unsure', weak = null, sco
     const reason = isCalcBook
       ? `연산 실수가 난 단계를 다시 연습할 수 있게 지금 푸는 ${volume}권을 복습용으로 추천해요.`
       : `${current}${timeHint} 같은 계산 유형을 반복해 정확도를 높일 수 있어요.`;
-    return {...finish('calc', base, reason), name, volume};
+    const calcPages = Math.min(t === 20 ? 2 : t === 60 ? 6 : 4, 3);
+    return {...finish('calc', base, reason), name, volume, dose: {pages_per_day: calcPages, days_per_week: 5}};
   }
 
   // 무엇이 막히는지에 따라 목표 칸을 정한다.
@@ -75,13 +76,13 @@ export function recommend(data, {grade, book, level = 'unsure', weak = null, sco
     target = levels[levels.indexOf(base) + 1] ?? base;
   }
 
-  // 한 번에 두 칸을 뛰지 않는다. 기초 단계(1단계)는 위로 한 칸까지만.
-  target = Math.min(target, base + 1, 5);
-  if (tested !== null && tested <= 1) target = Math.min(target, 1);
-
   // 약점이 있으면 목표 칸을 한 칸 조정한다(연산 약점은 연산 병행으로 따로 안내).
   const offset = weak === 'calc' ? 0 : (weakRule?.tierOffset ?? 0);
   if (offset) target = Math.max(0, Math.min(5, target + offset));
+
+  // 한 번에 두 칸을 뛰지 않는다. 기초 단계(1단계)는 위로 한 칸까지만.
+  target = Math.min(target, base + 1, 5);
+  if (tested !== null && tested <= 1) target = Math.min(target, 1);
   if (!group.ladder[target]) target = base;
 
   // 같은 칸 안에서 약점에 맞는 책을 먼저 고른다.
@@ -104,5 +105,6 @@ export function recommend(data, {grade, book, level = 'unsure', weak = null, sco
   const calcSide = weak === 'calc' && !isCalcBook
     ? ` 연산이 약점이라 ${data.books.calc.name} ${group.calcVolume}권을 매일 10분씩 옆에 두면 좋아요.`
     : '';
-  return finish(id, target, withWeak(reason) + calcSide);
+  const perDay = Math.min(t === 20 ? 2 : t === 60 ? 6 : 4, 6);
+  return {...finish(id, target, withWeak(reason) + calcSide), dose: {pages_per_day: perDay, days_per_week: 5}};
 }
