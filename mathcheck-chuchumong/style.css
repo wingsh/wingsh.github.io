@@ -18,6 +18,9 @@
 
 body {
   margin: 0;
+  /* 한국어는 단어 중간에서 꺾이지 않게, 정말 안 들어갈 때만 글자 단위로 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: radial-gradient(circle at top right, var(--tint), var(--ground) 55%);
@@ -146,6 +149,34 @@ body {
 /* 진단 결과 화면: 뱃지와 단계 제목 사이 간격 */
 .result-summary-col > .pill {
   margin-bottom: 10px;
+}
+
+/* 모바일에서는 마스코트와 같은 중심축으로 (제목·점수가 왼쪽에 붙어 비어 보이지 않게) */
+@media (max-width: 780px) {
+  .result-summary-col {
+    text-align: center;
+  }
+
+  .result-summary-col .score-big {
+    justify-content: center;
+  }
+
+  .result-summary-col .pace-box {
+    text-align: left;
+  }
+
+  /* 최종 리포트도 같은 축으로: 뱃지·제목·요약만 가운데, 공유 링크 줄은 그대로 */
+  .final-copy {
+    text-align: center;
+  }
+
+  .final-copy .pill-row {
+    justify-content: center;
+  }
+
+  .final-copy .share-box {
+    text-align: left;
+  }
 }
 
 h1 {

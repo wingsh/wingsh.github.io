@@ -317,7 +317,7 @@ function finishLevelCheck() {
 
   $('levelMascotImg').src = ch.sprites[reactionPose] || ch.sprites.happy;
   $('levelSpeech').textContent = ch.lines.result;
-  $('levelGradeBadge').textContent = `${state.grades[state.grade]?.label || `${state.grade}학년`} 레벨 체크 결과`;
+  $('levelGradeBadge').textContent = `초${state.grade} · 레벨 체크 결과`;
   $('levelBandTitle').textContent = state.levelResult.bandLabel;
   $('levelScoreNum').textContent = String(state.levelResult.score);
   $('levelBandSummary').textContent = state.levelResult.bandSummary;
