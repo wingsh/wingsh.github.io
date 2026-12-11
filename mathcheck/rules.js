@@ -98,6 +98,15 @@ export function recommend(data, {grade, book, level = 'unsure', bookLevel = null
   if (tested !== null && tested <= 1) target = Math.min(target, 1);
   if (!group.ladder[target]) target = base;
 
+  // 마지막 클램핑: 아는 책은 원래 교재 단계에서 한 칸을 넘지 않는다(약점 보정·레벨 차이를 모두 반영한 뒤 자른다).
+  if (baseline !== undefined) {
+    const clamped = Math.max(0, Math.max(baseline - 1, Math.min(5, Math.min(baseline + 1, target))));
+    const inside = levels.filter(n => n >= baseline - 1 && n <= baseline + 1 && group.ladder[n]?.length);
+    target = group.ladder[clamped]?.length
+      ? clamped
+      : inside.sort((a, b) => Math.abs(a - clamped) - Math.abs(b - clamped) || a - b)[0] ?? target;
+  }
+
   // 같은 칸 안에서 약점에 맞는 책을 먼저 고른다.
   const prefer = weakRule?.prefer ?? [];
   const options = group.ladder[target];
