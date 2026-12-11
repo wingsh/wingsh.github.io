@@ -1,0 +1,1363 @@
+{
+  "meta": {
+    "version": "2.0.0",
+    "note": "조이 검증표 books.json(2026-12-11, wingsh.github.io/mathcheck)을 서버 스키마로 변환한 것. 문항 36개·단계 기준·교재 계단표는 검증본 그대로. 출처: 국립중앙의료원 아님 — 교재 정보는 출판사 공개 자료 기준(검증표 note 참조)."
+  },
+  "level_check": {
+    "1": {
+      "intro": "초1 12문제예요. 1학년 때 배운 곳까지 풀어 보면 지금 단계를 알려 줄게요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
+      "bands": [
+        {
+          "band": "1",
+          "min": 0,
+          "max": 3,
+          "label": "1단계 · 기초 다지기",
+          "summary": "계산 한 가지를 확실히 하는 게 먼저예요."
+        },
+        {
+          "band": "2",
+          "min": 4,
+          "max": 6,
+          "label": "2단계 · 개념 탄탄",
+          "summary": "개념은 잡혔어요. 문제로 확인하는 연습이 필요해요."
+        },
+        {
+          "band": "3",
+          "min": 7,
+          "max": 9,
+          "label": "3단계 · 응용 도전",
+          "summary": "기본은 돼요. 긴 문제로 넓혀 볼 때예요."
+        },
+        {
+          "band": "4",
+          "min": 10,
+          "max": 12,
+          "label": "4단계 · 심화 탐험",
+          "summary": "쉬운 문제는 지루해요. 생각을 길게 쓰는 문제로 가요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "g1_q1",
+          "area": "calc",
+          "prompt": "9 + 4는 얼마일까요?",
+          "choices": [
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q2",
+          "area": "calc",
+          "prompt": "15 - 8은 얼마일까요?",
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q3",
+          "area": "calc",
+          "prompt": "13 + 9 - 7은 얼마일까요?",
+          "choices": [
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g1_q4",
+          "area": "concept",
+          "prompt": "50보다 1 큰 수는 얼마일까요?",
+          "choices": [
+            "49",
+            "51",
+            "60",
+            "5"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q5",
+          "area": "concept",
+          "prompt": "34에서 십의 자리에 있는 숫자 3이 나타내는 수는 얼마일까요?",
+          "choices": [
+            "3",
+            "30",
+            "34",
+            "4"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q6",
+          "area": "concept",
+          "prompt": "10이 4개, 1이 7개인 수는 얼마일까요?",
+          "choices": [
+            "47",
+            "74",
+            "4107",
+            "11"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "g1_q7",
+          "area": "literacy",
+          "prompt": "민지는 사탕을 5개, 지우는 3개 가지고 있어요. 두 사람이 가진 사탕은 모두 몇 개일까요?",
+          "choices": [
+            "5개",
+            "7개",
+            "8개",
+            "9개"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g1_q8",
+          "area": "literacy",
+          "prompt": "책장에 책이 12권 있었어요. 4권을 꺼내 읽고 3권을 다시 꽂았어요. 지금 책장에 있는 책은 몇 권일까요?",
+          "choices": [
+            "5권",
+            "11권",
+            "12권",
+            "19권"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q9",
+          "area": "literacy",
+          "prompt": "버스에 15명이 타고 있었어요. 정류장에서 6명이 내리고 4명이 타면 버스에 남은 사람은 몇 명일까요?",
+          "choices": [
+            "5명",
+            "13명",
+            "14명",
+            "25명"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q10",
+          "area": "thinking",
+          "prompt": "2, 4, 6, 8 다음에 오는 수는 무엇일까요?",
+          "choices": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q11",
+          "area": "thinking",
+          "prompt": "□ + 7 = 12일 때 □는 얼마일까요?",
+          "choices": [
+            "4",
+            "5",
+            "6",
+            "19"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g1_q12",
+          "area": "thinking",
+          "prompt": "□는 △보다 4만큼 커요. □ + △ = 12일 때 □는 얼마일까요?",
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    "2": {
+      "intro": "초2 12문제예요. 2학년 때 배운 곳까지 풀어 보면 지금 단계를 알려 줄게요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
+      "bands": [
+        {
+          "band": "1",
+          "min": 0,
+          "max": 3,
+          "label": "1단계 · 기초 다지기",
+          "summary": "계산 한 가지를 확실히 하는 게 먼저예요."
+        },
+        {
+          "band": "2",
+          "min": 4,
+          "max": 6,
+          "label": "2단계 · 개념 탄탄",
+          "summary": "개념은 잡혔어요. 문제로 확인하는 연습이 필요해요."
+        },
+        {
+          "band": "3",
+          "min": 7,
+          "max": 9,
+          "label": "3단계 · 응용 도전",
+          "summary": "기본은 돼요. 긴 문제로 넓혀 볼 때예요."
+        },
+        {
+          "band": "4",
+          "min": 10,
+          "max": 12,
+          "label": "4단계 · 심화 탐험",
+          "summary": "쉬운 문제는 지루해요. 생각을 길게 쓰는 문제로 가요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "g2_q1",
+          "area": "calc",
+          "prompt": "7 × 8은 얼마일까요?",
+          "choices": [
+            "48",
+            "54",
+            "56",
+            "64"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g2_q2",
+          "area": "calc",
+          "prompt": "46 + 27은 얼마일까요?",
+          "choices": [
+            "63",
+            "72",
+            "73",
+            "83"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g2_q3",
+          "area": "calc",
+          "prompt": "58 - 29 + 14는 얼마일까요?",
+          "choices": [
+            "33",
+            "43",
+            "44",
+            "53"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g2_q4",
+          "area": "concept",
+          "prompt": "306에서 0은 무엇을 나타낼까요?",
+          "choices": [
+            "십의 자리에 0개",
+            "일의 자리에 0개",
+            "백의 자리에 0개",
+            "아무것도 나타내지 않는다"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "g2_q5",
+          "area": "concept",
+          "prompt": "1m는 몇 cm일까요?",
+          "choices": [
+            "10cm",
+            "50cm",
+            "100cm",
+            "1000cm"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g2_q6",
+          "area": "concept",
+          "prompt": "백의 자리 숫자가 4인 세 자리 수 중에서 가장 큰 수는 무엇일까요?",
+          "choices": [
+            "409",
+            "490",
+            "499",
+            "500"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g2_q7",
+          "area": "literacy",
+          "prompt": "한 상자에 귤이 6개씩 8상자 있어요. 귤은 모두 몇 개일까요?",
+          "choices": [
+            "14개",
+            "42개",
+            "48개",
+            "86개"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g2_q8",
+          "area": "literacy",
+          "prompt": "구슬이 한 봉지에 8개씩 5봉지 있어요. 그중 7개를 잃어버렸다면 남은 구슬은 모두 몇 개일까요?",
+          "choices": [
+            "32개",
+            "33개",
+            "40개",
+            "47개"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g2_q9",
+          "area": "literacy",
+          "prompt": "3cm짜리 색 테이프 5개를 1cm씩 겹쳐서 이어 붙였어요. 전체 길이는 몇 cm일까요?",
+          "choices": [
+            "11cm",
+            "12cm",
+            "15cm",
+            "19cm"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "g2_q10",
+          "area": "thinking",
+          "prompt": "3, 6, 9, 12 다음에 오는 수는 무엇일까요?",
+          "choices": [
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g2_q11",
+          "area": "thinking",
+          "prompt": "어떤 수에 5를 더했더니 17이 되었어요. 어떤 수는 얼마일까요?",
+          "choices": [
+            "11",
+            "12",
+            "22",
+            "23"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g2_q12",
+          "area": "thinking",
+          "prompt": "두 수를 더하면 16이고, 두 수의 차는 4예요. 더 큰 수는 얼마일까요?",
+          "choices": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    "3": {
+      "intro": "초3 12문제예요. 3학년 때 배운 곳까지 풀어 보면 지금 단계를 알려 줄게요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
+      "bands": [
+        {
+          "band": "1",
+          "min": 0,
+          "max": 3,
+          "label": "1단계 · 기초 다지기",
+          "summary": "계산 한 가지를 확실히 하는 게 먼저예요."
+        },
+        {
+          "band": "2",
+          "min": 4,
+          "max": 6,
+          "label": "2단계 · 개념 탄탄",
+          "summary": "개념은 잡혔어요. 문제로 확인하는 연습이 필요해요."
+        },
+        {
+          "band": "3",
+          "min": 7,
+          "max": 9,
+          "label": "3단계 · 응용 도전",
+          "summary": "기본은 돼요. 긴 문제로 넓혀 볼 때예요."
+        },
+        {
+          "band": "4",
+          "min": 10,
+          "max": 12,
+          "label": "4단계 · 심화 탐험",
+          "summary": "쉬운 문제는 지루해요. 생각을 길게 쓰는 문제로 가요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "g3_q1",
+          "area": "calc",
+          "prompt": "48 ÷ 6은 얼마일까요?",
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q2",
+          "area": "calc",
+          "prompt": "27 × 4는 얼마일까요?",
+          "choices": [
+            "88",
+            "98",
+            "108",
+            "128"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q3",
+          "area": "calc",
+          "prompt": "96 ÷ 4는 얼마일까요?",
+          "choices": [
+            "14",
+            "23",
+            "24",
+            "32"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q4",
+          "area": "concept",
+          "prompt": "3/4은 전체를 똑같이 몇 조각으로 나눈 것 중 몇 조각일까요?",
+          "choices": [
+            "4조각 중 3조각",
+            "3조각 중 4조각",
+            "7조각 중 3조각",
+            "3조각 중 1조각"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "g3_q5",
+          "area": "concept",
+          "prompt": "1분은 몇 초일까요?",
+          "choices": [
+            "10초",
+            "60초",
+            "100초",
+            "600초"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "g3_q6",
+          "area": "concept",
+          "prompt": "1/2과 1/3 중에서 더 큰 수는 어느 것일까요?",
+          "choices": [
+            "1/2",
+            "1/3",
+            "두 수는 같다",
+            "알 수 없다"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "g3_q7",
+          "area": "literacy",
+          "prompt": "사탕이 한 봉지에 12개씩 9봉지 있어요. 사탕은 모두 몇 개일까요?",
+          "choices": [
+            "21개",
+            "96개",
+            "108개",
+            "129개"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q8",
+          "area": "literacy",
+          "prompt": "학생 32명이 버스 4대에 똑같이 나누어 탔어요. 한 대에 몇 명씩 탔을까요?",
+          "choices": [
+            "6명",
+            "7명",
+            "8명",
+            "9명"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q9",
+          "area": "literacy",
+          "prompt": "어떤 수에서 27을 뺐더니 15가 되었어요. 어떤 수는 얼마일까요?",
+          "choices": [
+            "12",
+            "32",
+            "42",
+            "52"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q10",
+          "area": "thinking",
+          "prompt": "2, 4, 8, 16 다음에 오는 수는 무엇일까요?",
+          "choices": [
+            "18",
+            "24",
+            "32",
+            "64"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q11",
+          "area": "thinking",
+          "prompt": "어떤 수를 4로 나누었더니 몫이 7이고 나머지가 3이었어요. 어떤 수일까요?",
+          "choices": [
+            "28",
+            "30",
+            "31",
+            "32"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "g3_q12",
+          "area": "thinking",
+          "prompt": "두 상자 중 한 곳에만 사탕이 있어요. ‘사탕은 A에 있다’는 거짓이고, ‘사탕은 B에 없다’도 거짓이에요. 사탕은 어디에 있을까요?",
+          "choices": [
+            "A",
+            "B",
+            "둘 다",
+            "알 수 없다"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  },
+  "grades": {
+    "1": {
+      "label": "초등 1학년",
+      "ladder": [
+        {
+          "id": "calc",
+          "level": 0,
+          "title": "기적의 계산법 1권",
+          "publisher": "길벗스쿨",
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 3,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 3,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "principles",
+          "level": 0,
+          "title": "디딤돌 초등수학 원리 1학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "concept"
+          ],
+          "desc": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basic",
+          "level": 1,
+          "title": "디딤돌 초등수학 기본 1학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "concept"
+          ],
+          "desc": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "gaenyeomBasic",
+          "level": 1,
+          "title": "개념+유형 기본 완성 1학년",
+          "publisher": "비상교육",
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념책과 복습책을 1:1로 맞춰 같은 문제를 두 번 풀게 하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basicApp",
+          "level": 2,
+          "title": "디딤돌 초등수학 기본+응용 1학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basicType",
+          "level": 2,
+          "title": "디딤돌 초등수학 기본+유형 1학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "ssen",
+          "level": 3,
+          "title": "쎈 초등수학 1학년",
+          "publisher": "좋은책신사고",
+          "focus": [
+            "apply"
+          ],
+          "desc": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "advancedS",
+          "level": 4,
+          "title": "디딤돌 최상위S 1학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "harder"
+          ],
+          "desc": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "advanced",
+          "level": 5,
+          "title": "디딤돌 최상위 초등수학 1학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "harder"
+          ],
+          "desc": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "jump",
+          "level": 5,
+          "title": "점프왕수학 최상위 1학년",
+          "publisher": "에듀왕",
+          "focus": [
+            "harder"
+          ],
+          "desc": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        }
+      ]
+    },
+    "2": {
+      "label": "초등 2학년",
+      "ladder": [
+        {
+          "id": "calc",
+          "level": 0,
+          "title": "기적의 계산법 3권",
+          "publisher": "길벗스쿨",
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 3,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 3,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "principles",
+          "level": 0,
+          "title": "디딤돌 초등수학 원리 2학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "concept"
+          ],
+          "desc": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basic",
+          "level": 1,
+          "title": "디딤돌 초등수학 기본 2학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "concept"
+          ],
+          "desc": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "gaenyeomBasic",
+          "level": 1,
+          "title": "개념+유형 기본 완성 2학년",
+          "publisher": "비상교육",
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념책과 복습책을 1:1로 맞춰 같은 문제를 두 번 풀게 하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basicApp",
+          "level": 2,
+          "title": "디딤돌 초등수학 기본+응용 2학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basicType",
+          "level": 2,
+          "title": "디딤돌 초등수학 기본+유형 2학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "ssen",
+          "level": 3,
+          "title": "쎈 초등수학 2학년",
+          "publisher": "좋은책신사고",
+          "focus": [
+            "apply"
+          ],
+          "desc": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "advancedS",
+          "level": 4,
+          "title": "디딤돌 최상위S 2학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "harder"
+          ],
+          "desc": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "advanced",
+          "level": 5,
+          "title": "디딤돌 최상위 초등수학 2학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "harder"
+          ],
+          "desc": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "jump",
+          "level": 5,
+          "title": "점프왕수학 최상위 2학년",
+          "publisher": "에듀왕",
+          "focus": [
+            "harder"
+          ],
+          "desc": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        }
+      ]
+    },
+    "3": {
+      "label": "초등 3학년",
+      "ladder": [
+        {
+          "id": "calc",
+          "level": 0,
+          "title": "기적의 계산법 5권",
+          "publisher": "길벗스쿨",
+          "focus": [
+            "calc"
+          ],
+          "desc": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 3,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 3,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "principles",
+          "level": 0,
+          "title": "디딤돌 초등수학 원리 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "concept"
+          ],
+          "desc": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basic",
+          "level": 1,
+          "title": "디딤돌 초등수학 기본 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "concept"
+          ],
+          "desc": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "gaenyeomLight",
+          "level": 1,
+          "title": "개념+유형 기본 라이트 3학년",
+          "publisher": "비상교육",
+          "focus": [
+            "concept"
+          ],
+          "desc": "개념책·복습책·평가책으로 나눠 유형을 반복하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basicApp",
+          "level": 2,
+          "title": "디딤돌 초등수학 기본+응용 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "basicType",
+          "level": 2,
+          "title": "디딤돌 초등수학 기본+유형 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "concept"
+          ],
+          "desc": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "ssen",
+          "level": 3,
+          "title": "쎈 초등수학 3학년",
+          "publisher": "좋은책신사고",
+          "focus": [
+            "apply"
+          ],
+          "desc": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "ssenB",
+          "level": 3,
+          "title": "쎈B 초등 수학 3학년",
+          "publisher": "좋은책신사고",
+          "focus": [
+            "apply"
+          ],
+          "desc": "쎈의 B단계와 닮은 문제만 모아 유형을 반복하는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "application",
+          "level": 3,
+          "title": "디딤돌 초등수학 응용 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply"
+          ],
+          "desc": "기본에서 응용으로 넘어가는 문제만 따로 모은 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "power",
+          "level": 3,
+          "title": "개념+유형 응용 파워 3학년",
+          "publisher": "비상교육",
+          "focus": [
+            "apply"
+          ],
+          "desc": "개념책과 유형책으로 응용 유형을 넓게 다루는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "advancedS",
+          "level": 4,
+          "title": "디딤돌 최상위S 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "apply",
+            "harder"
+          ],
+          "desc": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "advanced",
+          "level": 5,
+          "title": "디딤돌 최상위 초등수학 3학년",
+          "publisher": "디딤돌",
+          "focus": [
+            "harder"
+          ],
+          "desc": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        },
+        {
+          "id": "jump",
+          "level": 5,
+          "title": "점프왕수학 최상위 3학년",
+          "publisher": "에듀왕",
+          "focus": [
+            "harder"
+          ],
+          "desc": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
+          "dose": {
+            "20": {
+              "pages_per_day": 2,
+              "days_per_week": 5
+            },
+            "30": {
+              "pages_per_day": 4,
+              "days_per_week": 5
+            },
+            "60": {
+              "pages_per_day": 6,
+              "days_per_week": 5
+            }
+          }
+        }
+      ]
+    }
+  }
+}
