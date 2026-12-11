@@ -16,6 +16,8 @@ const state = {
   selectedCharacterId: '01_rabbit',
   grade: '1',
   studentName: '',
+  currentBookIds: [],
+  bookIndex: {},
   questions: [],
   qIndex: 0,
   qStartedAt: 0,
@@ -118,8 +120,8 @@ function b64urlDecode(b64) {
 
 /* 공유 링크용으로 렌더링에 필요한 필드만 남긴 축소본 (URL이 너무 길어지지 않게) */
 function compactRecord(r) {
-  const lr = r.levelResult;
-  const rec = r.recommendation;
+  const lr = r.levelResult || {};
+  const rec = r.recommendation || {};
   const book = (b) => (b ? { title: b.title, publisher: b.publisher } : null);
   const card = (c) => ({
     track: c.track,
@@ -132,6 +134,8 @@ function compactRecord(r) {
     companionTag: c.companionTag || '',
     reason: c.reason || ''
   });
+  // v1 기록(한 장짜리 추천)은 그 카드를 v2 형식으로 옮겨 담아, 재공유한 링크에서도 카드가 나오게
+  const cards = Array.isArray(rec.cards) && rec.cards.length ? rec.cards : legacyCards(rec);
   return {
     v: 2,
     id: r.id,
@@ -150,15 +154,26 @@ function compactRecord(r) {
     },
     recommendation: {
       summary: rec.summary || rec.clampNote || '',
-      cards: (rec.cards || []).map(card),
-      studyPlan: { volume: rec.studyPlan.volume, tip: rec.studyPlan.tip },
-      needAdvice: rec.needAdvice
-    }
+      cards: cards.map(card),
+      studyPlan: {
+        volume: rec.studyPlan?.volume || defaultStudyPlan(r.dailyMinutes).volume,
+        tip: rec.studyPlan?.tip || defaultStudyPlan(r.dailyMinutes).tip
+      },
+      needAdvice: rec.needAdvice || NEED_ADVICE[r.need] || NEED_ADVICE.concept
+    },
+    currentBookIds: Array.isArray(r.currentBookIds)
+      ? r.currentBookIds
+      : (r.currentBookId ? [r.currentBookId] : [])
   };
 }
 
 function shareHashFor(record) {
   return '#r=' + b64urlEncode(JSON.stringify(compactRecord(record)));
+}
+
+/** 예전 기록에 학습량 정보가 없을 때 쓰는 기본 루틴 (rules.js와 같은 규칙) */
+function defaultStudyPlan(dailyMinutes) {
+  return studyPlanFor(dailyMinutes);
 }
 
 function clearHashFromUrl() {
@@ -309,31 +324,169 @@ function finishLevelCheck() {
   $('levelPaceBox').textContent = `풀이 속도 참고: ${state.levelResult.pace}`;
 
   renderAreaBars($('areaBars'), state.levelResult.areaScores);
-  populateCurrentBookOptions(state.grade);
+  renderCurrentBookPicker(state.grade);
   showPanel('levelresult');
 }
 
-function populateCurrentBookOptions(grade) {
-  const select = $('currentBookSelect');
-  select.innerHTML = '';
-  const noneOpt = document.createElement('option');
-  noneOpt.value = '';
-  noneOpt.textContent = '아직 없음 / 처음 시작해요';
-  select.appendChild(noneOpt);
+/* ---------- 설문 1번: 4갈래별 교재 체크박스 (여러 권 동시 선택) ---------- */
 
-  // 4갈래(연산·기본교과·심화·사고력)별로 묶어서, 지금 쓰는 책을 갈래 상관없이 고를 수 있게
+/** 학년이 이미 정해진 설문이라 제목에서 학년 표기를 빼 칩을 짧게 */
+function chipTitle(title, grade) {
+  const g = String(grade || '');
+  const short = String(title || '')
+    .replace(new RegExp(`\\s*${g}학년`), '')
+    .replace(new RegExp(`\\s*\\(${g}-[12]\\)`), '')
+    .trim();
+  return short || String(title || '');
+}
+
+function makePickChip({ value, text, fullTitle, checked }) {
+  const label = document.createElement('label');
+  label.className = 'pick-chip' + (checked ? ' is-checked' : '');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.className = 'pick-input';
+  input.value = value;
+  input.checked = !!checked;
+  const box = document.createElement('span');
+  box.className = 'pick-box';
+  box.setAttribute('aria-hidden', 'true');
+  const span = document.createElement('span');
+  span.className = 'pick-text';
+  span.textContent = text;
+  label.appendChild(input);
+  label.appendChild(box);
+  label.appendChild(span);
+  label.title = fullTitle || text;
+  return label;
+}
+
+function updatePickSummary() {
+  const wrap = $('currentBookPicker');
+  const summary = $('currentBookSummary');
+  if (!wrap || !summary) return;
+  const checked = [...wrap.querySelectorAll('input.pick-input')].filter((i) => i.checked);
+  state.currentBookIds = checked.map((i) => i.value);
+
+  // 갈래별로 체크한 권 수를 접힌 머리줄에 표시
+  for (const group of wrap.querySelectorAll('.pick-group')) {
+    const count = group.querySelectorAll('input.pick-input:checked').length;
+    const badge = group.querySelector('.pick-count');
+    if (badge) {
+      badge.textContent = count ? `${count}권` : '';
+      badge.hidden = count === 0;
+    }
+    group.classList.toggle('has-checked', count > 0);
+  }
+
+  if (!checked.length) {
+    summary.textContent = '체크한 교재가 없으면 처음 시작하는 것으로 보고 추천해요.';
+    return;
+  }
+  const counts = new Map();
+  for (const input of checked) {
+    const meta = state.bookIndex[input.value];
+    const label = meta ? meta.label : '기타';
+    counts.set(label, (counts.get(label) || 0) + 1);
+  }
+  const detail = [...counts.entries()].map(([label, n]) => `${label} ${n}권`).join(' · ');
+  summary.textContent = `${checked.length}권 선택 · ${detail}`;
+}
+
+function renderCurrentBookPicker(grade) {
+  const wrap = $('currentBookPicker');
+  if (!wrap) return;
+  const selected = new Set(state.currentBookIds || []);
+
+  // 학년 교재 id → { track, label } (선택 요약·검증용)
+  state.bookIndex = {};
   const tracks = state.grades[grade]?.tracks || {};
   for (const track of Object.keys(tracks)) {
-    const group = document.createElement('optgroup');
-    group.label = tracks[track].label;
     for (const book of tracks[track].books) {
-      const opt = document.createElement('option');
-      opt.value = book.id;
-      opt.textContent = `${book.title} (${book.publisher})`;
-      group.appendChild(opt);
+      state.bookIndex[book.id] = { track, label: tracks[track].label };
     }
-    select.appendChild(group);
   }
+
+  wrap.innerHTML = '';
+
+  // '아직 없음' — 어떤 책도 체크하지 않은 상태와 같은 뜻
+  const noneChip = makePickChip({
+    value: '',
+    text: '아직 없음 · 처음 시작해요',
+    checked: selected.size === 0
+  });
+  noneChip.classList.add('pick-none');
+  const noneInput = noneChip.querySelector('input');
+  noneInput.classList.remove('pick-input');
+  noneInput.classList.add('pick-none-input');
+  wrap.appendChild(noneChip);
+
+  // 4갈래별로 접어 두고, 체크된 책이 있는 갈래만 펼친다 (모바일에서 한꺼번에 쏟아지지 않게)
+  for (const track of Object.keys(tracks)) {
+    const books = tracks[track].books;
+    const checkedHere = books.filter((b) => selected.has(b.id)).length;
+    const group = document.createElement('details');
+    group.className = 'pick-group';
+    group.dataset.track = track;
+    group.open = checkedHere > 0;
+
+    const head = document.createElement('summary');
+    const name = document.createElement('span');
+    name.className = 'pick-group-name';
+    name.textContent = tracks[track].label;
+    const count = document.createElement('span');
+    count.className = 'pick-count';
+    count.hidden = checkedHere === 0;
+    count.textContent = checkedHere ? `${checkedHere}권` : '';
+    const chevron = document.createElement('span');
+    chevron.className = 'pick-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    head.appendChild(name);
+    head.appendChild(count);
+    head.appendChild(chevron);
+    group.appendChild(head);
+
+    const chips = document.createElement('div');
+    chips.className = 'pick-chips';
+    for (const book of books) {
+      chips.appendChild(
+        makePickChip({
+          value: book.id,
+          text: chipTitle(book.title, grade),
+          fullTitle: `${book.title} (${book.publisher})`,
+          checked: selected.has(book.id)
+        })
+      );
+    }
+    group.appendChild(chips);
+    wrap.appendChild(group);
+  }
+
+  // 체크 상태가 바뀔 때: 스타일·'아직 없음'·요약을 함께 갱신
+  wrap.onchange = (e) => {
+    const input = e.target;
+    if (!(input instanceof HTMLInputElement)) return;
+    if (input.classList.contains('pick-none-input')) {
+      if (input.checked) {
+        for (const other of wrap.querySelectorAll('input.pick-input')) other.checked = false;
+      } else if (!wrap.querySelector('input.pick-input:checked')) {
+        input.checked = true; // 아무것도 안 고른 상태는 '아직 없음'으로 본다
+      }
+    } else {
+      const none = wrap.querySelector('input.pick-none-input');
+      if (input.checked && none) none.checked = false;
+      if (!wrap.querySelector('input.pick-input:checked') && none) none.checked = true;
+    }
+    for (const chip of wrap.querySelectorAll('.pick-chip')) {
+      chip.classList.toggle('is-checked', !!chip.querySelector('input')?.checked);
+    }
+    updatePickSummary();
+  };
+
+  for (const chip of wrap.querySelectorAll('.pick-chip')) {
+    chip.classList.toggle('is-checked', !!chip.querySelector('input')?.checked);
+  }
+  updatePickSummary();
 }
 
 /* 예전(v1) 공유 링크·저장 기록은 한 장 카드로만 풀어서 보여줌 */
@@ -411,17 +564,27 @@ function renderFinalReport(record, shareUrl) {
 
   $('finalMascotImg').src = ch.sprites.happy;
   $('finalSpeech').textContent = ch.lines.result;
-  $('finalMetaBadge').textContent = `${state.grades[record.grade]?.label || `${record.grade}학년`} · ${lr.bandLabel} (${lr.score}/${lr.total}점)`;
-  $('finalHeadline').textContent = `${record.studentName || '수학 탐험가'}님을 위한 4갈래 교재 추천`;
+  // 상단 뱃지: 학년 / 단계만 짧게 (점수는 배지에서 빼 좁은 화면에서도 한 줄로 정렬)
+  const meta = $('finalMetaBadge');
+  meta.textContent = '';
+  const metaParts = [`초${record.grade}`, lr.bandLabel].filter(Boolean);
+  metaParts.forEach((text, idx) => {
+    const span = document.createElement('span');
+    span.className = 'pill' + (idx > 0 ? ' pill-soft' : '');
+    span.textContent = text;
+    meta.appendChild(span);
+  });
+  $('finalHeadline').textContent = `${record.studentName || '수학 탐험가'}님 교재 추천`;
   $('finalSummaryNote').textContent = rec.summary || rec.clampNote || '';
   $('shareUrlInput').value = shareUrl;
 
   const cards = Array.isArray(rec.cards) && rec.cards.length ? rec.cards : legacyCards(rec);
   renderTrackCards(cards);
 
-  $('studyVolumeTitle').textContent = `권장 학습량: ${rec.studyPlan.volume}`;
-  $('studyVolumeTip').textContent = rec.studyPlan.tip;
-  $('needAdviceText').textContent = rec.needAdvice;
+  const plan = rec.studyPlan || defaultStudyPlan(record.dailyMinutes);
+  $('studyVolumeTitle').textContent = `권장 학습량: ${plan.volume}`;
+  $('studyVolumeTip').textContent = plan.tip;
+  $('needAdviceText').textContent = rec.needAdvice || NEED_ADVICE[record.need] || NEED_ADVICE.concept;
   renderAreaBars($('finalAreaBars'), lr.areaScores);
 
   showPanel('result');
@@ -429,7 +592,11 @@ function renderFinalReport(record, shareUrl) {
 
 function submitRecommendation(e) {
   e.preventDefault();
-  const currentBookId = $('currentBookSelect').value;
+  const picker = $('currentBookPicker');
+  const currentBookIds = picker
+    ? [...picker.querySelectorAll('input.pick-input')].filter((i) => i.checked).map((i) => i.value)
+    : [];
+  state.currentBookIds = currentBookIds;
   const needEl = document.querySelector('input[name="need"]:checked');
   const need = needEl ? needEl.value : 'concept';
   const grade = String(state.grade || '1');
@@ -450,7 +617,7 @@ function submitRecommendation(e) {
     grade,
     band: levelResult.band,
     areaScores: levelResult.areaScores,
-    currentBookId: currentBookId || '',
+    currentBookIds,
     need: need || 'concept',
     dailyMinutes: state.dailyMinutes || 30
   });
@@ -461,7 +628,8 @@ function submitRecommendation(e) {
     studentName,
     grade,
     characterId: currentCharacter().id,
-    currentBookId: currentBookId || '',
+    currentBookIds,
+    currentBookId: currentBookIds[0] || '',
     need: need || 'concept',
     dailyMinutes: Number(state.dailyMinutes) || 30,
     levelResult,

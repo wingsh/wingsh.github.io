@@ -259,6 +259,73 @@ const THINK_PLAN = {
   '3': { base: 'g3_think_1031ipmun', baseComp: 'g3_think_fieldsCho', up: 'g3_think_1031chogeup', upComp: 'g3_think_facto3' }
 };
 
+/**
+ * 현재 교재 입력을 항상 배열로 정리한다.
+ * - 새 형식: currentBookIds = ['id1', 'id2', ...] (여러 권 동시 선택)
+ * - 옛 형식: currentBookId = 'id' (한 권) — 저장된 옛 기록·외부 호출 호환
+ */
+function normalizeCurrentBookIds(input) {
+  const raw = input?.currentBookIds;
+  const list = Array.isArray(raw)
+    ? raw
+    : (typeof raw === 'string' && raw.trim() ? raw.split(',') : []);
+  const ids = list
+    .map((v) => (typeof v === 'string' ? v.trim() : ''))
+    .filter(Boolean);
+  if (input?.currentBookId) ids.push(String(input.currentBookId).trim());
+  return [...new Set(ids)];
+}
+
+/** 학년 안에서 교재 id → { track, book } (4갈래 목록 + 사다리표 모두 조회) */
+function bookIndexFor(group) {
+  const index = new Map();
+  for (const t of TRACKS) {
+    for (const b of group?.tracks?.[t]?.books || []) {
+      if (!index.has(b.id)) index.set(b.id, { track: t, book: b });
+    }
+  }
+  for (const b of group?.ladder || []) {
+    if (!index.has(b.id) && b.track) index.set(b.id, { track: b.track, book: b });
+  }
+  return index;
+}
+
+/** 체크된 교재 id 목록 → { id, title, track, level } 목록 (없는 id는 버림) */
+function currentBookList(group, ids) {
+  const index = bookIndexFor(group);
+  return ids
+    .map((id) => {
+      const hit = index.get(id);
+      if (!hit) return null;
+      return { id, title: hit.book.title, track: hit.track, level: hit.book.level };
+    })
+    .filter(Boolean);
+}
+
+/** 같은 갈래에 체크한 책 중 추천 책과 난이도가 가장 가까운 책 (다음 권 안내용) */
+function nearestBook(books, primary) {
+  const target = typeof primary?.level === 'number' ? primary.level : null;
+  let best = books[0];
+  if (target === null) return best;
+  let bestGap = Infinity;
+  for (const b of books) {
+    const lv = typeof b.level === 'number' ? b.level : target;
+    const gap = Math.abs(lv - target);
+    if (gap < bestGap || (gap === bestGap && lv > (typeof best.level === 'number' ? best.level : -1))) {
+      best = b;
+      bestGap = gap;
+    }
+  }
+  return best;
+}
+
+/** 이유 문장에 넣을 교재 이름: 1~2권은 그대로, 3권 이상은 '첫 책 외 N권' */
+function bookListText(books) {
+  const titles = books.map((b) => b.title);
+  if (titles.length <= 2) return titles.join('·');
+  return `${titles[0]} 외 ${titles.length - 1}권`;
+}
+
 function bookById(data, grade, track, id) {
   const books = data.grades?.[String(grade)]?.tracks?.[track]?.books || [];
   const found = books.find((b) => b.id === id);
@@ -311,7 +378,8 @@ const NEED_ADVICE = {
 /**
  * 4갈래 카드 추천.
  * @param {object} data books.json (BOOKS_DATA)
- * @param {object} input { grade, band, areaScores, currentBookId, need, dailyMinutes }
+ * @param {object} input { grade, band, areaScores, currentBookIds, currentBookId, need, dailyMinutes }
+ *   currentBookIds(배열)를 우선 쓰고, 예전 currentBookId(문자열)도 함께 받는다.
  * @returns {{cards: Array, summary: string, studyPlan: object, needAdvice: string}}
  */
 function recommendTracks(data, input) {
@@ -324,27 +392,34 @@ function recommendTracks(data, input) {
   const need = input?.need || 'concept';
   const mins = Number(input?.dailyMinutes) || 30;
   const withCompanion = mins >= 30;
-  const currentBookId = input?.currentBookId || '';
+  const currentBookIds = normalizeCurrentBookIds(input);
+  const currentBooks = currentBookList(group, currentBookIds);
+  const currentInTrack = (track) => currentBooks.filter((b) => b.track === track);
   const calcScore = areaScore(input?.areaScores, 'calc');
   const thinkScore = areaScore(input?.areaScores, 'thinking');
   const litScore = areaScore(input?.areaScores, 'literacy');
 
-  // 현재 책이 어느 갈래인지 (지금 책 이어 풀기 표시용)
-  const currentBook = currentBookId
-    ? (group.ladder || []).find((b) => b.id === currentBookId) || null
-    : null;
-
   const mk = (track, primary, opts = {}) => {
-    const same = !!(primary && currentBookId && primary.id === currentBookId);
-    const sameTrackCurrent = !!(currentBook && currentBook.track === track && !same);
+    // 이 갈래에서 체크한 책들 (여러 권 가능)
+    const checked = currentInTrack(track);
+    const same = !!(primary && checked.some((b) => b.id === primary.id));
+    const others = checked.filter((b) => !primary || b.id !== primary.id);
     const tags = [];
     if (track === 'basic') tags.push('주 추천');
     if (same) tags.push('지금 책 이어 풀기');
     let reason = opts.reason || '';
     if (same) {
-      reason = `지금 책이에요. 끝까지 마무리해요. ${reason}`;
-    } else if (sameTrackCurrent) {
-      reason = `지금 책(${currentBook.title}) 다음으로 ${reason}`;
+      // 추천 책이 체크한 책 중 하나 → 이어 풀기. 같은 갈래에 더 체크한 책이 있으면 함께 안내.
+      const alsoText = others.length ? ` ${bookListText(others)}도 이어서 챙겨요.` : ' 끝까지 마무리해요.';
+      reason = `지금 책이에요.${alsoText} ${reason}`;
+    } else if (checked.length) {
+      // 이 갈래에 체크한 다른 책(들) → 그 책 다음으로 안내
+      const next = nearestBook(checked, primary);
+      const extra = checked.length > 1 ? ` 외 ${checked.length - 1}권` : '';
+      const where = opts.currentNote === 'short'
+        ? '지금 책 다음으로'
+        : `지금 책(${next.title}${extra}) 다음으로`;
+      reason = `${where} 이 책을 골랐어요. ${reason}`;
     }
     const companion = withCompanion && opts.companion ? bookRef(opts.companion) : null;
     return {
@@ -359,17 +434,25 @@ function recommendTracks(data, input) {
     };
   };
 
-  const guide = (track, headline, reason, opts = {}) => ({
-    track,
-    label: TRACK_LABELS[track],
-    mode: 'guide',
-    tags: opts.tags || [],
-    primary: null,
-    headline,
-    companion: withCompanion && opts.companion ? bookRef(opts.companion) : null,
-    companionTag: opts.companionTag || '선택',
-    reason
-  });
+  const guide = (track, headline, reason, opts = {}) => {
+    // 준비 단계 안내 카드: 이 갈래에 체크한 책이 있으면 '나중에 이어 가요'로 짚어 준다.
+    // (이유에서 이미 그 책을 언급한 경우는 skipCurrentNote로 끈다)
+    const checked = currentInTrack(track);
+    const withCurrent = checked.length && !opts.skipCurrentNote
+      ? `${reason} 지금 책(${bookListText(checked)})은 그 뒤에 이어 가요.`
+      : reason;
+    return {
+      track,
+      label: TRACK_LABELS[track],
+      mode: 'guide',
+      tags: opts.tags || [],
+      primary: null,
+      headline,
+      companion: withCompanion && opts.companion ? bookRef(opts.companion) : null,
+      companionTag: opts.companionTag || '선택',
+      reason: withCurrent
+    };
+  };
 
   /* 1) 연산 — calc 3문항 */
   const calcTier = calcScore >= 3 ? 'strong' : calcScore === 2 ? 'normal' : 'low';
@@ -387,7 +470,8 @@ function recommendTracks(data, input) {
   if (need === 'calc') calcReason += ' 하루 5분 워밍업을 더해요.';
   const calcCard = mk('calc', bookById(data, g, 'calc', calcPlan[calcTier]), {
     companion: bookById(data, g, 'calc', calcPlan.comp[calcTier]),
-    reason: calcReason
+    reason: calcReason,
+    currentNote: 'short' // 연산 카드는 이유를 2줄로 유지하려고 책 이름을 빼고 '지금 책 다음으로'만
   });
 
   /* 2) 기본교과 — 종합 band (주 추천) */
@@ -431,8 +515,8 @@ function recommendTracks(data, input) {
   if (band <= 2) {
     deepCard = guide(
       'deep',
-      '준비 단계 · 기본교과 먼저',
-      '심화는 기본교과가 안정된 뒤에 시작해요. 지금은 기본교과 책 한 권에 집중해요.',
+      '기본교과 먼저',
+      '기본교과가 안정된 뒤에 시작해요. 지금은 한 권에 집중해요.',
       { tags: ['준비 단계'] }
     );
   } else if (band === 3) {
@@ -440,7 +524,9 @@ function recommendTracks(data, input) {
       'deep',
       '지금은 기본교과 다지기 우선',
       '기본교과가 3단계예요. 최상위S는 1~2단원만 맛보기로 써 보세요.',
-      { companion: bookById(data, g, 'deep', deepPlan.semi), companionTag: '선택 · 맛보기', tags: ['준비 단계'] }
+      { companion: bookById(data, g, 'deep', deepPlan.semi), companionTag: '선택 · 맛보기', tags: ['준비 단계'],
+        // 최상위S를 이미 풀고 있으면 이유에서 바로 언급되므로 덧붙이지 않는다
+        skipCurrentNote: currentInTrack('deep').some((b) => b.id === deepPlan.semi) }
     );
   } else {
     const goHard = thinkScore >= 3 || need === 'harder';
@@ -465,7 +551,7 @@ function recommendTracks(data, input) {
   const thinkComp = bookById(data, g, 'thinking', thinkUp ? thinkPlan.upComp : thinkPlan.baseComp);
   const thinkReason = thinkUp
     ? '사고력 3/3이라 한 단계 위 단계로 올려요.'
-    : '사고력은 학년이 아니라 배운 과정 기준으로 골라요.';
+    : '지금 과정에 맞는 단계부터 시작해요.';
   const thinkCard = mk('thinking', thinkMain, { companion: thinkComp, reason: thinkReason });
 
   const cards = [calcCard, basicCard, deepCard, thinkCard];
@@ -475,6 +561,7 @@ function recommendTracks(data, input) {
   return {
     version: 2,
     grade: g,
+    currentBookIds,
     band: String(band),
     calcScore,
     thinkingScore: thinkScore,
