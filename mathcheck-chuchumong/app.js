@@ -310,9 +310,9 @@ function renderAreaBars(container, areaScores) {
 }
 
 /* 5일 문제집(초1·1단계) 진입 카드: 지금은 초1만 열려 있어 다른 학년은 준비 중 안내 */
-function updatePracticeWait() {
-  const isGrade1 = String(state.grade) === '1';
-  for (const el of document.querySelectorAll('.practice-wait')) el.hidden = isGrade1;
+function updatePracticeWait(grade) {
+  const g = String(grade == null ? state.grade : grade);
+  for (const el of document.querySelectorAll('.practice-wait')) el.hidden = g === '1';
 }
 
 function finishLevelCheck() {
@@ -601,7 +601,7 @@ function renderFinalReport(record, shareUrl) {
   $('studyVolumeTip').textContent = plan.tip;
   $('needAdviceText').textContent = rec.needAdvice || NEED_ADVICE[record.need] || NEED_ADVICE.concept;
   renderAreaBars($('finalAreaBars'), lr.areaScores);
-  updatePracticeWait();
+  updatePracticeWait(record.grade);
 
   showPanel('result');
 }
