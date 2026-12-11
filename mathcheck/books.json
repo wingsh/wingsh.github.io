@@ -1,22 +1,1234 @@
 {
   "version": 1,
   "status": "pilot",
-  "note": "조이 확정표로 교체 예정. 단계는 출판사 교재 구성에 근거한 파일럿 분류이며, 출판사 공식 난이도 표준이 아님.",
+  "updated": "2026-12-11",
+  "note": "조이 검증표(1차). 단계는 출판사가 공개한 교재 목차·난이도 안내를 대조해 정한 파일럿 분류이며, 출판사 공식 난이도 표준은 아님. 지어낸 수치 없이 확인된 사실만 담았다.",
+  "semester": {
+    "rule": "3~8월은 1학기, 9~2월은 2학기. 학기 표시(예: 2-2)는 오늘 날짜로 정한다.",
+    "current": 2,
+    "note": "앱은 아직 학기를 화면에 쓰지 않는다. 2차에서 책 제목 뒤에 -{학기}를 붙이면 그대로 쓰면 된다."
+  },
+  "free_paid_split": {
+    "free": [
+      "recommended_book.name (다음 한 권)",
+      "recommended_book.reason (1줄)",
+      "dose (하루 쪽수·주 회)"
+    ],
+    "paid": [
+      "alternatives (같은 급 대안 2권)",
+      "roadmap_12w (12주 진도표)",
+      "troubleshooting (막힐 때 대처법)"
+    ],
+    "note": "#929 방 합의: 무료 = 다음 한 권 + 이유 / 유료(5~9천원 예정) = 대안 2권 + 12주 진도표 + 막힐 때 대처법. 지금 앱은 무료 부분만 보여 준다."
+  },
+  "dose": {
+    "20": {
+      "pages_per_day": 2,
+      "days_per_week": 5
+    },
+    "30": {
+      "pages_per_day": 4,
+      "days_per_week": 5
+    },
+    "60": {
+      "pages_per_day": 6,
+      "days_per_week": 5
+    },
+    "note": "연산 책은 하루 3쪽을 넘기지 않는다. 12주에 맞추려면 하루 (책 쪽수 ÷ 60)쪽."
+  },
+  "calc_volumes": {
+    "1": {
+      "1": 1,
+      "2": 2
+    },
+    "2": {
+      "1": 3,
+      "2": 4
+    },
+    "3": {
+      "1": 5,
+      "2": 6
+    },
+    "note": "기적의 계산법은 학년별 2권(1학년 1·2권, 2학년 3·4권, 3학년 5·6권). 앱의 calcVolume은 학년 첫 권."
+  },
   "grades": {
-    "1": {"calcVolume": 1, "applicationTier": 2, "ladder": {"0": ["principles"], "1": ["basic"], "2": ["basicType", "basicApp"], "4": ["advancedS"], "5": ["advanced"]}},
-    "2": {"calcVolume": 3, "applicationTier": 2, "ladder": {"0": ["principles"], "1": ["basic"], "2": ["basicType", "basicApp"], "4": ["advancedS"], "5": ["advanced"]}},
-    "3": {"calcVolume": 5, "applicationTier": 3, "ladder": {"0": ["principles"], "1": ["basic"], "2": ["basicApp"], "3": ["ssenB", "application", "power"], "4": ["advancedS"], "5": ["advanced"]}}
+    "1": {
+      "calcVolume": 1,
+      "applicationTier": 2,
+      "ladder": {
+        "0": [
+          "principles"
+        ],
+        "1": [
+          "basic",
+          "gaenyeomBasic"
+        ],
+        "2": [
+          "basicApp",
+          "basicType"
+        ],
+        "3": [
+          "ssen",
+          "ssenB"
+        ],
+        "4": [
+          "advancedS"
+        ],
+        "5": [
+          "advanced",
+          "jump"
+        ]
+      }
+    },
+    "2": {
+      "calcVolume": 3,
+      "applicationTier": 2,
+      "ladder": {
+        "0": [
+          "principles"
+        ],
+        "1": [
+          "basic",
+          "gaenyeomBasic"
+        ],
+        "2": [
+          "basicApp",
+          "basicType"
+        ],
+        "3": [
+          "ssen",
+          "ssenB"
+        ],
+        "4": [
+          "advancedS"
+        ],
+        "5": [
+          "advanced",
+          "jump"
+        ]
+      }
+    },
+    "3": {
+      "calcVolume": 5,
+      "applicationTier": 2,
+      "ladder": {
+        "0": [
+          "principles"
+        ],
+        "1": [
+          "basic",
+          "gaenyeomLight"
+        ],
+        "2": [
+          "basicApp",
+          "basicType"
+        ],
+        "3": [
+          "ssen",
+          "ssenB",
+          "application",
+          "power"
+        ],
+        "4": [
+          "advancedS"
+        ],
+        "5": [
+          "advanced",
+          "jump"
+        ]
+      }
+    }
+  },
+  "level_meaning": {
+    "0": "원리 · 교과서 개념을 처음부터",
+    "1": "개념 기본",
+    "2": "개념 + 응용",
+    "3": "유형",
+    "4": "준심화",
+    "5": "심화",
+    "rule": "한 번에 두 칸 이상 올리지 않는다. 연산(기적의 계산법)은 이 계단과 별개로 병행한다."
   },
   "books": {
-    "principles": {"name": "디딤돌 초등수학 원리", "publisher": "디딤돌", "grains": "쉬운 문제로 교과서의 원리부터 다시 짚는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp"]},
-    "basic": {"name": "디딤돌 초등수학 기본", "publisher": "디딤돌", "grains": "교과 개념과 기본 문제를 다시 짚는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp"]},
-    "basicType": {"name": "디딤돌 초등수학 기본+유형", "publisher": "디딤돌", "grains": "같은 유형의 문제를 반복해 익히는 구성", "sources": ["https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402840&spart=", "https://www.didimdol.co.kr/books/textbook_intro.asp"]},
-    "basicApp": {"name": "디딤돌 초등수학 기본+응용", "publisher": "디딤돌", "grains": "기본 문제에서 응용 문제로 이어지는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp", "https://product.kyobobook.co.kr/detail/S000217333896", "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=370211465", "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=370211548"]},
-    "application": {"name": "디딤돌 초등수학 응용", "publisher": "디딤돌", "grains": "교과 내용을 바탕으로 응용 유형을 익히는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp"]},
-    "ssenB": {"name": "쎈B 초등 수학", "publisher": "좋은책신사고", "grains": "닮은 유형의 문제를 반복해 풀이를 익히는 구성", "sources": ["https://truebook.sinsago.co.kr/book/bookRead.aspx?book_idx=5876&school_div=E&subject=C", "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=353287618", "https://www.ypbooks.co.kr/books/202504155199727950"]},
-    "power": {"name": "개념플러스유형 파워 초등 수학", "publisher": "비상교육", "grains": "교과 개념을 확인한 뒤 응용 유형까지 연습하는 구성", "sources": ["https://book.visang.com/books/info/5773", "https://book.visang.com/books/info/5938"]},
-    "advancedS": {"name": "디딤돌 최상위S 초등수학", "publisher": "디딤돌", "grains": "풀이에 필요한 원리를 익힌 뒤 심화 문제를 연습하는 구성", "sources": ["https://www.didimdol.co.kr/search_result.asp?books=S1_S03&subj=Ma&textname=%EC%B5%9C%EC%83%81%EC%9C%84S&trg=E"]},
-    "advanced": {"name": "디딤돌 최상위 초등수학", "publisher": "디딤돌", "grains": "여러 풀이가 필요한 상위권 문제를 연습하는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp", "https://product.kyobobook.co.kr/detail/S000210414280"]},
-    "calc": {"name": "기적의 계산법", "publisher": "길벗스쿨", "grains": "같은 계산 유형을 반복하여 정확도를 높이는 구성", "sources": ["https://school.gilbut.co.kr/book/view?bookcode=BN004953", "https://school.gilbut.co.kr/book/view?bookcode=BN004966", "https://school.gilbut.co.kr/book/view?bookcode=BN004957", "https://school.gilbut.co.kr/book/view?bookcode=BN004958"]}
+    "principles": {
+      "name": "디딤돌 초등수학 원리",
+      "publisher": "디딤돌",
+      "grains": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
+      "pages_sample": "1-1 152쪽급",
+      "roadmap_12w": [
+        "개념 익히기",
+        "기본 문제",
+        "단원 정리"
+      ],
+      "advance_when": "단원 문제를 스스로 80% 넘게 맞히면 다음 칸",
+      "sources": [
+        "https://www.didimdol.co.kr/books/textbook_intro.asp"
+      ]
+    },
+    "basic": {
+      "name": "디딤돌 초등수학 기본",
+      "publisher": "디딤돌",
+      "grains": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
+      "pages_sample": "1-1 본문 152쪽 + 부록 64쪽",
+      "roadmap_12w": [
+        "개념 + 기본문제",
+        "실력문제",
+        "단원평가 + 기본탄탄북"
+      ],
+      "advance_when": "단원평가 80% 넘으면 다음 칸",
+      "sources": [
+        "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402010"
+      ]
+    },
+    "gaenyeomBasic": {
+      "name": "개념+유형 기본 완성",
+      "publisher": "비상교육",
+      "grains": "개념책과 복습책을 1:1로 맞춰 같은 문제를 두 번 풀게 하는 구성",
+      "pages_sample": "1-1 288쪽, 2-1 364쪽",
+      "roadmap_12w": [
+        "개념책",
+        "복습책",
+        "평가책"
+      ],
+      "advance_when": "복습책까지 80% 넘으면 다음 칸",
+      "sources": [
+        "https://book.visang.com/books/info/5955",
+        "https://product.kyobobook.co.kr/detail/S000216901083"
+      ]
+    },
+    "gaenyeomLight": {
+      "name": "개념+유형 기본 라이트",
+      "publisher": "비상교육",
+      "grains": "개념책·복습책·평가책으로 나눠 유형을 반복하는 구성",
+      "pages_sample": "3-1 개념 156쪽 + 복습 80쪽 + 평가 52쪽",
+      "roadmap_12w": [
+        "개념책",
+        "복습책",
+        "평가책"
+      ],
+      "advance_when": "복습책까지 80% 넘으면 다음 칸",
+      "sources": [
+        "https://book.visang.com/books/info/5771"
+      ]
+    },
+    "basicApp": {
+      "name": "디딤돌 초등수학 기본+응용",
+      "publisher": "디딤돌",
+      "grains": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
+      "pages_sample": "1-1 본문 168쪽 + 부록 88쪽",
+      "roadmap_12w": [
+        "개념 + 기본기 다지기",
+        "응용력 기르기",
+        "단원평가 Level 1·2 + 실력 보강 자료집"
+      ],
+      "advance_when": "단원평가 Level 2까지 80% 넘으면 다음 칸",
+      "sources": [
+        "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402270"
+      ]
+    },
+    "basicType": {
+      "name": "디딤돌 초등수학 기본+유형",
+      "publisher": "디딤돌",
+      "grains": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
+      "pages_sample": "2-1 본문 184쪽 + 부록 48쪽",
+      "roadmap_12w": [
+        "개념 이해",
+        "단계별 유형",
+        "단원 마무리"
+      ],
+      "advance_when": "단원 마무리 80% 넘으면 다음 칸",
+      "sources": [
+        "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402840"
+      ]
+    },
+    "ssen": {
+      "name": "쎈 초등수학",
+      "publisher": "좋은책신사고",
+      "grains": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
+      "pages_sample": "1-1 234쪽, 3-1 226쪽",
+      "roadmap_12w": [
+        "A단계 · 개념 확인",
+        "B단계 · 유형",
+        "C단계 · 심화 + 틀린 문제"
+      ],
+      "advance_when": "B단계까지 80% 넘으면 다음 칸",
+      "sources": [
+        "https://www.yes24.com/Product/Goods/123763215",
+        "https://www.bookprice.co.kr/compare.jsp?isbn=9788928352425"
+      ]
+    },
+    "ssenB": {
+      "name": "쎈B 초등 수학",
+      "publisher": "좋은책신사고",
+      "grains": "쎈의 B단계와 닮은 문제만 모아 유형을 반복하는 구성",
+      "pages_sample": "3-1 184쪽",
+      "roadmap_12w": [
+        "B단계 유형 1회",
+        "B단계 유형 2회",
+        "틀린 유형 다시"
+      ],
+      "advance_when": "틀린 유형이 한 자리 수로 줄면 다음 칸",
+      "sources": [
+        "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=353287618",
+        "https://dapjidown.com/entry/%EC%8B%A0%EC%82%AC%EA%B3%A0-%EC%8E%88B-%EC%B4%88%EB%93%B1-%EC%88%98%ED%95%99-3-1-%EB%8B%B5%EC%A7%80-%ED%95%B4%EC%84%A4-2025"
+      ]
+    },
+    "application": {
+      "name": "디딤돌 초등수학 응용",
+      "publisher": "디딤돌",
+      "grains": "기본에서 응용으로 넘어가는 문제만 따로 모은 구성",
+      "pages_sample": "3학년부터",
+      "roadmap_12w": [
+        "기본에서 응용으로",
+        "응용에서 최상위로",
+        "단원평가 Level 1·2 + 응용탄탄북"
+      ],
+      "advance_when": "단원평가 Level 2까지 80% 넘으면 다음 칸",
+      "sources": [
+        "https://www.didimdol.co.kr/books/textbook_intro.asp"
+      ]
+    },
+    "power": {
+      "name": "개념+유형 응용 파워",
+      "publisher": "비상교육",
+      "grains": "개념책과 유형책으로 응용 유형을 넓게 다루는 구성",
+      "pages_sample": "3-1 개념 120쪽 + 유형 124쪽",
+      "roadmap_12w": [
+        "개념책",
+        "유형책",
+        "틀린 유형 다시"
+      ],
+      "advance_when": "유형책까지 80% 넘으면 다음 칸",
+      "sources": [
+        "https://book.visang.com/books/info/5773"
+      ]
+    },
+    "advancedS": {
+      "name": "디딤돌 최상위S",
+      "publisher": "디딤돌",
+      "grains": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
+      "pages_sample": "1-1 본문 136쪽, 3-1 168쪽",
+      "roadmap_12w": [
+        "개념 + Basic Test",
+        "Math Topic",
+        "Level up Test + 복습"
+      ],
+      "advance_when": "Level up Test 절반 넘으면 다음 칸",
+      "sources": [
+        "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2461370",
+        "https://www.didimdol.co.kr/books/bookDetail2.asp?bookcode=2561410"
+      ]
+    },
+    "advanced": {
+      "name": "디딤돌 최상위 초등수학",
+      "publisher": "디딤돌",
+      "grains": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
+      "pages_sample": "1-1 본문 120쪽, 3-1 152쪽",
+      "roadmap_12w": [
+        "Basic Concept + Basic Test",
+        "Math Topic",
+        "Level up Test + High Level"
+      ],
+      "advance_when": "High Level 3문제 중 2문제면 다음 학년",
+      "sources": [
+        "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2461510",
+        "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2561530"
+      ]
+    },
+    "calc": {
+      "name": "기적의 계산법",
+      "publisher": "길벗스쿨",
+      "grains": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
+      "pages_sample": "권당 150쪽급, 2026개정 학년 세트 2만원",
+      "roadmap_12w": [
+        "앞 단계 유형 반복",
+        "중간 단계",
+        "뒤 단계 + 문장연산"
+      ],
+      "advance_when": "같은 유형 5일 연속 90% 넘으면 다음 권",
+      "volumes": {
+        "1": {
+          "1": "1권 · 수 가르기와 9까지 덧셈·뺄셈",
+          "2": "2권 · 10 만들기와 받아올림·받아내림"
+        },
+        "2": {
+          "1": "3권 · 두 자리 덧셈·뺄셈과 구구단",
+          "2": "4권 · 구구단 종합과 세 자리 덧셈·뺄셈"
+        },
+        "3": {
+          "1": "5권 · 나눗셈 기초와 두·세 자리 곱셈",
+          "2": "6권 · 두 자리 곱셈과 나눗셈"
+        }
+      },
+      "sources": [
+        "https://school.gilbut.co.kr/book/view?bookcode=BN004965",
+        "https://school.gilbut.co.kr/book/view?bookcode=BN004966",
+        "https://school.gilbut.co.kr/book/view?bookcode=BN004967"
+      ]
+    },
+    "jump": {
+      "name": "점프왕수학 최상위",
+      "publisher": "에듀왕",
+      "grains": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
+      "pages_sample": "1-1 본문 128쪽, 3-1 196쪽",
+      "roadmap_12w": [
+        "단원 핵심 + 대표 유형",
+        "새로운 유형",
+        "경시 수준 문제"
+      ],
+      "advance_when": "경시 수준 문제 3문제 중 2문제면 다음 학년",
+      "sources": [
+        "https://www.eduwang.com/order/book_info.asp?CODE=1131001124",
+        "https://product.kyobobook.co.kr/detail/S000214577202"
+      ]
+    }
+  },
+  "paid_preview": {
+    "alternatives_rule": "추천한 책과 같은 단계(level)의 다른 책 2권. 단계에 하나뿐이면 한 칸 위·아래에서 고른다.",
+    "roadmap_12w_rule": "books[추천책].roadmap_12w를 12주 3구간으로 보여 준다.",
+    "troubleshooting": "준비 중. 단원별로 어디서 막히는지와 그때 다시 풀 문제를 담을 자리.",
+    "example": {
+      "input": {
+        "grade": 2,
+        "book": "basic",
+        "need": "apply",
+        "minutes": 30
+      },
+      "free": {
+        "name": "디딤돌 초등수학 기본+응용 2-2",
+        "reason": "개념에서 응용 문제까지 한 권으로 이어지는 구성이라 막힌 유형을 하루 한 단위씩 다시 연습하기 좋아요.",
+        "dose": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        }
+      },
+      "paid": {
+        "alternatives": [
+          "디딤돌 초등수학 기본+유형 2-2",
+          "쎈 초등수학 2-2"
+        ],
+        "roadmap_12w": [
+          "개념 + 기본기 다지기",
+          "응용력 기르기",
+          "단원평가 Level 1·2 + 실력 보강 자료집"
+        ],
+        "troubleshooting": "준비 중"
+      }
+    }
+  },
+  "limits": [
+    "쪽수는 확인된 판본(2022개정) 기준이며 개정판에 따라 조금 다를 수 있다.",
+    "학기별 세부 단원은 1학기 목차만 확인했다. 2학기 단원명은 넣지 않았다.",
+    "최상위쎈은 초3~6학년에만 있고 2022개정 출간이 확인되지 않아 계단에서 뺐다.",
+    "소마셈·쎈연산은 연산 교재라 계단에 넣지 않았다. 지금 앱에서는 '목록에 없는 책'으로 들어가며, 2차에 연산 선택을 따로 두면 좋다.",
+    "추천은 아이를 시험해 수준을 재는 것이 아니라, 지금 책과 막힌 곳으로 계단 위치를 정하는 방식이다.",
+    "점프왕수학 최상위는 초1~6 전 학년(2022개정)이 있어 최상위 다음 칸에 넣었다."
+  ],
+  "level_check": {
+    "intro": "12문제예요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
+    "areas": {
+      "calc": "단순 연산",
+      "concept": "개념 이해",
+      "literacy": "수학 문해력",
+      "thinking": "응용·사고력"
+    },
+    "levels": {
+      "1": {
+        "min": 0,
+        "max": 3,
+        "name": "기초 다지기",
+        "line": "계산 한 가지를 확실히 하는 게 먼저예요."
+      },
+      "2": {
+        "min": 4,
+        "max": 6,
+        "name": "개념 탄탄",
+        "line": "개념은 잡혔어요. 문제로 확인하는 연습이 필요해요."
+      },
+      "3": {
+        "min": 7,
+        "max": 9,
+        "name": "응용 도전",
+        "line": "기본은 돼요. 긴 문제로 넓혀 볼 때예요."
+      },
+      "4": {
+        "min": 10,
+        "max": 12,
+        "name": "심화 탐험",
+        "line": "쉬운 문제는 지루해요. 생각을 길게 쓰는 문제로 가요."
+      }
+    },
+    "weakness_lines": {
+      "calc": "계산에서 실수가 나요. 매일 짧게 연산 한 장을 붙이면 빨라져요.",
+      "concept": "개념이 흔들려요. 원리부터 다시 짚는 책이 빨라요.",
+      "literacy": "긴 문장에서 조건을 놓쳐요. 문장제가 많은 책이 맞아요.",
+      "thinking": "한 문제를 오래 붙드는 힘이 필요해요. 준심화로 넓혀 볼 때예요."
+    },
+    "weakness_rule": {
+      "calc": {
+        "lane": "calc",
+        "note": "연산이 약점이면 계단을 올리기 전에 연산 한 장을 먼저 붙인다."
+      },
+      "concept": {
+        "lane": "text",
+        "prefer": [
+          "basic",
+          "gaenyeomBasic",
+          "gaenyeomLight"
+        ],
+        "tierOffset": -1
+      },
+      "literacy": {
+        "lane": "text",
+        "prefer": [
+          "basicApp",
+          "ssen",
+          "application",
+          "power"
+        ],
+        "tierOffset": 0
+      },
+      "thinking": {
+        "lane": "text",
+        "prefer": [
+          "application",
+          "advancedS",
+          "advanced",
+          "jump"
+        ],
+        "tierOffset": 1
+      }
+    },
+    "1": {
+      "questions": [
+        {
+          "area": "calc",
+          "stage": "기초",
+          "ask": "9 + 4는 얼마일까요?",
+          "choices": [
+            {
+              "t": "12"
+            },
+            {
+              "t": "13",
+              "ok": true
+            },
+            {
+              "t": "14"
+            },
+            {
+              "t": "15"
+            }
+          ]
+        },
+        {
+          "area": "calc",
+          "stage": "보통",
+          "ask": "15 - 8은 얼마일까요?",
+          "choices": [
+            {
+              "t": "6"
+            },
+            {
+              "t": "7",
+              "ok": true
+            },
+            {
+              "t": "8"
+            },
+            {
+              "t": "9"
+            }
+          ]
+        },
+        {
+          "area": "calc",
+          "stage": "응용",
+          "ask": "13 + 9 - 7은 얼마일까요?",
+          "choices": [
+            {
+              "t": "13"
+            },
+            {
+              "t": "14"
+            },
+            {
+              "t": "15",
+              "ok": true
+            },
+            {
+              "t": "16"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "기초",
+          "ask": "50보다 1 큰 수는 얼마일까요?",
+          "choices": [
+            {
+              "t": "49"
+            },
+            {
+              "t": "51",
+              "ok": true
+            },
+            {
+              "t": "60"
+            },
+            {
+              "t": "5"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "보통",
+          "ask": "34에서 3은 몇 개를 나타낼까요?",
+          "choices": [
+            {
+              "t": "3개"
+            },
+            {
+              "t": "30개",
+              "ok": true
+            },
+            {
+              "t": "34개"
+            },
+            {
+              "t": "4개"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "응용",
+          "ask": "10이 4개, 1이 7개인 수는 얼마일까요?",
+          "choices": [
+            {
+              "t": "47",
+              "ok": true
+            },
+            {
+              "t": "74"
+            },
+            {
+              "t": "4107"
+            },
+            {
+              "t": "11"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "기초",
+          "ask": "민지는 사탕을 5개, 지우는 3개 가지고 있어요. 두 사람이 가진 사탕은 모두 몇 개일까요?",
+          "choices": [
+            {
+              "t": "5개"
+            },
+            {
+              "t": "7개"
+            },
+            {
+              "t": "8개",
+              "ok": true
+            },
+            {
+              "t": "9개"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "보통",
+          "ask": "책장에 책이 12권 있었어요. 4권을 꺼내 읽고 3권을 다시 꽂았어요. 지금 책장에 있는 책은 몇 권일까요?",
+          "choices": [
+            {
+              "t": "5권"
+            },
+            {
+              "t": "11권",
+              "ok": true
+            },
+            {
+              "t": "12권"
+            },
+            {
+              "t": "19권"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "응용",
+          "ask": "버스에 15명이 타고 있었어요. 정류장에서 6명이 내리고 4명이 타면 버스에 남은 사람은 몇 명일까요?",
+          "choices": [
+            {
+              "t": "5명"
+            },
+            {
+              "t": "13명",
+              "ok": true
+            },
+            {
+              "t": "14명"
+            },
+            {
+              "t": "25명"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "기초",
+          "ask": "2, 4, 6, 8 다음에 오는 수는 무엇일까요?",
+          "choices": [
+            {
+              "t": "9"
+            },
+            {
+              "t": "10",
+              "ok": true
+            },
+            {
+              "t": "11"
+            },
+            {
+              "t": "12"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "보통",
+          "ask": "□ + 7 = 12일 때 □는 얼마일까요?",
+          "choices": [
+            {
+              "t": "4"
+            },
+            {
+              "t": "5",
+              "ok": true
+            },
+            {
+              "t": "6"
+            },
+            {
+              "t": "19"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "응용",
+          "ask": "□는 △보다 4만큼 커요. □ + △ = 12일 때 □는 얼마일까요?",
+          "choices": [
+            {
+              "t": "6"
+            },
+            {
+              "t": "7"
+            },
+            {
+              "t": "8",
+              "ok": true
+            },
+            {
+              "t": "9"
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "questions": [
+        {
+          "area": "calc",
+          "stage": "기초",
+          "ask": "7 × 8은 얼마일까요?",
+          "choices": [
+            {
+              "t": "48"
+            },
+            {
+              "t": "54"
+            },
+            {
+              "t": "56",
+              "ok": true
+            },
+            {
+              "t": "64"
+            }
+          ]
+        },
+        {
+          "area": "calc",
+          "stage": "보통",
+          "ask": "46 + 27은 얼마일까요?",
+          "choices": [
+            {
+              "t": "63"
+            },
+            {
+              "t": "72"
+            },
+            {
+              "t": "73",
+              "ok": true
+            },
+            {
+              "t": "83"
+            }
+          ]
+        },
+        {
+          "area": "calc",
+          "stage": "응용",
+          "ask": "58 - 29 + 14는 얼마일까요?",
+          "choices": [
+            {
+              "t": "33"
+            },
+            {
+              "t": "43",
+              "ok": true
+            },
+            {
+              "t": "44"
+            },
+            {
+              "t": "53"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "기초",
+          "ask": "306에서 0은 무엇을 나타낼까요?",
+          "choices": [
+            {
+              "t": "십의 자리에 0개",
+              "ok": true
+            },
+            {
+              "t": "일의 자리에 0개"
+            },
+            {
+              "t": "백의 자리에 0개"
+            },
+            {
+              "t": "아무것도 나타내지 않는다"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "보통",
+          "ask": "1m는 몇 cm일까요?",
+          "choices": [
+            {
+              "t": "10cm"
+            },
+            {
+              "t": "50cm"
+            },
+            {
+              "t": "100cm",
+              "ok": true
+            },
+            {
+              "t": "1000cm"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "응용",
+          "ask": "백의 자리 숫자가 4인 세 자리 수 중에서 가장 큰 수는 무엇일까요?",
+          "choices": [
+            {
+              "t": "409"
+            },
+            {
+              "t": "490"
+            },
+            {
+              "t": "499",
+              "ok": true
+            },
+            {
+              "t": "500"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "기초",
+          "ask": "한 상자에 귤이 6개씩 8상자 있어요. 귤은 모두 몇 개일까요?",
+          "choices": [
+            {
+              "t": "14개"
+            },
+            {
+              "t": "42개"
+            },
+            {
+              "t": "48개",
+              "ok": true
+            },
+            {
+              "t": "86개"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "보통",
+          "ask": "귤 48개 중 8개를 먹었어요. 남은 귤을 4명이 똑같이 나누면 한 사람은 몇 개를 먹을까요?",
+          "choices": [
+            {
+              "t": "8개"
+            },
+            {
+              "t": "10개",
+              "ok": true
+            },
+            {
+              "t": "12개"
+            },
+            {
+              "t": "40개"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "응용",
+          "ask": "3cm짜리 색 테이프 5개를 1cm씩 겹쳐서 이어 붙였어요. 전체 길이는 몇 cm일까요?",
+          "choices": [
+            {
+              "t": "11cm",
+              "ok": true
+            },
+            {
+              "t": "12cm"
+            },
+            {
+              "t": "15cm"
+            },
+            {
+              "t": "19cm"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "기초",
+          "ask": "3, 6, 9, 12 다음에 오는 수는 무엇일까요?",
+          "choices": [
+            {
+              "t": "13"
+            },
+            {
+              "t": "14"
+            },
+            {
+              "t": "15",
+              "ok": true
+            },
+            {
+              "t": "16"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "보통",
+          "ask": "어떤 수에 5를 더했더니 17이 되었어요. 어떤 수는 얼마일까요?",
+          "choices": [
+            {
+              "t": "11"
+            },
+            {
+              "t": "12",
+              "ok": true
+            },
+            {
+              "t": "22"
+            },
+            {
+              "t": "23"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "응용",
+          "ask": "두 수를 더하면 16이고, 두 수의 차는 4예요. 더 큰 수는 얼마일까요?",
+          "choices": [
+            {
+              "t": "6"
+            },
+            {
+              "t": "8"
+            },
+            {
+              "t": "10",
+              "ok": true
+            },
+            {
+              "t": "12"
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "questions": [
+        {
+          "area": "calc",
+          "stage": "기초",
+          "ask": "48 ÷ 6은 얼마일까요?",
+          "choices": [
+            {
+              "t": "6"
+            },
+            {
+              "t": "7"
+            },
+            {
+              "t": "8",
+              "ok": true
+            },
+            {
+              "t": "9"
+            }
+          ]
+        },
+        {
+          "area": "calc",
+          "stage": "보통",
+          "ask": "27 × 4는 얼마일까요?",
+          "choices": [
+            {
+              "t": "88"
+            },
+            {
+              "t": "98"
+            },
+            {
+              "t": "108",
+              "ok": true
+            },
+            {
+              "t": "128"
+            }
+          ]
+        },
+        {
+          "area": "calc",
+          "stage": "응용",
+          "ask": "96 ÷ 4는 얼마일까요?",
+          "choices": [
+            {
+              "t": "14"
+            },
+            {
+              "t": "23"
+            },
+            {
+              "t": "24",
+              "ok": true
+            },
+            {
+              "t": "32"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "기초",
+          "ask": "3/4은 전체를 똑같이 몇 조각으로 나눈 것 중 몇 조각일까요?",
+          "choices": [
+            {
+              "t": "4조각 중 3조각",
+              "ok": true
+            },
+            {
+              "t": "3조각 중 4조각"
+            },
+            {
+              "t": "7조각 중 3조각"
+            },
+            {
+              "t": "3조각 중 1조각"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "보통",
+          "ask": "1분은 몇 초일까요?",
+          "choices": [
+            {
+              "t": "10초"
+            },
+            {
+              "t": "60초",
+              "ok": true
+            },
+            {
+              "t": "100초"
+            },
+            {
+              "t": "600초"
+            }
+          ]
+        },
+        {
+          "area": "concept",
+          "stage": "응용",
+          "ask": "1/2과 1/3 중에서 더 큰 수는 어느 것일까요?",
+          "choices": [
+            {
+              "t": "1/2",
+              "ok": true
+            },
+            {
+              "t": "1/3"
+            },
+            {
+              "t": "두 수는 같다"
+            },
+            {
+              "t": "알 수 없다"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "기초",
+          "ask": "사탕이 한 봉지에 12개씩 9봉지 있어요. 사탕은 모두 몇 개일까요?",
+          "choices": [
+            {
+              "t": "21개"
+            },
+            {
+              "t": "96개"
+            },
+            {
+              "t": "108개",
+              "ok": true
+            },
+            {
+              "t": "129개"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "보통",
+          "ask": "학생 32명이 버스 4대에 똑같이 나누어 탔어요. 한 대에 몇 명씩 탔을까요?",
+          "choices": [
+            {
+              "t": "6명"
+            },
+            {
+              "t": "7명"
+            },
+            {
+              "t": "8명",
+              "ok": true
+            },
+            {
+              "t": "9명"
+            }
+          ]
+        },
+        {
+          "area": "literacy",
+          "stage": "응용",
+          "ask": "어떤 수에서 27을 뺐더니 15가 되었어요. 어떤 수는 얼마일까요?",
+          "choices": [
+            {
+              "t": "12"
+            },
+            {
+              "t": "32"
+            },
+            {
+              "t": "42",
+              "ok": true
+            },
+            {
+              "t": "52"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "기초",
+          "ask": "2, 4, 8, 16 다음에 오는 수는 무엇일까요?",
+          "choices": [
+            {
+              "t": "18"
+            },
+            {
+              "t": "24"
+            },
+            {
+              "t": "32",
+              "ok": true
+            },
+            {
+              "t": "64"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "보통",
+          "ask": "어떤 수를 4로 나누었더니 몫이 7이고 나머지가 3이었어요. 어떤 수일까요?",
+          "choices": [
+            {
+              "t": "28"
+            },
+            {
+              "t": "30"
+            },
+            {
+              "t": "31",
+              "ok": true
+            },
+            {
+              "t": "32"
+            }
+          ]
+        },
+        {
+          "area": "thinking",
+          "stage": "응용",
+          "ask": "두 상자 중 한 곳에만 사탕이 있어요. ‘사탕은 A에 있다’는 거짓이고, ‘사탕은 B에 없다’도 거짓이에요. 사탕은 어디에 있을까요?",
+          "choices": [
+            {
+              "t": "A"
+            },
+            {
+              "t": "B",
+              "ok": true
+            },
+            {
+              "t": "둘 다"
+            },
+            {
+              "t": "알 수 없다"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

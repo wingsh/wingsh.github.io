@@ -1,4 +1,4 @@
-import {recommend, validateData} from './rules.js';
+import {recommend, validateData, levelBand} from './rules.js';
 const $ = id => document.getElementById(id);
 const teams = {
   1: {mascot: 'rabbit', name: '토끼 탐험대', title: '수학 탐험대 출발!'},
@@ -6,10 +6,12 @@ const teams = {
   3: {mascot: 'fox', name: '여우 탐험대', title: '수학 탐험대 출발!'}
 };
 const form = $('answers');
-const areas = ['intro', 'quiz', 'result'];
+const levelForm = $('level-form');
+const areas = ['intro', 'levelcheck', 'quiz', 'result'];
 const stops = [...document.querySelectorAll('.progress li')];
 const buttons = [...document.querySelectorAll('[data-grade]')];
-let data, grade;
+let data, grade, result = null;
+
 function setMap(active) {
   stops.forEach((stop, i) => {
     if (i === active) stop.setAttribute('aria-current', 'step');
@@ -32,7 +34,7 @@ function theme() {
   $('quiz-title').textContent = team?.title || '수학 탐험대 출발!';
 }
 function step() {
-  return !$('book').value ? 1 : !form.elements.need.value ? 2 : 3;
+  return !$('book').value ? 2 : !form.elements.need.value ? 3 : 4;
 }
 function selectBook() {
   const list = $('book');
@@ -49,25 +51,108 @@ function selectBook() {
   $('approx').hidden = true;
   $('level').disabled = true;
 }
+
+/* ── 레벨 체크: 12문항 × 4영역 ── */
+function buildLevel() {
+  const box = $('level-questions');
+  box.replaceChildren();
+  const set = data.level_check[grade];
+  $('level-lede').textContent = set.intro;
+  set.questions.forEach((q, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'q';
+    const stage = document.createElement('p');
+    stage.className = 'qstage';
+    stage.textContent = `${i + 1}/12 · ${data.level_check.areas[q.area]} · ${q.stage}`;
+    const ask = document.createElement('h3');
+    ask.textContent = q.ask;
+    const list = document.createElement('div');
+    list.className = 'choice-list two';
+    q.choices.forEach(c => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `lq${i}`;
+      input.value = c.ok ? '1' : '0';
+      const span = document.createElement('span');
+      span.textContent = c.t;
+      label.append(input, span);
+      list.appendChild(label);
+    });
+    const dunno = document.createElement('label');
+    dunno.className = 'dunno';
+    const di = document.createElement('input');
+    di.type = 'radio';
+    di.name = `lq${i}`;
+    di.value = '0';
+    di.required = true;
+    const ds = document.createElement('span');
+    ds.textContent = '모르겠어요';
+    dunno.append(di, ds);
+    list.appendChild(dunno);
+    wrap.append(stage, ask, list);
+    box.appendChild(wrap);
+  });
+  levelForm.reset();
+  $('level-reaction').textContent = '';
+}
+
+levelForm.addEventListener('change', () => {
+  const done = data.level_check[grade].questions.filter((_, i) => levelForm.elements[`lq${i}`].value).length;
+  $('level-reaction').textContent = `${done}/12 문제 골랐어요`;
+});
+
+levelForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!data || !grade) return;
+  const questions = data.level_check[grade].questions;
+  const perArea = {calc: 0, concept: 0, literacy: 0, thinking: 0};
+  const total = {calc: 0, concept: 0, literacy: 0, thinking: 0};
+  let score = 0;
+  questions.forEach((q, i) => {
+    total[q.area] += 1;
+    if (levelForm.elements[`lq${i}`].value === '1') { score += 1; perArea[q.area] += 1; }
+  });
+  const allMax = Object.keys(perArea).every(k => perArea[k] === total[k]);
+  const weakest = allMax ? null : Object.keys(perArea).sort((a, b) => perArea[a] - perArea[b])[0];
+  const band = levelBand(data.level_check, score);
+  result = {score, perArea, total, weak: weakest, band};
+  selectBook();
+  form.reset();
+  $('reaction').textContent = `${score}점 · ${band.name}!`;
+  show('quiz', 2);
+  setMap(step());
+});
+
 function start(nextGrade) {
   form.reset();
   $('reaction').textContent = '';
   grade = nextGrade;
+  result = null;
   theme();
-  selectBook();
-  show('quiz', 1);
+  buildLevel();
+  show('levelcheck', 1);
 }
 function reset() {
   form.reset();
   grade = undefined;
+  result = null;
   $('reaction').textContent = '';
+  $('level-reaction').textContent = '';
   $('pick-title').textContent = '';
   $('pick-reason').textContent = '';
+  $('pick-level').textContent = '';
+  $('pick-level').hidden = true;
+  $('pick-weak').textContent = '';
+  $('pick-weak').hidden = true;
+  $('pick-areas').replaceChildren();
+  $('pick-areas').hidden = true;
   theme();
   show('intro', 0);
 }
 buttons.forEach(btn => btn.addEventListener('click', () => {if (data) start(btn.dataset.grade);}));
 $('back-grade').addEventListener('click', reset);
+$('back-grade2').addEventListener('click', reset);
 $('restart').addEventListener('click', reset);
 $('edit').addEventListener('click', () => show('quiz', step()));
 form.addEventListener('change', ({target}) => {
@@ -89,10 +174,35 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   if (!grade || !data) return;
   const answers = Object.fromEntries(new FormData(form));
-  const pick = recommend(data, {...answers, grade});
+  const pick = recommend(data, {
+    ...answers, grade,
+    level: String(result?.band?.band ?? 'unsure'),
+    weak: result?.weak ?? null,
+    score: result?.score ?? null
+  });
+  const set = data.level_check;
+  const band = result?.band ?? levelBand(set, 0);
+  const weakName = data.level_check.areas[result?.weak] ?? '';
   $('pick-title').textContent = pick.name;
   $('pick-reason').textContent = pick.reason;
-  show('result', 4);
+  const badge = $('pick-level');
+  badge.textContent = `지금 단계 · ${band.band}단계 ${band.name} (${result?.score ?? 0}/12)`;
+  badge.hidden = false;
+  const weak = $('pick-weak');
+  weak.textContent = result?.weak
+    ? `약점 · ${weakName} — ${data.level_check.weakness_lines[result.weak]}`
+    : '약점 없음 — 네 영역 모두 맞았어요. 지금 단계에서 위로 올라가면 돼요.';
+  weak.hidden = false;
+  const chips = $('pick-areas');
+  chips.replaceChildren();
+  Object.keys(data.level_check.areas).forEach(k => {
+    const li = document.createElement('li');
+    li.className = 'area-chip';
+    li.innerHTML = `${data.level_check.areas[k]} <b>${result?.perArea[k] ?? 0}/${result?.total[k] ?? 3}</b>`;
+    chips.appendChild(li);
+  });
+  chips.hidden = false;
+  show('result', 5);
 });
 try {
   const response = await fetch('./books.json', {cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer'});
