@@ -1183,3 +1183,61 @@ select:focus {
     display: none;
   }
 }
+
+/* ---------- 5일 문제집(초1·1단계) 진입 카드 ---------- */
+.practice-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--tint);
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 16px;
+}
+
+.practice-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.practice-copy strong {
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.practice-copy > span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.practice-copy .practice-wait {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* 링크를 버튼처럼 (btn-secondary / btn-primary 위에 덧입힘) */
+.practice-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 420px) {
+  .practice-cta {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .practice-go {
+    width: 100%;
+  }
+}
