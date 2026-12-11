@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "status": "pilot",
+  "note": "조이 확정표로 교체 예정. 단계는 출판사 교재 구성에 근거한 파일럿 분류이며, 출판사 공식 난이도 표준이 아님.",
+  "grades": {
+    "1": {"calcVolume": 1, "applicationTier": 2, "ladder": {"0": ["principles"], "1": ["basic"], "2": ["basicType", "basicApp"], "4": ["advancedS"], "5": ["advanced"]}},
+    "2": {"calcVolume": 3, "applicationTier": 2, "ladder": {"0": ["principles"], "1": ["basic"], "2": ["basicType", "basicApp"], "4": ["advancedS"], "5": ["advanced"]}},
+    "3": {"calcVolume": 5, "applicationTier": 3, "ladder": {"0": ["principles"], "1": ["basic"], "2": ["basicApp"], "3": ["ssenB", "application", "power"], "4": ["advancedS"], "5": ["advanced"]}}
+  },
+  "books": {
+    "principles": {"name": "디딤돌 초등수학 원리", "publisher": "디딤돌", "grains": "쉬운 문제로 교과서의 원리부터 다시 짚는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp"]},
+    "basic": {"name": "디딤돌 초등수학 기본", "publisher": "디딤돌", "grains": "교과 개념과 기본 문제를 다시 짚는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp"]},
+    "basicType": {"name": "디딤돌 초등수학 기본+유형", "publisher": "디딤돌", "grains": "같은 유형의 문제를 반복해 익히는 구성", "sources": ["https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402840&spart=", "https://www.didimdol.co.kr/books/textbook_intro.asp"]},
+    "basicApp": {"name": "디딤돌 초등수학 기본+응용", "publisher": "디딤돌", "grains": "기본 문제에서 응용 문제로 이어지는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp", "https://product.kyobobook.co.kr/detail/S000217333896", "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=370211465", "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=370211548"]},
+    "application": {"name": "디딤돌 초등수학 응용", "publisher": "디딤돌", "grains": "교과 내용을 바탕으로 응용 유형을 익히는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp"]},
+    "ssenB": {"name": "쎈B 초등 수학", "publisher": "좋은책신사고", "grains": "닮은 유형의 문제를 반복해 풀이를 익히는 구성", "sources": ["https://truebook.sinsago.co.kr/book/bookRead.aspx?book_idx=5876&school_div=E&subject=C", "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=353287618", "https://www.ypbooks.co.kr/books/202504155199727950"]},
+    "power": {"name": "개념플러스유형 파워 초등 수학", "publisher": "비상교육", "grains": "교과 개념을 확인한 뒤 응용 유형까지 연습하는 구성", "sources": ["https://book.visang.com/books/info/5773", "https://book.visang.com/books/info/5938"]},
+    "advancedS": {"name": "디딤돌 최상위S 초등수학", "publisher": "디딤돌", "grains": "풀이에 필요한 원리를 익힌 뒤 심화 문제를 연습하는 구성", "sources": ["https://www.didimdol.co.kr/search_result.asp?books=S1_S03&subj=Ma&textname=%EC%B5%9C%EC%83%81%EC%9C%84S&trg=E"]},
+    "advanced": {"name": "디딤돌 최상위 초등수학", "publisher": "디딤돌", "grains": "여러 풀이가 필요한 상위권 문제를 연습하는 구성", "sources": ["https://www.didimdol.co.kr/books/textbook_intro.asp", "https://product.kyobobook.co.kr/detail/S000210414280"]},
+    "calc": {"name": "기적의 계산법", "publisher": "길벗스쿨", "grains": "같은 계산 유형을 반복하여 정확도를 높이는 구성", "sources": ["https://school.gilbut.co.kr/book/view?bookcode=BN004953", "https://school.gilbut.co.kr/book/view?bookcode=BN004966", "https://school.gilbut.co.kr/book/view?bookcode=BN004957", "https://school.gilbut.co.kr/book/view?bookcode=BN004958"]}
+  }
+}
