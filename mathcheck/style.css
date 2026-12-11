@@ -19,6 +19,13 @@ form{display:grid;gap:15px;margin-top:18px}fieldset{min-width:0;display:grid;gap
 .q h3{font-size:clamp(14px,3.8vw,16px);line-height:1.5;margin:0;word-break:keep-all}
 .q .choice-list label.dunno{grid-column:1/-1}
 .q .choice-list label.dunno span{border-style:dashed;color:#5f5569}
+.level-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.level-nav .back{flex:none}
+.level-nav .back[disabled]{opacity:.4;text-decoration:none}
+.level-nav .primary{flex:1;min-height:46px;max-width:240px;font-size:15px;padding:6px 10px}
+.level-nav .primary[disabled]{opacity:.5;box-shadow:1px 2px 0 var(--border);cursor:not-allowed}
+.level-note{margin:0;text-align:center;font-size:12px}
+.banner p[hidden]{display:none}
 
 /* 레벨 체크 결과 */
 .weak-line{margin:0 0 6px;font-size:clamp(12px,3.3vw,13.5px);font-weight:800;line-height:1.5;background:var(--white);border-radius:8px;padding:4px 8px;display:inline-block;word-break:keep-all}
@@ -28,6 +35,8 @@ form{display:grid;gap:15px;margin-top:18px}fieldset{min-width:0;display:grid;gap
 .area-chip{font-size:11.5px;font-weight:800;background:var(--white);border:1.5px solid var(--border);border-radius:999px;padding:3px 8px;word-break:keep-all}
 .area-chip b{font-weight:950}
 .dose-line{margin:0;font-size:13px;font-weight:900;color:#4a4256;display:inline-block;background:var(--theme);border-radius:8px;padding:3px 9px}
+.pace-line{margin:6px 0 0;font-size:12.5px;font-weight:800;line-height:1.55;color:#4a4256;background:var(--white);border:1.5px dashed var(--border);border-radius:8px;padding:5px 8px;word-break:keep-all}
+.pace-line[hidden]{display:none}
 .dose-line[hidden]{display:none}
 
 /* ⑤ 모바일 UX — 진행 카운터 상단 고정 */

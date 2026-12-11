@@ -52,72 +52,148 @@ function selectBook() {
   $('level').disabled = true;
 }
 
-/* ── 레벨 체크: 12문항 × 4영역 ── */
+/* ── 레벨 체크: 12문항 × 4영역, 한 문제씩 넘기기 + 문항별 풀이 시간 ── */
+const LQ = 12;
+const SLOW_MS = 25000; // 문항당 25초를 넘으면 '시간이 걸린다' 신호
+const FAST_MS = 4000;  // 문항당 4초가 안 되면 '빨리 답한다' 신호
+let lqIndex = 0, lqPicks = [], lqTimes = [], lqShownAt = 0, lqStartedAt = 0, lqAdvance = 0;
+
+const answeredCount = () => lqPicks.filter(v => v !== null).length;
+
 function buildLevel() {
+  $('level-lede').textContent = data.level_check[grade].intro || data.level_check.intro || '12문제만 풀면 지금 단계를 알려 줄게요.';
+  lqPicks = Array(LQ).fill(null);
+  lqTimes = Array(LQ).fill(0);
+  lqIndex = 0;
+  lqShownAt = 0;
+  lqStartedAt = performance.now();
+  levelForm.reset();
+  renderQuestion();
+}
+
+// 문항이 화면에 뜬 뒤 답을 고를 때까지의 시간을 그 문항에 더한다(화면 밖 전송·저장 없음).
+function recordTime() {
+  const now = performance.now();
+  if (lqShownAt) lqTimes[lqIndex] = (lqTimes[lqIndex] || 0) + Math.min(now - lqShownAt, 300000);
+  lqShownAt = now;
+}
+
+function goTo(next) {
+  clearTimeout(lqAdvance);
+  recordTime();
+  lqIndex = Math.max(0, Math.min(LQ - 1, next));
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const set = data.level_check[grade];
+  const i = lqIndex;
+  const q = set.questions[i];
+  // 두 번째 문제부터는 인사말을 접어 문제·이동 버튼이 작은 화면에서도 한 화면에 들어오게 한다.
+  $('level-lede').hidden = i > 0;
   const box = $('level-questions');
   box.replaceChildren();
-  const set = data.level_check[grade];
-  $('level-lede').textContent = set.intro || data.level_check.intro || '12문제만 풀면 지금 단계를 알려 줄게요.';
-  set.questions.forEach((q, i) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'q';
-    const stage = document.createElement('p');
-    stage.className = 'qstage';
-    stage.textContent = `${i + 1}/12 · ${data.level_check.areas[q.area]} · ${q.stage}`;
-    const ask = document.createElement('h3');
-    ask.textContent = q.ask;
-    const list = document.createElement('div');
-    list.className = 'choice-list two';
-    q.choices.forEach(c => {
-      const label = document.createElement('label');
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = `lq${i}`;
-      input.value = c.ok ? '1' : '0';
-      const span = document.createElement('span');
-      span.textContent = c.t;
-      label.append(input, span);
-      list.appendChild(label);
-    });
-    const dunno = document.createElement('label');
-    dunno.className = 'dunno';
-    const di = document.createElement('input');
-    di.type = 'radio';
-    di.name = `lq${i}`;
-    di.value = '0';
-    di.required = true;
-    const ds = document.createElement('span');
-    ds.textContent = '모르겠어요';
-    dunno.append(di, ds);
-    list.appendChild(dunno);
-    wrap.append(stage, ask, list);
-    box.appendChild(wrap);
-  });
-  levelForm.reset();
-  setCounter(0);
+  const wrap = document.createElement('div');
+  wrap.className = 'q';
+  const stage = document.createElement('p');
+  stage.className = 'qstage';
+  stage.textContent = `${i + 1}/12 · ${data.level_check.areas[q.area]} · ${q.stage}`;
+  const ask = document.createElement('h3');
+  ask.tabIndex = -1;
+  ask.textContent = q.ask;
+  const list = document.createElement('div');
+  list.className = 'choice-list two';
+  const addChoice = (text, value, pick, cls) => {
+    const label = document.createElement('label');
+    if (cls) label.className = cls;
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = `lq${i}`;
+    input.value = value;
+    input.dataset.pick = String(pick);
+    input.checked = lqPicks[i] === pick;
+    const span = document.createElement('span');
+    span.textContent = text;
+    label.append(input, span);
+    list.appendChild(label);
+  };
+  q.choices.forEach((c, n) => addChoice(c.t, c.ok ? '1' : '0', n));
+  addChoice('모르겠어요', '0', q.choices.length, 'dunno');
+  wrap.append(stage, ask, list);
+
+  const nav = document.createElement('div');
+  nav.className = 'level-nav';
+  const prev = document.createElement('button');
+  prev.type = 'button';
+  prev.className = 'back';
+  prev.textContent = '‹ 이전 문제';
+  prev.disabled = i === 0;
+  prev.addEventListener('click', () => goTo(i - 1));
+  const submit = document.createElement('button');
+  submit.type = 'submit';
+  submit.className = 'primary';
+  submit.id = 'level-submit';
+  submit.innerHTML = '레벨 확인 <span aria-hidden="true">→</span>';
+  nav.append(prev, submit);
+  const note = document.createElement('p');
+  note.className = 'hint level-note';
+  note.id = 'level-note';
+  box.append(wrap, nav, note);
+  setCounter();
+  ask.focus({preventScroll: true});
+  lqShownAt = performance.now();
 }
 
-function setCounter(done) {
-  $('level-reaction').textContent = `${done}/12 문제 골랐어요`;
+function setCounter(done = answeredCount()) {
+  $('level-reaction').textContent = lqPicks.length ? `${lqIndex + 1}/12 문제` : '0/12 문제 골랐어요';
   const bar = $('level-bar');
-  if (bar) bar.style.width = `${Math.round(done / 12 * 100)}%`;
+  if (bar) bar.style.width = `${Math.round(done / LQ * 100)}%`;
+  const submit = $('level-submit');
+  if (submit) submit.disabled = done < LQ;
+  const note = $('level-note');
+  if (note) note.textContent = done < LQ
+    ? `${LQ - done}문제 남았어요 · 보기를 고르면 다음 문제로 넘어가요`
+    : '12문제를 다 골랐어요. 레벨 확인을 눌러 주세요.';
 }
 
-levelForm.addEventListener('change', () => {
-  const done = data.level_check[grade].questions.filter((_, i) => levelForm.elements[`lq${i}`].value).length;
-  setCounter(done);
+// 풀이 시간은 단계를 바꾸지 않고 보조 신호 한 줄로만 쓴다(저학년은 기기 조작·독서 속도 편차가 크다).
+export function paceText({score, totalMs, avgMs}) {
+  const min = Math.floor(totalMs / 60000);
+  const sec = Math.floor((totalMs % 60000) / 1000);
+  const time = min ? `${min}분 ${sec}초` : `${sec}초`;
+  const per = Math.max(1, Math.round(avgMs / 1000));
+  const base = `12문제 ${time} · 문항당 평균 ${per}초`;
+  const accuracy = score / LQ;
+  if (accuracy >= 0.75 && avgMs > SLOW_MS) return `${base} · 정확도는 좋지만 푸는 데 시간이 걸리는 편이에요. 단계는 그대로 두었어요.`;
+  if (accuracy <= 0.5 && avgMs < FAST_MS) return `${base} · 문제를 끝까지 읽기 전에 빠르게 답하는 편이에요.`;
+  return base;
+}
+
+levelForm.addEventListener('change', event => {
+  const input = event.target;
+  if (!input?.name?.startsWith('lq') || !input.dataset?.pick) return;
+  const i = Number(input.name.slice(2));
+  lqPicks[i] = Number(input.dataset.pick);
+  recordTime();
+  setCounter();
+  if (i === LQ - 1) return; // 마지막 문제는 '레벨 확인' 버튼으로
+  clearTimeout(lqAdvance);
+  lqAdvance = setTimeout(() => { if (lqIndex === i) goTo(i + 1); }, 220);
 });
 
 levelForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!data || !grade) return;
+  const missing = lqPicks.findIndex(v => v === null);
+  if (missing !== -1) { goTo(missing); return; } // 한 문제도 건너뛰지 않게
+  recordTime();
   const questions = data.level_check[grade].questions;
   const perArea = {calc: 0, concept: 0, literacy: 0, thinking: 0};
   const total = {calc: 0, concept: 0, literacy: 0, thinking: 0};
   let score = 0;
   questions.forEach((q, i) => {
     total[q.area] += 1;
-    if (levelForm.elements[`lq${i}`].value === '1') { score += 1; perArea[q.area] += 1; }
+    if (q.choices[lqPicks[i]]?.ok) { score += 1; perArea[q.area] += 1; }
   });
   const keys = Object.keys(perArea);
   const allMax = keys.every(k => perArea[k] === total[k]);
@@ -125,7 +201,11 @@ levelForm.addEventListener('submit', event => {
   // 가장 낮은 영역이 여럿이면 하나만 약점으로 찍지 않고 함께 보여 준다.
   const weakAreas = allMax ? [] : keys.filter(k => perArea[k] === low);
   const band = levelBand(data.level_check, score);
-  result = {score, perArea, total, weakAreas, band};
+  // 풀이 시간은 화면 안에서만 재서 보조 신호로 쓴다(단계는 바꾸지 않는다).
+  const totalMs = Math.round(performance.now() - lqStartedAt);
+  const perQuestionMs = lqTimes.map(ms => Math.round(ms));
+  const avgMs = totalMs / LQ;
+  result = {score, perArea, total, weakAreas, band, totalMs, perQuestionMs, avgMs};
   selectBook();
   form.reset();
   $('reaction').textContent = `${score}점 · ${band.name}!`;
@@ -154,6 +234,8 @@ function reset() {
   $('pick-level').hidden = true;
   $('pick-dose').textContent = '';
   $('pick-dose').hidden = true;
+  $('pick-pace').textContent = '';
+  $('pick-pace').hidden = true;
   $('pick-weak').textContent = '';
   $('pick-weak').hidden = true;
   $('pick-areas').replaceChildren();
@@ -203,6 +285,9 @@ form.addEventListener('submit', event => {
     dose.textContent = `하루 ${pick.dose.pages_per_day}쪽 · 주 ${pick.dose.days_per_week}회`;
     dose.hidden = false;
   } else { dose.hidden = true; }
+  const pace = result ? paceText(result) : '';
+  $('pick-pace').textContent = pace;
+  $('pick-pace').hidden = !pace;
   const badge = $('pick-level');
   badge.textContent = `지금 단계 · ${band.band}단계 ${band.name} (${result?.score ?? 0}/12)`;
   badge.hidden = false;

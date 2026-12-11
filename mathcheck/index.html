@@ -45,8 +45,7 @@
         <svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg>
       </header>
       <form id="level-form">
-        <div id="level-questions"></div>
-        <button class="primary" type="submit">레벨 확인 <span aria-hidden="true">→</span></button>
+        <div id="level-questions" aria-live="polite"></div>
       </form>
     </section>
     <section id="quiz" class="panel" hidden>
@@ -87,7 +86,7 @@
         <div class="recommendation" data-slot="free">
           <p class="eyebrow">다음 한 권</p>
           <h3 id="pick-title"></h3>
-          <p id="pick-reason"></p><p class="dose-line" id="pick-dose" hidden></p>
+          <p id="pick-reason"></p><p class="dose-line" id="pick-dose" hidden></p><p class="pace-line" id="pick-pace" hidden></p>
         </div>
         <details class="sample" data-slot="sample" aria-label="샘플 문제 보기">
           <summary><span class="sample-title">샘플 문제 보기</span><span class="sample-meta">10문항 · 준비 중</span></summary>
