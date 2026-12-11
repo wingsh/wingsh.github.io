@@ -57,7 +57,7 @@ function buildLevel() {
   const box = $('level-questions');
   box.replaceChildren();
   const set = data.level_check[grade];
-  $('level-lede').textContent = set.intro;
+  $('level-lede').textContent = set.intro || data.level_check.intro || '12문제만 풀면 지금 단계를 알려 줄게요.';
   set.questions.forEach((q, i) => {
     const wrap = document.createElement('div');
     wrap.className = 'q';
@@ -113,10 +113,13 @@ levelForm.addEventListener('submit', event => {
     total[q.area] += 1;
     if (levelForm.elements[`lq${i}`].value === '1') { score += 1; perArea[q.area] += 1; }
   });
-  const allMax = Object.keys(perArea).every(k => perArea[k] === total[k]);
-  const weakest = allMax ? null : Object.keys(perArea).sort((a, b) => perArea[a] - perArea[b])[0];
+  const keys = Object.keys(perArea);
+  const allMax = keys.every(k => perArea[k] === total[k]);
+  const low = Math.min(...keys.map(k => perArea[k]));
+  // 가장 낮은 영역이 여럿이면 하나만 약점으로 찍지 않고 함께 보여 준다.
+  const weakAreas = allMax ? [] : keys.filter(k => perArea[k] === low);
   const band = levelBand(data.level_check, score);
-  result = {score, perArea, total, weak: weakest, band};
+  result = {score, perArea, total, weakAreas, band};
   selectBook();
   form.reset();
   $('reaction').textContent = `${score}점 · ${band.name}!`;
@@ -176,15 +179,17 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   if (!grade || !data) return;
   const answers = Object.fromEntries(new FormData(form));
+  // 목록에 없는 책은 사용자가 고른 단계를 출발 칸 판정에 그대로 쓴다.
+  const singleWeak = result && result.weakAreas.length === 1 ? result.weakAreas[0] : null;
   const pick = recommend(data, {
     ...answers, grade,
     level: String(result?.band?.band ?? 'unsure'),
-    weak: result?.weak ?? null,
+    bookLevel: answers.book === 'other' ? answers.level : null,
+    weak: singleWeak,
     score: result?.score ?? null
   });
   const set = data.level_check;
   const band = result?.band ?? levelBand(set, 0);
-  const weakName = data.level_check.areas[result?.weak] ?? '';
   $('pick-title').textContent = pick.name;
   $('pick-reason').textContent = pick.reason;
   const dose = $('pick-dose');
@@ -196,9 +201,12 @@ form.addEventListener('submit', event => {
   badge.textContent = `지금 단계 · ${band.band}단계 ${band.name} (${result?.score ?? 0}/12)`;
   badge.hidden = false;
   const weak = $('pick-weak');
-  weak.textContent = result?.weak
-    ? `약점 · ${weakName} — ${data.level_check.weakness_lines[result.weak]}`
-    : '약점 없음 — 네 영역 모두 맞았어요. 지금 단계에서 위로 올라가면 돼요.';
+  const weakNames = result?.weakAreas?.map(k => data.level_check.areas[k]) ?? [];
+  weak.textContent = !result || result.weakAreas.length === 0
+    ? '약점 없음 — 네 영역 모두 맞았어요. 지금 단계에서 위로 올라가면 돼요.'
+    : result.weakAreas.length === 1
+      ? `약점 · ${weakNames[0]} — ${data.level_check.weakness_lines[result.weakAreas[0]]}`
+      : `약점 · ${(data.level_check.tie_line || '{areas} 고르게 다지기 필요').replace('{areas}', weakNames.join('·'))}`;
   weak.hidden = false;
   const chips = $('pick-areas');
   chips.replaceChildren();

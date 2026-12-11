@@ -55,8 +55,7 @@
           "basicType"
         ],
         "3": [
-          "ssen",
-          "ssenB"
+          "ssen"
         ],
         "4": [
           "advancedS"
@@ -83,8 +82,7 @@
           "basicType"
         ],
         "3": [
-          "ssen",
-          "ssenB"
+          "ssen"
         ],
         "4": [
           "advancedS"
@@ -140,6 +138,20 @@
       "name": "디딤돌 초등수학 원리",
       "publisher": "디딤돌",
       "grains": "교과서 개념을 그림과 함께 원리부터 짚는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 152쪽급",
       "sources": [
         "https://www.didimdol.co.kr/books/textbook_intro.asp"
@@ -149,6 +161,20 @@
       "name": "디딤돌 초등수학 기본",
       "publisher": "디딤돌",
       "grains": "교과 개념과 기본 문제를 한 단원씩 짚고 기본탄탄북으로 복습하는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 본문 152쪽 + 부록 64쪽",
       "sources": [
         "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402010"
@@ -158,6 +184,20 @@
       "name": "개념+유형 기본 완성",
       "publisher": "비상교육",
       "grains": "개념책과 복습책을 1:1로 맞춰 같은 문제를 두 번 풀게 하는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 288쪽, 2-1 364쪽",
       "sources": [
         "https://book.visang.com/books/info/5955",
@@ -168,6 +208,20 @@
       "name": "개념+유형 기본 라이트",
       "publisher": "비상교육",
       "grains": "개념책·복습책·평가책으로 나눠 유형을 반복하는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "3-1 개념 156쪽 + 복습 80쪽 + 평가 52쪽",
       "sources": [
         "https://book.visang.com/books/info/5771"
@@ -177,6 +231,20 @@
       "name": "디딤돌 초등수학 기본+응용",
       "publisher": "디딤돌",
       "grains": "개념에서 응용 문제까지 한 권으로 이어지는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 본문 168쪽 + 부록 88쪽",
       "sources": [
         "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402270"
@@ -186,6 +254,20 @@
       "name": "디딤돌 초등수학 기본+유형",
       "publisher": "디딤돌",
       "grains": "개념 이해와 단계별 유형 훈련을 같이 하는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "2-1 본문 184쪽 + 부록 48쪽",
       "sources": [
         "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2402840"
@@ -195,6 +277,20 @@
       "name": "쎈 초등수학",
       "publisher": "좋은책신사고",
       "grains": "A 기본·B 유형·C 심화 3단계로 나눈 유형 문제집",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 234쪽, 3-1 226쪽",
       "sources": [
         "https://www.yes24.com/Product/Goods/123763215",
@@ -203,8 +299,25 @@
     },
     "ssenB": {
       "name": "쎈B 초등 수학",
+      "grades": [
+        3
+      ],
       "publisher": "좋은책신사고",
       "grains": "쎈의 B단계와 닮은 문제만 모아 유형을 반복하는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "3-1 184쪽",
       "sources": [
         "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=353287618",
@@ -215,6 +328,20 @@
       "name": "디딤돌 초등수학 응용",
       "publisher": "디딤돌",
       "grains": "기본에서 응용으로 넘어가는 문제만 따로 모은 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "3학년부터",
       "sources": [
         "https://www.didimdol.co.kr/books/textbook_intro.asp"
@@ -224,6 +351,20 @@
       "name": "개념+유형 응용 파워",
       "publisher": "비상교육",
       "grains": "개념책과 유형책으로 응용 유형을 넓게 다루는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "3-1 개념 120쪽 + 유형 124쪽",
       "sources": [
         "https://book.visang.com/books/info/5773"
@@ -233,6 +374,20 @@
       "name": "디딤돌 최상위S",
       "publisher": "디딤돌",
       "grains": "심화 개념을 잘게 나눠 준심화 문제로 이어지는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 본문 136쪽, 3-1 168쪽",
       "sources": [
         "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2461370",
@@ -243,6 +398,20 @@
       "name": "디딤돌 최상위 초등수학",
       "publisher": "디딤돌",
       "grains": "한 문제를 오래 생각해야 하는 심화·경시 문제 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 본문 120쪽, 3-1 152쪽",
       "sources": [
         "https://www.didimdol.co.kr/books/bookDetail.asp?bookcode=2461510",
@@ -253,6 +422,20 @@
       "name": "기적의 계산법",
       "publisher": "길벗스쿨",
       "grains": "같은 계산 유형을 4일 반복하고 5일차에 문장으로 확인하는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 3,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 3,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "권당 150쪽급, 2026개정 학년 세트 2만원",
       "volumes": {
         "1": {
@@ -278,6 +461,20 @@
       "name": "점프왕수학 최상위",
       "publisher": "에듀왕",
       "grains": "교과 밖 새로운 유형과 경시 수준 문제까지 넓게 다루는 구성",
+      "dose": {
+        "20": {
+          "pages_per_day": 2,
+          "days_per_week": 5
+        },
+        "30": {
+          "pages_per_day": 4,
+          "days_per_week": 5
+        },
+        "60": {
+          "pages_per_day": 6,
+          "days_per_week": 5
+        }
+      },
       "pages_sample": "1-1 본문 128쪽, 3-1 196쪽",
       "sources": [
         "https://www.eduwang.com/order/book_info.asp?CODE=1131001124",
@@ -301,6 +498,7 @@
       "literacy": "수학 문해력",
       "thinking": "응용·사고력"
     },
+    "tie_line": "{areas} 고르게 다지기 필요 — 한 영역만 낮은 게 아니라서 단계는 그대로 두고 그 영역들을 넓게 보완해요.",
     "levels": {
       "1": {
         "min": 0,
@@ -369,6 +567,7 @@
       }
     },
     "1": {
+      "intro": "초1 12문제예요. 1학년 때 배운 곳까지 풀어 보면 지금 단계를 알려 줄게요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
       "questions": [
         {
           "area": "calc",
@@ -453,20 +652,20 @@
         {
           "area": "concept",
           "stage": "보통",
-          "ask": "34에서 3은 몇 개를 나타낼까요?",
+          "ask": "34에서 십의 자리에 있는 숫자 3이 나타내는 수는 얼마일까요?",
           "choices": [
             {
-              "t": "3개"
+              "t": "3"
             },
             {
-              "t": "30개",
+              "t": "30",
               "ok": true
             },
             {
-              "t": "34개"
+              "t": "34"
             },
             {
-              "t": "4개"
+              "t": "4"
             }
           ]
         },
@@ -613,6 +812,7 @@
       ]
     },
     "2": {
+      "intro": "초2 12문제예요. 2학년 때 배운 곳까지 풀어 보면 지금 단계를 알려 줄게요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
       "questions": [
         {
           "area": "calc",
@@ -757,7 +957,7 @@
         {
           "area": "literacy",
           "stage": "보통",
-          "ask": "귤 48개 중 8개를 먹었어요. 남은 귤을 4명이 똑같이 나누면 한 사람은 몇 개를 먹을까요?",
+          "ask": "귤 48개 중 8개를 먹고, 남은 귤을 4명이 똑같이 나누었어요. 한 사람이 가진 귤은 몇 개일까요?",
           "choices": [
             {
               "t": "8개"
@@ -857,6 +1057,7 @@
       ]
     },
     "3": {
+      "intro": "초3 12문제예요. 3학년 때 배운 곳까지 풀어 보면 지금 단계를 알려 줄게요. 모르는 문제는 ‘모르겠어요’를 눌러도 괜찮아요.",
       "questions": [
         {
           "area": "calc",
