@@ -485,6 +485,16 @@ select:focus {
   margin-top: 12px;
 }
 
+.quiz-nav {
+  margin-top: 12px;
+  display: flex;
+}
+
+.quiz-nav .btn-ghost:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .feedback-bar {
   margin-top: 16px;
   padding: 12px 14px;

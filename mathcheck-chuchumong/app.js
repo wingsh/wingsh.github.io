@@ -20,7 +20,6 @@ const state = {
   qIndex: 0,
   qStartedAt: 0,
   answers: [],
-  locked: false,
   levelResult: null,
   dailyMinutes: 30
 };
@@ -174,7 +173,6 @@ function startLevelCheck() {
   }));
   state.qIndex = 0;
   state.answers = [];
-  state.locked = false;
 
   const ch = currentCharacter();
   $('quizMascotName').textContent = `${ch.name} · ${ch.artifact}`;
@@ -195,47 +193,55 @@ function setQuizMascotPose(pose, line, animClass) {
 function renderCurrentQuestion() {
   const q = state.questions[state.qIndex];
   const ch = currentCharacter();
-  state.locked = false;
   state.qStartedAt = performance.now();
 
   $('qCounter').textContent = `${state.qIndex + 1} / ${state.questions.length}`;
   $('qAreaTag').textContent = q.areaLabel;
   $('qProgressFill').style.width = `${((state.qIndex + 1) / state.questions.length) * 100}%`;
   $('qPrompt').textContent = q.prompt;
-  $('feedbackBar').hidden = true;
   $('btnDunno').disabled = false;
+  $('btnPrevQuestion').disabled = state.qIndex === 0;
 
   setQuizMascotPose('think', ch.lines.think, 'anim-float');
 
+  const prev = state.answers[state.qIndex];
   const grid = $('choicesGrid');
   grid.innerHTML = '';
   q.choices.forEach((choiceText, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'choice-btn';
+    btn.className = 'choice-btn' + (prev && prev.choiceIndex === idx ? ' is-selected' : '');
     btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${choiceText}</span>`;
     btn.addEventListener('click', () => handleAnswer(idx, btn));
     grid.appendChild(btn);
   });
+
+  // 이미 답한 문제로 돌아온 경우: 고른 보기 + 다음 버튼을 그대로 보여줌.
+  // 답을 안 한 문제는 다음 버튼을 숨겨서, 답을 고르기 전에는 앞으로 못 넘어감.
+  if (prev) {
+    $('feedbackText').textContent = prev.choiceIndex === 'dunno' ? '괜찮아요, 다음 문제로 가요!' : '잘했어! 다음 문제로 가자!';
+    $('btnNextQuestion').textContent = state.qIndex + 1 < state.questions.length ? '다음 문제 →' : '결과 확인하기 →';
+    $('feedbackBar').hidden = false;
+  } else {
+    $('feedbackBar').hidden = true;
+  }
 }
 
 function handleAnswer(choiceIndex, clickedBtn) {
-  if (state.locked) return;
-  state.locked = true;
   const elapsedMs = Math.round(performance.now() - state.qStartedAt);
   const q = state.questions[state.qIndex];
 
-  for (const b of $('choicesGrid').querySelectorAll('button')) b.disabled = true;
-  $('btnDunno').disabled = true;
-
   // 고른 보기를 하이라이트로 표시 (정답/오답은 보여주지 않음).
+  // 답을 고른 뒤에도 바꿀 수 있음 — 잘못 눌렀을 때 다른 보기를 누르면 교체됨.
+  for (const b of $('choicesGrid').querySelectorAll('button')) b.classList.remove('is-selected');
   if (clickedBtn) clickedBtn.classList.add('is-selected');
 
-  state.answers.push({
+  // 같은 문제에 다시 답하면 기존 답을 교체 (이전 문제로 돌아가서 고친 경우).
+  state.answers[state.qIndex] = {
     questionId: q.id,
     choiceIndex,
     elapsedMs
-  });
+  };
 
   // 진단 중에는 정답/오답을 바로 보여주지 않음 (조이 규칙).
   // 정답 여부는 여기서 확인하지 않고, 12문항이 끝나면 evaluateLevelCheck에서 한 번에 채점.
@@ -252,6 +258,13 @@ function goNextQuestion() {
     renderCurrentQuestion();
   } else {
     finishLevelCheck();
+  }
+}
+
+function goPrevQuestion() {
+  if (state.qIndex > 0) {
+    state.qIndex -= 1;
+    renderCurrentQuestion();
   }
 }
 
@@ -471,6 +484,7 @@ function bindEvents() {
   $('btnStart').addEventListener('click', startLevelCheck);
   $('btnDunno').addEventListener('click', () => handleAnswer('dunno', null));
   $('btnNextQuestion').addEventListener('click', goNextQuestion);
+  $('btnPrevQuestion').addEventListener('click', goPrevQuestion);
   $('btnToQuiz').addEventListener('click', () => showPanel('quiz'));
   $('btnBackToLevel').addEventListener('click', () => showPanel('levelresult'));
   $('btnRetryFromLevel').addEventListener('click', () => showPanel('intro'));
