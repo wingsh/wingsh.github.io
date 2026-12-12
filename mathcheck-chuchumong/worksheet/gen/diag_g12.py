@@ -168,7 +168,7 @@ def k7_questions():
 
     A = "pattern"
     # 규칙 그림에서는 같은 젬링즈가 되풀이되어야 아이가 규칙을 읽을 수 있다
-    S.use_gem("k09")
+    S.use_gem("g09")
     GEM_PATTERN_Q13 = S.pattern_row(["gem", "star", "gem", "star"], tail="?")
     S.use_gem(None)
     qs.append(Q(

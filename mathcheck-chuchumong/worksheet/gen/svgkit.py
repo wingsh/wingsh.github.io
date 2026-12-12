@@ -56,13 +56,19 @@ def circle(cx, cy, r, fill, stroke=None, sw=2):
     ) + "/>"
 
 
-def star(cx, cy, r, fill):
+def star(cx, cy, r, fill, stroke=None, sw=None):
+    """별 — 테두리를 함께 그린다(테두리 없으면 배경에 묻혀 모양이 안 보인다)."""
     pts = []
     for i in range(10):
         ang = -math.pi / 2 + i * math.pi / 5
         rr = r if i % 2 == 0 else r * 0.45
         pts.append(f"{cx + rr * math.cos(ang):.1f},{cy + rr * math.sin(ang):.1f}")
-    return f'<polygon points="{" ".join(pts)}" fill="{fill}"/>'
+    stroke = stroke if stroke is not None else "#c88200"
+    sw = sw if sw is not None else max(1.8, r * 0.17)
+    return (
+        f'<polygon points="{" ".join(pts)}" fill="{fill}" stroke="{stroke}" '
+        f'stroke-width="{sw:.1f}" stroke-linejoin="round"/>'
+    )
 
 
 def apple(cx, cy, r=9):
@@ -134,7 +140,7 @@ SHAPE_PATHS = {
         fill,
         stroke,
     ),
-    "star": lambda cx, cy, r, fill, stroke: star(cx, cy, r, fill),
+    "star": lambda cx, cy, r, fill, stroke: star(cx, cy, r, fill, stroke, 2),
 }
 
 
@@ -228,16 +234,38 @@ def _glyph(name, cx, cy, r):
 
 
 # 젬링즈 12명 — '젬링즈가 몇 마리' 문제에 한 마리씩 다른 친구가 나오게 돌려 쓴다.
-GEM_CHARS = ["k01", "k02", "k03", "k04", "k05", "k06",
-             "k07", "k08", "k09", "k10", "k11", "k12"]
+# 캐릭터 id(g01~g12) → assets/gemlings/ 의 공식 PNG 파일 (gemlings.js 의 GEMLINGS 와 같은 그림)
+GEM_FILES = {
+    "g01": "2-g01.png",   # 10월 깡총링 (홀랜드 롭이어)
+    "g02": "3-g02.png",   # 3월 멍멍링 (허스키)
+    "g03": "4-g03.png",   # 2월 냐옹링 (카라칼)
+    "g04": "5-g04.png",   # 7월 여우링 (사막여우)
+    "g05": "6-g05.png",   # 11월 곰곰링 (반달가슴곰)
+    "g06": "7-g06.png",   # 8월 다람링 (하늘다람쥐)
+    "g07": "8-g07.png",   # 4월 양양링 (발레 블랙노즈)
+    "g08": "9-g08.png",   # 6월 사슴링 (백사슴)
+    "g09": "10-g09.png",  # 12월 삐약링 (흰올빼미)
+    "g10": "11-g10.png",  # 9월 햄찌링 (친칠라)
+    "g11": "12-g11.png",  # 5월 판다링 (레서판다)
+    "g12": "13-g12.png",  # 1월 호랑링 (백호)
+}
+GEM_CHARS = list(GEM_FILES)   # 돌아가며 나오는 순서 (12명 전부 한 번씩)
 GEM_BASE = "assets/gemlings/"   # index.html(진단) 기준. 문제집은 set_gem_base 로 바꾼다.
 _gem_index = 0
 _fixed_gem = None   # 규칙(패턴) 문제에서는 같은 친구가 되풀이되어야 한다
 
 
 def use_gem(cid=None):
-    """패턴 그림에서 되풀이할 캐릭터를 고정한다. None 이면 다시 돌아가며 쓴다."""
+    """패턴 그림에서 되풀이할 캐릭터를 고정한다. None 이면 다시 돌아가며 쓴다.
+
+    cid 는 'g07' 같은 캐릭터 id 또는 '8-g07.png' 같은 파일 이름 둘 다 받는다.
+    """
     global _fixed_gem
+    if cid and cid not in GEM_FILES:
+        for key, name in GEM_FILES.items():
+            if name == cid:
+                cid = key
+                break
     _fixed_gem = cid
 
 
@@ -262,9 +290,10 @@ def gem(cx, cy, r=10):
     else:
         cid = GEM_CHARS[_gem_index % len(GEM_CHARS)]
         _gem_index += 1
+    fname = GEM_FILES.get(cid) or GEM_FILES[GEM_CHARS[0]]
     s = r * 3.6
     return (
-        f'<image href="{GEM_BASE}{cid}-base.webp" x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" '
+        f'<image href="{GEM_BASE}{fname}" x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" '
         f'width="{s:.1f}" height="{s:.1f}" preserveAspectRatio="xMidYMid meet"/>'
     )
 
@@ -275,7 +304,7 @@ def _glyph_inner(name, cx, cy, r):
     if name == "apple":
         return apple(cx, cy, r)
     if name == "star":
-        return star(cx, cy, r + 1, PAL["yellow"])
+        return star(cx, cy, r + 1, PAL["yellow"], "#c88200", 2.0)
     if name == "balloon":
         return balloon(cx, cy, r)
     if name == "fish":
@@ -613,17 +642,27 @@ def protractor_angle(deg, size=210):
     return svg(size, size * 0.86, body, "각도")
 
 
-def sequence_blocks(values, op="+"):
-    """수의 규칙: 칸에 숫자, 다음 칸은 ?"""
-    w = (len(values) + 1) * 56 + 16
+def sequence_blocks(values, op="→"):
+    """수의 규칙: 칸에 숫자, 칸 사이는 화살표, 다음 칸은 ?
+
+    예전에는 칸 사이에 연산 기호(op='+' 또는 '×')를 글자로 넣어서
+    '1 + 2 + 3 + 4' 처럼 더하기 문제로 보였다. 다음 수를 묻는 그림이니까
+    기호 대신 누가 봐도 또렷한 화살표(→)를 도형으로 그린다.
+    op 인자는 옛 호출부 호환용으로만 남겨 둔다(그리지 않음).
+    """
+    step = 68     # 칸 44 + 화살표 자리 24
+    w = (len(values) + 1) * step + 14
     h = 74
     body = ""
     for i, v in enumerate(values + ["?"]):
-        x = 14 + i * 56
+        x = 14 + i * step
         body += f'<rect x="{x}" y="14" width="44" height="40" rx="8" fill="{"#fff" if v == "?" else "#eef4ff"}" stroke="{PAL["blue"] if v != "?" else PAL["line"]}" stroke-width="1.8"/>'
         body += text(x + 22, 41, str(v), 15, PAL["line"] if v == "?" else PAL["ink"])
         if i < len(values):
-            body += text(x + 48, 41, op, 13, PAL["soft"])
+            # 화살표: 꼬리(x+46) → 머리(x+66), 굵은 선 + 삼각형 머리
+            ax = x + 46
+            body += f'<line x1="{ax}" y1="34" x2="{ax + 14}" y2="34" stroke="{PAL["blue"]}" stroke-width="3.2" stroke-linecap="round"/>'
+            body += f'<polygon points="{ax + 20},34 {ax + 11},28.6 {ax + 11},39.4" fill="{PAL["blue"]}"/>'
     return svg(w, h, body, "수 배열 규칙")
 
 

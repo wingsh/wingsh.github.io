@@ -1,38 +1,32 @@
 /* 젬링즈(Gemlings) — 캐릭터·이미지 매니페스트
  *
- * 12명 = 12달 탄생 수호석 라인업. 이름과 그림의 동물이 1:1로 맞습니다.
- *   1월 가넷 · 호랑링(호랑이)      = k12
- *   2월 자수정 · 냐옹링(고양이)    = k03
- *   3월 아쿠아마린 · 멍멍링(강아지) = k02
- *   4월 다이아몬드 · 양양링(양)     = k07
- *   5월 에메랄드 · 판다링(판다)     = k11
- *   6월 진주 · 사슴링(사슴)         = k08
- *   7월 루비 · 여우링(여우)         = k04
- *   8월 페리도트 · 다람링(다람쥐)   = k06
- *   9월 사파이어 · 햄찌링(햄스터)   = k10
- *  10월 핑크 투어말린 · 깡총링(토끼) = k01
- *  11월 토파즈 · 곰곰링(곰)         = k05
- *  12월 터키석 · 삐약링(병아리)     = k09
+ * 12명 = 12달 탄생 수호석 라인업. Joe님이 #1155에 준 공식 이름·종과 그림이 1:1로 맞습니다.
+ *   1월 가넷 · 호랑링(백호)        = 13-g12.png
+ *   2월 자수정 · 냐옹링(카라칼)    = 4-g03.png
+ *   3월 아쿠아마린 · 멍멍링(허스키) = 3-g02.png
+ *   4월 다이아몬드 · 양양링(발레 블랙노즈) = 8-g07.png
+ *   5월 에메랄드 · 판다링(레서판다) = 12-g11.png
+ *   6월 진주 · 사슴링(백사슴)      = 9-g08.png
+ *   7월 루비 · 여우링(사막여우)    = 5-g04.png
+ *   8월 페리도트 · 다람링(하늘다람쥐) = 7-g06.png
+ *   9월 사파이어 · 햄찌링(친칠라)  = 11-g10.png
+ *  10월 핑크 투어말린 · 깡총링(홀랜드 롭이어) = 2-g01.png
+ *  11월 토파즈 · 곰곰링(반달가슴곰) = 6-g05.png
+ *  12월 터키석 · 삐약링(흰올빼미) = 10-g09.png
  *
- * 원본은 wingsh/chuchumong-assets 저장소의 츄츄몽 시트(12명, 2720×1530)입니다.
- * 시트에서 포즈를 잘라 이 폴더에 넣습니다(tools/extract_gemlings.py, tools/compose_gemlings.py).
- * 파일 이름(kNN)은 그림과 묶여 있으므로 바꾸지 않습니다. 이름·달·탄생석만 이 파일에서 고칩니다.
+ * 그림은 assets/gemlings/ 의 젬링즈 공식 PNG 입니다 (2026-12-12 PR #1 'Deploy Gemlings artwork'로 올라온 원본).
+ * 이름과 그림의 종이 어긋나면 이 파일에서 바꾸지 말고 Joe님께 확인합니다.
  *
- * 파일 이름 규칙
- *   kNN-base.webp   기본(인사)     문제 시작·쉬는 화면
- *   kNN-happy.webp  기쁨(정답)     정답·격려
- *   kNN-think.webp  생각(힌트)     문제를 푸는 동안
- *   kNN-cheer.webp  응원(안내)     모르겠어요·응원
- *   kNN-face.webp   얼굴(프로필)   상단 아이콘·작은 표시
+ * 포즈 키(base·happy·think·cheer·face)는 화면 코드가 그대로 쓰는 이름이라 남겨 두었고,
+ * 지금은 캐릭터마다 공식 그림이 한 장씩이라 다섯 키가 같은 PNG를 가리킵니다.
+ * 새 포즈 그림이 오면 그 키만 새 파일 이름으로 바꾸면 코드는 고치지 않아도 됩니다.
  *
  * 단체·공용 그림
- *   grp-main.webp  12명 단체 (리포트 끝 공유 카드·og 원본)
- *   grp-hero.webp  같은 단체를 위아래 여백만 잘라낸 메인 히어로용 (1440×600)
- *   grp-cheer.webp 4명 응원 (중간 쉬기·진단 결과·최종 결과)
- *   badge-face.webp 깡총링 얼굴 (상단 브랜드 아이콘·5일 문제집 오늘/끝 화면)
- *   og-main.jpg    공유 미리보기 1200×630 (index.html <meta> 경로도 함께 바꿀 것)
- *
- * 새 디자인이 나오면 같은 파일 이름으로 덮어쓰면 코드는 고치지 않아도 됩니다.
+ *   14-group.png 12명 단체 (메인 히어로·공유 카드)
+ *   15-cheer.png 4명 응원 (중간 쉬기·진단 결과·최종 결과)
+ *   16-badge.png 깡총링 얼굴 (상단 브랜드 아이콘)
+ *   17-flag.png  멍멍링 얼굴 (진단 결과 위치 막대 깃발)
+ *   18-og-gemlings-main-trio.png 공유 미리보기 1200×630 (index.html <meta> 경로도 함께 바꿀 것)
  */
 const GEMLING_ASSET_BASE = 'assets/gemlings/';
 
@@ -41,9 +35,9 @@ const GEMLING_THEME = { accent: '#7c5cd6', tint: '#f2eeff' };
 
 const GEMLINGS = [
   {
-    id: 'k12', name: '호랑링', month: 1, stone: '가넷', animal: '호랑이',
+    id: 'g12', name: '호랑링', month: 1, stone: '가넷', animal: '백호',
     role: '1월 · 가넷', accent: '#B3243F',
-    poses: { base: 'k12-base.webp', happy: 'k12-happy.webp', think: 'k12-think.webp', cheer: 'k12-cheer.webp', face: 'k12-face.webp' },
+    poses: { base: '13-g12.png', happy: '13-g12.png', think: '13-g12.png', cheer: '13-g12.png', face: '13-g12.png' },
     lines: {
       idle: '북을 울리며 시작!',
       think: '한 칸씩 쳐 가며 생각하자!',
@@ -52,9 +46,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k03', name: '냐옹링', month: 2, stone: '자수정', animal: '고양이',
+    id: 'g03', name: '냐옹링', month: 2, stone: '자수정', animal: '카라칼',
     role: '2월 · 자수정', accent: '#8A5BD6',
-    poses: { base: 'k03-base.webp', happy: 'k03-happy.webp', think: 'k03-think.webp', cheer: 'k03-cheer.webp', face: 'k03-face.webp' },
+    poses: { base: '4-g03.png', happy: '4-g03.png', think: '4-g03.png', cheer: '4-g03.png', face: '4-g03.png' },
     lines: {
       idle: '반가워! 같이 시작해 볼까?',
       think: '조건을 하나씩 짚어 보자!',
@@ -63,9 +57,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k02', name: '멍멍링', month: 3, stone: '아쿠아마린', animal: '강아지',
+    id: 'g02', name: '멍멍링', month: 3, stone: '아쿠아마린', animal: '허스키',
     role: '3월 · 아쿠아마린', accent: '#35B3C8',
-    poses: { base: 'k02-base.webp', happy: 'k02-happy.webp', think: 'k02-think.webp', cheer: 'k02-cheer.webp', face: 'k02-face.webp' },
+    poses: { base: '3-g02.png', happy: '3-g02.png', think: '3-g02.png', cheer: '3-g02.png', face: '3-g02.png' },
     lines: {
       idle: '한 문제씩 가 보자!',
       think: '문제를 끝까지 읽어 보자!',
@@ -74,9 +68,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k07', name: '양양링', month: 4, stone: '다이아몬드', animal: '양',
+    id: 'g07', name: '양양링', month: 4, stone: '다이아몬드', animal: '발레 블랙노즈',
     role: '4월 · 다이아몬드', accent: '#86B7E8',
-    poses: { base: 'k07-base.webp', happy: 'k07-happy.webp', think: 'k07-think.webp', cheer: 'k07-cheer.webp', face: 'k07-face.webp' },
+    poses: { base: '8-g07.png', happy: '8-g07.png', think: '8-g07.png', cheer: '8-g07.png', face: '8-g07.png' },
     lines: {
       idle: '집중해서 가 보자!',
       think: '무엇을 구하는지 먼저 보자!',
@@ -85,9 +79,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k11', name: '판다링', month: 5, stone: '에메랄드', animal: '판다',
+    id: 'g11', name: '판다링', month: 5, stone: '에메랄드', animal: '레서판다',
     role: '5월 · 에메랄드', accent: '#2E9E6B',
-    poses: { base: 'k11-base.webp', happy: 'k11-happy.webp', think: 'k11-think.webp', cheer: 'k11-cheer.webp', face: 'k11-face.webp' },
+    poses: { base: '12-g11.png', happy: '12-g11.png', think: '12-g11.png', cheer: '12-g11.png', face: '12-g11.png' },
     lines: {
       idle: '차 한 잔 하듯 여유롭게!',
       think: '한 줄씩 따라가 보자!',
@@ -96,9 +90,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k08', name: '사슴링', month: 6, stone: '진주', animal: '사슴',
+    id: 'g08', name: '사슴링', month: 6, stone: '진주', animal: '백사슴',
     role: '6월 · 진주', accent: '#C9A3B4',
-    poses: { base: 'k08-base.webp', happy: 'k08-happy.webp', think: 'k08-think.webp', cheer: 'k08-cheer.webp', face: 'k08-face.webp' },
+    poses: { base: '9-g08.png', happy: '9-g08.png', think: '9-g08.png', cheer: '9-g08.png', face: '9-g08.png' },
     lines: {
       idle: '차분히 풀어 보자!',
       think: '어려운 문제일수록 천천히!',
@@ -107,9 +101,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k04', name: '여우링', month: 7, stone: '루비', animal: '여우',
+    id: 'g04', name: '여우링', month: 7, stone: '루비', animal: '사막여우',
     role: '7월 · 루비', accent: '#D62B4A',
-    poses: { base: 'k04-base.webp', happy: 'k04-happy.webp', think: 'k04-think.webp', cheer: 'k04-cheer.webp', face: 'k04-face.webp' },
+    poses: { base: '5-g04.png', happy: '5-g04.png', think: '5-g04.png', cheer: '5-g04.png', face: '5-g04.png' },
     lines: {
       idle: '천천히, 정확하게!',
       think: '식을 세우기 전에 한 번 더 읽자!',
@@ -118,9 +112,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k06', name: '다람링', month: 8, stone: '페리도트', animal: '다람쥐',
+    id: 'g06', name: '다람링', month: 8, stone: '페리도트', animal: '하늘다람쥐',
     role: '8월 · 페리도트', accent: '#9BC02E',
-    poses: { base: 'k06-base.webp', happy: 'k06-happy.webp', think: 'k06-think.webp', cheer: 'k06-cheer.webp', face: 'k06-face.webp' },
+    poses: { base: '7-g06.png', happy: '7-g06.png', think: '7-g06.png', cheer: '7-g06.png', face: '7-g06.png' },
     lines: {
       idle: '도토리처럼 차곡차곡 모아 보자!',
       think: '식이 맞는지 한 번 더!',
@@ -129,9 +123,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k10', name: '햄찌링', month: 9, stone: '사파이어', animal: '햄스터',
+    id: 'g10', name: '햄찌링', month: 9, stone: '사파이어', animal: '친칠라',
     role: '9월 · 사파이어', accent: '#2D5BC4',
-    poses: { base: 'k10-base.webp', happy: 'k10-happy.webp', think: 'k10-think.webp', cheer: 'k10-cheer.webp', face: 'k10-face.webp' },
+    poses: { base: '11-g10.png', happy: '11-g10.png', think: '11-g10.png', cheer: '11-g10.png', face: '11-g10.png' },
     lines: {
       idle: '편하게 풀어 보자!',
       think: '서두르지 않아도 돼!',
@@ -140,9 +134,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k01', name: '깡총링', month: 10, stone: '핑크 투어말린', animal: '토끼',
+    id: 'g01', name: '깡총링', month: 10, stone: '핑크 투어말린', animal: '홀랜드 롭이어',
     role: '10월 · 핑크 투어말린', accent: '#E0609C',
-    poses: { base: 'k01-base.webp', happy: 'k01-happy.webp', think: 'k01-think.webp', cheer: 'k01-cheer.webp', face: 'k01-face.webp' },
+    poses: { base: '2-g01.png', happy: '2-g01.png', think: '2-g01.png', cheer: '2-g01.png', face: '2-g01.png' },
     lines: {
       idle: '같이 풀어 보자!',
       think: '천천히 생각해도 괜찮아!',
@@ -151,9 +145,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k05', name: '곰곰링', month: 11, stone: '토파즈', animal: '곰',
+    id: 'g05', name: '곰곰링', month: 11, stone: '토파즈', animal: '반달가슴곰',
     role: '11월 · 토파즈', accent: '#D08A2E',
-    poses: { base: 'k05-base.webp', happy: 'k05-happy.webp', think: 'k05-think.webp', cheer: 'k05-cheer.webp', face: 'k05-face.webp' },
+    poses: { base: '6-g05.png', happy: '6-g05.png', think: '6-g05.png', cheer: '6-g05.png', face: '6-g05.png' },
     lines: {
       idle: '끝까지 가면 다 이겨!',
       think: '숫자부터 찾아볼까?',
@@ -162,9 +156,9 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'k09', name: '삐약링', month: 12, stone: '터키석', animal: '병아리',
+    id: 'g09', name: '삐약링', month: 12, stone: '터키석', animal: '흰올빼미',
     role: '12월 · 터키석', accent: '#2AA7A0',
-    poses: { base: 'k09-base.webp', happy: 'k09-happy.webp', think: 'k09-think.webp', cheer: 'k09-cheer.webp', face: 'k09-face.webp' },
+    poses: { base: '10-g09.png', happy: '10-g09.png', think: '10-g09.png', cheer: '10-g09.png', face: '10-g09.png' },
     lines: {
       idle: '같이 있으니까 든든하지?',
       think: '생각이 길어져도 괜찮아!',
@@ -176,12 +170,12 @@ const GEMLINGS = [
 
 /* 단체 그림·공용 그림 — 새 디자인 파일명으로 바꾸면 화면 전체에 반영된다 */
 const GEMLINGS_GROUP = {
-  hero: 'grp-hero.webp',
-  banner: 'grp-main.webp',
-  cheer: 'grp-cheer.webp',
-  badge: 'badge-face.webp',
-  flag: 'k02-face.webp',
-  og: 'og-main.jpg'
+  hero: '14-group.png',
+  banner: '14-group.png',
+  cheer: '15-cheer.png',
+  badge: '16-badge.png',
+  flag: '17-flag.png',
+  og: '18-og-gemlings-main-trio.png'
 };
 
 /** 캐릭터 그림 경로 — pose 를 주지 않으면 기본(인사) 자세 */

@@ -387,7 +387,7 @@ def gem_pattern_item(band, day, idx):
     nxt = "gem" if len(seq) % 2 == 0 else kb
     correct = "젬링즈" if nxt == "gem" else nb
     prompt = f"젬링즈 · {nb}{iga(nb)} 되풀이돼요. 다음에 올 것은 무엇일까요?"
-    S.use_gem("k" + format((band + day) % 12 + 1, "02d"))
+    S.use_gem("g%02d" % ((band + day) % 12 + 1))
     visual = S.pattern_row(seq, tail="?")
     S.use_gem(None)
     wrongs = [nb if correct == "젬링즈" else "젬링즈"]

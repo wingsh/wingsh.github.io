@@ -187,7 +187,7 @@ body {
   max-width: 100%;
   height: auto;
   /* 그림은 절대 잘리지 않게(contain) 높이만 화면에 맞춰 줄인다 */
-  max-height: min(48vh, 480px);
+  max-height: min(56vh, 560px);
   object-fit: contain;
   margin: 0 auto;
   border-radius: 18px;

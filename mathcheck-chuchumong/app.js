@@ -1030,7 +1030,7 @@ function renderTrackCards(cards) {
   const wrap = $('trackCards');
   wrap.innerHTML = '';
   // 갈래마다 다른 젬링즈가 옆에 서서 이유를 설명하는 느낌
-  const TRACK_GEMLING = { calc: 'k10', basic: 'k01', deep: 'k08', thinking: 'k03' };
+  const TRACK_GEMLING = { calc: 'g10', basic: 'g01', deep: 'g08', thinking: 'g03' };
   for (const c of cards) {
     const card = document.createElement('article');
     card.className = `card track-card track-${c.track}${c.track === 'basic' ? ' is-main' : ''}${c.mode === 'guide' ? ' is-guide' : ''}`;

@@ -579,7 +579,7 @@
     <p class="starcap" id="starCap"></p>
 
     <div class="today" id="todayCard">
-      <img class="today-chu" id="todayChu" src="../assets/gemlings/badge-face.webp" alt="젬링즈" />
+      <img class="today-chu" id="todayChu" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
       <p class="today-kicker" id="todayKicker">오늘은 Day 1!</p>
       <h1 class="today-title" id="todayTitle"></h1>
       <p class="today-meta" id="todayMeta">20문제</p>
@@ -619,9 +619,9 @@
       <span id="quizBar"></span>
     </div>
     <div class="gemlings-cheer-row" id="quizCheer" aria-hidden="true">
-      <img class="gem" id="cheerA" src="../assets/gemlings/k01-base.webp" alt="" />
-      <img class="gem" id="cheerB" src="../assets/gemlings/k05-cheer.webp" alt="" />
-      <img class="gem" id="cheerC" src="../assets/gemlings/k09-happy.webp" alt="" />
+      <img class="gem" id="cheerA" src="../assets/gemlings/2-g01.png" alt="" />
+      <img class="gem" id="cheerB" src="../assets/gemlings/6-g05.png" alt="" />
+      <img class="gem" id="cheerC" src="../assets/gemlings/10-g09.png" alt="" />
       <p class="cheer-line" id="cheerLine">같이 풀어 보자!</p>
     </div>
     <div class="qcard">
@@ -644,7 +644,7 @@
   <section id="view-done" hidden>
     <div class="finish">
       <div class="stamp" id="doneStamp">참 잘<br>했어요</div>
-      <img class="finish-chu" id="doneMascot" src="../assets/gemlings/badge-face.webp" alt="젬링즈" />
+      <img class="finish-chu" id="doneMascot" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
       <p class="finish-title" id="doneTitle">Day 1 끝!</p>
       <p class="finish-next" id="doneNext"></p>
       <button type="button" class="btn btn-primary finish-main" id="btnHome">오늘은 여기까지</button>
@@ -667,7 +667,7 @@
   </section>
 </div>
 
-<script src="../gemlings.js?v=30"></script>
+<script src="../gemlings.js?v=31"></script>
 <script>
 (function () {
   'use strict';
@@ -709,7 +709,7 @@
   /** 포즈별 그림 경로 (base·happy·think·cheer·face) */
   function gemPath(i, pose) {
     var g = gemOf(i);
-    var name = (g && g.poses && (g.poses[pose || 'base'] || g.poses.base)) || 'k01-base.webp';
+    var name = (g && g.poses && (g.poses[pose || 'base'] || g.poses.base)) || '2-g01.png';
     return '../' + GEM_BASE + name;
   }
 
@@ -1179,7 +1179,7 @@
   var gRaw = String(params.get('grade') || '1');
   var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
   var s = document.createElement('script');
-  s.src = 'data/' + key + '.js?v=26';
+  s.src = 'data/' + key + '.js?v=31';
   s.onload = function () {
     var sets = window.PRACTICE_SETS || {};
     window.__bootPractice(sets[key] || null);
