@@ -425,10 +425,13 @@ function renderWhyReport(grade, lr) {
   if (!areas.length) return;
   const sorted = [...areas].sort((a, b) => b.correct - a.correct || a.total - b.total);
   const strong = lr.strongestArea || sorted[0];
-  let weak = lr.weakestArea || sorted[sorted.length - 1];
-  if (weak && strong && weak.area === strong.area && sorted.length > 1) {
-    weak = sorted.find((a) => a.area !== strong.area) || weak;
-  }
+  // 가장 약한 영역: 맞힌 수가 가장 적은 영역. 같으면 실제로 틀린 문항이 있는 영역을 고른다.
+  const detailsForWeak = Array.isArray(lr.details) ? lr.details : [];
+  const minCorrect = Math.min(...areas.map((a) => a.correct));
+  const candidates = areas.filter((a) => a.correct === minCorrect && (!strong || a.area !== strong.area));
+  const withWrong = candidates.find((a) =>
+    detailsForWeak.some((d) => d.area === a.area && !d.correct));
+  let weak = lr.weakestArea || withWrong || candidates[0] || sorted[sorted.length - 1];
 
   $('strongArea').textContent = strong.label;
   $('strongText').textContent = strong.correct === 0
