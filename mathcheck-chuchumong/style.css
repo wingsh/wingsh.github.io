@@ -325,50 +325,8 @@ select:focus {
   margin-bottom: 16px;
 }
 
-.char-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-  gap: 10px;
-}
-
-.char-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 8px;
-  border-radius: 16px;
-  border: 2px solid var(--border);
-  background: #fff;
-  cursor: pointer;
-  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-  text-align: center;
-}
-
-.char-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
-}
-
-.char-card.is-selected {
-  border-color: var(--accent);
-  background: var(--tint);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-
-.char-card img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-}
-
-.char-card strong {
-  font-size: 0.88rem;
-}
-
-.char-card span {
-  font-size: 0.74rem;
-  color: var(--muted);
+.intro-start {
+  margin-top: 20px;
 }
 
 .panel-footer {
@@ -1163,24 +1121,17 @@ select:focus {
     order: -1;
   }
 
-  .char-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
-/* 320px급 좁은 화면: 파트너 카드 3열이면 가로로 넘쳐 2열로 */
 @media (max-width: 420px) {
-  .char-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .char-card span {
-    word-break: keep-all;
-  }
-
   /* 상단 부제가 320px에서 3줄로 꺾여 로고를 밀어내지 않게 */
   .brand-sub {
     display: none;
+  }
+
+  /* 좁은 화면에서는 시작 버튼을 학년 선택과 같은 폭으로 */
+  .intro-start .btn-primary {
+    width: 100%;
   }
 }
 
