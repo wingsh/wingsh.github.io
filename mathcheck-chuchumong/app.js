@@ -349,7 +349,43 @@ const Q_TYPES = {
   g3_q9: '거꾸로 생각하는 뺄셈',
   g3_q10: '규칙 찾기',
   g3_q11: '몫과 나머지로 원래 수 찾기',
-  g3_q12: '거짓 조건으로 찾기'
+  g3_q12: '거짓 조건으로 찾기',
+  g4_q1: '세 자리 곱하기 한 자리',
+  g4_q2: '두 자리 수 나눗셈',
+  g4_q3: '소수 한 자리 덧셈',
+  g4_q4: '큰 수의 자릿값',
+  g4_q5: '삼각형 세 각의 합',
+  g4_q6: '만의 자리 숫자가 뜻하는 값',
+  g4_q7: '묶음 곱셈 문장제',
+  g4_q8: '큰 수 뺄셈 문장제',
+  g4_q9: '소수 뺄셈 문장제',
+  g4_q10: '큰 수의 규칙 찾기',
+  g4_q11: '몫과 나머지로 원래 수 찾기',
+  g4_q12: '삼각형 나머지 각 구하기',
+  g5_q1: '혼합 계산 순서',
+  g5_q2: '소수 곱하기 자연수',
+  g5_q3: '분모가 다른 분수 덧셈',
+  g5_q4: '약수의 개수',
+  g5_q5: '최대공약수',
+  g5_q6: '분수의 크기 비교',
+  g5_q7: '똑같이 나누는 문장제',
+  g5_q8: '직사각형의 넓이',
+  g5_q9: '평균 구하기',
+  g5_q10: '규칙 찾기',
+  g5_q11: '몫과 나머지로 원래 수 찾기',
+  g5_q12: '괄호가 있는 식 거꾸로 풀기',
+  g6_q1: '분수로 나누기',
+  g6_q2: '소수 나눗셈',
+  g6_q3: '분수끼리 나누기',
+  g6_q4: '각기둥의 면의 수',
+  g6_q5: '비율을 백분율로',
+  g6_q6: '비례식 빈 항 구하기',
+  g6_q7: '할인 가격 구하기',
+  g6_q8: '원의 둘레',
+  g6_q9: '원의 넓이',
+  g6_q10: '원기둥의 부피',
+  g6_q11: '원그래프의 중심각',
+  g6_q12: '구의 겉넓이'
 };
 
 /* 흔들리는 영역도 모두 맞혔을 때: 다음에 넓혀 볼 곳 */
@@ -400,22 +436,59 @@ function practicalBand(lr) {
   return n >= 1 && n <= 4 ? n : 2;
 }
 
-/* 맨 위: "초1 전체 4단계 중 2단계" + 점 4개 */
+/* 단계 이름 — 응시 데이터가 없으므로 또래 비교 없이 '이번 체크' 기준으로만 말한다 */
+const STAGE_HEADLINE_NAME = {
+  1: '기초 다지기',
+  2: '기본 탄탄',
+  3: '실력 키우기',
+  4: '응용·도전'
+};
+
+/* 단계 안에서 점수에 따라 막대 위 깃발을 조금씩 옮긴다 (구간 1~4 = 4등분) */
+function stagePositionPct(grade, band, score) {
+  const check = window.BOOKS_DATA && window.BOOKS_DATA.level_check && window.BOOKS_DATA.level_check[String(grade)];
+  let ratio = 0.5;
+  if (check && Array.isArray(check.bands)) {
+    const info = check.bands.find((b) => Number(b.band) === Number(band));
+    if (info && Number(info.max) > Number(info.min)) {
+      ratio = (Number(score) - Number(info.min)) / (Number(info.max) - Number(info.min));
+      ratio = Math.max(0, Math.min(1, ratio));
+    }
+  }
+  const pct = (Number(band) - 1) * 25 + 7 + ratio * 18;
+  return Math.max(4, Math.min(96, pct));
+}
+
+/* 맨 위: 큰 글씨 단계 문구 + 막대 위 츄츄몽 깃발 + 작은 보조줄 */
 function renderStagePosition(grade, lr) {
   const band = practicalBand(lr);
+  const score = Number(lr && lr.score) || 0;
+  const name = STAGE_HEADLINE_NAME[band] || '';
+
+  const headline = $('stageHeadline');
+  if (headline) {
+    headline.textContent = `이번 체크에서는 초${grade} ${name} 단계예요`;
+  }
+
+  const track = $('stageTrack');
+  const pct = stagePositionPct(grade, band, score);
+  const fill = $('stageTrackFill');
+  if (fill) fill.style.width = `${pct}%`;
+  const flag = $('stageFlag');
+  if (flag) flag.style.left = `${pct}%`;
+  const flagImg = $('stageFlagImg');
+  const ch = currentCharacter();
+  if (flagImg && ch && ch.sprites) {
+    flagImg.src = ch.sprites.avatar;
+    flagImg.alt = '';
+  }
+  if (track) {
+    track.setAttribute('aria-label', `이번 체크 위치: 전체 4단계 중 ${band}단계, 이제 시작과 아주 잘해요 사이 ${Math.round(pct)}퍼센트 지점`);
+  }
+
   const line = $('stageLine');
   if (line) {
     line.innerHTML = `초${grade} 전체 4단계 중 <b>${band}단계</b>`;
-  }
-  const dots = $('stageDots');
-  if (dots) {
-    dots.innerHTML = '';
-    STAGE_LABELS.forEach((label, idx) => {
-      const dot = document.createElement('span');
-      dot.className = 'dot' + (idx < band ? ' on' : '');
-      dots.appendChild(dot);
-    });
-    dots.setAttribute('aria-label', `전체 4단계 중 ${band}단계`);
   }
 }
 
@@ -448,8 +521,10 @@ function renderWhyReport(grade, lr) {
   if (!details) {
     // 공유 링크처럼 문항별 기록이 없는 경우: 틀린 유형을 단정하지 않는다
     $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요.`;
-  } else if (!wrongTypes.length) {
+  } else if (!wrongTypes.length && weak.correct === weak.total) {
     $('weakText').textContent = `이번 체크에서는 ${weak.label}도 ${weak.total}개를 모두 맞혔어요. ${AREA_NEXT[areaKey] || ''}`;
+  } else if (!wrongTypes.length) {
+    $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요.`;
   } else {
     const list = [...new Set(wrongTypes)].slice(0, 2).join('·');
     $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요. 특히 ‘${list}’에서 흔들렸어요.`;

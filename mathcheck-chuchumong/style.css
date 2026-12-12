@@ -1193,44 +1193,112 @@ select:focus {
   background: linear-gradient(135deg, #fff, var(--tint));
 }
 
-.stagepos-line {
+.stagepos-headline {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: clamp(1.06rem, 4.6vw, 1.4rem);
+  line-height: 1.36;
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.stagepos-track {
+  position: relative;
+  height: 16px;
+  margin: 34px 6px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #efe7f6, #fbe9ef);
+  border: 1px solid var(--border);
+}
+
+.stagepos-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tint), var(--accent));
+  transition: width 0.6s ease;
+}
+
+.stagepos-flag {
+  position: absolute;
+  left: 0;
+  top: -30px;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid var(--accent);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+  transition: left 0.6s ease;
+}
+
+.stagepos-flag::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.stagepos-flag img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.stagepos-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 2px 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.stagepos-line {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .stagepos-line b {
   color: var(--accent);
 }
 
-.stagepos-dots {
-  display: flex;
+/* ---------- 메인 학년 버튼 6개: 같은 크기 2열×3행 ---------- */
+.grade-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-.stagepos-dots .dot {
-  flex: 1 1 0;
-  height: 10px;
-  border-radius: 999px;
-  background: #eae3f2;
+.grade-tabs .grade-btn {
+  flex: none;
+  width: 100%;
+  padding: 10px 6px;
+  white-space: nowrap;
 }
 
-.stagepos-dots .dot.on {
-  background: var(--accent);
+@media (min-width: 520px) {
+  .grade-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.stagepos-labels {
-  display: flex;
-  gap: 8px;
-  font-size: 0.72rem;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.stagepos-labels span {
-  flex: 1 1 0;
+@media (min-width: 900px) {
+  .grade-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 /* ---------- 진단 결과: 왜 이 단계인지 ---------- */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mathcheck-chuchumong 5일 문제집 빌더 + 전수 검산 (12세트 · 1,200문항).
+"""mathcheck-chuchumong 5일 문제집 빌더 + 전수 검산 (24세트 · 2,400문항).
 
 입력: worksheet/data_src/<key>.json   (문항 원본 — 정답은 '보기 글자'로 적는다)
 출력: worksheet/data/<key>.js         (보기 순서를 문항별로 고정 셔플하고 정답 인덱스를 붙인 실행 파일)
@@ -30,16 +30,29 @@ AREA_TARGET = {"calc": 6, "concept": 5, "literacy": 5, "thinking": 4}
 AREA_LABEL = {"calc": "연산", "concept": "개념", "literacy": "문해", "thinking": "사고력"}
 AREAS = list(AREA_TARGET)
 
-SETS = [(f"g{g}_b{b}", g, b) for g in (1, 2, 3) for b in (1, 2, 3, 4)]
+SETS = [(f"g{g}_b{b}", g, b) for g in (1, 2, 3, 4, 5, 6) for b in (1, 2, 3, 4)]
 
 FORBIDDEN = {
     1: ["×", "÷", "*", "/", "구구", "곱셈", "나눗셈", "나누기", "분수", "소수", "몫", "나머지"],
     2: ["÷", "나눗셈", "나누기", "분수", "소수", "몫", "나머지"],
     3: [],
+    # 초4: 분모가 다른 분수·약분·통분·비와 비율·원주·입체도형·중학 개념 금지
+    4: ["약분", "통분", "최대공약수", "최소공배수", "비율", "비례", "백분율", "원주", "원의 넓이",
+        "각기둥", "각뿔", "원기둥", "원뿔", "음수", "방정식", "피타고라스", "분모가 다른"],
+    # 초5: 원의 넓이·비와 비율·비례식·중학 개념 금지
+    5: ["원의 넓이", "원주", "비례식", "비율", "백분율", "음수", "방정식", "피타고라스"],
+    # 초6: 중학 개념(음수·문자식 방정식·피타고라스) 금지
+    6: ["음수", "방정식", "피타고라스", "문자식", "제곱근"],
 }
 B1_EXTRA_FORBIDDEN = {2: ["×", "*", "곱셈", "구구"]}  # 초2 1단계는 곱셈 도입 전
 
+# 학년별로 지문·풀이에 나와도 되는 수의 크기 (초4는 큰 수 단원이 있어 억·조까지)
+LIMIT = {1: 100, 2: 1000, 3: 10000, 4: 10 ** 13, 5: 10 ** 9, 6: 10 ** 9}
+# 학년별 곱의 상한 (초4 세 자리×두 자리, 초5·6은 자릿수 큰 곱셈까지)
+PROD_CAP = {2: 1000, 3: 1000, 4: 100000, 5: 10 ** 7, 6: 10 ** 7}
+
 NUM_RE = re.compile(r"-?\d+")
+NUM_FLOAT_RE = re.compile(r"-?\d+(?:\.\d+)?")
 JOSA = {
     "과": ("와",),
     "을": ("를",),
@@ -113,9 +126,9 @@ def eq_problems(text):
     for m in CHAIN_RE.finditer(text):
         before = text[m.start() - 1] if m.start() > 0 else ""
         after = text[m.end()] if m.end() < len(text) else ""
-        if before in "+-×÷x*=□(" or before.isdigit() or before == "." or "□" in m.group(0):
+        if before in "+-×÷x*=□(/." or before.isdigit() or "□" in m.group(0):
             continue
-        if after in "+-×÷x*=" or after == "□":
+        if after in "+-×÷x*=/." or after == "□":
             continue
         expr, stated = m.group(1) + m.group(2), float(m.group(3))
         try:
@@ -154,8 +167,12 @@ def division_problems(prompt, correct, choices):
 
 
 def num_of(text):
-    m = NUM_RE.search(str(text))
-    return int(m.group()) if m else None
+    """정답 글자에서 첫 수를 꺼낸다 (소수 포함: '2.1L' → 2.1)."""
+    m = NUM_FLOAT_RE.search(str(text))
+    if not m:
+        return None
+    v = float(m.group())
+    return int(v) if v == int(v) else v
 
 
 ALLOWED_CHARS = re.compile(r"^[\d\s+\-*/().]+$")
@@ -209,7 +226,7 @@ def expr_problems(expr, grade, band):
     if val < 0:
         problems.append(f"결과가 음수({val})")
 
-    limit = {1: 100, 2: 1000, 3: 10000}[grade]
+    limit = LIMIT[grade]
     if val > limit:
         problems.append(f"결과 {val}가 {limit} 초과")
 
@@ -219,8 +236,10 @@ def expr_problems(expr, grade, band):
             a, b = int(prod[0]), int(prod[1])
             if grade == 2 and band == 2 and (a > 9 or b > 9):
                 problems.append(f"초2 2단계 곱셈은 구구단 범위({a}×{b})")
-            if grade >= 2 and a * b > 1000:
-                problems.append(f"곱 {a * b}가 1000 초과")
+            if grade >= 2 and a * b > PROD_CAP[grade]:
+                problems.append(f"곱 {a * b}가 {PROD_CAP[grade]} 초과")
+            if grade == 4 and a >= 100 and b >= 100:
+                problems.append(f"초4 곱셈은 세 자리×두 자리까지({a}×{b})")
 
     if "/" in e or "÷" in e:
         parts = re.split(r"[/÷]", e)
@@ -228,6 +247,8 @@ def expr_problems(expr, grade, band):
             a, b = int(parts[0]), int(parts[1])
             if grade == 3 and band == 1 and a % b != 0:
                 problems.append(f"초3 1단계는 나머지 없는 나눗셈({a}÷{b})")
+            if grade == 4 and b >= 1000:
+                problems.append(f"초4 나눗셈은 나누는 수가 두 자리까지({a}÷{b})")
 
     if grade == 1:
         terms = re.findall(r"\d+", e)
@@ -273,7 +294,7 @@ def expr_problems(expr, grade, band):
 def range_problems(text, grade, band, scale=1.0):
     """지문·보기·풀이에 나오는 수의 크기와 금지 기호 (보기는 조금 넘어도 봐준다)."""
     problems = []
-    limit = int({1: 100, 2: 1000, 3: 10000}[grade] * scale)
+    limit = int(LIMIT[grade] * scale)
     for bad in FORBIDDEN[grade] + B1_EXTRA_FORBIDDEN.get(grade if band == 1 else 0, []):
         if bad in text:
             problems.append(f"금지 개념 '{bad}' 포함")
@@ -354,7 +375,7 @@ def build_set(key, grade, band, data):
                     val = None
                 if val is not None:
                     stated = num_of(correct)
-                    if stated is None or abs(stated - val) > 1e-9:
+                    if stated is None or abs(stated - val) > 1e-6:
                         errors.append(f"{qid}: {expr} = {val} 인데 정답은 '{correct}'")
                     for p in expr_problems(expr, grade, band):
                         errors.append(f"{qid}: {expr} — {p}")
@@ -438,7 +459,7 @@ def main():
             write_js(payload)
         print(f"{key}: {payload['total']}문항 · 검산 {payload['total'] - len(warnings)} · 눈확인 {len(warnings)} · 오류 {len(errors)}")
 
-    print(f"\n전체 {total_items}문항 / 목표 1,200문항")
+    print(f"\n전체 {total_items}문항 / 목표 2,400문항")
     if all_errors:
         print(f"\n❌ 오류 {len(all_errors)}건")
         for e in all_errors[:400]:

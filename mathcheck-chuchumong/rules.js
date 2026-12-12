@@ -4,7 +4,7 @@
  * 기존 mathcheck의 rules.js 구조를 반영해 DOM·저장소·네트워크 의존성 없이 동작합니다.
  */
 
-const GRADES = ['1', '2', '3'];
+const GRADES = ['1', '2', '3', '4', '5', '6'];
 const AREAS = ['calc', 'concept', 'literacy', 'thinking'];
 const TESTED = ['1', '2', '3', '4'];
 
@@ -28,7 +28,7 @@ const SLOW_MS = 25000;
 const FAST_MS = 4000;
 
 /**
- * books.json 스키마 검증 (학년 1~3, 난이도 단계 0~5, 학년당 12문항, 4갈래 트랙)
+ * books.json 스키마 검증 (학년 1~6, 난이도 단계 0~5, 학년당 12문항, 4갈래 트랙)
  */
 function validateData(data) {
   if (!data || typeof data !== 'object') {
@@ -220,6 +220,18 @@ const CALC_PLAN = {
   '3': {
     low: 'g3_calc_gi4', normal: 'g3_calc_gi5', strong: 'g3_calc_gi6',
     comp: { low: 'g3_calc_somaC', normal: 'g3_calc_sen5', strong: 'g3_calc_sen6' }
+  },
+  '4': {
+    low: 'g4_calc_somaD', normal: 'g4_calc_gi7', strong: 'g4_calc_gi8',
+    comp: { low: 'g4_calc_step4a', normal: 'g4_calc_sen7', strong: 'g4_calc_sen8' }
+  },
+  '5': {
+    low: 'g5_calc_step5a', normal: 'g5_calc_gi9', strong: 'g5_calc_gi10',
+    comp: { low: 'g5_calc_sen9', normal: 'g5_calc_step5b', strong: 'g5_calc_sen10' }
+  },
+  '6': {
+    low: 'g6_calc_step6a', normal: 'g6_calc_gi11', strong: 'g6_calc_gi12',
+    comp: { low: 'g6_calc_sen11', normal: 'g6_calc_step6b', strong: 'g6_calc_sen12' }
   }
 };
 
@@ -244,19 +256,45 @@ const BASIC_PLAN = {
     3: { main: 'g3_basic_gi', comp: 'g3_basic_woo' },
     4: { main: 'g3_basic_sen', comp: 'g3_basic_apply' },
     lit3: { main: 'g3_basic_apply', comp: 'g3_basic_woo' }
+  },
+  '4': {
+    1: { main: 'g4_basic_wonri', comp: 'g4_basic_cube' },
+    2: { main: 'g4_basic_cube', comp: 'g4_basic_gi' },
+    3: { main: 'g4_basic_gi', comp: 'g4_basic_woo' },
+    4: { main: 'g4_basic_sen', comp: 'g4_basic_app' },
+    lit3: { main: 'g4_basic_app', comp: 'g4_basic_woo' }
+  },
+  '5': {
+    1: { main: 'g5_basic_wonri', comp: 'g5_basic_cube' },
+    2: { main: 'g5_basic_cube', comp: 'g5_basic_gi' },
+    3: { main: 'g5_basic_gi', comp: 'g5_basic_woo' },
+    4: { main: 'g5_basic_sen', comp: 'g5_basic_app' },
+    lit3: { main: 'g5_basic_app', comp: 'g5_basic_woo' }
+  },
+  '6': {
+    1: { main: 'g6_basic_wonri', comp: 'g6_basic_cube' },
+    2: { main: 'g6_basic_cube', comp: 'g6_basic_gi' },
+    3: { main: 'g6_basic_gi', comp: 'g6_basic_woo' },
+    4: { main: 'g6_basic_sen', comp: 'g6_basic_app' },
+    lit3: { main: 'g6_basic_app', comp: 'g6_basic_woo' }
   }
 };
-
 const DEEP_PLAN = {
   '1': { semi: 'g1_deep_advS', hard: 'g1_deep_adv', challenge: 'g1_deep_jump' },
   '2': { semi: 'g2_deep_advS', hard: 'g2_deep_adv', challenge: 'g2_deep_jump' },
-  '3': { semi: 'g3_deep_advS', hard: 'g3_deep_adv', challenge: 'g3_deep_jump' }
+  '3': { semi: 'g3_deep_advS', hard: 'g3_deep_adv', challenge: 'g3_deep_jump' },
+  '4': { semi: 'g4_deep_advS', hard: 'g4_deep_adv', challenge: 'g4_deep_jump' },
+  '5': { semi: 'g5_deep_advS', hard: 'g5_deep_adv', challenge: 'g5_deep_jump' },
+  '6': { semi: 'g6_deep_advS', hard: 'g6_deep_adv', challenge: 'g6_deep_jump' }
 };
 
 const THINK_PLAN = {
   '1': { base: 'g1_think_1031pre', baseComp: 'g1_think_factoK', up: 'g1_think_facto1', upComp: 'g1_think_fieldsB' },
   '2': { base: 'g2_think_1031pre', baseComp: 'g2_think_facto1', up: 'g2_think_1031ipmun', upComp: 'g2_think_facto2' },
-  '3': { base: 'g3_think_1031ipmun', baseComp: 'g3_think_fieldsCho', up: 'g3_think_1031chogeup', upComp: 'g3_think_facto3' }
+  '3': { base: 'g3_think_1031ipmun', baseComp: 'g3_think_fieldsCho', up: 'g3_think_1031chogeup', upComp: 'g3_think_facto3' },
+  '4': { base: 'g4_think_1031jung', baseComp: 'g4_think_facto4', up: 'g4_think_fieldsJung', upComp: 'g4_think_fieldsCho' },
+  '5': { base: 'g5_think_1031go', baseComp: 'g5_think_facto5', up: 'g5_think_fieldsGo', upComp: 'g5_think_fieldsJung' },
+  '6': { base: 'g6_think_1031go', baseComp: 'g6_think_facto6', up: 'g6_think_fieldsGo', upComp: 'g6_think_facto6eung' }
 };
 
 /**

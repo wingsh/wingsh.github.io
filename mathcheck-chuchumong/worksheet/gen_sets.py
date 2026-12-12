@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "gen"))
 
-SETS = [(f"g{g}_b{b}", b) for g in (1, 2, 3) for b in (1, 2, 3, 4) if not (g == 1 and b == 1)]
+SETS = [(f"g{g}_b{b}", b) for g in (1, 2, 3, 4, 5, 6) for b in (1, 2, 3, 4) if not (g == 1 and b == 1)]
 
 
 def main(argv):
