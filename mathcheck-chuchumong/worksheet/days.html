@@ -478,6 +478,7 @@
     color: var(--pink-deep);
   }
   .score-msg { margin: 2px 0 0; font-size: 13px; color: #55505c; }
+  .criteria-line { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #7b7484; }
 
   .bars { margin-top: 12px; display: grid; gap: 7px; }
   /* 영역 이름 칸은 글자 길이에 맞춰 늘어난다 (7세 '많고 적음·모양·도형·규칙 찾기'처럼 긴 이름 대응) */
@@ -654,6 +655,7 @@
         <p class="score-big" id="doneScore"></p>
         <p class="score-msg" id="doneMsg"></p>
         <div class="bars" id="doneBars"></div>
+        <p class="criteria-line">점수는 오늘 20문항 중 맞힌 개수, 영역 막대는 영역별 정답률이에요.</p>
         <h2 class="section-title" id="reviewTitle">틀린 문제 복습</h2>
         <div class="review" id="doneReview"></div>
       </div>
