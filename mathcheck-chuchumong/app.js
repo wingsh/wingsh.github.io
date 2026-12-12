@@ -1,6 +1,6 @@
-/* Chuchumong MathCheck — static (no-server) client.
+/* Gemlings MathCheck — static (no-server) client.
    Ported from public/app.js. All API calls replaced by local calls:
-   - /api/bootstrap  -> window.BOOKS_DATA + CHARACTERS (embedded)
+   - /api/bootstrap  -> window.BOOKS_DATA + GEMLINGS (gemlings.js manifest)
    - /api/questions -> BOOKS_DATA.level_check[grade], answer stripped
    - /api/check-answer -> NEVER called (Joy rule: no instant correct/wrong
      during diagnosis; neutral encouragement only, same as the fixed server app)
@@ -11,9 +11,8 @@
 const LS_KEY = 'chuchumong-mathcheck-results';
 
 const state = {
-  characters: [],
   grades: {},
-  selectedCharacterId: '01_rabbit',
+  cheerOffset: 0, // 문제마다 응원 바에 세울 젬링즈 시작 위치
   grade: '1',
   studentName: '',
   currentBookIds: [],
@@ -28,19 +27,48 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
-function currentCharacter() {
-  return state.characters.find((c) => c.id === state.selectedCharacterId) || state.characters[0];
+/* ---------- 젬링즈: 캐릭터 선택 없이, 여러 마리가 번갈아 응원 ---------- */
+function applyGemlingTheme() {
+  document.documentElement.style.setProperty('--accent', GEMLING_THEME.accent);
+  document.documentElement.style.setProperty('--tint', GEMLING_THEME.tint);
+  const badge = $('headerAvatar');
+  if (badge) {
+    badge.src = gemlingsGroupImg('badge');
+    badge.alt = '젬링즈';
+  }
+  const banner = $('introGroupImg');
+  if (banner) banner.src = gemlingsGroupImg('banner');
 }
 
-function applyCharacterTheme(ch) {
-  if (!ch) return;
-  document.documentElement.style.setProperty('--accent', ch.accent);
-  document.documentElement.style.setProperty('--tint', ch.tint);
-  $('headerAvatar').src = ch.sprites.avatar;
-  $('headerAvatar').alt = ch.name;
-  $('introMascotName').textContent = ch.name;
-  $('introMascotArtifact').textContent = ch.artifact;
-  $('introSpeech').textContent = ch.lines.idle;
+/** 응원 바에 젬링즈 n마리를 세운다 (start 위치부터) */
+function renderCheerRow(rowId, start, count) {
+  const row = $(rowId);
+  if (!row) return [];
+  row.innerHTML = '';
+  const used = [];
+  for (let i = 0; i < count; i += 1) {
+    const g = gemlingAt(start + i);
+    const img = document.createElement('img');
+    img.src = gemlingImg(g);
+    img.alt = '';
+    img.draggable = false;
+    row.appendChild(img);
+    used.push(g);
+  }
+  row.dataset.offset = String(start);
+  return used;
+}
+
+/** 응원 바를 다시 세우고 말풍선 글씨·애니메이션을 바꾼다 */
+function setCheer(kind, line, animClass) {
+  const row = $('quizCheerRow');
+  if (!row) return;
+  const used = renderCheerRow('quizCheerRow', state.cheerOffset, 3);
+  row.classList.remove('is-pop', 'is-sway');
+  void row.offsetWidth;
+  if (animClass) row.classList.add(animClass);
+  const speaker = used[0];
+  $('quizSpeech').textContent = line || gemlingCheer(kind, speaker);
 }
 
 function showPanel(name) {
@@ -48,30 +76,6 @@ function showPanel(name) {
     el.hidden = el.dataset.panel !== name;
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function renderCharacterGrid() {
-  const grid = $('charGrid');
-  grid.innerHTML = '';
-  for (const ch of state.characters) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `char-card${ch.id === state.selectedCharacterId ? ' is-selected' : ''}`;
-    btn.innerHTML = `
-      <img src="${ch.sprites.avatar}" alt="${ch.name}" loading="lazy" />
-      <strong>${ch.name}</strong>
-    `;
-    btn.title = `${ch.name} · ${ch.artifact}`;
-    btn.addEventListener('click', () => {
-      state.selectedCharacterId = ch.id;
-      applyCharacterTheme(ch);
-      for (const card of grid.querySelectorAll('.char-card')) {
-        card.classList.remove('is-selected');
-      }
-      btn.classList.add('is-selected');
-    });
-    grid.appendChild(btn);
-  }
 }
 
 /* ---------- localStorage (replaces server data/results.json) ---------- */
@@ -190,21 +194,21 @@ const GRADE_INTRO = {
   },
   '1': {
     pill: '24문항 · 약 6~8분',
-    title: '나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?',
+    title: '젬링즈와 함께<br />수학 실력을 체크해 볼까요?',
     lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 24문항을 풀면, 네 갈래로 지금 딱 맞는 교재를 골라 드려요.',
     start: '24문항 레벨 체크 시작하기',
     note: false
   },
   '2': {
     pill: '24문항 · 약 6~8분',
-    title: '나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?',
+    title: '젬링즈와 함께<br />수학 실력을 체크해 볼까요?',
     lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 24문항으로 지금 단계를 확인하고 교재를 골라 드려요.',
     start: '24문항 레벨 체크 시작하기',
     note: false
   },
   '3': {
     pill: '30문항 · 약 8~10분',
-    title: '나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?',
+    title: '젬링즈와 함께<br />수학 실력을 체크해 볼까요?',
     lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 30문항으로 지금 단계를 확인하고 교재를 골라 드려요.',
     start: '30문항 레벨 체크 시작하기',
     note: false
@@ -252,21 +256,10 @@ function startLevelCheck() {
   state.breakAt = state.questions.length === 24 ? 12 : state.questions.length === 30 ? 15 : 0;
   state.breakShown = false;
 
-  const ch = currentCharacter();
-  $('quizMascotName').textContent = `${ch.name} · ${ch.artifact}`;
+  state.cheerOffset = 0;
   $('qReadNote').hidden = String(state.grade) !== 'k7';
   showPanel('levelcheck');
   renderCurrentQuestion();
-}
-
-function setQuizMascotPose(pose, line, animClass) {
-  const ch = currentCharacter();
-  const img = $('quizMascotImg');
-  img.classList.remove('anim-pop', 'anim-sway', 'anim-float');
-  img.src = ch.sprites[pose] || ch.sprites.idle;
-  void img.offsetWidth;
-  if (animClass) img.classList.add(animClass);
-  $('quizSpeech').textContent = line;
 }
 
 function choiceText(c) {
@@ -291,8 +284,8 @@ function renderQuestionVisual(q) {
 
 function renderCurrentQuestion() {
   const q = state.questions[state.qIndex];
-  const ch = currentCharacter();
   state.qStartedAt = performance.now();
+  state.cheerOffset = state.qIndex; // 문제마다 응원하는 젬링즈가 바뀐다
 
   $('qCounter').textContent = `${state.qIndex + 1} / ${state.questions.length}`;
   $('qNumChip').textContent = `Q${state.qIndex + 1}`;
@@ -303,7 +296,7 @@ function renderCurrentQuestion() {
   $('btnDunno').disabled = false;
   $('btnPrevQuestion').disabled = state.qIndex === 0;
 
-  setQuizMascotPose('think', ch.lines.think, 'anim-float');
+  setCheer('think', gemlingCheer('think', gemlingAt(state.cheerOffset)), 'is-sway');
 
   const prev = state.answers[state.qIndex];
   const grid = $('choicesGrid');
@@ -355,7 +348,7 @@ function handleAnswer(choiceIndex, clickedBtn) {
   // 진단 중에는 정답/오답을 바로 보여주지 않음 (조이 규칙).
   // 정답 여부는 여기서 확인하지 않고, 12문항이 끝나면 evaluateLevelCheck에서 한 번에 채점.
   // 중립적인 응원만 보여주고 다음 문제로 넘어감. (서버의 /api/check-answer는 정적 버전에도 없음)
-  setQuizMascotPose('idle', '잘했어! 다음 문제로 가자!', 'anim-pop');
+  setCheer(choiceIndex === 'dunno' ? 'dunno' : 'praise', choiceIndex === 'dunno' ? gemlingCheer('dunno') : gemlingCheer('praise', gemlingAt(state.cheerOffset)), 'is-pop');
   $('feedbackText').textContent = choiceIndex === 'dunno' ? '괜찮아요, 다음 문제로 가요!' : '잘했어! 다음 문제로 가자!';
   $('btnNextQuestion').textContent = state.qIndex + 1 < state.questions.length ? '다음 문제 →' : '결과 확인';
   $('feedbackBar').hidden = false;
@@ -376,10 +369,9 @@ function goNextQuestion() {
 }
 
 function showBreakScreen() {
-  const ch = currentCharacter();
-  $('breakMascotImg').src = ch.sprites.happy || ch.sprites.idle;
-  $('breakMascotImg').alt = ch.name;
-  $('breakSpeech').textContent = '잠깐 쉬어가요! 절반 넘게 풀었어요';
+  $('breakMascotImg').src = gemlingsGroupImg('cheer');
+  $('breakMascotImg').alt = '젬링즈 친구들';
+  $('breakSpeech').textContent = gemlingCheer('break', gemlingAt(state.qIndex));
   const done = state.qIndex;
   const left = state.questions.length - done;
   $('breakLine').textContent = `${done}문제를 풀었어요. ${left}문제 남았으니 물 한 모금 마시고 이어가요.`;
@@ -483,7 +475,7 @@ function stagePositionPct(grade, band, score) {
   return Math.max(4, Math.min(96, pct));
 }
 
-/* 맨 위: 큰 글씨 단계 문구 + 막대 위 츄츄몽 깃발 + 작은 보조줄 */
+/* 맨 위: 큰 글씨 단계 문구 + 막대 위 젬링즈 깃발 + 작은 보조줄 */
 function bandName(grade, band) {
   const check = window.BOOKS_DATA && window.BOOKS_DATA.level_check && window.BOOKS_DATA.level_check[String(grade)];
   const info = (check?.bands || []).find((b) => Number(b.band) === Number(band));
@@ -492,7 +484,7 @@ function bandName(grade, band) {
   return tail || STAGE_HEADLINE_NAME[band] || '';
 }
 
-/* 맨 위: 큰 글씨 단계 문구 + 막대 위 츄츄몽 깃발 + 작은 보조줄 */
+/* 맨 위: 큰 글씨 단계 문구 + 막대 위 젬링즈 깃발 + 작은 보조줄 */
 function renderStagePosition(grade, lr) {
   const band = practicalBand(lr);
   const score = Number(lr && lr.score) || 0;
@@ -511,9 +503,8 @@ function renderStagePosition(grade, lr) {
   const flag = $('stageFlag');
   if (flag) flag.style.left = `${pct}%`;
   const flagImg = $('stageFlagImg');
-  const ch = currentCharacter();
-  if (flagImg && ch && ch.sprites) {
-    flagImg.src = ch.sprites.avatar;
+  if (flagImg) {
+    flagImg.src = gemlingsGroupImg('flag');
     flagImg.alt = '';
   }
   if (track) {
@@ -679,7 +670,7 @@ function renderPracticeChecks(grade, lr, weak) {
     list.appendChild(li);
   }
   const desc = $('practiceDesc');
-  if (desc) desc.textContent = `츄츄몽 5일 문제집 · ${gradeTag(grade)} ${band}단계 · 100문제 무료`;
+  if (desc) desc.textContent = `젬링즈 5일 문제집 · ${gradeTag(grade)} ${band}단계 · 100문제 무료`;
 }
 
 /* 하단: 그 단계 5일 문제집으로 */
@@ -691,7 +682,7 @@ function practicePlan(grade, lr) {
     band,
     href: `worksheet/days.html?grade=${gradeKey}&band=${band}`,
     title: `그래서 5일 문제집은 ${band}단계부터 시작해요.`,
-    desc: `츄츄몽 5일 문제집 · ${gradeTag(g)} ${band}단계 · 100문제 무료`,
+    desc: `젬링즈 5일 문제집 · ${gradeTag(g)} ${band}단계 · 100문제 무료`,
     label: `${band}단계 문제집 열기 →`
   };
 }
@@ -773,12 +764,10 @@ function renderReport(grade, lr) {
 function finishLevelCheck() {
   const levelResult = evaluateLevelCheck(window.BOOKS_DATA, state.grade, state.answers);
   state.levelResult = levelResult;
-  const ch = currentCharacter();
-  const reactionPose = Number(levelResult.band) >= 3 ? 'happy' : 'idle';
 
-  $('levelMascotImg').src = ch.sprites[reactionPose] || ch.sprites.happy;
-  $('levelMascotImg').alt = ch.name;
-  $('levelSpeech').textContent = ch.lines.result;
+  $('levelMascotImg').src = gemlingsGroupImg('cheer');
+  $('levelMascotImg').alt = '젬링즈 친구들';
+  $('levelSpeech').textContent = gemlingCheer('result', gemlingAt(Number(levelResult.band) || 0));
   // 배지: 최종 리포트와 같은 기준(학년 / 무엇) 2개 알약 + 같은 간격
   const levelBadge = $('levelGradeBadge');
   levelBadge.textContent = '';
@@ -1095,14 +1084,14 @@ function renderStartCard(grade, lr) {
 }
 
 function renderFinalReport(record, shareUrl) {
-  const ch = state.characters.find((c) => c.id === record.characterId) || currentCharacter();
-  applyCharacterTheme(ch);
+  applyGemlingTheme();
 
   const lr = record.levelResult;
   const rec = record.recommendation || {};
 
-  $('finalMascotImg').src = ch.sprites.happy;
-  $('finalSpeech').textContent = ch.lines.result;
+  $('finalMascotImg').src = gemlingsGroupImg('cheer');
+  $('finalMascotImg').alt = '젬링즈 친구들';
+  $('finalSpeech').textContent = gemlingCheer('final', gemlingAt(Number(lr.band) || 0));
   // 상단 뱃지: 학년 / 단계만 짧게 (점수는 배지에서 빼 좁은 화면에서도 한 줄로 정렬)
   const meta = $('finalMetaBadge');
   meta.textContent = '';
@@ -1167,7 +1156,7 @@ function submitRecommendation(e) {
     createdAt: new Date().toISOString(),
     studentName,
     grade,
-    characterId: currentCharacter().id,
+    characterId: 'gemlings',
     currentBookIds,
     currentBookId: currentBookIds[0] || '',
     need: need || 'concept',
@@ -1195,8 +1184,8 @@ function openHistoryModal() {
   }
 
   list.innerHTML = '';
-  for (const item of items) {
-    const ch = state.characters.find((c) => c.id === item.characterId) || state.characters[0];
+  items.forEach((item, idx) => {
+    const g = gemlingAt(idx);
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'history-item';
@@ -1213,7 +1202,7 @@ function openHistoryModal() {
     const primaryBook = basicCard?.primary?.title || item.recommendation?.primary?.title || '';
     row.innerHTML = `
       <div class="history-left">
-        <img src="${ch.sprites.avatar}" alt="${ch.name}" />
+        <img src="${gemlingImg(g)}" alt="" />
         <div>
           <strong>${item.studentName} · ${gradeTag(item.grade)} (${score}/${total}점)</strong>
           <div class="history-meta">${bandLabel} · 추천: ${primaryBook}</div>
@@ -1232,7 +1221,7 @@ function openHistoryModal() {
       renderFinalReport(rec, window.location.href);
     });
     list.appendChild(row);
-  }
+  });
 }
 
 /* 공유 링크(#r=...)로 열린 결과 렌더링 */
@@ -1333,7 +1322,6 @@ function init() {
     alert('진단 데이터가 올바르지 않습니다: ' + err.message);
     return;
   }
-  state.characters = CHARACTERS;
   // /api/bootstrap과 동일하게 학년 라벨 + 교재 목록(정답 없음)만 state에 둠
   state.grades = Object.fromEntries(
     GRADES.map((g) => [
@@ -1362,8 +1350,7 @@ function init() {
       }
     ])
   );
-  renderCharacterGrid();
-  applyCharacterTheme(currentCharacter());
+  applyGemlingTheme();
   applyGradeIntro();
 
   // 공유 링크(#r=...)로 열렸으면 결과 화면을 바로 보여줌

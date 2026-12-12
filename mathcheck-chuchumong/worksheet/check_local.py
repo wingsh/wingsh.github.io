@@ -50,7 +50,7 @@ def main():
             if "/" not in counter or not prompt.strip():
                 fails.append(f"{grade} b{band}: 문제 화면 '{counter}' '{prompt}'")
             # 보기 4개 클릭 → 다음
-            choices = page.query_selector_all("#choicesGrid button")
+            choices = page.query_selector_all("#qChoices .choice")
             if len(choices) != 4:
                 fails.append(f"{grade} b{band}: 보기 {len(choices)}개")
             else:

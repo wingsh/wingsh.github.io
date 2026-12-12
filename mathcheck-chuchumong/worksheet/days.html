@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>츄츄몽 5일 100문제</title>
+<title>젬링즈 5일 100문제</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --pink: #ff6b8b;
-    --pink-deep: #e8567a;
-    --pink-soft: #fff0f4;
-    --pink-line: #ffd6e0;
+    --pink: #7c5cd6;
+    --pink-deep: #6344c0;
+    --pink-soft: #f4f0ff;
+    --pink-line: #ded5ff;
     --ink: #33303a;
     --muted: #7d7683;
     --ground: #fdf6ef;
@@ -34,7 +34,7 @@
   body {
     margin: 0;
     padding: 18px 14px 48px;
-    background: radial-gradient(circle at top center, #fff0f4, var(--ground) 60%);
+    background: radial-gradient(circle at top center, #f3eeff, var(--ground) 60%);
     font-family: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
     color: var(--ink);
     line-height: 1.55;
@@ -125,7 +125,7 @@
     background: var(--paper);
     border: 2px solid var(--pink-line);
     border-radius: 24px;
-    box-shadow: 0 12px 26px rgba(232, 86, 122, 0.12);
+    box-shadow: 0 12px 26px rgba(124, 92, 214, 0.12);
     padding: 16px 16px 18px;
   }
   .today-chu { display: block; width: 104px; height: 104px; margin: 0 auto; object-fit: contain; }
@@ -156,12 +156,12 @@
     padding: 16px 18px;
     font-size: 18px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #ff8098, var(--pink));
-    border: 2px solid #ff5f83;
+    background: linear-gradient(180deg, #9575ea, var(--pink));
+    border: 2px solid #6f4fd0;
     color: #fff;
-    box-shadow: 0 8px 18px rgba(232, 86, 122, 0.28);
+    box-shadow: 0 8px 18px rgba(124, 92, 214, 0.28);
   }
-  .btn-start:hover { background: linear-gradient(180deg, #ff6b8b, var(--pink-deep)); border-color: var(--pink-deep); }
+  .btn-start:hover { background: linear-gradient(180deg, #8465e0, var(--pink-deep)); border-color: var(--pink-deep); }
 
   /* ---------- 다음 날들 ---------- */
   .rest { margin-top: 14px; }
@@ -370,6 +370,32 @@
   .q-visual { display: flex; justify-content: center; margin: 4px 0 12px; padding: 10px; border-radius: 16px; background: #fbfcff; border: 1px solid #e6ebf3; }
   .q-visual svg { width: 100%; max-width: 320px; height: auto; }
   .verdict img { width: 34px; height: 34px; object-fit: contain; }
+
+  /* 문제 풀이 중 여러 젬링즈가 번갈아 응원 — 보기 카드 위쪽, 얇게 */
+  .gemlings-cheer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 2px 10px;
+    padding: 6px 10px;
+    background: var(--pink-soft);
+    border: 1px solid var(--pink-line);
+    border-radius: 14px;
+  }
+  .gemlings-cheer-row .gem {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    object-fit: contain;
+  }
+  .gemlings-cheer-row .cheer-line {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
   .verdict.ok { color: var(--ok); }
   .verdict.no { color: var(--no); }
   .exp {
@@ -390,7 +416,7 @@
     background: var(--paper);
     border: 2px solid var(--pink-line);
     border-radius: 24px;
-    box-shadow: 0 12px 26px rgba(232, 86, 122, 0.12);
+    box-shadow: 0 12px 26px rgba(124, 92, 214, 0.12);
     padding: 22px 16px 18px;
   }
   .stamp {
@@ -550,7 +576,7 @@
     <p class="starcap" id="starCap"></p>
 
     <div class="today" id="todayCard">
-      <img class="today-chu" id="todayChu" src="img/chu_happy.png" alt="츄츄몽" />
+      <img class="today-chu" id="todayChu" src="../assets/gemlings/badge.svg" alt="젬링즈" />
       <p class="today-kicker" id="todayKicker">오늘은 Day 1!</p>
       <h1 class="today-title" id="todayTitle"></h1>
       <p class="today-meta" id="todayMeta">20문제</p>
@@ -589,6 +615,11 @@
     <div class="bar" role="progressbar" aria-label="문제 진행" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="quizProgress">
       <span id="quizBar"></span>
     </div>
+    <div class="gemlings-cheer-row" id="quizCheer" aria-hidden="true">
+      <img class="gem" id="cheerA" src="../assets/gemlings/g07.svg" alt="" />
+      <p class="cheer-line" id="cheerLine">같이 풀어 보자!</p>
+      <img class="gem" id="cheerB" src="../assets/gemlings/g10.svg" alt="" />
+    </div>
     <div class="qcard">
       <div class="qrow">
         <span class="pill" id="qArea">연산</span>
@@ -609,7 +640,7 @@
   <section id="view-done" hidden>
     <div class="finish">
       <div class="stamp" id="doneStamp">참 잘<br>했어요</div>
-      <img class="finish-chu" id="doneMascot" src="img/chu_happy.png" alt="츄츄몽" />
+      <img class="finish-chu" id="doneMascot" src="../assets/gemlings/badge.svg" alt="젬링즈" />
       <p class="finish-title" id="doneTitle">Day 1 끝!</p>
       <p class="finish-next" id="doneNext"></p>
       <button type="button" class="btn btn-primary finish-main" id="btnHome">오늘은 여기까지</button>
@@ -631,6 +662,7 @@
   </section>
 </div>
 
+<script src="../gemlings.js?v=26"></script>
 <script>
 (function () {
   'use strict';
@@ -658,6 +690,27 @@
 
   var state = { dayIndex: 0, qIndex: 0, answers: [], locked: false };
   var allOpen = false;
+
+  /* ---------- 젬링즈 (gemlings.js 공용 매니페스트) ---------- */
+  var GEM = (typeof GEMLINGS !== 'undefined' && GEMLINGS.length) ? GEMLINGS : null;
+  var GEM_BASE = (typeof GEMLING_ASSET_BASE !== 'undefined') ? GEMLING_ASSET_BASE : 'assets/gemlings/';
+  var GEM_CHEERS = ['같이 풀어 보자!', '천천히 생각해도 괜찮아!', '끝까지 읽어 보자!', '잘하고 있어, 계속 가자!'];
+
+  function gemPath(i) {
+    if (!GEM) return '../' + GEM_BASE + 'g07.svg';
+    var g = GEM[((i % GEM.length) + GEM.length) % GEM.length];
+    return '../' + GEM_BASE + g.img;
+  }
+
+  /** 문제마다 응원하는 젬링즈 두 마리를 바꾼다 */
+  function renderCheer() {
+    var a = $('cheerA');
+    var b = $('cheerB');
+    var line = $('cheerLine');
+    if (a) a.src = gemPath(state.qIndex + state.dayIndex * 3);
+    if (b) b.src = gemPath(state.qIndex + state.dayIndex * 3 + 5);
+    if (line) line.textContent = GEM_CHEERS[(state.qIndex + state.dayIndex) % GEM_CHEERS.length];
+  }
 
   /* ---------- 저장 기록 ---------- */
   function loadScores() {
@@ -733,7 +786,7 @@
       $('todayKicker').textContent = '별 5개 다 모았어!';
       $('todayTitle').textContent = '5일을 모두 끝냈어요';
       $('todayMeta').hidden = true;
-      $('todayChu').src = 'img/chu_happy.png';
+      $('todayChu').src = '../assets/gemlings/badge.svg';
       $('btnStart').textContent = 'Day 1부터 다시 풀기';
       card.dataset.day = '0';
     } else {
@@ -741,7 +794,7 @@
       $('todayKicker').textContent = '오늘은 Day ' + day.day + '!';
       $('todayTitle').textContent = day.title;
       $('todayMeta').hidden = false;
-      $('todayChu').src = 'img/chu_happy.png';
+      $('todayChu').src = '../assets/gemlings/badge.svg';
       $('btnStart').textContent = '시작하기';
       card.dataset.day = String(ti);
     }
@@ -869,6 +922,7 @@
     if (q.visual) { vbox.innerHTML = q.visual; vbox.hidden = false; }
     else { vbox.innerHTML = ''; vbox.hidden = true; }
     $('qFeedback').hidden = true;
+    renderCheer();
 
     var box = $('qChoices');
     box.innerHTML = '';
@@ -911,7 +965,7 @@
 
     var verdict = $('qVerdict');
     verdict.className = 'verdict ' + (correct ? 'ok' : 'no');
-    verdict.innerHTML = '<img src="img/' + (correct ? 'chu_happy' : 'chu_idle') + '.png" alt="" />' +
+    verdict.innerHTML = '<img src="' + gemPath(state.qIndex + (correct ? 0 : 6)) + '" alt="" />' +
       '<span>' + (correct ? '정답이에요! 잘했어요.' : '아쉬워요. 정답은 ' + (q.answer + 1) + '번이에요.') + '</span>';
     $('qExp').textContent = q.exp;
     $('btnNext').textContent = state.qIndex + 1 < DATA.days[state.dayIndex].items.length ? '다음 문제 →' : '결과 보기';
@@ -965,7 +1019,7 @@
         : '별 ' + DATA.days.filter(function (d) { return !!scores[d.day]; }).length + '개를 모았어요';
       $('doneStamp').innerHTML = '참 잘<br>했어요';
     }
-    $('doneMascot').src = 'img/chu_happy.png';
+    $('doneMascot').src = '../assets/gemlings/badge.svg';
 
     $('btnNextDay').hidden = !nextDay && !allDone;
     $('btnNextDay').textContent = allDone ? 'Day 1부터 다시 풀기' : (nextDay ? 'Day ' + nextDay.day + '도 풀기' : '');
@@ -1071,7 +1125,7 @@
   function showSet() {
     var gLabel = GRADE_LABEL;
     var bLabel = BAND_NAMES[BAND - 1];
-    document.title = '츄츄몽 5일 100문제 · ' + gLabel + ' ' + bLabel;
+    document.title = '젬링즈 5일 100문제 · ' + gLabel + ' ' + bLabel;
     $('setChip').textContent = gLabel + ' · ' + bLabel;
     $('setRange').textContent = (DATA && DATA.levelName) || '';
     $('setRange').title = (DATA && DATA.range) || '';
@@ -1103,7 +1157,7 @@
   var gRaw = String(params.get('grade') || '1');
   var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
   var s = document.createElement('script');
-  s.src = 'data/' + key + '.js?v=20';
+  s.src = 'data/' + key + '.js?v=26';
   s.onload = function () {
     var sets = window.PRACTICE_SETS || {};
     window.__bootPractice(sets[key] || null);
