@@ -11,11 +11,18 @@ def mul2(a, b):
 
 def divr(a, b):
     qv, rv = divmod(a, b)
-    return q("calc", f"{a} ÷ {b}의 몫과 나머지는?", f"몫 {qv}, 나머지 {rv}",
-             [f"몫 {qv + 1}, 나머지 {rv}", f"몫 {qv}, 나머지 {rv + 1}", f"몫 {qv - 1}, 나머지 {rv + 1}"],
+    cands = [(qv + 1, rv), (qv - 1, rv), (qv, rv + 1), (qv, rv - 1), (qv + 1, rv + 1), (qv - 1, rv - 1)]
+    wrongs = []
+    for q2, r2 in cands:
+        if q2 < 1 or not (0 <= r2 < b) or (q2, r2) == (qv, rv):
+            continue
+        text = f"몫 {q2}, 나머지 {r2}"
+        if text not in wrongs:
+            wrongs.append(text)
+        if len(wrongs) == 3:
+            break
+    return q("calc", f"{a} ÷ {b}의 몫과 나머지는?", f"몫 {qv}, 나머지 {rv}", wrongs,
              f"{b} × {qv} = {b * qv}, {a} - {b * qv} = {rv}이라서 몫은 {qv}, 나머지는 {rv}예요.", None)
-
-
 days = []
 
 # ── Day 1: 몫과 나머지 추론

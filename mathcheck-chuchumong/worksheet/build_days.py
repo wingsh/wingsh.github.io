@@ -127,6 +127,32 @@ def eq_problems(text):
     return out
 
 
+DIVIDEND_RE = re.compile(r"(\d+)\s*÷\s*(\d+)")
+QR_RE = re.compile(r"몫\s*(\d+)\s*,\s*나머지\s*(\d+)")
+
+
+def division_problems(prompt, correct, choices):
+    """'몫 q, 나머지 r' 문제: 몫·나머지가 맞는지, 보기의 나머지가 나누는 수보다 작은지."""
+    out = []
+    m = DIVIDEND_RE.search(prompt)
+    if not m:
+        return out
+    a, b = int(m.group(1)), int(m.group(2))
+    cm = QR_RE.search(str(correct))
+    if not cm:
+        return out
+    q, r = int(cm.group(1)), int(cm.group(2))
+    if q * b + r != a:
+        out.append(f"몫·나머지 불일치: {a}÷{b} = 몫 {q}, 나머지 {r}")
+    if r >= b:
+        out.append(f"나머지 {r}가 나누는 수 {b}보다 크거나 같음")
+    for ch in choices:
+        om = QR_RE.search(str(ch))
+        if om and int(om.group(2)) >= b:
+            out.append(f"보기 '{ch}'의 나머지가 나누는 수 {b}보다 크거나 같음")
+    return out
+
+
 def num_of(text):
     m = NUM_RE.search(str(text))
     return int(m.group()) if m else None
@@ -310,6 +336,8 @@ def build_set(key, grade, band, data):
                     errors.append(f"{qid}: 조사 표기 {p} — {text}")
                 for p in range_problems(text, grade, band) + eq_problems(text):
                     errors.append(f"{qid}: {p} — {text}")
+            for p in division_problems(prompt, correct, choices):
+                errors.append(f"{qid}: {p}")
             for text in choices:
                 for p in josa_problems(text):
                     errors.append(f"{qid}: 조사 표기 {p} — {text}")
