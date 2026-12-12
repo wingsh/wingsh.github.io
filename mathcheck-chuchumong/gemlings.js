@@ -19,7 +19,7 @@ const GEMLING_THEME = { accent: '#7c5cd6', tint: '#f2eeff' };
 
 const GEMLINGS = [
   {
-    id: 'g01', name: '루비', accent: '#E0435F', img: 'g01.svg',
+    id: 'g01', name: '루비', accent: '#E0435F', img: '2-g01.png',
     lines: {
       idle: '같이 풀어 보자!',
       think: '천천히 생각해도 괜찮아!',
@@ -28,7 +28,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g02', name: '카넬리안', accent: '#F0714E', img: 'g02.svg',
+    id: 'g02', name: '카넬리안', accent: '#F0714E', img: '3-g02.png',
     lines: {
       idle: '한 문제씩 가 보자!',
       think: '문제를 끝까지 읽어 보자!',
@@ -37,7 +37,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g03', name: '토파즈', accent: '#E5A61C', img: 'g03.svg',
+    id: 'g03', name: '토파즈', accent: '#E5A61C', img: '4-g03.png',
     lines: {
       idle: '반가워! 같이 시작해 볼까?',
       think: '조건을 하나씩 짚어 보자!',
@@ -46,7 +46,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g04', name: '페리도트', accent: '#77B02E', img: 'g04.svg',
+    id: 'g04', name: '페리도트', accent: '#77B02E', img: '5-g04.png',
     lines: {
       idle: '천천히, 정확하게!',
       think: '식을 세우기 전에 한 번 더 읽자!',
@@ -55,7 +55,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g05', name: '에메랄드', accent: '#2E9E6B', img: 'g05.svg',
+    id: 'g05', name: '에메랄드', accent: '#2E9E6B', img: '6-g05.png',
     lines: {
       idle: '끝까지 가면 다 이겨!',
       think: '숫자부터 찾아볼까?',
@@ -64,7 +64,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g06', name: '아쿠아마린', accent: '#2FA8B8', img: 'g06.svg',
+    id: 'g06', name: '아쿠아마린', accent: '#2FA8B8', img: '7-g06.png',
     lines: {
       idle: '물처럼 차분하게 풀어 보자!',
       think: '식이 맞는지 한 번 더!',
@@ -73,7 +73,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g07', name: '사파이어', accent: '#3E6FD9', img: 'g07.svg',
+    id: 'g07', name: '사파이어', accent: '#3E6FD9', img: '8-g07.png',
     lines: {
       idle: '집중해서 가 보자!',
       think: '무엇을 구하는지 먼저 보자!',
@@ -82,7 +82,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g08', name: '라피스', accent: '#4B4FC0', img: 'g08.svg',
+    id: 'g08', name: '라피스', accent: '#4B4FC0', img: '9-g08.png',
     lines: {
       idle: '차분히 풀어 보자!',
       think: '어려운 문제일수록 천천히!',
@@ -91,7 +91,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g09', name: '아메지스트', accent: '#8B5CD6', img: 'g09.svg',
+    id: 'g09', name: '아메지스트', accent: '#8B5CD6', img: '10-g09.png',
     lines: {
       idle: '같이 있으니까 든든하지?',
       think: '생각이 길어져도 괜찮아!',
@@ -100,7 +100,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g10', name: '로즈쿼츠', accent: '#DE7BA6', img: 'g10.svg',
+    id: 'g10', name: '로즈쿼츠', accent: '#DE7BA6', img: '11-g10.png',
     lines: {
       idle: '편하게 풀어 보자!',
       think: '서두르지 않아도 돼!',
@@ -109,7 +109,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g11', name: '오닉스', accent: '#5C5670', img: 'g11.svg',
+    id: 'g11', name: '오닉스', accent: '#5C5670', img: '12-g11.png',
     lines: {
       idle: '집중 모드 시작!',
       think: '한 줄씩 따라가 보자!',
@@ -118,7 +118,7 @@ const GEMLINGS = [
     }
   },
   {
-    id: 'g12', name: '오팔', accent: '#B98BC9', img: 'g12.svg',
+    id: 'g12', name: '오팔', accent: '#B98BC9', img: '13-g12.png',
     lines: {
       idle: '반짝이는 답을 찾아보자!',
       think: '힌트가 숨어 있을지도!',
@@ -130,11 +130,11 @@ const GEMLINGS = [
 
 /* 단체 그림·공용 그림 — 새 디자인 파일명으로 바꾸면 화면 전체에 반영된다 */
 const GEMLINGS_GROUP = {
-  banner: 'group.svg',
-  cheer: 'cheer.svg',
-  badge: 'badge.svg',
-  flag: 'flag.svg',
-  og: 'og-gemlings-group.png'
+  banner: '14-group.png',
+  cheer: '15-cheer.png',
+  badge: '16-badge.png',
+  flag: '17-flag.png',
+  og: '18-og-gemlings-main-trio.png'
 };
 
 function gemlingImg(gemling) {
