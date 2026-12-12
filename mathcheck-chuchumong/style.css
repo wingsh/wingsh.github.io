@@ -1469,3 +1469,315 @@ select:focus {
     width: 100%;
   }
 }
+
+/* ============ v19: 7세·24/30문항·그림 문제·5단 리포트 ============ */
+
+/* 7세 버튼: 좁은 화면에서는 한 줄 전체, 6학년 버튼은 2열×3행 그대로 */
+.grade-tabs .grade-btn-k7 {
+  grid-column: 1 / -1;
+  font-weight: 800;
+}
+
+@media (min-width: 520px) {
+  .grade-tabs .grade-btn-k7 {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 900px) {
+  .grade-tabs {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .grade-tabs .grade-btn-k7 {
+    grid-column: auto;
+  }
+}
+
+.intro-note {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--tint);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.q-read-note {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* 그림(SVG) 문제 */
+.question-visual {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fbfcff;
+  border: 1px solid var(--border);
+}
+
+.question-visual svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+/* 보기가 그림 카드인 경우 */
+.choices-grid.has-pictures .choice-btn {
+  align-items: center;
+}
+
+.choice-pic {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+}
+
+.choice-pic svg {
+  width: 100%;
+  height: 100%;
+}
+
+.choices-grid.is-k7 .choice-btn {
+  padding: 16px 14px;
+  font-size: 1.06rem;
+  min-height: 62px;
+  border-radius: 16px;
+}
+
+.choices-grid.is-k7 .choice-num {
+  width: 30px;
+  height: 30px;
+  font-size: 0.95rem;
+}
+
+/* 중간 쉬기 */
+.break-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 32px 20px;
+}
+
+.break-card .mascot-img {
+  width: min(180px, 46vw);
+  height: min(180px, 46vw);
+}
+
+.break-line {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 리포트 5단 구조 */
+.step-kicker {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.stagepos-scoreline {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stagepos-areas {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.stagepos-sub {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.area-row {
+  grid-template-columns: 82px 1fr auto;
+  gap: 10px;
+}
+
+.area-row .area-value {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.area-row .area-value b {
+  color: var(--accent);
+}
+
+.evidence-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.evidence-list li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f7f9fc;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.evidence-list li b {
+  flex: 0 0 auto;
+  font-weight: 800;
+}
+
+.evidence-list li span {
+  color: var(--muted);
+}
+
+.wrong-list li {
+  background: #fff8f0;
+}
+
+.wrong-list li.pattern-note {
+  background: var(--tint);
+}
+
+.wrong-list li.pattern-note span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tip-list {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.tip-list li strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.tip-list li span {
+  color: var(--muted);
+}
+
+.check-list {
+  padding-left: 20px;
+}
+
+.check-list li {
+  color: var(--ink);
+}
+
+@media (max-width: 420px) {
+  .area-row {
+    grid-template-columns: 66px 1fr auto;
+    font-size: 0.82rem;
+  }
+
+  .question-visual {
+    padding: 8px;
+  }
+}
+
+/* ---------- 최종 추천 화면: 단계 설명 + 5일 맞춤 문제집 시작 ---------- */
+.btn-block {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.start-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+  text-align: center;
+  margin-top: 4px;
+  background: linear-gradient(135deg, var(--tint), #fff);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+
+.start-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.start-desc b {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.start-go {
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.start-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.practice-hint {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+  word-break: keep-all;
+}
+
+@media (max-width: 420px) {
+  .start-go {
+    font-size: 0.95rem;
+  }
+}

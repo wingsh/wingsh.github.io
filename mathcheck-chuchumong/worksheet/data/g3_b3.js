@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "38 × 7 = ?",
+     "visual": "",
      "choices": [
       "268",
       "265",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "56 × 4 = ?",
+     "visual": "",
      "choices": [
       "225",
       "224",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "432 + 289 = ?",
+     "visual": "",
      "choices": [
       "723",
       "722",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "800 - 457 = ?",
+     "visual": "",
      "choices": [
       "343",
       "342",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "85 ÷ 6의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 13, 나머지 1",
       "몫 14, 나머지 1",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "73 ÷ 4의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 19, 나머지 1",
       "몫 18, 나머지 2",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/5와 2/5 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "2/5",
       "둘이 같아요",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/2과 1/3 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "1/3",
       "1/2",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/4과 2/4 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "둘이 같아요",
       "2/4",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "분모가 같은 두 분수 5/8과 7/8 중에서 작은 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "비교할 수 없어요",
       "둘이 같아요",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/3과 1/6 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "비교할 수 없어요",
       "둘이 같아요",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "피자 1/2을 먹은 사람과 2/4을 먹은 사람 중 더 많이 먹은 사람은 누구일까요?",
+     "visual": "",
      "choices": [
       "두 사람이 같아요",
       "1/2을 먹은 사람",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사과 1/5을 먹었어요. 먹고 남은 양은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "4/5",
       "3/5",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 3/7 L를 마셨어요. 남은 우유는 몇 L일까요?",
+     "visual": "",
      "choices": [
       "2/7 L",
       "5/7 L",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "빵을 8조각으로 나누어 3조각을 먹었어요. 남은 빵은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "5/5",
       "3/8",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1/6이 5개 모이면 얼마일까요?",
+     "visual": "",
      "choices": [
       "6/5",
       "5/6",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "분모가 5인 분수 중에서 3/5보다 크고 1보다 작은 분수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "1/5",
       "2/5",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/2, 1/4, 1/8을 큰 것부터 차례로 늘어놓으면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "1/4, 1/2, 1/8",
       "1/2, 1/4, 1/8",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "전체의 1/4이 5개인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "19",
       "20",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "지름이 30cm인 원의 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "60cm",
       "30cm",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.3 + 0.4 = ?",
+     "visual": "",
      "choices": [
       "1.7",
       "0.6",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.2 + 0.5 = ?",
+     "visual": "",
      "choices": [
       "1.7",
       "2.7",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.9 - 0.4 = ?",
+     "visual": "",
      "choices": [
       "0.6",
       "1.5",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2.5 - 1.3 = ?",
+     "visual": "",
      "choices": [
       "1.1",
       "1.2",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "43 × 6 = ?",
+     "visual": "",
      "choices": [
       "258",
       "260",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "700 - 268 = ?",
+     "visual": "",
      "choices": [
       "431",
       "434",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.1이 7개인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.17",
       "0.07",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.4는 0.1이 몇 개인 수일까요?",
+     "visual": "",
      "choices": [
       "4개",
       "3개",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1.3은 1과 얼마가 모인 수일까요?",
+     "visual": "",
      "choices": [
       "1.3",
       "0.13",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.8과 1.1 중에서 더 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "비교할 수 없어요",
       "0.8",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2.6과 2.4 중에서 더 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "둘이 같아요",
       "2.6",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물을 0.6L 마시고 0.3L를 더 마셨어요. 마신 물의 양은 몇 L일까요?",
+     "visual": "",
      "choices": [
       "0.4L",
       "1.9L",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "줄넘기를 1.2m 뛰고 이어서 0.7m를 더 뛰었어요. 뛴 거리는 모두 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2.9m",
       "0.5m",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 1.5L 중에서 0.8L를 마셨어요. 남은 양은 몇 L일까요?",
+     "visual": "",
      "choices": [
       "2.3L",
       "0.6L",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "색 테이프가 2.3m 있어요. 1.6m를 사용하면 남은 길이는 몇 m일까요?",
+     "visual": "",
      "choices": [
       "0.8m",
       "0.9m",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책상 길이가 1.4m, 의자 높이가 0.6m예요. 두 길이의 합은 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2.10m",
       "1.10m",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.1씩 커지는 수 0.7, 0.8, 0.9 다음에 오는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.10",
       "1.9",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1보다 작은 소수 중에서 0.1씩 커질 때 0.7보다 큰 수 중 가장 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.7",
       "0.9",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.4 + 0.5와 1.0 - 0.1 중에서 더 큰 값은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "둘 다 0.9로 같아요",
       "0.4 + 0.5가 커요",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.3이 몇 개 모이면 1.2가 될까요?",
+     "visual": "",
      "choices": [
       "5개",
       "3개",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "67 × 5 = ?",
+     "visual": "",
      "choices": [
       "337",
       "334",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "84 × 3 = ?",
+     "visual": "",
      "choices": [
       "252",
       "251",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "546 + 378 = ?",
+     "visual": "",
      "choices": [
       "926",
       "925",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "901 - 458 = ?",
+     "visual": "",
      "choices": [
       "443",
       "442",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "94 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 14, 나머지 3",
       "몫 12, 나머지 3",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "60 ÷ 8의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 6, 나머지 5",
       "몫 7, 나머지 5",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원의 반지름은 무엇일까요?",
+     "visual": "",
      "choices": [
       "원의 둘레 길이",
       "원을 가로지르는 가장 긴 선분",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원의 지름은 반지름의 몇 배일까요?",
+     "visual": "",
      "choices": [
       "3배",
       "4배",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "반지름이 4cm인 원의 지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "4cm",
       "16cm",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "지름이 12cm인 원의 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "24cm",
       "6cm",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원의 중심은 어떤 점일까요?",
+     "visual": "",
      "choices": [
       "원 위의 점",
       "원의 한가운데 점",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름이 7cm인 원 모양 종이의 지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "7cm",
       "3.5cm",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지름이 20cm인 원의 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "5cm",
       "40cm",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름이 3cm인 원 2개를 나란히 놓았어요. 두 원의 지름을 합하면 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "24cm",
       "9cm",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "원 모양 시계의 반지름이 9cm예요. 지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "4.5cm",
       "27cm",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지름이 16cm인 원의 반지름과 지름을 더하면 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "32cm",
       "8cm",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "반지름이 5cm인 원의 지름은 반지름보다 몇 cm 더 길까요?",
+     "visual": "",
      "choices": [
       "2cm",
       "5cm",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "한 원의 반지름이 6cm예요. 같은 원의 지름을 3개 이으면 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "18cm",
       "12cm",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "원의 지름 2개를 이으면 반지름 몇 개를 이은 것과 같을까요?",
+     "visual": "",
      "choices": [
       "3개",
       "8개",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "반지름이 2cm 5mm인 원의 지름은 몇 cm 몇 mm일까요?",
+     "visual": "",
      "choices": [
       "5cm 5mm",
       "5cm",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "75 × 4 = ?",
+     "visual": "",
      "choices": [
       "300",
       "301",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "92 × 3 = ?",
+     "visual": "",
      "choices": [
       "276",
       "275",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "88 ÷ 6의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 13, 나머지 4",
       "몫 15, 나머지 4",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "57 ÷ 8의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 7, 나머지 1",
       "몫 8, 나머지 1",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1200 - 654 = ?",
+     "visual": "",
      "choices": [
       "547",
       "546",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.6 + 0.7 = ?",
+     "visual": "",
      "choices": [
       "1.3",
       "0.13",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1L는 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "1001",
       "1002",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1kg은 몇 g일까요?",
+     "visual": "",
      "choices": [
       "999",
       "1001",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2L 500mL는 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "2501",
       "2500",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3000mL는 몇 L일까요?",
+     "visual": "",
      "choices": [
       "4",
       "2",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1kg 200g은 몇 g일까요?",
+     "visual": "",
      "choices": [
       "1201",
       "1200",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "주스 1L 200mL와 800mL를 모두 따르면 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "2000mL",
       "1000mL",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 3L 중에서 1L 400mL를 사용했어요. 남은 물은 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "1600mL",
       "600mL",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "쌀 2kg 500g과 1kg 700g을 합하면 몇 g일까요?",
+     "visual": "",
      "choices": [
       "4100g",
       "3200g",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게가 5kg인 상자를 4개 옮겼어요. 모두 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "16kg",
       "20kg",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 500mL짜리 6개는 모두 몇 L일까요?",
+     "visual": "",
      "choices": [
       "6L",
       "4L",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1L 들이 병에 250mL씩 몇 번 부으면 가득 찰까요?",
+     "visual": "",
      "choices": [
       "8번",
       "4번",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "무게가 300g인 물건 몇 개를 모으면 3kg이 될까요?",
+     "visual": "",
      "choices": [
       "100개",
       "10개",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "물 2L 500mL를 5명에게 똑같이 나누면 한 명은 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "600mL",
       "400mL",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1kg 500g과 500g을 더하면 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "1kg",
       "2kg",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "58 × 6 = ?",
+     "visual": "",
      "choices": [
       "348",
       "347",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "76 × 8 = ?",
+     "visual": "",
      "choices": [
       "607",
       "608",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "398 + 465 = ?",
+     "visual": "",
      "choices": [
       "865",
       "864",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 487 = ?",
+     "visual": "",
      "choices": [
       "514",
       "513",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "89 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 11, 나머지 5",
       "몫 12, 나머지 5",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.4 - 0.6 = ?",
+     "visual": "",
      "choices": [
       "0.9",
       "0.8",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.9는 0.1이 몇 개인 수일까요?",
+     "visual": "",
      "choices": [
       "19개",
       "9개",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/8과 6/8 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "3/8",
       "6/8",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "반지름이 8cm인 원의 지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "16cm",
       "4cm",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1L 800mL는 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "1802",
       "1801",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.1이 12개인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "12",
       "1.12",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 1.2L와 0.9L를 합하면 몇 L일까요?",
+     "visual": "",
      "choices": [
       "2.1L",
       "1.11L",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "케이크 3/8을 먹고 2/8을 더 먹었어요. 먹은 양은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "5/16",
       "6/8",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 5L를 4명이 똑같이 나누면 한 명은 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "1250mL",
       "1300mL",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게 1kg 300g의 물건을 2개 사면 몇 g일까요?",
+     "visual": "",
      "choices": [
       "2600g",
       "2500g",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름이 5cm인 원 모양 판 3개의 지름을 모두 더하면 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "45cm",
       "15cm",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.3, 0.6, 0.9 다음에 오는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1.1",
       "1.2",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/2과 3/4 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "둘이 같아요",
       "비교할 수 없어요",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "들이가 1L 500mL인 병에 300mL씩 부으면 몇 번 부어야 가득 찰까요?",
+     "visual": "",
      "choices": [
       "6번",
       "5번",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g3_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "지름이 24cm인 원의 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "48cm",
       "6cm",

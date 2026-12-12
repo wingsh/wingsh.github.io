@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6 × 7 + 28 = ?",
+     "visual": "",
      "choices": [
       "69",
       "72",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 × 8 - 35 = ?",
+     "visual": "",
      "choices": [
       "36",
       "39",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "478 + 265 = ?",
+     "visual": "",
      "choices": [
       "742",
       "745",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "802 - 476 = ?",
+     "visual": "",
      "choices": [
       "327",
       "326",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 × 4 + 8 × 3 = ?",
+     "visual": "",
      "choices": [
       "53",
       "52",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 6 × 9 = ?",
+     "visual": "",
      "choices": [
       "948",
       "946",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "곱셈과 덧셈이 섞인 식 4 + 7 × 3에서 먼저 계산할 것은 무엇일까요?",
+     "visual": "",
      "choices": [
       "아무거나 먼저 해요",
       "4 + 7을 먼저 계산해요",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "8 × 6 - 8 × 2는 8 × □와 같아요. □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "6",
       "4",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "500 - 245 + 130은 얼마일까요?",
+     "visual": "",
      "choices": [
       "386",
       "384",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ × 7 + 15 = 50일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "4",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "6 × 9와 9 × 6의 답이 같은 까닭은 무엇일까요?",
+     "visual": "",
      "choices": [
       "0이 있어서",
       "6과 9가 같아서",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 8개씩 7상자를 사고 15개를 더 샀어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "72개",
       "56개",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "9개씩 6묶음에서 27개를 쓰면 남는 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "27개",
       "54개",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 4명이 한 조로 9조를 만들고 12명이 더 왔어요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "48명",
       "36명",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 7개씩 8봉지 중 3봉지를 친구에게 주면 남은 사탕은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "34개",
       "56개",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책 345권과 267권이 있어요. 198권을 빌려주면 남은 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "415권",
       "414권",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합은 900이고 한 수가 427이에요. 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "474",
       "473",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 2, 5, 11, 23, □",
+     "visual": "",
      "choices": [
       "47",
       "48",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 8을 곱하고 24를 빼면 48이 돼요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "10",
       "9",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수를 3개 더했더니 100이에요. 첫째가 27, 둘째가 38일 때 셋째는 얼마일까요?",
+     "visual": "",
      "choices": [
       "35",
       "36",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 × 6 = ?",
+     "visual": "",
      "choices": [
       "41",
       "42",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 × 4 = ?",
+     "visual": "",
      "choices": [
       "33",
       "31",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 × 7 - 18 = ?",
+     "visual": "",
      "choices": [
       "46",
       "45",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "385 + 267 = ?",
+     "visual": "",
      "choices": [
       "652",
       "651",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "700 - 248 = ?",
+     "visual": "",
      "choices": [
       "452",
       "451",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6 × 8 + 6 × 2 = ?",
+     "visual": "",
      "choices": [
       "60",
       "59",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "바닥에 쌓기나무를 5개 놓고 그 위에 3개를 쌓았어요. 쌓기나무는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "8",
       "10",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "쌓기나무가 2층으로 쌓여 있어요. 1층에 6개, 2층에 4개면 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "12",
       "9",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1층에 8개, 2층에 5개, 3층에 2개가 쌓여 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "17",
       "15",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "똑같은 쌓기나무 12개로 1층에 5개를 놓았어요. 남은 나무로 2층을 만들면 몇 개를 놓을 수 있을까요?",
+     "visual": "",
      "choices": [
       "6",
       "9",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정육면체 모양 쌓기나무를 3개 일렬로 붙이면 겉으로 보이는 면은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "16개",
       "14개",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "쌓기나무를 한 층에 6개씩 4층으로 쌓았어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "25개",
       "24개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "쌓기나무 30개로 1층에 12개를 놓았어요. 2층에 10개를 놓으면 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "7개",
       "9개",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "상자에 쌓기나무가 8개씩 5상자 있어요. 9개를 꺼내면 남은 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "30개",
       "32개",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "쌓기나무를 4개씩 7줄로 놓고 3개를 더 얹었어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "32개",
       "31개",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "쌓기나무 45개를 3층으로 똑같이 나누면 한 층에 몇 개씩 놓을 수 있을까요?",
+     "visual": "",
      "choices": [
       "12개",
       "15개",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "쌓기나무를 1층에 9개, 2층에 7개, 3층에 5개 쌓았어요. 규칙대로라면 4층에는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "3",
       "2",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "쌓기나무 2개로 만든 모양이 있어요. 똑같은 모양 4개를 만들려면 쌓기나무는 몇 개가 필요할까요?",
+     "visual": "",
      "choices": [
       "10",
       "7",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "쌓기나무 10개로 만들 수 있는 층 모양 중 1층에 10개를 모두 놓으면 몇 층일까요?",
+     "visual": "",
      "choices": [
       "5층",
       "10층",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "위에서 본 모양이 4칸짜리 한 줄이고 앞에서 본 모양도 4칸짜리 한 줄이에요. 쌓기나무는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "4",
       "6",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 × 9 = ?",
+     "visual": "",
      "choices": [
       "82",
       "80",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6 × 8 = ?",
+     "visual": "",
      "choices": [
       "49",
       "50",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "567 + 289 = ?",
+     "visual": "",
      "choices": [
       "858",
       "855",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "900 - 467 = ?",
+     "visual": "",
      "choices": [
       "432",
       "435",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 × 9 + 8 = ?",
+     "visual": "",
      "choices": [
       "82",
       "80",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "700 - 7 × 6 = ?",
+     "visual": "",
      "choices": [
       "657",
       "658",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 수의 합이 50이고 차가 8이에요. 더 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "31",
       "29",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "어떤 두 자리 수의 십의 자리와 일의 자리의 합은 9이고, 일의 자리가 십의 자리보다 1 커요. 이 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "44",
       "46",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "○ - 29 = 38일 때 ○는 얼마일까요?",
+     "visual": "",
      "choices": [
       "69",
       "66",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "세 수의 합이 100이고 두 수가 34와 29예요. 남은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "38",
       "39",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 4, 9, 19, 39, □",
+     "visual": "",
      "choices": [
       "81",
       "80",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "민수는 지우보다 17장 많은 딱지를 가지고 있고, 둘의 딱지를 합하면 65장이에요. 민수의 딱지는 몇 장일까요?",
+     "visual": "",
      "choices": [
       "24장",
       "42장",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "빵 6개와 음료 7개를 샀어요. 빵은 하나에 80원, 음료는 하나에 50원일 때 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "820원",
       "730원",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 줄에 9명씩 6줄로 서 있고 7명이 더 왔어요. 4명이 가면 몇 명이 남을까요?",
+     "visual": "",
      "choices": [
       "56명",
       "57명",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "전체 200명 중 축구를 좋아하는 사람이 87명, 야구를 좋아하는 사람이 65명이에요. 둘 다 좋아하지 않는 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "48명",
       "49명",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 96개를 한 봉지에 8개씩 담으면 몇 봉지가 될까요?",
+     "visual": "",
      "choices": [
       "11봉지",
       "12봉지",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 1, 2, 6, 24, □",
+     "visual": "",
      "choices": [
       "119",
       "120",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 사람의 나이를 더하면 30살이고, 세 사람의 나이가 1살씩 차이가 나요. 가장 어린 사람은 몇 살일까요?",
+     "visual": "",
      "choices": [
       "10살",
       "11살",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 100, 95, 85, 70, □",
+     "visual": "",
      "choices": [
       "50",
       "49",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "참과 거짓: '사탕은 A에 있다'는 참이고 '사탕은 B에 있다'는 거짓이에요. 사탕은 어디에 있을까요?",
+     "visual": "",
      "choices": [
       "B",
       "둘 다",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 × 7 = ?",
+     "visual": "",
      "choices": [
       "58",
       "56",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 × 9 = ?",
+     "visual": "",
      "choices": [
       "63",
       "62",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5 × 8 + 5 × 4 = ?",
+     "visual": "",
      "choices": [
       "62",
       "61",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 378 - 245 = ?",
+     "visual": "",
      "choices": [
       "376",
       "378",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "694 + 287 = ?",
+     "visual": "",
      "choices": [
       "981",
       "983",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "905 - 638 = ?",
+     "visual": "",
      "choices": [
       "266",
       "269",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "숫자 카드 1, 4, 7로 만들 수 있는 가장 큰 세 자리 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "742",
       "741",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "숫자 카드 1, 4, 7로 만들 수 있는 가장 작은 세 자리 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "147",
       "148",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "숫자 카드 2, 5, 8로 만든 가장 큰 세 자리 수와 가장 작은 세 자리 수의 차이는 얼마일까요?",
+     "visual": "",
      "choices": [
       "594",
       "596",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 100, 90, 81, 73, □",
+     "visual": "",
      "choices": [
       "66",
       "67",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "숫자 카드 3, 6, 9를 한 번씩 써서 만든 수 중에서 가장 큰 수와 가장 작은 수의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "593",
       "596",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "카드가 15장씩 6묶음 있고 27장을 더 샀어요. 카드는 모두 몇 장일까요?",
+     "visual": "",
      "choices": [
       "117장",
       "107장",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "카드 270장을 3묶음으로 똑같이 나누면 한 묶음은 몇 장일까요?",
+     "visual": "",
      "choices": [
       "100장",
       "90장",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "규칙 카드를 1번째에 3장, 2번째에 6장, 3번째에 9장 놓았어요. 7번째에는 몇 장을 놓을까요?",
+     "visual": "",
      "choices": [
       "27장",
       "18장",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "카드 9장씩 6묶음과 5장씩 7묶음이 있어요. 카드는 모두 몇 장일까요?",
+     "visual": "",
      "choices": [
       "88장",
       "90장",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "카드 8장씩 9묶음과 7장씩 4묶음이 있어요. 카드는 모두 몇 장일까요?",
+     "visual": "",
      "choices": [
       "90장",
       "101장",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1, 2, 3, 4, 5 중에서 두 수를 골라 곱했더니 12가 되었어요. 두 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "2와 5",
       "2와 7",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "네 수 2, 4, 8, 16의 규칙으로 다음 수를 구하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "31",
       "34",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 7로 곱했더니 56이 되었어요. 어떤 수에 9를 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "19",
       "17",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 수의 합이 60이고 세 수가 2씩 커져요. 가장 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "22",
       "21",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 × 6 = ?",
+     "visual": "",
      "choices": [
       "56",
       "54",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 × 7 + 7 × 3 = ?",
+     "visual": "",
      "choices": [
       "70",
       "69",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "458 + 376 = ?",
+     "visual": "",
      "choices": [
       "834",
       "836",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 479 = ?",
+     "visual": "",
      "choices": [
       "523",
       "521",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6 × 9 - 6 × 4 = ?",
+     "visual": "",
      "choices": [
       "32",
       "30",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "800 - 245 + 178 = ?",
+     "visual": "",
      "choices": [
       "735",
       "732",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 수의 곱이 48이고 합이 14예요. 두 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "5와 9",
       "6과 8",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 수의 합이 100이고 차가 28이에요. 두 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "63과 37",
       "62와 38",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 3, 7, 15, 31, □",
+     "visual": "",
      "choices": [
       "65",
       "62",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "곱해서 36이 되는 두 한 자리 수의 곱 중에서 두 수의 차가 가장 작은 것은?",
+     "visual": "",
      "choices": [
       "2 × 18",
       "6 × 6",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "숫자 카드 4, 6, 7로 만든 가장 큰 세 자리 수에서 100을 빼면 얼마일까요?",
+     "visual": "",
      "choices": [
       "664",
       "666",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 9개씩 7상자와 8개씩 4상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "95개",
       "96개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1000원으로 370원짜리 과자와 285원짜리 음료를 샀어요. 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "345원",
       "445원",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 9명이 한 모둠으로 8모둠을 만들고 15명이 더 왔어요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "86명",
       "88명",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사과 12개씩 8상자를 팔고 9개를 더 팔았어요. 판 사과는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "105개",
       "104개",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "350장의 사진을 7명이 똑같이 나누면 한 사람은 몇 장일까요?",
+     "visual": "",
      "choices": [
       "40장",
       "50장",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 5, 10, 30, 120, □",
+     "visual": "",
      "choices": [
       "600",
       "601",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 8을 곱하고 45를 더했더니 100이 넘지 않는 가장 큰 수가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "8",
       "7",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합은 84이고 차는 44예요. 두 수는 각각 얼마일까요?",
+     "visual": "",
      "choices": [
       "64와 20",
       "70과 14",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g2_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 수의 합이 90이고 가운데 수가 가장 작은 수보다 10 커요. 가장 큰 수가 40일 때 가장 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "20",
       "21",

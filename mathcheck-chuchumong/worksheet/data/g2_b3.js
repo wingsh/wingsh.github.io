@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "245 + 378 = ?",
+     "visual": "",
      "choices": [
       "623",
       "622",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "456 + 287 = ?",
+     "visual": "",
      "choices": [
       "743",
       "745",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "509 + 296 = ?",
+     "visual": "",
      "choices": [
       "807",
       "804",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "364 + 458 = ?",
+     "visual": "",
      "choices": [
       "823",
       "822",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "628 + 173 = ?",
+     "visual": "",
      "choices": [
       "800",
       "803",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "437 + 285 = ?",
+     "visual": "",
      "choices": [
       "721",
       "722",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "245 + 378에서 십의 자리 4 + 7 = 11이에요. 백의 자리로 올리는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "3",
       "1",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "300 + 400은 얼마일까요?",
+     "visual": "",
      "choices": [
       "701",
       "702",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "999보다 1 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1002",
       "1000",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "458 + □ = 600일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "144",
       "142",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "546과 564 중에서 더 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "550",
       "574",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "도서관에 책이 245권, 378권 더 들어왔어요. 책은 모두 몇 권일까요?",
+     "visual": "",
      "choices": [
       "624권",
       "622권",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "놀이공원에 오전에 456명, 오후에 287명이 왔어요. 하루 동안 온 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "643명",
       "742명",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "공장에서 어제 509개, 오늘 296개를 만들었어요. 이틀 동안 만든 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "805개",
       "804개",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "마을 회관에 364명, 학교에 458명이 모였어요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "821명",
       "822명",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 628개, 다른 상자에 173개가 들어 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "801개",
       "800개",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 285 = 512일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "228",
       "227",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 120, 240, 360, 480, □",
+     "visual": "",
      "choices": [
       "599",
       "602",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 수의 합이 900이고 두 수가 245와 378이에요. 남은 한 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "278",
       "277",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 250을 더했더니 1000보다 137 작은 수가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "613",
       "614",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "623 - 378 = ?",
+     "visual": "",
      "choices": [
       "246",
       "245",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "801 - 456 = ?",
+     "visual": "",
      "choices": [
       "345",
       "346",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "700 - 287 = ?",
+     "visual": "",
      "choices": [
       "412",
       "415",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "925 - 468 = ?",
+     "visual": "",
      "choices": [
       "459",
       "456",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "540 - 273 = ?",
+     "visual": "",
      "choices": [
       "266",
       "267",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 638 = ?",
+     "visual": "",
      "choices": [
       "361",
       "363",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "700 - 287에서 백의 자리에서 빌려 오면 십의 자리는 9가 돼요. 일의 자리는 무엇을 빌려야 할까요?",
+     "visual": "",
      "choices": [
       "십의 자리에서 10을 빌려 와요",
       "빌리지 않아도 돼요",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1000 - 456은 얼마일까요?",
+     "visual": "",
      "choices": [
       "543",
       "546",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "800 - 250은 얼마일까요?",
+     "visual": "",
      "choices": [
       "549",
       "552",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ + 268 = 500일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "234",
       "231",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "900보다 127 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "774",
       "775",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "창고에 상자가 623개 있었어요. 378개를 보냈어요. 남은 상자는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "246개",
       "255개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 801명 중 456명이 먼저 떠났어요. 남은 학생은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "345명",
       "344명",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "저금통에 700원이 있었어요. 287원을 쓰면 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "412원",
       "513원",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책이 925권 있었는데 468권을 빌려주었어요. 남은 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "458권",
       "457권",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "기차에 540명이 탔어요. 273명이 내리면 남은 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "266명",
       "268명",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에서 278을 뺐더니 315가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "592",
       "595",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1000 - 345 - 268은 얼마일까요?",
+     "visual": "",
      "choices": [
       "386",
       "387",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 980, 860, 740, 620, □",
+     "visual": "",
      "choices": [
       "500",
       "499",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 차가 156이고 큰 수가 700이에요. 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "544",
       "546",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "500 - 246 = ?",
+     "visual": "",
      "choices": [
       "253",
       "256",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "378 + 265 = ?",
+     "visual": "",
      "choices": [
       "645",
       "643",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 × 7 = ?",
+     "visual": "",
      "choices": [
       "56",
       "55",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 × 4 = ?",
+     "visual": "",
      "choices": [
       "37",
       "36",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "812 - 574 = ?",
+     "visual": "",
      "choices": [
       "240",
       "237",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "469 + 385 = ?",
+     "visual": "",
      "choices": [
       "853",
       "854",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "다음은 좋아하는 과일을 조사한 표예요. 사과 8명, 귤 5명, 포도 7명, 배 4명일 때 가장 많은 과일은 무엇일까요?",
+     "visual": "",
      "choices": [
       "사과",
       "귤",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "위의 표에서 가장 적은 과일은 무엇이고 몇 명일까요?",
+     "visual": "",
      "choices": [
       "배, 4명",
       "귤, 5명",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "위의 표에서 네 과일을 좋아하는 사람은 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "25",
       "23",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "위의 표에서 사과를 좋아하는 사람은 배를 좋아하는 사람보다 몇 명 더 많을까요?",
+     "visual": "",
      "choices": [
       "6",
       "5",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "위의 표에서 귤과 포도를 좋아하는 사람은 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "13",
       "12",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "그래프에서 빨강 6명, 파랑 9명, 노랑 4명이었어요. 가장 많이 좋아한 색은 무엇이고 몇 명일까요?",
+     "visual": "",
      "choices": [
       "파랑, 8명",
       "노랑, 4명",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "그래프에서 빨강 6명, 파랑 9명, 노랑 4명일 때 모두 몇 명을 조사했을까요?",
+     "visual": "",
      "choices": [
       "19명",
       "20명",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 반 학생 24명 중 수영을 좋아하는 학생이 9명이에요. 그 밖의 학생은 수영을 좋아하지 않아요. 수영을 좋아하지 않는 학생은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "15명",
       "13명",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "표에서 1학년 128명, 2학년 156명, 3학년 142명이 참가했어요. 전체 참가자는 몇 명일까요?",
+     "visual": "",
      "choices": [
       "426명",
       "425명",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "위의 참가자 중 3학년이 1학년보다 몇 명 더 많을까요?",
+     "visual": "",
      "choices": [
       "14명",
       "15명",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "표에서 한 칸이 5명을 나타내요. 막대가 4칸인 항목과 2칸인 항목의 사람 수 차이는 몇 명일까요?",
+     "visual": "",
      "choices": [
       "10",
       "12",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "표의 수를 보고 규칙을 찾아보세요. 1월 120개, 2월 150개, 3월 180개, 4월은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "210",
       "211",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "표에서 전체 100명 중 축구 45명, 야구 30명이에요. 그 밖의 학생은 농구를 좋아할 때 농구를 좋아하는 학생은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "26",
       "25",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "그래프의 막대 하나가 5명을 나타내요. 막대가 6개인 항목의 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "29",
       "31",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 × 9 = ?",
+     "visual": "",
      "choices": [
       "62",
       "65",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 × 8 = ?",
+     "visual": "",
      "choices": [
       "63",
       "66",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6 × 7 = ?",
+     "visual": "",
      "choices": [
       "42",
       "43",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 × 9 = ?",
+     "visual": "",
      "choices": [
       "82",
       "80",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "286 + 347 = ?",
+     "visual": "",
      "choices": [
       "635",
       "632",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "600 - 258 = ?",
+     "visual": "",
      "choices": [
       "341",
       "344",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "한 상자에 8개씩 6상자면 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "47",
       "49",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "7 × 8은 7 × 9보다 얼마나 작을까요?",
+     "visual": "",
      "choices": [
       "8",
       "7",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "9 × □ = 72일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "7",
       "9",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "6 × 8과 8 × 6의 답은 서로 같을까요?",
+     "visual": "",
      "choices": [
       "달라요, 8 × 6이 커요",
       "같아요, 둘 다 42예요",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "4 × 7 + 4 × 3은 4 × □와 같아요. □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "9",
       "10",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 줄에 7명씩 8줄로 서 있어요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "54명",
       "48명",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "초콜릿이 한 봉지에 9개씩 7봉지 있어요. 그중 15개를 먹으면 남은 초콜릿은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "47개",
       "49개",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 8명이 한 모둠이에요. 6모둠이면 학생은 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "46명",
       "50명",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 개에 7개씩 든 봉지를 9봉지 샀어요. 3개를 흘리면 남은 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "61개",
       "60개",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 6개씩 8봉지와 4개를 더 받았어요. 사탕은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "53개",
       "52개",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "5 × 6에 1을 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "31",
       "32",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 7을 곱했더니 63이 되었어요. 어떤 수에 5를 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "13",
       "14",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 8, 16, 24, 32, □",
+     "visual": "",
      "choices": [
       "41",
       "40",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "곱셈구구에서 답이 36인 곱을 두 가지 쓰면 4 × 9와 무엇일까요?",
+     "visual": "",
      "choices": [
       "7 × 5",
       "5 × 7",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "374 + 258 = ?",
+     "visual": "",
      "choices": [
       "633",
       "631",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "902 - 467 = ?",
+     "visual": "",
      "choices": [
       "437",
       "435",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 × 6 = ?",
+     "visual": "",
      "choices": [
       "50",
       "47",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 × 7 = ?",
+     "visual": "",
      "choices": [
       "51",
       "50",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 633 = ?",
+     "visual": "",
      "choices": [
       "366",
       "369",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "586 + 279 = ?",
+     "visual": "",
      "choices": [
       "864",
       "866",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "850 - 275 + 168은 얼마일까요?",
+     "visual": "",
      "choices": [
       "745",
       "743",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "7 × 8 + 6 × 5는 얼마일까요?",
+     "visual": "",
      "choices": [
       "87",
       "85",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1000 - 248 - 367은 얼마일까요?",
+     "visual": "",
      "choices": [
       "385",
       "386",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ × 8 = 72일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "8",
       "11",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "345 + □ = 800일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "455",
       "454",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "표에서 1반 345개, 2반 287개, 3반 298개를 모았어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "931개",
       "929개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "위에서 1반이 3반보다 몇 개 더 모았을까요?",
+     "visual": "",
      "choices": [
       "47개",
       "37개",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 9개씩 8상자를 만들고 12개를 더 만들면 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "72개",
       "83개",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 6명이 한 조가 되어 7조를 만들면 몇 명이 필요할까요?",
+     "visual": "",
      "choices": [
       "42명",
       "41명",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "700원 중 258원을 쓰고 145원을 다시 받았어요. 지금 가진 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "587원",
       "588원",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 300, 350, 400, 450, □",
+     "visual": "",
      "choices": [
       "501",
       "502",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합은 800이고 차는 164예요. 더 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "483",
       "482",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 6을 곱하고 28을 더했더니 100이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "12",
       "13",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g2_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "표의 값이 4월에 100개, 5월에 20개 늘고, 6월에 20개 줄었어요. 6월은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "100",
       "99",

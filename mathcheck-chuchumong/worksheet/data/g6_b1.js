@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3 ÷ 1/2 = ?",
+     "visual": "",
      "choices": [
       "5",
       "1/6",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6 ÷ 3/4 = ?",
+     "visual": "",
      "choices": [
       "9",
       "1/8",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2/3 ÷ 4 = ?",
+     "visual": "",
      "choices": [
       "8/3",
       "1/6",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "4/5 ÷ 2 = ?",
+     "visual": "",
      "choices": [
       "4/10",
       "8/5",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3/8 ÷ 3 = ?",
+     "visual": "",
      "choices": [
       "9/8",
       "1/8",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5 ÷ 2/3 = ?",
+     "visual": "",
      "choices": [
       "15/2",
       "3과 1/3",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "분수로 나누는 것은 무엇을 곱하는 것과 같을까요?",
+     "visual": "",
      "choices": [
       "분자만 바꾼 수",
       "그 분수",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "4 ÷ 2/5를 곱셈으로 바꾸면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "2/5 × 4",
       "4 × 5/2",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/4 ÷ 1/2의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "2/3",
       "1/2",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/2로 나누면 원래 수의 몇 배가 될까요?",
+     "visual": "",
      "choices": [
       "2배",
       "4배",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5/6 ÷ 1/6의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "7",
       "5",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 3L를 한 컵에 1/2L씩 담으면 몇 컵이 될까요?",
+     "visual": "",
      "choices": [
       "3컵",
       "6컵",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "케이크 6개를 한 봉지에 3/4개씩 담으면 몇 봉지가 될까요?",
+     "visual": "",
      "choices": [
       "4봉지",
       "18봉지",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "리본 4/5m를 2명에게 똑같이 나누면 한 명이 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2/5m",
       "8/5m",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 3/8L를 3컵에 똑같이 나누면 한 컵에 몇 L일까요?",
+     "visual": "",
      "choices": [
       "3/24L",
       "1/8L",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 5L를 2/3L짜리 병에 담으면 몇 병이 될까요?",
+     "visual": "",
      "choices": [
       "10/3병",
       "15병",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/2 ÷ 1/4의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "3",
       "1",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "2/3 ÷ 4/9의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/2",
       "8/27",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ ÷ 1/3 = 6일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "2",
       "3",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3/5 ÷ 3/5의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "3",
       "1",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7.2 ÷ 3 = ?",
+     "visual": "",
      "choices": [
       "2.3",
       "0.24",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "12.6 ÷ 6 = ?",
+     "visual": "",
      "choices": [
       "2.1",
       "0.21",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5.4 ÷ 2 = ?",
+     "visual": "",
      "choices": [
       "0.27",
       "27",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8.4 ÷ 7 = ?",
+     "visual": "",
      "choices": [
       "1.1",
       "0.12",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9.5 ÷ 5 = ?",
+     "visual": "",
      "choices": [
       "1.8",
       "0.19",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "14.4 ÷ 12 = ?",
+     "visual": "",
      "choices": [
       "1.1",
       "1.2",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "7.2 ÷ 3에서 72 ÷ 3을 먼저 계산하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "24",
       "23",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "소수를 자연수로 나눌 때 소수점은 어떻게 할까요?",
+     "visual": "",
      "choices": [
       "소수점을 지우고 나눠요",
       "소수점을 두 칸 옮겨요",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1.5 ÷ 5의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.3",
       "0.03",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.8 ÷ 4의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.2",
       "0.02",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "6.3 ÷ 7의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.9",
       "0.09",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "7.2L의 물을 3통에 똑같이 나누면 한 통에 몇 L일까요?",
+     "visual": "",
      "choices": [
       "24L",
       "2.3L",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이 12.6m인 끈을 6도막으로 나누면 한 도막은 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2.1m",
       "21m",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게 5.4kg인 상자를 2명이 나누어 들면 한 명이 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "27kg",
       "2.7kg",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "8.4m인 천을 7명에게 똑같이 나누면 한 명이 몇 m일까요?",
+     "visual": "",
      "choices": [
       "0.12m",
       "12m",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "14.4L의 주스를 12병에 똑같이 나누면 한 병에 몇 L일까요?",
+     "visual": "",
      "choices": [
       "0.12L",
       "1.2L",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "9.6 ÷ 4의 몫은 얼마일까요?",
+     "visual": "",
      "choices": [
       "2.4",
       "24",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ ÷ 6 = 1.5일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "9.0",
       "90",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3.6 ÷ 4와 0.9를 비교하면 어떨까요?",
+     "visual": "",
      "choices": [
       "3.6 ÷ 4가 커요",
       "비교할 수 없어요",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "2.4 ÷ 3의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.8",
       "0.08",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "325 × 46 = ?",
+     "visual": "",
      "choices": [
       "14949",
       "14951",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2184 ÷ 24 = ?",
+     "visual": "",
      "choices": [
       "91",
       "90",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "47800 + 32600 = ?",
+     "visual": "",
      "choices": [
       "80402",
       "80401",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "300000 - 178500 = ?",
+     "visual": "",
      "choices": [
       "121500",
       "121499",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8.4 + 5.7 = ?",
+     "visual": "",
      "choices": [
       "14.2",
       "14",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "10 - 3.6 = ?",
+     "visual": "",
      "choices": [
       "7.4",
       "6.4",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "삼각기둥의 면은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "6개",
       "5개",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "삼각기둥의 모서리는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "6개",
       "12개",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "사각기둥의 꼭짓점은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "8개",
       "6개",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "오각뿔의 면은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "5개",
       "6개",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "각기둥에서 밑면과 옆면의 관계로 알맞은 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "옆면은 밑면과 만나지 않아요",
       "옆면은 밑면과 평행해요",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "325개씩 46상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "14850개",
       "13950개",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "2184개의 초콜릿을 24상자에 똑같이 담으면 한 상자에 몇 개씩일까요?",
+     "visual": "",
      "choices": [
       "91개",
       "92개",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "47800원과 32600원을 모으면 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "81400원",
       "79400원",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "300000원 중에서 178500원을 썼어요. 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "120500원",
       "478500원",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 8.4L와 5.7L를 합한 양에서 3.6L를 사용했어요. 남은 물은 몇 L일까요?",
+     "visual": "",
      "choices": [
       "11.5L",
       "10.5L",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "육각기둥의 면, 모서리, 꼭짓점 수를 차례로 쓰면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "7면, 18모서리, 12꼭짓점",
       "6면, 12모서리, 8꼭짓점",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "밑면이 정오각형인 오각기둥의 옆면은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "10개",
       "6개",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "각뿔의 꼭짓점 수는 밑면의 변의 수보다 몇 개 많을까요?",
+     "visual": "",
      "choices": [
       "1개",
       "3개",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "전개도에서 접었을 때 만들어지는 도형이 각기둥인지 각뿔인지 구분하는 방법은 무엇일까요?",
+     "visual": "",
      "choices": [
       "모서리가 많으면 각기둥",
       "면이 많으면 각뿔",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3 ÷ 5 = ?",
+     "visual": "",
      "choices": [
       "6",
       "0.6",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.6 × 100 = ?",
+     "visual": "",
      "choices": [
       "59",
       "62",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1/4을 소수로 나타내면?",
+     "visual": "",
      "choices": [
       "0.25",
       "0.14",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.25 × 4 = ?",
+     "visual": "",
      "choices": [
       "1",
       "2",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 ÷ 10 = ?",
+     "visual": "",
      "choices": [
       "0.7",
       "0.07",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.7 × 100 = ?",
+     "visual": "",
      "choices": [
       "69",
       "72",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "비율은 무엇을 무엇으로 나눈 값일까요?",
+     "visual": "",
      "choices": [
       "비교하는 양 ÷ 기준량",
       "비교하는 양 × 기준량",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "남학생 12명, 여학생 18명일 때 남학생 수의 비율은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.12",
       "0.4",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "비율 0.6을 백분율로 나타내면 몇 %일까요?",
+     "visual": "",
      "choices": [
       "600%",
       "6%",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "비율 0.35를 백분율로 나타내면 몇 %일까요?",
+     "visual": "",
      "choices": [
       "350%",
       "3.5%",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "백분율 45%를 비율로 나타내면 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.045",
       "45",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 반 학생 30명 중 남학생이 12명이에요. 남학생의 비율은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.4",
       "0.6",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "정가 20000원인 물건을 16000원에 샀어요. 산 값의 비율은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.16",
       "0.2",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "정가 20000원인 물건을 16000원에 샀어요. 할인한 비율은 몇 %일까요?",
+     "visual": "",
      "choices": [
       "20%",
       "25%",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "50문제 중 40문제를 맞혔어요. 맞힌 비율은 몇 %일까요?",
+     "visual": "",
      "choices": [
       "40%",
       "60%",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "농구를 25번 던져 15번 넣었어요. 넣은 비율은 몇 %일까요?",
+     "visual": "",
      "choices": [
       "75%",
       "40%",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "비율이 0.4이고 기준량이 25일 때 비교하는 양은 얼마일까요?",
+     "visual": "",
      "choices": [
       "11",
       "12",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "60명 중 45명이 참가했어요. 참가하지 않은 사람의 비율은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.25",
       "0.75",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "비교하는 양이 18이고 비율이 0.6일 때 기준량은 얼마일까요?",
+     "visual": "",
      "choices": [
       "30",
       "31",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.75를 백분율로 나타내면 몇 %일까요?",
+     "visual": "",
      "choices": [
       "750%",
       "0.75%",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "425 × 38 = ?",
+     "visual": "",
      "choices": [
       "16149",
       "16152",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3192 ÷ 42 = ?",
+     "visual": "",
      "choices": [
       "78",
       "75",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "56700 + 84300 = ?",
+     "visual": "",
      "choices": [
       "141002",
       "141001",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "500000 - 276400 = ?",
+     "visual": "",
      "choices": [
       "223601",
       "223600",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3.75 + 8.46 = ?",
+     "visual": "",
      "choices": [
       "12.31",
       "13.21",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "15 - 8.27 = ?",
+     "visual": "",
      "choices": [
       "7.73",
       "6.83",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "띠그래프에서 전체에 대한 각 부분의 비율을 무엇으로 나타낼까요?",
+     "visual": "",
      "choices": [
       "길이",
       "개수",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원그래프에서 전체에 대한 비율은 무엇으로 나타낼까요?",
+     "visual": "",
      "choices": [
       "길이",
       "넓이",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "띠그래프에서 전체의 비율은 항상 몇 %일까요?",
+     "visual": "",
      "choices": [
       "50%",
       "100%",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "전체의 25%를 원그래프로 나타낼 때 중심각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "60도",
       "180도",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "전체의 50%를 원그래프로 나타낼 때 중심각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "90도",
       "50도",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "좋아하는 과일 조사에서 사과 40%, 바나나 25%, 딸기 20%, 포도 15%였어요. 가장 많은 과일과 가장 적은 과일의 비율 차는 몇 %p일까요?",
+     "visual": "",
      "choices": [
       "20%p",
       "25%p",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "전체 400명 중 120명이 축구를 좋아해요. 축구를 좋아하는 사람의 비율은 몇 %일까요?",
+     "visual": "",
      "choices": [
       "20%",
       "30%",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "56300원과 84300원을 모으면 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "141600원",
       "140600원",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "500000원 중에서 276400원을 썼어요. 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "222600원",
       "776400원",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "425개씩 38상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "15150개",
       "16250개",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "띠그래프에서 15% 부분의 길이가 3cm일 때 전체 길이는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "15cm",
       "45cm",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "원그래프에서 중심각이 72도인 부분의 비율은 몇 %일까요?",
+     "visual": "",
      "choices": [
       "10%",
       "20%",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "전체 250명 중 60%가 여학생이에요. 여학생은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "151",
       "152",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g6_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "띠그래프에서 40%와 35%를 제외한 나머지 부분의 비율은 몇 %일까요?",
+     "visual": "",
      "choices": [
       "20%",
       "25%",

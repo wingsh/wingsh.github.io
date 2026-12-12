@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "486 + 357 = ?",
+     "visual": "",
      "choices": [
       "844",
       "842",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "729 + 148 = ?",
+     "visual": "",
      "choices": [
       "877",
       "876",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "812 - 467 = ?",
+     "visual": "",
      "choices": [
       "345",
       "344",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "905 - 658 = ?",
+     "visual": "",
      "choices": [
       "247",
       "246",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "564 + 279 = ?",
+     "visual": "",
      "choices": [
       "842",
       "844",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "700 - 345 = ?",
+     "visual": "",
      "choices": [
       "355",
       "354",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "358 + 476에서 십의 자리 5 + 7 = 12예요. 백의 자리로 올리는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "3",
       "0",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1000 - 486은 얼마일까요?",
+     "visual": "",
      "choices": [
       "514",
       "515",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "세 수 250, 375, 500의 합은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1126",
       "1125",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ + 468 = 700일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "232",
       "231",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "847과 874 중에서 더 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "848",
       "880",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "도매 상자에 물건이 486개, 357개 들어 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "843개",
       "842개",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "공장에서 오전에 729개, 오후에 148개를 만들었어요. 하루 동안 만든 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "877개",
       "777개",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "창고에 812개가 있었어요. 467개를 보내면 남은 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "344개",
       "346개",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "저금통에 905원이 있었어요. 658원을 쓰면 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "246원",
       "357원",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 564명과 279명이 체험 학습을 가요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "843명",
       "844명",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에서 467을 뺐더니 258이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "724",
       "727",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 125, 250, 375, 500, □",
+     "visual": "",
      "choices": [
       "627",
       "625",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 1000이고 한 수가 386이에요. 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "615",
       "613",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 수의 합이 900이고 두 수가 347과 285예요. 남은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "270",
       "267",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "48 ÷ 6 = ?",
+     "visual": "",
      "choices": [
       "10",
       "7",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "72 ÷ 8 = ?",
+     "visual": "",
      "choices": [
       "8",
       "10",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "63 ÷ 9 = ?",
+     "visual": "",
      "choices": [
       "6",
       "7",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "84 ÷ 4 = ?",
+     "visual": "",
      "choices": [
       "22",
       "21",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "96 ÷ 3 = ?",
+     "visual": "",
      "choices": [
       "31",
       "32",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "56 ÷ 7 = ?",
+     "visual": "",
      "choices": [
       "10",
       "8",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "4 × □ = 12일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "2",
       "3",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "나눗셈 24 ÷ 6에서 나누어지는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "26",
       "23",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ ÷ 5 = 7일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "34",
       "37",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "64 ÷ 8과 56 ÷ 7의 답은 서로 같을까요?",
+     "visual": "",
      "choices": [
       "같아요, 둘 다 8이에요",
       "달라요, 56 ÷ 7이 커요",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "18 ÷ 3 = 6을 보고 18 ÷ 6을 바로 구하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "3",
       "4",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 48개를 6명이 똑같이 나누면 한 사람은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "8개",
       "6개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "귤 72개를 한 봉지에 8개씩 담으면 몇 봉지가 될까요?",
+     "visual": "",
      "choices": [
       "10봉지",
       "7봉지",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 63명이 9명씩 한 모둠으로 나누면 몇 모둠이 될까요?",
+     "visual": "",
      "choices": [
       "9모둠",
       "6모둠",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책 84권을 4개의 책장에 똑같이 나누면 한 책장에 몇 권일까요?",
+     "visual": "",
      "choices": [
       "22권",
       "20권",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "종이 96장을 3명이 똑같이 나누면 한 사람은 몇 장일까요?",
+     "visual": "",
      "choices": [
       "32장",
       "31장",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 7로 나누었더니 8이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "58",
       "55",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "36 ÷ 6 + 25는 얼마일까요?",
+     "visual": "",
      "choices": [
       "33",
       "32",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 81, 72, 63, 54, □",
+     "visual": "",
      "choices": [
       "45",
       "46",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "45 ÷ 9와 40 ÷ 8 중에서 답이 더 큰 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "40 ÷ 8이 커요",
       "45 ÷ 9가 1만큼 커요",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "54 ÷ 6 = ?",
+     "visual": "",
      "choices": [
       "10",
       "8",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "81 ÷ 9 = ?",
+     "visual": "",
      "choices": [
       "11",
       "10",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "68 ÷ 4 = ?",
+     "visual": "",
      "choices": [
       "16",
       "18",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "75 ÷ 5 = ?",
+     "visual": "",
      "choices": [
       "16",
       "17",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "347 + 286 = ?",
+     "visual": "",
      "choices": [
       "632",
       "634",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "800 - 456 = ?",
+     "visual": "",
      "choices": [
       "343",
       "345",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "직각은 어떤 각일까요?",
+     "visual": "",
      "choices": [
       "아주 좁은 각",
       "종이를 반으로 접었을 때 생기는 각",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정사각형의 네 각은 모두 어떤 각일까요?",
+     "visual": "",
      "choices": [
       "둥근 각",
       "예각",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "직사각형은 어떤 도형일까요?",
+     "visual": "",
      "choices": [
       "세 변이 있는 도형",
       "네 변의 길이가 모두 같은 사각형",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "삼각형의 세 각의 크기를 더하면 몇 도일까요?",
+     "visual": "",
      "choices": [
       "179",
       "182",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정사각형의 네 변의 길이가 5cm일 때 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "22",
       "19",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "직사각형 모양 종이의 가로가 12cm, 세로가 7cm예요. 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "37cm",
       "39cm",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "정사각형 모양 액자의 한 변이 15cm예요. 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "45cm",
       "75cm",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "직각삼각형에서 직각이 아닌 두 각의 합은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "60도",
       "180도",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 변이 9cm인 정삼각형의 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "18cm",
       "26cm",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "직사각형의 네 각 중 한 각이 90도예요. 나머지 세 각의 합은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "180도",
       "270도",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "정사각형 2개를 붙여 만든 직사각형의 둘레는 한 변이 6cm일 때 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "30cm",
       "36cm",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "한 변이 10cm인 정사각형 종이를 반으로 자르면 직사각형 2개가 돼요. 그중 하나의 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "20cm",
       "40cm",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "정사각형의 둘레가 32cm일 때 한 변의 길이는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "8cm",
       "7cm",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "직사각형의 둘레가 24cm이고 세로가 5cm일 때 가로는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "6cm",
       "9cm",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "42 ÷ 7 = ?",
+     "visual": "",
      "choices": [
       "7",
       "6",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "96 ÷ 8 = ?",
+     "visual": "",
      "choices": [
       "11",
       "14",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "85 ÷ 5 = ?",
+     "visual": "",
      "choices": [
       "17",
       "18",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "468 + 279 = ?",
+     "visual": "",
      "choices": [
       "749",
       "748",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 - 687 = ?",
+     "visual": "",
      "choices": [
       "313",
       "314",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "64 ÷ 8 + 32 = ?",
+     "visual": "",
      "choices": [
       "41",
       "42",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/2은 전체를 똑같이 몇 조각으로 나눈 것 중 몇 조각일까요?",
+     "visual": "",
      "choices": [
       "2조각 중 1조각",
       "4조각 중 2조각",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/4은 전체를 똑같이 몇 조각으로 나눈 것 중 몇 조각일까요?",
+     "visual": "",
      "choices": [
       "3조각 중 4조각",
       "4조각 중 3조각",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "빵 하나를 4조각으로 똑같이 나누어 1조각을 먹었어요. 먹은 양은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/2",
       "3/4",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/4이 3개 있으면 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/4",
       "1/3",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "색종이 전체의 1/2은 6장이에요. 색종이 전체는 몇 장일까요?",
+     "visual": "",
      "choices": [
       "11",
       "12",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "종이 띠를 8조각으로 똑같이 나누었어요. 3조각을 색칠하면 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "3/8",
       "8/3",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 1L를 4컵에 똑같이 나눠 담았어요. 한 컵에 담긴 물은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/3",
       "1/2",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "케이크 1개를 6조각으로 나누어 5조각을 먹었어요. 남은 케이크는 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/5",
       "5/6",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "전체 10개 중 3개를 주었어요. 준 것은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/10",
       "7/10",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1/2이 5개 있으면 얼마일까요?",
+     "visual": "",
      "choices": [
       "1과 1/2",
       "5",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/3이 2개, 1/3이 1개 더 있으면 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "3/3 = 1",
       "3/6",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "전체의 1/4이 3개일 때 전체는 얼마일까요?",
+     "visual": "",
      "choices": [
       "11",
       "14",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "같은 크기의 피자 1/2과 2/4는 서로 같을까요?",
+     "visual": "",
      "choices": [
       "비교할 수 없어요",
       "2/4가 커요",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "초콜릿 12칸 중 4칸을 먹었어요. 남은 것은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "8/12",
       "1/12",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "568 + 274 = ?",
+     "visual": "",
      "choices": [
       "844",
       "843",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "903 - 468 = ?",
+     "visual": "",
      "choices": [
       "435",
       "434",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "78 ÷ 6 = ?",
+     "visual": "",
      "choices": [
       "14",
       "12",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "91 ÷ 7 = ?",
+     "visual": "",
      "choices": [
       "12",
       "15",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "45 ÷ 5 × 6 = ?",
+     "visual": "",
      "choices": [
       "53",
       "55",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "800 - 347 - 258 = ?",
+     "visual": "",
      "choices": [
       "196",
       "197",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ × 8 = 96일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "13",
       "12",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/5이 4개이면 얼마일까요?",
+     "visual": "",
      "choices": [
       "5/4",
       "1/4",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정사각형의 둘레가 40cm일 때 한 변은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "12",
       "10",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "직사각형의 네 각의 합은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "359",
       "360",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 144, 128, 112, 96, □",
+     "visual": "",
      "choices": [
       "81",
       "79",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 96개를 8명이 똑같이 나누고, 한 명이 3개를 더 받았어요. 그 사람이 받은 우유는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "14개",
       "12개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책 84권을 4층 책장에 똑같이 꽂았어요. 2층 분량은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "21권",
       "44권",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이 96cm인 리본을 8cm씩 자르면 몇 도막이 될까요?",
+     "visual": "",
      "choices": [
       "11도막",
       "13도막",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 80컵 중 20컵을 사용했어요. 사용한 양은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "20/60",
       "60/80",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "전체 100쪽 중 60쪽을 읽었어요. 읽은 부분은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "40/100",
       "60/40",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 자리 수 중에서 백의 자리와 일의 자리가 같은 수를 모두 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "4545",
       "4547",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "몫이 9이고 나누는 수가 7인 나눗셈에서 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "64",
       "63",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수의 1/3이 14일 때 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "43",
       "44",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g3_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "배 45개를 9명이 나누고 남은 5개를 한 명이 더 받았어요. 더 받은 사람의 배는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "5개",
       "10개",

@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "97 ÷ 8의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 12, 나머지 1",
       "몫 12, 나머지 2",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "84 ÷ 5의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 15, 나머지 4",
       "몫 17, 나머지 4",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "76 × 9 = ?",
+     "visual": "",
      "choices": [
       "683",
       "686",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1350 + 780 = ?",
+     "visual": "",
      "choices": [
       "2132",
       "2130",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2000 - 1465 = ?",
+     "visual": "",
      "choices": [
       "537",
       "535",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.3 + 0.8 = ?",
+     "visual": "",
      "choices": [
       "2.2",
       "2.0",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "몫이 12, 나머지가 5인 나눗셈에서 나누는 수가 7이에요. 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "89",
       "90",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "나누는 수가 6일 때 나올 수 있는 나머지 중 가장 큰 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "6",
       "7",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "어떤 수를 9로 나누면 나머지가 될 수 없는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "5",
       "8",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "몫과 나머지가 같고 나누는 수가 8일 때, 나누어지는 수 중 가장 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "65",
       "64",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "45 ÷ 6과 45 ÷ 7의 몫은 각각 얼마일까요?",
+     "visual": "",
      "choices": [
       "7과 6",
       "6과 6",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 97명이 버스 12대에 8명씩 타면 몇 명이 남을까요?",
+     "visual": "",
      "choices": [
       "3명이 남아요",
       "1명이 남아요",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 84개를 5명에게 나누면 한 명이 몇 개씩 받고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "16개씩 받고 5개가 남아요",
       "15개씩 받고 9개가 남아요",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 76개씩 9상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "674개",
       "684개",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1350원과 780원을 가진 사람이 2000원짜리 물건을 사면 남는 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1130원",
       "130원",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 1.3L와 0.8L를 합한 양에서 1L를 쓰면 몇 L가 남을까요?",
+     "visual": "",
      "choices": [
       "1.2L",
       "1.1L",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 7로 나누었더니 몫이 13, 나머지가 4였어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "95",
       "94",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수 카드 3, 8, 5로 만든 가장 큰 세 자리 수를 7로 나눈 나머지는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "8",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "나머지가 4인 나눗셈에서 나누는 수가 5이고 몫이 9예요. 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "51",
       "48",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "몫이 14, 나머지가 2인 나눗셈에서 나누는 수가 6일 때 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "85",
       "88",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "87 × 6 = ?",
+     "visual": "",
      "choices": [
       "522",
       "524",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "64 × 8 = ?",
+     "visual": "",
      "choices": [
       "513",
       "512",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "92 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 13, 나머지 2",
       "몫 13, 나머지 1",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3400 - 1785 = ?",
+     "visual": "",
      "choices": [
       "1616",
       "1617",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2650 + 1380 = ?",
+     "visual": "",
      "choices": [
       "4032",
       "4031",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2.7 - 1.9 = ?",
+     "visual": "",
      "choices": [
       "1.8",
       "0.7",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "한 사람에게 7개씩 나누어 주려고 90개를 준비했어요. 몇 명까지 나누어 줄 수 있고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "11명까지 주고 13개가 남아요",
       "12명까지 주고 6개가 남아요",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3.5는 3과 얼마가 모인 수일까요?",
+     "visual": "",
      "choices": [
       "0.5",
       "0.35",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/4과 1/8 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "1/4",
       "1/8",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5/6과 4/6 중에서 더 큰 분수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "4/6",
       "비교할 수 없어요",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "지름이 18cm인 원의 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "9cm",
       "18cm",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 24개씩 든 물건 15상자를 팔고 38개를 더 팔았어요. 판 물건은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "397개",
       "388개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1000원으로 380원짜리 과자 2봉지를 사면 거스름돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "250원",
       "230원",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 2.5L를 4명이 똑같이 나누면 한 명은 몇 mL일까요?",
+     "visual": "",
      "choices": [
       "500mL",
       "650mL",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 96명을 8명씩 한 조로 나누고 3조를 더 만들었어요. 조는 모두 몇 조일까요?",
+     "visual": "",
      "choices": [
       "12조",
       "15조",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "케이크 3/8을 먹고 남은 것은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "3/8",
       "5/5",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 9로 나누었더니 몫이 11, 나머지가 8이었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "109",
       "106",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 1000이고 차가 246이에요. 더 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "625",
       "623",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 1, 3, 9, 27, □",
+     "visual": "",
      "choices": [
       "83",
       "80",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 1000이고 차가 246이에요. 더 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "379",
       "378",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.6 + 2.7 = ?",
+     "visual": "",
      "choices": [
       "4.4",
       "4.2",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5.2 - 2.8 = ?",
+     "visual": "",
      "choices": [
       "3.4",
       "2.4",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "93 × 7 = ?",
+     "visual": "",
      "choices": [
       "650",
       "651",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "86 ÷ 4의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 20, 나머지 2",
       "몫 21, 나머지 3",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "4500 - 2870 = ?",
+     "visual": "",
      "choices": [
       "1632",
       "1630",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1870 + 940 = ?",
+     "visual": "",
      "choices": [
       "2812",
       "2809",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.7 + 0.8은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.15",
       "1.5",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2.4는 0.1이 몇 개인 수일까요?",
+     "visual": "",
      "choices": [
       "14개",
       "240개",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1 - 0.4는 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.5",
       "0.4",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/4과 2/4 중에서 큰 분수와 작은 분수의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/4",
       "1/2",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1/5이 3개와 1/5이 2개를 합하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "4/5",
       "2/5",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 1.5L 중 0.9L를 마시고 0.3L를 더 부었어요. 지금 우유는 몇 L일까요?",
+     "visual": "",
      "choices": [
       "1.9L",
       "0.9L",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "종이 1장을 8조각으로 나누어 3조각을 사용했어요. 남은 종이는 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "3/8",
       "5/8",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 2L 500mL를 0.5L씩 컵에 담으면 몇 컵이 될까요?",
+     "visual": "",
      "choices": [
       "5컵",
       "8컵",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이 3.6m인 끈을 0.4m씩 자르면 몇 도막이 될까요?",
+     "visual": "",
      "choices": [
       "10도막",
       "8도막",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게 1.2kg인 물건 4개의 무게는 모두 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "5.2kg",
       "4.08kg",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.4씩 커지는 수에서 0.4, 0.8, 1.2 다음에 오는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1.4",
       "1.6",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/2 + 1/4은 얼마일까요? (같은 크기로 나눈 조각으로 생각해 보세요)",
+     "visual": "",
      "choices": [
       "2/6",
       "1/6",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "2.5 + 1.7 = 4.2라는 것을 알 때 4.2 - 1.7은 얼마일까요?",
+     "visual": "",
      "choices": [
       "2.5",
       "2.6",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/2 + 1/8은 얼마일까요? (같은 크기 조각으로 바꾸어 생각해 보세요)",
+     "visual": "",
      "choices": [
       "2/10",
       "3/8",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "98 × 6 = ?",
+     "visual": "",
      "choices": [
       "588",
       "590",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "45 × 9 = ?",
+     "visual": "",
      "choices": [
       "405",
       "406",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "78 ÷ 5의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 15, 나머지 3",
       "몫 15, 나머지 4",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3600 - 1945 = ?",
+     "visual": "",
      "choices": [
       "1657",
       "1654",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2.9 + 1.6 = ?",
+     "visual": "",
      "choices": [
       "4.5",
       "4.4",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8.3 - 4.7 = ?",
+     "visual": "",
      "choices": [
       "3.5",
       "3.6",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 4, 12, 36, 108, □",
+     "visual": "",
      "choices": [
       "323",
       "324",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "숫자 카드 2, 7, 9로 만든 가장 큰 세 자리 수와 가장 작은 세 자리 수의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "695",
       "694",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 1, 4, 9, 16, 25, □",
+     "visual": "",
      "choices": [
       "36",
       "38",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 500, 450, 400, 350, □",
+     "visual": "",
      "choices": [
       "300",
       "301",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 수의 곱이 72이고 합이 17이에요. 두 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "8과 9",
       "7과 10",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "카드가 98장씩 6묶음 있어요. 45장을 더 받으면 모두 몇 장일까요?",
+     "visual": "",
      "choices": [
       "623장",
       "633장",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "카드 78장을 5명에게 나누면 한 명이 몇 장씩 받고 몇 장이 남을까요?",
+     "visual": "",
      "choices": [
       "15장씩 받고 4장이 남아요",
       "16장씩 받고 0장이 남아요",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "규칙 카드를 첫째 날 12장, 둘째 날 24장, 셋째 날 36장 놓았어요. 다섯째 날에는 몇 장을 놓을까요?",
+     "visual": "",
      "choices": [
       "50장",
       "60장",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이 2.9m인 리본과 1.6m인 리본을 이으면 몇 m일까요?",
+     "visual": "",
      "choices": [
       "4.6m",
       "3.15m",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "8.3kg의 짐에서 4.7kg을 덜어내면 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "3.6kg",
       "3.5kg",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 6을 곱하고 48을 더했더니 600이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "94",
       "91",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "세 수의 합이 1000이고 첫째가 245, 둘째가 378이에요. 셋째는 얼마일까요?",
+     "visual": "",
      "choices": [
       "379",
       "378",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "숫자 카드 1, 5, 8을 한 번씩 써서 만드는 모든 세 자리 수는 3의 배수일까요?",
+     "visual": "",
      "choices": [
       "모두 3의 배수예요",
       "2개만 3의 배수예요",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "숫자 카드 2, 4, 6으로 만든 가장 큰 세 자리 수와 가장 작은 세 자리 수의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "395",
       "397",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "86 × 7 = ?",
+     "visual": "",
      "choices": [
       "601",
       "602",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "95 ÷ 6의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 16, 나머지 5",
       "몫 15, 나머지 5",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.8 + 3.6 = ?",
+     "visual": "",
      "choices": [
       "4.14",
       "5.3",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7.1 - 3.8 = ?",
+     "visual": "",
      "choices": [
       "3.2",
       "3.4",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5200 - 2685 = ?",
+     "visual": "",
      "choices": [
       "2517",
       "2515",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1470 + 2650 = ?",
+     "visual": "",
      "choices": [
       "4120",
       "4121",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "몫이 15, 나머지가 3인 나눗셈에서 나누는 수가 8이에요. 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "123",
       "125",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "나머지가 7일 때 나누는 수가 될 수 있는 가장 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "9",
       "8",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/5과 1/5을 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "2/5",
       "4/10",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2.5는 0.1이 몇 개인 수일까요?",
+     "visual": "",
      "choices": [
       "2.5개",
       "250개",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "상자 86개씩 7상자와 45개를 더 모았어요. 모은 상자는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "637개",
       "647개",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 95개를 6명에게 나누면 한 명이 몇 개씩 받고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "15개씩 받고 5개가 남아요",
       "16개씩 받고 0개가 남아요",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1.8L와 3.6L를 합한 물을 6명에게 똑같이 나누면 한 명은 몇 L일까요?",
+     "visual": "",
      "choices": [
       "0.9L",
       "5.4L",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게 2.5kg인 상자 3개의 무게는 모두 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "6.5kg",
       "8.0kg",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 123명이 8명씩 앉으려면 책상이 몇 개 필요할까요? (남는 학생도 앉아야 해요)",
+     "visual": "",
      "choices": [
       "12개",
       "17개",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 8로 나누었더니 몫이 15, 나머지가 6이었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "128",
       "126",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 1000이고 차가 148이에요. 두 수는 각각 얼마일까요?",
+     "visual": "",
      "choices": [
       "574와 426",
       "580과 420",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/3과 1/6을 더하면 얼마일까요? (같은 크기 조각으로 바꾸어 생각해 보세요)",
+     "visual": "",
      "choices": [
       "2/6",
       "1/9",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.9 + 0.6 = 1.5라는 것을 알 때 1.5 - 0.9는 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.5",
       "0.7",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g3_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 9로 나누었더니 몫이 13, 나머지가 5였어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "123",
       "122",

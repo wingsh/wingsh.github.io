@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "58 + 34 = ?",
+     "visual": "",
      "choices": [
       "94",
       "93",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "92 - 47 = ?",
+     "visual": "",
      "choices": [
       "47",
       "45",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "66 + 29 = ?",
+     "visual": "",
      "choices": [
       "94",
       "96",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "75 - 38 = ?",
+     "visual": "",
      "choices": [
       "37",
       "39",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "47 + 46 = ?",
+     "visual": "",
      "choices": [
       "93",
       "95",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "100 - 63 = ?",
+     "visual": "",
      "choices": [
       "36",
       "37",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 1, 3, 8을 한 번씩 써서 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "81",
       "83",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 2, 4, 9로 만들 수 있는 가장 작은 두 자리 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "29",
       "24",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "58은 5와 8로 만든 수예요. 5가 나타내는 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "51",
       "52",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "86, 68, 60 중에서 가장 큰 수와 가장 작은 수의 차이는 얼마일까요?",
+     "visual": "",
      "choices": [
       "28",
       "25",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "어떤 두 자리 수의 십의 자리는 4이고, 일의 자리는 십의 자리보다 3 큰 수예요. 이 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "48",
       "49",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지민이는 63장의 카드를 가지고 있어요. 그중 28장을 동생에게 주고 15장을 다시 받았어요. 지금 카드는 몇 장일까요?",
+     "visual": "",
      "choices": [
       "49장",
       "51장",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책 47권과 공책 36권이 있어요. 그중 25권을 나눠 주면 남은 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "59권",
       "58권",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 사과가 10개씩 8상자 있고, 따로 7개가 더 있어요. 사과는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "88개",
       "86개",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "현아는 100원을 가지고 27원짜리 지우개와 36원짜리 연필을 샀어요. 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "38원",
       "47원",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "어떤 수보다 38 큰 수가 76이에요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "37",
       "38",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1부터 9까지의 수 중에서 두 수를 골라 더했더니 15가 되었어요. 두 수의 차가 가장 큰 경우는?",
+     "visual": "",
      "choices": [
       "7과 8",
       "6과 8",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 1, 2, 4, 7, 11, □",
+     "visual": "",
      "choices": [
       "16",
       "17",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 27을 더했더니 60보다 8 큰 수가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "43",
       "40",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수를 더하면 84, 차는 14예요. 더 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "50",
       "49",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "78 + 15 = ?",
+     "visual": "",
      "choices": [
       "93",
       "95",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "44 + 39 = ?",
+     "visual": "",
      "choices": [
       "85",
       "83",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "81 - 26 = ?",
+     "visual": "",
      "choices": [
       "54",
       "55",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "60 - 37 = ?",
+     "visual": "",
      "choices": [
       "24",
       "22",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "57 + 36 = ?",
+     "visual": "",
      "choices": [
       "94",
       "92",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "73 - 49 = ?",
+     "visual": "",
      "choices": [
       "24",
       "23",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "똑같은 작은 정사각형 3개를 한 줄로 붙였어요. 크고 작은 정사각형은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "7",
       "5",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "작은 정사각형 4개를 한 줄로 붙였을 때 크고 작은 정사각형은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "11",
       "12",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "삼각형 2개를 이어 붙여 만들 수 있는 도형은 무엇일까요?",
+     "visual": "",
      "choices": [
       "구",
       "원",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정사각형은 어떤 도형일까요?",
+     "visual": "",
      "choices": [
       "세 변이 있는 도형",
       "네 변의 길이가 모두 같은 사각형",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "둥글게 생긴 도형의 이름은 무엇일까요?",
+     "visual": "",
      "choices": [
       "정사각형",
       "삼각형",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "색종이를 정사각형 모양으로 3장 잘라 한 줄로 붙였어요. 바깥 둘레는 몇 개의 변으로 이루어질까요?",
+     "visual": "",
      "choices": [
       "8개",
       "10개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "주머니에 구슬이 45개 있어요. 18개를 꺼내고 다시 9개를 넣었어요. 지금 구슬은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "36개",
       "35개",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지우개가 62개 있었어요. 28개를 동생에게 주고 17개를 더 사 왔어요. 지금 지우개는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "41개",
       "51개",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "문장제: 100까지의 수 중에서 십의 자리가 7인 수는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "7개",
       "10개",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "어떤 수에서 29를 빼고 14를 더했더니 52가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "57",
       "68",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 90, 82, 75, 69, □",
+     "visual": "",
      "choices": [
       "63",
       "66",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "정사각형 1개를 자르지 않고 두 조각으로 나누면 어떤 도형 2개가 될까요?",
+     "visual": "",
      "choices": [
       "정사각형 2개",
       "직각삼각형 2개",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "종이를 한 번 접으면 2겹, 두 번 접으면 4겹이 돼요. 네 번 접으면 몇 겹일까요?",
+     "visual": "",
      "choices": [
       "15",
       "16",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수의 십의 자리 숫자와 일의 자리 숫자를 바꾸었더니 수가 27만큼 커졌어요. 처음 수의 일의 자리가 3이었다면 처음 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "37",
       "38",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "63 + 28 = ?",
+     "visual": "",
      "choices": [
       "92",
       "93",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "55 + 37 = ?",
+     "visual": "",
      "choices": [
       "94",
       "91",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "94 - 58 = ?",
+     "visual": "",
      "choices": [
       "35",
       "38",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "70 - 34 = ?",
+     "visual": "",
      "choices": [
       "36",
       "38",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "39 + 52 = ?",
+     "visual": "",
      "choices": [
       "91",
       "93",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "100 - 24 = ?",
+     "visual": "",
      "choices": [
       "75",
       "78",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "세 수 12, 15, 18에서 규칙을 찾아 다음 수를 쓰면 얼마일까요?",
+     "visual": "",
      "choices": [
       "21",
       "20",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1부터 100까지 수 중에서 일의 자리가 0인 수는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "10",
       "12",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 수의 합이 100이고 한 수가 46이에요. 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "53",
       "55",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "어떤 수보다 18 작은 수가 47이에요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "64",
       "65",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "42에서 시작해 6씩 커지는 수를 4개 쓰면 마지막 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "59",
       "60",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 74개를 한 봉지에 10개씩 담으면 몇 봉지가 되고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "8봉지에 0개가 남아요",
       "7봉지에 5개가 남아요",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "형은 52장, 동생은 38장의 사진을 가지고 있어요. 형이 동생에게 몇 장을 주면 둘이 같아질까요?",
+     "visual": "",
      "choices": [
       "14장",
       "5장",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유가 48개 있었어요. 19개를 마시고 27개를 더 사 왔어요. 지금 우유는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "56개",
       "55개",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이가 100cm인 리본을 24cm씩 3번 자르면 남는 리본은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "24cm",
       "32cm",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "세 사람이 각각 27장, 38장, 19장의 딱지를 모았어요. 모두 몇 장일까요?",
+     "visual": "",
      "choices": [
       "83장",
       "74장",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1, 2, 3, 4, 5, 6, 7, 8, 9 중에서 세 수를 골라 더했더니 18이 되었어요. 가장 큰 수가 9라면 남은 두 수를 더한 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "11",
       "10",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 27 = 80 - 18일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "37",
       "35",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 3, 6, 10, 15, 21, □",
+     "visual": "",
      "choices": [
       "30",
       "27",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "사탕이 100개 있어요. 지수에게 27개, 민지에게 35개를 주면 남는 사탕은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "40",
       "38",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "86 + 14 = ?",
+     "visual": "",
      "choices": [
       "101",
       "99",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "93 - 67 = ?",
+     "visual": "",
      "choices": [
       "28",
       "27",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "59 + 32 = ?",
+     "visual": "",
      "choices": [
       "91",
       "90",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "100 - 58 = ?",
+     "visual": "",
      "choices": [
       "41",
       "43",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "48 + 44 = ?",
+     "visual": "",
      "choices": [
       "94",
       "93",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "81 - 35 = ?",
+     "visual": "",
      "choices": [
       "46",
       "45",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "80 - 46 + 27은 얼마일까요?",
+     "visual": "",
      "choices": [
       "62",
       "63",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100 - 25 - 38은 얼마일까요?",
+     "visual": "",
      "choices": [
       "36",
       "37",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "45 + 38 - 60은 얼마일까요?",
+     "visual": "",
      "choices": [
       "23",
       "24",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "지금은 2시 45분이에요. 20분 뒤는 몇 시 몇 분일까요?",
+     "visual": "",
      "choices": [
       "2시 65분",
       "2시 25분",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "9시 50분에서 30분 전은 몇 시 몇 분일까요?",
+     "visual": "",
      "choices": [
       "8시 20분",
       "9시 30분",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "가게에 92개가 있었어요. 오전에 37개를 팔고 오후에 28개를 더 들여왔어요. 지금 몇 개일까요?",
+     "visual": "",
      "choices": [
       "73개",
       "84개",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 81명이 체험 학습을 가요. 버스 1대에 46명이 타면 남은 학생은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "45명",
       "34명",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "저금통에 55원이 있었어요. 27원, 18원을 차례로 넣으면 얼마가 될까요?",
+     "visual": "",
      "choices": [
       "90원",
       "99원",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 줄에 10개씩 9줄로 놓인 사과 중 35개를 팔았어요. 남은 사과는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "45개",
       "55개",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물병에 든 물이 100방울 있었어요. 26방울을 쓰고 19방울을 다시 받았어요. 지금 물은 몇 방울일까요?",
+     "visual": "",
      "choices": [
       "93방울",
       "94방울",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에서 38을 빼고 25를 더했더니 71이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "83",
       "85",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 사람이 가진 사탕의 합은 93개, 차는 15개예요. 더 많은 사람의 사탕은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "56",
       "55",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "한 변이 1cm인 정사각형을 한 줄로 7개 붙였어요. 크고 작은 정사각형은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "30",
       "28",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1부터 9까지의 수를 한 번씩 써서 더했더니 45가 되었어요. 그중 한 수를 빼면 37이 돼요. 뺀 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "7",
       "10",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "69 + 26 = ?",
+     "visual": "",
      "choices": [
       "95",
       "96",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "84 - 57 = ?",
+     "visual": "",
      "choices": [
       "27",
       "26",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "38 + 56 = ?",
+     "visual": "",
      "choices": [
       "93",
       "96",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "100 - 42 = ?",
+     "visual": "",
      "choices": [
       "59",
       "57",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "76 + 19 = ?",
+     "visual": "",
      "choices": [
       "97",
       "96",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "91 - 64 = ?",
+     "visual": "",
      "choices": [
       "28",
       "27",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "어떤 수의 십의 자리는 6, 일의 자리는 0이에요. 이 수보다 18 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "78",
       "77",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "53과 35의 차이는 얼마일까요?",
+     "visual": "",
      "choices": [
       "18",
       "19",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "90보다 작고 80보다 큰 수 중에서 일의 자리가 7인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "87",
       "86",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "규칙을 찾아보세요. 1, 3, 6, 10, 15, □",
+     "visual": "",
      "choices": [
       "23",
       "20",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정사각형 2개를 가로로 붙였습니다. 크고 작은 사각형은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "4",
       "5",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "현우는 27권, 서연은 38권, 민재는 19권의 책을 읽었어요. 세 사람이 읽은 책은 모두 몇 권일까요?",
+     "visual": "",
      "choices": [
       "85권",
       "84권",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "구슬 100개에서 33개씩 세 번 꺼내면 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "3개",
       "0개",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "어느 가게의 하루 매출이 92개였어요. 둘째 날은 첫날보다 17개 적었어요. 둘째 날 판매량은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "75개",
       "76개",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지훈이는 100원을 가지고 34원짜리 빵과 27원짜리 우유를 샀어요. 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "49원",
       "40원",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 10개씩 든 사탕이 6상자 있고 따로 25개가 있어요. 사탕은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "95개",
       "86개",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 100이고 차이가 28이에요. 두 수는 각각 얼마일까요?",
+     "visual": "",
      "choices": [
       "64와 36",
       "60과 40",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1, 2, 4, 8, 16 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "34",
       "33",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1cm 정사각형 5개를 한 줄로 붙였어요. 크고 작은 정사각형은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "16",
       "15",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g1_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에서 7을 빼고 9를 더했더니 15가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "13",
       "15",

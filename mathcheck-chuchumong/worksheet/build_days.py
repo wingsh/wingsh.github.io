@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mathcheck-chuchumong 5일 문제집 빌더 + 전수 검산 (24세트 · 2,400문항).
+"""mathcheck-chuchumong 5일 문제집 빌더 + 전수 검산 (28세트 · 2,800문항).
 
 입력: worksheet/data_src/<key>.json   (문항 원본 — 정답은 '보기 글자'로 적는다)
 출력: worksheet/data/<key>.js         (보기 순서를 문항별로 고정 셔플하고 정답 인덱스를 붙인 실행 파일)
@@ -16,6 +16,7 @@
 """
 import ast
 import json
+import xml.etree.ElementTree as ET
 import random
 import re
 import sys
@@ -27,12 +28,22 @@ SRC_DIR = HERE / "data_src"
 OUT_DIR = HERE / "data"
 
 AREA_TARGET = {"calc": 6, "concept": 5, "literacy": 5, "thinking": 4}
-AREA_LABEL = {"calc": "연산", "concept": "개념", "literacy": "문해", "thinking": "사고력"}
+# 7세(입학 전)는 그림 영역 5가지 — 수 세기 5 · 많고 적음 4 · 모양 4 · 순서 3 · 규칙 4 = 20
+AREA_TARGET_K7 = {"count": 5, "compare": 4, "shape": 4, "order": 3, "pattern": 4}
+AREA_LABEL = {"calc": "연산", "concept": "개념", "literacy": "문해", "thinking": "사고력",
+              "count": "수 세기", "compare": "많고 적음", "shape": "모양·도형", "order": "순서", "pattern": "규칙 찾기"}
 AREAS = list(AREA_TARGET)
 
-SETS = [(f"g{g}_b{b}", g, b) for g in (1, 2, 3, 4, 5, 6) for b in (1, 2, 3, 4)]
+SETS = ([(f"k7_b{b}", "k7", b) for b in (1, 2, 3, 4)]
+        + [(f"g{g}_b{b}", g, b) for g in (1, 2, 3, 4, 5, 6) for b in (1, 2, 3, 4)])
+
+
+def area_target(grade):
+    return AREA_TARGET_K7 if str(grade) == "k7" else AREA_TARGET
 
 FORBIDDEN = {
+    # 7세: 학교 가기 전 — 받아올림·나눗셈·분수 같은 교과 기호를 쓰지 않는다
+    "k7": ["×", "÷", "+", "-", "=", "곱셈", "나눗셈", "분수", "소수", "몫", "나머지"],
     1: ["×", "÷", "*", "/", "구구", "곱셈", "나눗셈", "나누기", "분수", "소수", "몫", "나머지"],
     2: ["÷", "나눗셈", "나누기", "분수", "소수", "몫", "나머지"],
     3: [],
@@ -47,7 +58,7 @@ FORBIDDEN = {
 B1_EXTRA_FORBIDDEN = {2: ["×", "*", "곱셈", "구구"]}  # 초2 1단계는 곱셈 도입 전
 
 # 학년별로 지문·풀이에 나와도 되는 수의 크기 (초4는 큰 수 단원이 있어 억·조까지)
-LIMIT = {1: 100, 2: 1000, 3: 10000, 4: 10 ** 13, 5: 10 ** 9, 6: 10 ** 9}
+LIMIT = {"k7": 20, 1: 100, 2: 1000, 3: 10000, 4: 10 ** 13, 5: 10 ** 9, 6: 10 ** 9}
 # 학년별 곱의 상한 (초4 세 자리×두 자리, 초5·6은 자릿수 큰 곱셈까지)
 PROD_CAP = {2: 1000, 3: 1000, 4: 100000, 5: 10 ** 7, 6: 10 ** 7}
 
@@ -316,11 +327,12 @@ def build_set(key, grade, band, data):
     if len(data["days"]) != 5:
         errors.append(f"{key}: Day 개수가 5가 아님({len(data['days'])})")
 
+    target = area_target(grade)
     for day in data["days"]:
         items = day["items"]
         if len(items) != 20:
             errors.append(f"{key} Day {day['day']}: 문항 수 {len(items)} (20이어야 함)")
-        counts = {k: 0 for k in AREA_TARGET}
+        counts = {k: 0 for k in target}
         out_items = []
         for it in items:
             qid = f"{key}_{it['id']}"
@@ -328,12 +340,14 @@ def build_set(key, grade, band, data):
                 errors.append(f"id 중복: {qid}")
             seen_ids.add(qid)
             prompt = it["prompt"].strip()
-            if prompt in seen_prompts:
-                errors.append(f"문제 중복: {qid} == {seen_prompts[prompt]}")
-            seen_prompts[prompt] = qid
+            # 7세는 같은 문장에 그림만 바뀌는 반복이 정상이라 '문장+그림'으로 중복을 본다
+            dup_key = prompt + ("\u0001" + (it.get("visual") or "") if str(grade) == "k7" else "")
+            if dup_key in seen_prompts:
+                errors.append(f"문제 중복: {qid} == {seen_prompts[dup_key]}")
+            seen_prompts[dup_key] = qid
 
             area = it["area"]
-            if area not in AREA_TARGET:
+            if area not in target:
                 errors.append(f"{qid}: 알 수 없는 영역 {area}")
                 continue
             counts[area] += 1
@@ -392,17 +406,35 @@ def build_set(key, grade, band, data):
             else:
                 warnings.append(f"{qid}: 자동 수식 검산 없음 — {correct}")
 
+            visual = (it.get("visual") or "").strip()
+            if visual:
+                try:
+                    ET.fromstring(visual)
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"{qid}: 그림 SVG 오류 {e}")
+            # 그림에 그려진 개수와 정답이 맞는지 (7세 그림 문제 검산)
+            marks = it.get("marks")
+            if marks and visual:
+                if "kind" in marks:
+                    drawn = len(re.findall(r'data-k="%s"' % re.escape(marks["kind"]), visual))
+                    if drawn != int(marks["count"]):
+                        errors.append(f"{qid}: 그림에 '{marks['kind']}' {drawn}개, 기대 {marks['count']}개")
+                if "total" in marks:
+                    drawn = len(re.findall(r'data-k="', visual))
+                    if drawn != int(marks["total"]):
+                        errors.append(f"{qid}: 그림에 표시 {drawn}개, 기대 {marks['total']}개")
             out_items.append({
                 "id": qid,
                 "area": area,
                 "areaLabel": AREA_LABEL[area],
                 "prompt": prompt,
+                "visual": visual,
                 "choices": choices,
                 "answer": answer,
                 "exp": it["exp"].strip(),
             })
 
-        for k, want in AREA_TARGET.items():
+        for k, want in target.items():
             if counts[k] != want:
                 errors.append(f"{key} Day {day['day']}: {AREA_LABEL[k]} {counts[k]}문항 (목표 {want})")
 
@@ -423,7 +455,7 @@ def build_set(key, grade, band, data):
         "band": band,
         "levelName": data.get("levelName", ""),
         "range": data.get("range", ""),
-        "areaLabel": AREA_LABEL,
+        "areaLabel": {k: AREA_LABEL[k] for k in target},
         "total": total_items,
         "days": built_days,
     }
@@ -459,7 +491,7 @@ def main():
             write_js(payload)
         print(f"{key}: {payload['total']}문항 · 검산 {payload['total'] - len(warnings)} · 눈확인 {len(warnings)} · 오류 {len(errors)}")
 
-    print(f"\n전체 {total_items}문항 / 목표 2,400문항")
+    print(f"\n전체 {total_items}문항 / 목표 2,800문항")
     if all_errors:
         print(f"\n❌ 오류 {len(all_errors)}건")
         for e in all_errors[:400]:
@@ -467,7 +499,7 @@ def main():
         if len(all_errors) > 400:
             print(f"  ... 그 밖에 {len(all_errors) - 400}건")
         return 1
-    print("✅ 검산 통과: 구조·보기·정답 인덱스·수식·계산 범위·금지개념·조사 위반 0건")
+    print("✅ 검산 통과: 구조·보기·정답 인덱스·수식·계산 범위·금지개념·조사·그림 위반 0건")
     return 0
 
 

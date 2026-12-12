@@ -367,6 +367,8 @@
     font-size: 15px;
     font-weight: 800;
   }
+  .q-visual { display: flex; justify-content: center; margin: 4px 0 12px; padding: 10px; border-radius: 16px; background: #fbfcff; border: 1px solid #e6ebf3; }
+  .q-visual svg { width: 100%; max-width: 320px; height: auto; }
   .verdict img { width: 34px; height: 34px; object-fit: contain; }
   .verdict.ok { color: var(--ok); }
   .verdict.no { color: var(--no); }
@@ -590,6 +592,7 @@
         <span class="pill" id="qArea">연산</span>
         <span class="qnum" id="qNum">Q1</span>
       </div>
+      <div class="q-visual" id="qVisual" hidden></div>
       <h2 class="prompt" id="qPrompt">문제</h2>
       <div class="choices" id="qChoices"></div>
       <div class="feedback" id="qFeedback" hidden>
@@ -637,9 +640,12 @@
     return n >= lo && n <= hi ? n : lo;
   }
   var params = new URLSearchParams(window.location.search);
-  var GRADE = clampNum(params.get('grade'), 1, 6);
+  var GRADE_RAW = String(params.get('grade') || '1');
+  var GRADE_K7 = /^k7$/i.test(GRADE_RAW);
+  var GRADE = GRADE_K7 ? 'k7' : clampNum(GRADE_RAW, 1, 6);
   var BAND = clampNum(params.get('band'), 1, 4);
-  var SET_KEY = 'g' + GRADE + '_b' + BAND;
+  var SET_KEY = (GRADE_K7 ? 'k7' : 'g' + GRADE) + '_b' + BAND;
+  var GRADE_LABEL = GRADE_K7 ? '7세' : '초' + GRADE;
   var BAND_NAMES = ['1단계', '2단계', '3단계', '4단계'];
   var DATA = null;
   var STORE_KEY = 'chuchumong-practice-v1-' + SET_KEY;
@@ -779,7 +785,7 @@
     setAllView(allOpen);
     if (DATA.days.length <= 1) $('restArea').hidden = true;
 
-    $('homeNote').textContent = '초' + GRADE + ' ' + BAND_NAMES[BAND - 1] + (DATA.range ? ' · ' + DATA.range : '');
+    $('homeNote').textContent = GRADE_LABEL + ' ' + BAND_NAMES[BAND - 1] + (DATA.range ? ' · ' + DATA.range : '');
     showView('home');
   }
 
@@ -857,6 +863,9 @@
     $('qArea').textContent = q.areaLabel;
     $('qNum').textContent = 'Q' + (state.qIndex + 1);
     $('qPrompt').textContent = q.prompt;
+    var vbox = $('qVisual');
+    if (q.visual) { vbox.innerHTML = q.visual; vbox.hidden = false; }
+    else { vbox.innerHTML = ''; vbox.hidden = true; }
     $('qFeedback').hidden = true;
 
     var box = $('qChoices');
@@ -1051,7 +1060,7 @@
 
   /* ---------- 학년·단계 표시 + 시작 ---------- */
   function showSet() {
-    var gLabel = '초' + GRADE;
+    var gLabel = GRADE_LABEL;
     var bLabel = BAND_NAMES[BAND - 1];
     document.title = '츄츄몽 5일 100문제 · ' + gLabel + ' ' + bLabel;
     $('setChip').textContent = gLabel + ' · ' + bLabel;
@@ -1082,9 +1091,10 @@
     n = n ? Number(n) : lo;
     return n >= lo && n <= hi ? n : lo;
   }
-  var key = 'g' + clampNum(params.get('grade'), 1, 6) + '_b' + clampNum(params.get('band'), 1, 4);
+  var gRaw = String(params.get('grade') || '1');
+  var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
   var s = document.createElement('script');
-  s.src = 'data/' + key + '.js?v=17';
+  s.src = 'data/' + key + '.js?v=19';
   s.onload = function () {
     var sets = window.PRACTICE_SETS || {};
     window.__bootPractice(sets[key] || null);

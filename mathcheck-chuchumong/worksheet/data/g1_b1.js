@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3 + 4 = ?",
+     "visual": "",
      "choices": [
       "8",
       "7",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 - 3 = ?",
+     "visual": "",
      "choices": [
       "5",
       "6",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2 + 7 = ?",
+     "visual": "",
      "choices": [
       "8",
       "7",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7 - 5 = ?",
+     "visual": "",
      "choices": [
       "2",
       "1",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5 + 3 = ?",
+     "visual": "",
      "choices": [
       "9",
       "6",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9 - 3 = ?",
+     "visual": "",
      "choices": [
       "7",
       "6",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "4, 5, 6, □ 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "7",
       "3",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "9를 10으로 만들려면 얼마를 더해야 할까요?",
+     "visual": "",
      "choices": [
       "1",
       "4",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5와 8 중에서 더 큰 수는?",
+     "visual": "",
      "choices": [
       "7",
       "8",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "6보다 크고 9보다 작은 수를 모두 고르세요.",
+     "visual": "",
      "choices": [
       "6, 7",
       "7, 8",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수가 작아지는 순서로 바르게 늘어놓은 것은?",
+     "visual": "",
      "choices": [
       "7, 9, 3",
       "9, 7, 3",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "토끼가 당근 3개를 먹었어요. 그다음 2개를 더 먹었어요. 모두 몇 개를 먹었을까요?",
+     "visual": "",
      "choices": [
       "6개",
       "7개",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "주머니에 구슬이 7개 있었는데 2개를 잃어버렸어요. 남은 구슬은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "6개",
       "9개",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책상 위에 연필이 4자루, 지우개가 3개 있어요. 연필과 지우개는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "8개",
       "7개",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사과가 8개 있어요. 동생에게 3개를 주면 남는 사과는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "6개",
       "11개",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "민수는 9살이고 여동생은 민수보다 3살 어려요. 여동생은 몇 살일까요?",
+     "visual": "",
      "choices": [
       "6살",
       "12살",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1, 3, 5, 7, □ 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "9",
       "8",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 3 = 8 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "11",
       "4",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "10 - □ = 4 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "6",
       "14",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "빨간 공 4개, 파란 공 3개, 노란 공 2개가 있어요. 공은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "10개",
       "8개",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "12 + 5 = ?",
+     "visual": "",
      "choices": [
       "19",
       "16",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "24 + 3 = ?",
+     "visual": "",
      "choices": [
       "25",
       "27",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "38 - 5 = ?",
+     "visual": "",
      "choices": [
       "31",
       "32",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "45 + 4 = ?",
+     "visual": "",
      "choices": [
       "50",
       "49",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "29 - 7 = ?",
+     "visual": "",
      "choices": [
       "21",
       "22",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "13 + 6 = ?",
+     "visual": "",
      "choices": [
       "17",
       "18",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "36에서 십의 자리 숫자는 무엇일까요?",
+     "visual": "",
      "choices": [
       "6",
       "36",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "47은 40과 얼마를 더한 수일까요?",
+     "visual": "",
      "choices": [
       "4",
       "40",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "50보다 1 큰 수는?",
+     "visual": "",
      "choices": [
       "50",
       "60",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "28, 29, □, 31 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "40",
       "30",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "십의 자리 숫자가 6인 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "26",
       "6",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 귤이 10개씩 들어 있어요. 상자 3개에 든 귤은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "33개",
       "30개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스에 25명이 타고 있었어요. 정류장에서 3명이 내렸어요. 버스에 남은 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "23명",
       "22명",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지우는 연필을 17자루, 동생은 2자루 가지고 있어요. 두 사람이 가진 연필은 모두 몇 자루일까요?",
+     "visual": "",
      "choices": [
       "18자루",
       "20자루",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "도서관에 책이 48권 있었는데 6권을 빌려주었어요. 남은 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "44권",
       "42권",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "그림이 38장, 사진이 5장 있어요. 그림은 사진보다 몇 장 더 많을까요?",
+     "visual": "",
      "choices": [
       "33장",
       "43장",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 4 = 27 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "22",
       "31",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "38 - □ = 31 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "8",
       "6",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "2, 12, 22, 32, □ 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "41",
       "40",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "5, 10, 15, 20, □ 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "35",
       "25",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "30 + 20 = ?",
+     "visual": "",
      "choices": [
       "60",
       "50",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "60 - 40 = ?",
+     "visual": "",
      "choices": [
       "10",
       "30",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "52 + 6 = ?",
+     "visual": "",
      "choices": [
       "58",
       "57",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "74 - 3 = ?",
+     "visual": "",
      "choices": [
       "73",
       "71",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "20 + 7 = ?",
+     "visual": "",
      "choices": [
       "25",
       "27",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "96 - 5 = ?",
+     "visual": "",
      "choices": [
       "92",
       "89",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "99 다음에 오는 수는?",
+     "visual": "",
      "choices": [
       "101",
       "100",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "80과 90 사이에 있는 수는?",
+     "visual": "",
      "choices": [
       "100",
       "95",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "57을 바르게 읽은 것은?",
+     "visual": "",
      "choices": [
       "십칠",
       "칠십 오",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100은 90보다 얼마나 더 큰 수일까요?",
+     "visual": "",
      "choices": [
       "20",
       "9",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "시계가 3시를 가리킬 때 긴바늘은 어디를 가리킬까요?",
+     "visual": "",
      "choices": [
       "12",
       "3",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "달력에서 오늘이 12일이에요. 내일은 며칠일까요?",
+     "visual": "",
      "choices": [
       "13일",
       "14일",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우리 반에 남학생이 21명, 여학생이 16명 있어요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "35명",
       "37명",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "공책에 1쪽부터 20쪽까지 번호가 붙어 있어요. 모두 몇 쪽일까요?",
+     "visual": "",
      "choices": [
       "20쪽",
       "19쪽",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스가 오전 8시에 출발해요. 시계의 긴바늘이 12, 짧은바늘이 8을 가리키면 몇 시일까요?",
+     "visual": "",
      "choices": [
       "7시",
       "12시",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책꽂이에 책이 30권 있어요. 5권을 더 가져오면 모두 몇 권일까요?",
+     "visual": "",
      "choices": [
       "30권",
       "35권",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "10, 20, 30, □, 50 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "45",
       "40",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 10이 되는 짝은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "3과 7",
       "6과 3",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수 카드 3, 5, 8로 만들 수 있는 가장 큰 두 자리 수는?",
+     "visual": "",
      "choices": [
       "58",
       "85",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "오늘은 수요일이에요. 3일 뒤는 무슨 요일일까요?",
+     "visual": "",
      "choices": [
       "목요일",
       "일요일",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "23 + 15 = ?",
+     "visual": "",
      "choices": [
       "38",
       "39",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "47 - 12 = ?",
+     "visual": "",
      "choices": [
       "35",
       "45",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "56 + 3 = ?",
+     "visual": "",
      "choices": [
       "60",
       "58",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "82 - 40 = ?",
+     "visual": "",
      "choices": [
       "40",
       "52",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "11 + 8 = ?",
+     "visual": "",
      "choices": [
       "17",
       "18",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "68 - 6 = ?",
+     "visual": "",
      "choices": [
       "63",
       "61",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "네모(정사각형)의 변은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "6개",
       "5개",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "동그랗게 생긴 모양을 무엇이라고 할까요?",
+     "visual": "",
      "choices": [
       "세모",
       "직사각형",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "다음 중 변이 3개인 모양은?",
+     "visual": "",
      "choices": [
       "삼각형",
       "사각형",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3시 30분일 때 긴바늘은 어느 숫자를 가리킬까요?",
+     "visual": "",
      "choices": [
       "9",
       "3",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1시간은 몇 분일까요?",
+     "visual": "",
      "choices": [
       "50분",
       "30분",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "가게에서 빵 16개를 샀어요. 그중 4개를 먹었어요. 남은 빵은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "12개",
       "13개",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "놀이터에 어린이 26명이 있었어요. 12명이 집에 갔어요. 남은 어린이는 몇 명일까요?",
+     "visual": "",
      "choices": [
       "15명",
       "13명",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 줄에 의자 10개가 있어요. 4줄이면 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "30개",
       "44개",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지난주에 15쪽, 이번 주에 23쪽을 읽었어요. 모두 몇 쪽일까요?",
+     "visual": "",
      "choices": [
       "40쪽",
       "37쪽",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "현수는 구슬 34개, 진아는 21개를 가지고 있어요. 현수가 진아보다 몇 개 더 많을까요?",
+     "visual": "",
      "choices": [
       "14개",
       "12개",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 12 = 32 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "20",
       "22",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "25 + □ = 29 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "3",
       "4",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "50, 45, 40, 35, □ 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "25",
       "40",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수 카드 2, 7, 9로 만들 수 있는 가장 작은 두 자리 수는?",
+     "visual": "",
      "choices": [
       "79",
       "27",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "34 + 21 = ?",
+     "visual": "",
      "choices": [
       "55",
       "65",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "76 - 23 = ?",
+     "visual": "",
      "choices": [
       "63",
       "53",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "19 + 20 = ?",
+     "visual": "",
      "choices": [
       "38",
       "39",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "45 - 20 = ?",
+     "visual": "",
      "choices": [
       "23",
       "25",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "62 + 7 = ?",
+     "visual": "",
      "choices": [
       "69",
       "70",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "99 - 8 = ?",
+     "visual": "",
      "choices": [
       "92",
       "91",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "47과 39 중에서 더 큰 수는?",
+     "visual": "",
      "choices": [
       "39",
       "93",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "10이 7개인 수는?",
+     "visual": "",
      "choices": [
       "70",
       "17",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "60보다 작은 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "58",
       "65",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 자리 수 중에서 가장 큰 수는?",
+     "visual": "",
      "choices": [
       "90",
       "100",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "시계의 긴바늘이 12에서 6으로 움직였어요. 몇 분이 지난 걸까요?",
+     "visual": "",
      "choices": [
       "6분",
       "30분",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "문구점에서 공책 31권과 연필 25자루를 팔았어요. 모두 몇 개를 팔았을까요?",
+     "visual": "",
      "choices": [
       "56개",
       "55개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "놀이공원에 사람이 78명 있었어요. 25명이 나갔어요. 남은 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "63명",
       "51명",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 46개를 친구에게 10개 주었어요. 남은 사탕은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "35개",
       "26개",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "7시에 일어나 8시에 학교에 갔어요. 몇 시간이 걸렸을까요?",
+     "visual": "",
      "choices": [
       "1시간",
       "30분",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우리 반은 25명이에요. 오늘 3명이 결석했어요. 오늘 온 학생은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "23명",
       "22명",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1, 4, 7, 10, □ 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "15",
       "14",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 12 = 34 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "24",
       "12",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 차가 6인 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "15와 8",
       "12와 5",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g1_b1'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "90, 80, 70, □, 50 에서 □에 들어갈 수는?",
+     "visual": "",
      "choices": [
       "50",
       "75",

@@ -180,6 +180,55 @@ function clearHashFromUrl() {
   window.history.replaceState({}, '', window.location.href.split('#')[0]);
 }
 
+/* ---------- 학년 선택에 따른 인트로 문구 ---------- */
+const GRADE_INTRO = {
+  k7: {
+    pill: '그림 15문항 · 약 4~5분',
+    title: '학교 가기 전,<br />그림으로 준비 체크해 볼까요?',
+    lead: '수 세기·많고 적음·모양·순서·규칙을 그림 15문항으로 확인하고, 7세에게 딱 맞는 교재 네 갈래를 골라 드려요.',
+    start: '그림 15문항 준비 체크 시작하기',
+    note: true
+  },
+  '1': {
+    pill: '24문항 · 약 6~8분',
+    title: '나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?',
+    lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 24문항을 풀면, 네 갈래로 지금 딱 맞는 교재를 골라 드려요.',
+    start: '24문항 레벨 체크 시작하기',
+    note: false
+  },
+  '2': {
+    pill: '24문항 · 약 6~8분',
+    title: '나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?',
+    lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 24문항으로 지금 단계를 확인하고 교재를 골라 드려요.',
+    start: '24문항 레벨 체크 시작하기',
+    note: false
+  },
+  '3': {
+    pill: '30문항 · 약 8~10분',
+    title: '나만의 츄츄몽 파트너와<br />수학 실력을 체크해 볼까요?',
+    lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 30문항으로 지금 단계를 확인하고 교재를 골라 드려요.',
+    start: '30문항 레벨 체크 시작하기',
+    note: false
+  }
+};
+GRADE_INTRO['4'] = { ...GRADE_INTRO['3'], start: '30문항 레벨 체크 시작하기' };
+GRADE_INTRO['5'] = { ...GRADE_INTRO['3'] };
+GRADE_INTRO['6'] = { ...GRADE_INTRO['3'] };
+
+function applyGradeIntro() {
+  const conf = GRADE_INTRO[String(state.grade)] || GRADE_INTRO['1'];
+  const pill = $('introPill');
+  const title = $('introTitle');
+  const lead = $('introLead');
+  const note = $('introNote');
+  const start = $('btnStart');
+  if (pill) pill.textContent = conf.pill;
+  if (title) title.innerHTML = conf.title;
+  if (lead) lead.textContent = conf.lead;
+  if (note) note.hidden = !conf.note;
+  if (start) start.textContent = conf.start;
+}
+
 /* ---------- level check flow ---------- */
 function startLevelCheck() {
   state.studentName = $('studentName').value.trim();
@@ -189,18 +238,24 @@ function startLevelCheck() {
     return;
   }
   // 정답(answer)은 UI로 내보내지 않음 — 서버 /api/questions와 동일하게 제거
-  state.questions = check.questions.map(({ id, area, prompt, choices }) => ({
+  state.questions = check.questions.map(({ id, area, prompt, choices, visual, type, level }) => ({
     id,
     area,
-    areaLabel: AREA_LABELS[area],
+    areaLabel: (check.areas || []).find((a) => a.key === area)?.label || AREA_LABELS[area],
     prompt,
+    visual: visual || '',
+    type: type || '',
+    level: level || 'mid',
     choices
   }));
   state.qIndex = 0;
   state.answers = [];
+  state.breakAt = state.questions.length === 24 ? 12 : state.questions.length === 30 ? 15 : 0;
+  state.breakShown = false;
 
   const ch = currentCharacter();
   $('quizMascotName').textContent = `${ch.name} · ${ch.artifact}`;
+  $('qReadNote').hidden = String(state.grade) !== 'k7';
   showPanel('levelcheck');
   renderCurrentQuestion();
 }
@@ -215,6 +270,26 @@ function setQuizMascotPose(pose, line, animClass) {
   $('quizSpeech').textContent = line;
 }
 
+function choiceText(c) {
+  return c && typeof c === 'object' ? c.text : c;
+}
+
+function choiceVisual(c) {
+  return c && typeof c === 'object' && c.svg ? c.svg : '';
+}
+
+function renderQuestionVisual(q) {
+  const box = $('qVisual');
+  if (!box) return;
+  if (q.visual) {
+    box.innerHTML = q.visual;
+    box.hidden = false;
+  } else {
+    box.innerHTML = '';
+    box.hidden = true;
+  }
+}
+
 function renderCurrentQuestion() {
   const q = state.questions[state.qIndex];
   const ch = currentCharacter();
@@ -225,6 +300,7 @@ function renderCurrentQuestion() {
   $('qAreaTag').textContent = q.areaLabel;
   $('qProgressFill').style.width = `${((state.qIndex + 1) / state.questions.length) * 100}%`;
   $('qPrompt').textContent = q.prompt;
+  renderQuestionVisual(q);
   $('btnDunno').disabled = false;
   $('btnPrevQuestion').disabled = state.qIndex === 0;
 
@@ -233,11 +309,19 @@ function renderCurrentQuestion() {
   const prev = state.answers[state.qIndex];
   const grid = $('choicesGrid');
   grid.innerHTML = '';
-  q.choices.forEach((choiceText, idx) => {
+  const hasPictures = q.choices.some((c) => choiceVisual(c));
+  grid.classList.toggle('has-pictures', hasPictures);
+  grid.classList.toggle('is-k7', String(state.grade) === 'k7');
+  q.choices.forEach((choice, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice-btn' + (prev && prev.choiceIndex === idx ? ' is-selected' : '');
-    btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${choiceText}</span>`;
+    const svg = choiceVisual(choice);
+    btn.innerHTML = `
+      <span class="choice-num">${idx + 1}</span>
+      ${svg ? `<span class="choice-pic">${svg}</span>` : ''}
+      <span class="choice-label">${choiceText(choice)}</span>
+    `;
     btn.addEventListener('click', () => handleAnswer(idx, btn));
     grid.appendChild(btn);
   });
@@ -281,10 +365,26 @@ function handleAnswer(choiceIndex, clickedBtn) {
 function goNextQuestion() {
   if (state.qIndex + 1 < state.questions.length) {
     state.qIndex += 1;
+    if (state.breakAt && state.qIndex === state.breakAt && !state.breakShown) {
+      state.breakShown = true;
+      showBreakScreen();
+      return;
+    }
     renderCurrentQuestion();
   } else {
     finishLevelCheck();
   }
+}
+
+function showBreakScreen() {
+  const ch = currentCharacter();
+  $('breakMascotImg').src = ch.sprites.happy || ch.sprites.idle;
+  $('breakMascotImg').alt = ch.name;
+  $('breakSpeech').textContent = '잠깐 쉬어가요! 절반 넘게 풀었어요';
+  const done = state.qIndex;
+  const left = state.questions.length - done;
+  $('breakLine').textContent = `${done}문제를 풀었어요. ${left}문제 남았으니 물 한 모금 마시고 이어가요.`;
+  showPanel('break');
 }
 
 function goPrevQuestion() {
@@ -295,15 +395,16 @@ function goPrevQuestion() {
 }
 
 function renderAreaBars(container, areaScores) {
+  if (!container) return;
   container.innerHTML = '';
   for (const item of areaScores || []) {
     const pct = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
     const row = document.createElement('div');
     row.className = 'area-row';
     row.innerHTML = `
-      <span>${item.label}</span>
+      <span class="area-name">${item.label}</span>
       <div class="area-track"><div class="area-fill" style="width:${pct}%"></div></div>
-      <span>${item.correct} / ${item.total}</span>
+      <span class="area-value">${item.correct} / ${item.total} <b>${pct}%</b></span>
     `;
     container.appendChild(row);
   }
@@ -311,82 +412,6 @@ function renderAreaBars(container, areaScores) {
 
 /* ---------- 진단 결과: 전체 4단계 중 지금 위치 · 이유 · 다음 할 일 ---------- */
 const STAGE_LABELS = ['1단계', '2단계', '3단계', '4단계'];
-
-/* 문항 id별 짧은 유형 이름 — 약한 영역에서 "무엇에서 흔들렸는지"를 부모 말로 */
-const Q_TYPES = {
-  g1_q1: '받아올림이 있는 덧셈',
-  g1_q2: '10을 빌려 오는 뺄셈',
-  g1_q3: '세 수가 섞인 계산',
-  g1_q4: '1 큰 수 찾기',
-  g1_q5: '십의 자리 숫자가 뜻하는 값',
-  g1_q6: '10개씩 묶어 수 만들기',
-  g1_q7: '두 사람 수를 합치는 문장제',
-  g1_q8: '빼고 다시 더하는 두 단계 문장제',
-  g1_q9: '내리고 타는 두 단계 문장제',
-  g1_q10: '규칙 찾기',
-  g1_q11: '□가 들어간 덧셈',
-  g1_q12: '합과 차로 두 수 찾기',
-  g2_q1: '구구단 곱셈',
-  g2_q2: '받아올림이 있는 두 자리 덧셈',
-  g2_q3: '세 수 혼합 계산',
-  g2_q4: '십의 자리 0의 뜻',
-  g2_q5: 'm와 cm의 관계',
-  g2_q6: '가장 큰 세 자리 수 만들기',
-  g2_q7: '묶음 곱셈 문장제',
-  g2_q8: '곱하고 빼는 두 단계 문장제',
-  g2_q9: '겹쳐 붙인 길이 구하기',
-  g2_q10: '규칙 찾기',
-  g2_q11: '거꾸로 생각하는 덧셈',
-  g2_q12: '합과 차로 두 수 찾기',
-  g3_q1: '나눗셈',
-  g3_q2: '두 자리 곱하기 한 자리',
-  g3_q3: '나눗셈',
-  g3_q4: '분수의 뜻',
-  g3_q5: '분과 초의 관계',
-  g3_q6: '분수의 크기 비교',
-  g3_q7: '묶음 곱셈 문장제',
-  g3_q8: '똑같이 나누는 문장제',
-  g3_q9: '거꾸로 생각하는 뺄셈',
-  g3_q10: '규칙 찾기',
-  g3_q11: '몫과 나머지로 원래 수 찾기',
-  g3_q12: '거짓 조건으로 찾기',
-  g4_q1: '세 자리 곱하기 한 자리',
-  g4_q2: '두 자리 수 나눗셈',
-  g4_q3: '소수 한 자리 덧셈',
-  g4_q4: '큰 수의 자릿값',
-  g4_q5: '삼각형 세 각의 합',
-  g4_q6: '만의 자리 숫자가 뜻하는 값',
-  g4_q7: '묶음 곱셈 문장제',
-  g4_q8: '큰 수 뺄셈 문장제',
-  g4_q9: '소수 뺄셈 문장제',
-  g4_q10: '큰 수의 규칙 찾기',
-  g4_q11: '몫과 나머지로 원래 수 찾기',
-  g4_q12: '삼각형 나머지 각 구하기',
-  g5_q1: '혼합 계산 순서',
-  g5_q2: '소수 곱하기 자연수',
-  g5_q3: '분모가 다른 분수 덧셈',
-  g5_q4: '약수의 개수',
-  g5_q5: '최대공약수',
-  g5_q6: '분수의 크기 비교',
-  g5_q7: '똑같이 나누는 문장제',
-  g5_q8: '직사각형의 넓이',
-  g5_q9: '평균 구하기',
-  g5_q10: '규칙 찾기',
-  g5_q11: '몫과 나머지로 원래 수 찾기',
-  g5_q12: '괄호가 있는 식 거꾸로 풀기',
-  g6_q1: '분수로 나누기',
-  g6_q2: '소수 나눗셈',
-  g6_q3: '분수끼리 나누기',
-  g6_q4: '각기둥의 면의 수',
-  g6_q5: '비율을 백분율로',
-  g6_q6: '비례식 빈 항 구하기',
-  g6_q7: '할인 가격 구하기',
-  g6_q8: '원의 둘레',
-  g6_q9: '원의 넓이',
-  g6_q10: '원기둥의 부피',
-  g6_q11: '원그래프의 중심각',
-  g6_q12: '구의 겉넓이'
-};
 
 /* 흔들리는 영역도 모두 맞혔을 때: 다음에 넓혀 볼 곳 */
 const AREA_NEXT = {
@@ -460,14 +485,24 @@ function stagePositionPct(grade, band, score) {
 }
 
 /* 맨 위: 큰 글씨 단계 문구 + 막대 위 츄츄몽 깃발 + 작은 보조줄 */
+function bandName(grade, band) {
+  const check = window.BOOKS_DATA && window.BOOKS_DATA.level_check && window.BOOKS_DATA.level_check[String(grade)];
+  const info = (check?.bands || []).find((b) => Number(b.band) === Number(band));
+  const label = info?.label || '';
+  const tail = label.includes('·') ? label.split('·').slice(1).join('·').trim() : '';
+  return tail || STAGE_HEADLINE_NAME[band] || '';
+}
+
+/* 맨 위: 큰 글씨 단계 문구 + 막대 위 츄츄몽 깃발 + 작은 보조줄 */
 function renderStagePosition(grade, lr) {
   const band = practicalBand(lr);
   const score = Number(lr && lr.score) || 0;
-  const name = STAGE_HEADLINE_NAME[band] || '';
+  const tag = gradeTag(grade);
+  const name = bandName(grade, band);
 
   const headline = $('stageHeadline');
   if (headline) {
-    headline.textContent = `이번 체크에서는 초${grade} ${name} 단계예요`;
+    headline.textContent = `이번 체크에서는 ${tag} ${name} 단계예요`;
   }
 
   const track = $('stageTrack');
@@ -488,61 +523,173 @@ function renderStagePosition(grade, lr) {
 
   const line = $('stageLine');
   if (line) {
-    line.innerHTML = `초${grade} 전체 4단계 중 <b>${band}단계</b>`;
+    line.innerHTML = `${tag} 전체 4단계 중 <b>${band}단계</b>`;
+  }
+  const scoreLine = $('stageScoreLine');
+  if (scoreLine) {
+    const dunno = Number(lr?.dunnoCount) || 0;
+    scoreLine.textContent = `${lr.total}문항 중 ${score}개 정답` + (dunno ? ` · 모르겠어요 ${dunno}개` : '');
   }
 }
 
-/* 근거: 잘하는 영역 / 흔들리는 영역과 그 안에서 틀린 유형 */
-function renderWhyReport(grade, lr) {
-  const areas = Array.isArray(lr.areaScores) ? lr.areaScores : [];
-  if (!areas.length) return;
-  const sorted = [...areas].sort((a, b) => b.correct - a.correct || a.total - b.total);
-  const strong = lr.strongestArea || sorted[0];
-  // 가장 약한 영역: 맞힌 수가 가장 적은 영역. 같으면 실제로 틀린 문항이 있는 영역을 고른다.
-  const detailsForWeak = Array.isArray(lr.details) ? lr.details : [];
-  const minCorrect = Math.min(...areas.map((a) => a.correct));
-  const candidates = areas.filter((a) => a.correct === minCorrect && (!strong || a.area !== strong.area));
-  const withWrong = candidates.find((a) =>
-    detailsForWeak.some((d) => d.area === a.area && !d.correct));
-  let weak = lr.weakestArea || withWrong || candidates[0] || sorted[sorted.length - 1];
+/* ---------- 학부모 리포트: ②잘하는 것 ③흔들리는 것 ④집에서 할 것 ⑤5일 문제집 ---------- */
+const LEVEL_LABEL = { low: '기본', mid: '보통', high: '어려운 문제' };
 
-  $('strongArea').textContent = strong.label;
-  $('strongText').textContent = strong.correct === 0
-    ? '이번 체크에서는 아직 맞힌 문제가 없어요. 하나씩 같이 풀어 보면 금방 늘어요.'
-    : `이번 체크에서는 ${strong.total}개 중 ${strong.correct}개를 맞혔어요.`;
+const AREA_HOME = {
+  calc: [
+    ['10분 연산 워밍업', '저녁 식사 전 10분, 지금 학년 계산 문제를 10개만 시간 재지 말고 풀어요. 다 푼 뒤 한 줄씩 검산을 소리 내어 해 보세요.'],
+    ['풀이를 줄 맞춰 쓰기', '답만 쓰지 말고 세로셈을 줄 맞춰 쓰게 해 주세요. 자리만 맞아도 받아올림·받아내림 실수가 절반으로 줄어요.']
+  ],
+  concept: [
+    ['개념을 말로 설명하기', '오늘 배운 개념을 “네 말로 한 번 설명해 봐”라고 물어봐 주세요. 막히는 곳이 진짜 모르는 곳이에요.'],
+    ['그림으로 다시 그리기', '교과서 예제를 그림이나 수직선으로 다시 그려 보게 해 주세요. 눈으로 보면 왜 그런지가 남아요.']
+  ],
+  literacy: [
+    ['문제를 두 번 읽기', '첫 번째는 끝까지 읽기만, 두 번째에 구하는 것에 밑줄을 긋게 해 주세요. 숫자부터 식을 세우는 습관이 오답의 가장 큰 원인이에요.'],
+    ['조건에 동그라미', '문장제에서 숫자와 조건(더 많다·나누어 갖는다)에 각각 다른 표시를 하게 해 주세요. 식을 세우기 전에 조건을 먼저 찾는 연습이에요.']
+  ],
+  thinking: [
+    ['규칙 찾기를 말로', '규칙 문제는 답보다 “어떻게 알았어?”를 먼저 물어봐 주세요. 설명하다 보면 규칙이 자기 것이 돼요.'],
+    ['한 문제 오래 붙잡기', '쉬운 문제는 빠르게 넘기고, 하루 한 문제만 5분 이상 고민하게 해 주세요. 포기하지 않는 시간이 사고력을 키워요.']
+  ],
+  count: [
+    ['손가락으로 하나씩', '그림을 셀 때 손가락으로 하나씩 짚어 세게 해 주세요. 눈으로만 세면 두 번 세거나 건너뛰기 쉬워요.'],
+    ['5개씩 묶어 세기', '장난감 10개를 5개씩 두 줄로 놓고 “몇 개야?” 하고 물어봐 주세요. 묶어 세는 감각이 곧 수 감각이에요.']
+  ],
+  compare: [
+    ['하나씩 짝짓기', '두 그릇의 과일을 하나씩 짝지어 놓고 어느 쪽이 남는지 보게 해 주세요. 세지 않고도 많고 적음을 알 수 있어요.'],
+    ['많다·적다 말놀이', '식탁에서 “네 접시가 엄마 접시보다 몇 개 더 많아?”처럼 생활 속에서 비교 말을 자주 해 주세요.']
+  ],
+  shape: [
+    ['집 안에서 모양 찾기', '동그라미·네모·세모를 집 안 물건에서 찾아보게 해 주세요. “이건 왜 네모야?”라고 물으면 각을 세게 됩니다.'],
+    ['모양 블록 놀이', '블록이나 도형 조각으로 같은 모양끼리 모으기 놀이를 해 주세요. 손으로 만지며 익히면 오래 남아요.']
+  ],
+  order: [
+    ['줄 세우기 놀이', '인형이나 장난감을 줄 세우고 “앞에서 셋째는 뭐야?”를 번갈아 물어봐 주세요.'],
+    ['처음·가운데·끝', '책장이나 그림에서 처음·가운데·끝을 짚어 말하게 해 주세요. 순서말이 익숙해져요.']
+  ],
+  pattern: [
+    ['생활 속 규칙 찾기', '계단·신호등·바둑판 무늬처럼 되풀이되는 것을 함께 찾아보세요. “다음엔 뭐가 올까?”가 규칙 찾기의 시작이에요.'],
+    ['색으로 규칙 만들기', '색연필 두세 가지로 “빨강, 파랑, 빨강, 파랑” 규칙을 만들고 아이가 이어 보게 해 주세요.']
+  ]
+};
 
-  const areaKey = weak.area || Object.keys(AREA_LABELS).find((k) => AREA_LABELS[k] === weak.label);
-  $('weakArea').textContent = weak.label;
-  const details = Array.isArray(lr.details) ? lr.details : null;
-  const wrongTypes = (details || [])
-    .filter((d) => (d.area || areaKey) === areaKey && !d.correct)
-    .map((d) => Q_TYPES[d.questionId])
-    .filter(Boolean);
-  if (!details) {
-    // 공유 링크처럼 문항별 기록이 없는 경우: 틀린 유형을 단정하지 않는다
-    $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요.`;
-  } else if (!wrongTypes.length && weak.correct === weak.total) {
-    $('weakText').textContent = `이번 체크에서는 ${weak.label}도 ${weak.total}개를 모두 맞혔어요. ${AREA_NEXT[areaKey] || ''}`;
-  } else if (!wrongTypes.length) {
-    $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요.`;
+const AREA_CHECK = {
+  calc: '계산 문제 6문항에서 받아올림·받아내림에서 멈추는지 먼저 보세요.',
+  concept: '개념 문제 5문항에서 “왜 그런지” 설명하는 문항을 맞히는지 확인해 주세요.',
+  literacy: '문장제 5문항에서 조건 두 개가 나오는 문제를 끝까지 읽고 푸는지 보세요.',
+  thinking: '사고력 4문항에서 규칙을 스스로 찾는 문제에 시간을 쓰는지 확인해 주세요.',
+  count: '세기 문제 5문항에서 10이 넘는 수를 묶어 세는지 보세요.',
+  compare: '많고 적음 4문항에서 세지 않고도 비교하는지 확인해 주세요.',
+  shape: '모양 4문항에서 각이 몇 개인지 세어 보는지 확인해 주세요.',
+  order: '순서 3문항에서 앞·뒤를 헷갈리지 않는지 보세요.',
+  pattern: '규칙 4문항에서 “다음에 뭐가 올까?”를 스스로 말하는지 확인해 주세요.'
+};
+
+function questionOf(grade, id) {
+  const check = window.BOOKS_DATA?.level_check?.[String(grade)];
+  return (check?.questions || []).find((q) => q.id === id) || null;
+}
+
+function detailText(d, q) {
+  const type = d.type || q?.type || '문제';
+  const chosen = d.chosenText;
+  const trap = d.trap;
+  if (d.isDunno) return { type, text: '‘모르겠어요’로 넘어갔어요. 개념을 한 번 짚고 다시 만나면 풀 수 있어요.' };
+  if (trap) return { type, text: `고른 답 ‘${chosen}’ — ${trap}` };
+  return { type, text: chosen ? `고른 답 ‘${chosen}’이 정답과 달라요.` : '정답과 다른 답을 골랐어요.' };
+}
+
+function strongEvidenceList(grade, lr, strong) {
+  const details = (lr.details || []).filter((d) => d.area === strong.area && d.correct);
+  const uniq = [];
+  for (const d of details) {
+    const q = questionOf(grade, d.questionId);
+    const type = d.type || q?.type;
+    if (type && !uniq.some((u) => u.type === type)) uniq.push({ type, level: d.level || q?.level });
+    if (uniq.length === 3) break;
+  }
+  return uniq;
+}
+
+function wrongEvidenceList(grade, lr, weak) {
+  const out = [];
+  for (const d of lr.details || []) {
+    if (d.correct) continue;
+    if (weak && d.area !== weak.area) continue;
+    const q = questionOf(grade, d.questionId);
+    const t = detailText(d, q);
+    out.push({ ...t, level: d.level || q?.level || 'mid' });
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+function patternSentence(lr, wrongs, weak) {
+  if (!wrongs.length) return '';
+  const levels = wrongs.map((w) => w.level);
+  const dunno = (lr.details || []).filter((d) => !d.correct && d.isDunno).length;
+  const highOnly = levels.every((l) => l === 'high');
+  const lowAny = levels.some((l) => l === 'low');
+  const parts = [];
+  if (highOnly) {
+    parts.push(`기본·보통 문제는 맞히고 ${wrongs.length}개가 모두 어려운 문제에서 흔들렸어요. 개념은 잡혀 있고 응용에서 멈춘 모양이에요.`);
+  } else if (lowAny) {
+    parts.push(`쉬운 문제에서도 흔들린 곳이 있어요. 응용으로 가기 전에 개념을 한 번 다시 짚는 게 먼저예요.`);
   } else {
-    const list = [...new Set(wrongTypes)].slice(0, 2).join('·');
-    $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요. 특히 ‘${list}’에서 흔들렸어요.`;
+    parts.push(`난이도가 올라갈수록 틀리는 경향이에요. 기본은 되지만 한 단계 꼬이면 멈추는 모양이에요.`);
   }
-
-  const band = String(practicalBand(lr));
-  const metaphor = (STAGE_METAPHOR[band] || {})[areaKey] || STAGE_METAPHOR_DEFAULT[band] || '';
-  $('stageMetaphor').textContent = metaphor;
+  if (dunno >= 2) parts.push(`‘모르겠어요’로 넘긴 문제가 ${dunno}개라서, 시간이 아니라 개념 공백일 수 있어요.`);
+  return parts.join(' ');
 }
 
-/* 하단: 그 단계 5일 문제집으로 바로 */
+function renderHomeTips(grade, lr, weak) {
+  const list = $('homeTips');
+  if (!list) return;
+  const tips = [...(AREA_HOME[weak.area] || AREA_HOME.calc)].slice(0, 2);
+  const band = practicalBand(lr);
+  if (band <= 2) {
+    tips.push(['매일 같은 시간 10분', '오늘부터 하루 10분, 같은 시간에 문제집 한 장을 풀게 해 주세요. 양보다 “매일”이 단계를 올려요.']);
+  } else {
+    tips.push(['틀린 문제만 다시', '틀린 문제만 모아 다음 날 한 번 더 풀게 해 주세요. 맞힌 문제를 반복하는 것보다 훨씬 빨라요.']);
+  }
+  list.innerHTML = '';
+  for (const [title, body] of tips.slice(0, 3)) {
+    const li = document.createElement('li');
+    li.innerHTML = `<strong>${title}</strong><span>${body}</span>`;
+    list.appendChild(li);
+  }
+}
+
+function renderPracticeChecks(grade, lr, weak) {
+  const list = $('practiceChecks');
+  if (!list) return;
+  const band = practicalBand(lr);
+  const items = [
+    `1일차 20문항에서 ${AREA_CHECK[weak.area] || '지금 흔들리는 영역을 먼저 보세요.'}`,
+    `2~3일차에서 ${weak.label} 문제가 절반 이상 맞으면 다음 단계로 올라가도 돼요.`,
+    `5일차까지 다 풀면 이번 체크 결과와 비교해 단계를 한 번 더 조정해요.`
+  ];
+  list.innerHTML = '';
+  for (const t of items) {
+    const li = document.createElement('li');
+    li.textContent = t;
+    list.appendChild(li);
+  }
+  const desc = $('practiceDesc');
+  if (desc) desc.textContent = `츄츄몽 5일 문제집 · ${gradeTag(grade)} ${band}단계 · 100문제 무료`;
+}
+
+/* 하단: 그 단계 5일 문제집으로 */
 function practicePlan(grade, lr) {
   const band = practicalBand(lr);
+  const g = String(grade);
+  const gradeKey = g === 'k7' ? 'k7' : `g${g}`;
   return {
     band,
-    href: `worksheet/days.html?grade=g${grade}&band=${band}`,
+    href: `worksheet/days.html?grade=${gradeKey}&band=${band}`,
     title: `그래서 5일 문제집은 ${band}단계부터 시작해요.`,
-    desc: `츄츄몽 5일 문제집 · 초${grade} ${band}단계 · 100문제 무료`,
+    desc: `츄츄몽 5일 문제집 · ${gradeTag(g)} ${band}단계 · 100문제 무료`,
     label: `${band}단계 문제집 열기 →`
   };
 }
@@ -560,6 +707,67 @@ function renderPracticeCta(prefix, grade, lr) {
   }
 }
 
+function renderReport(grade, lr) {
+  const areas = Array.isArray(lr.areaScores) ? lr.areaScores : [];
+  if (!areas.length) return;
+  const byRate = [...areas].sort((a, b) =>
+    (b.correct / Math.max(1, b.total)) - (a.correct / Math.max(1, a.total)) || b.correct - a.correct);
+  const strong = lr.strongestArea || byRate[0];
+  const weak = lr.weakestArea || byRate[byRate.length - 1];
+
+  // ② 잘하는 것
+  $('strongArea').textContent = strong.label;
+  const strongAll = strong.correct === strong.total;
+  $('strongText').textContent = strong.correct === 0
+    ? '이번 체크에서는 아직 맞힌 문제가 없어요. 하나씩 같이 풀어 보면 금방 늘어요.'
+    : `${strong.total}개 중 ${strong.correct}개를 맞혔어요.` + (strongAll ? ' 이 영역은 흔들림이 거의 없어요.' : '');
+  const strongList = $('strongEvidence');
+  if (strongList) {
+    strongList.innerHTML = '';
+    for (const s of strongEvidenceList(grade, lr, strong)) {
+      const li = document.createElement('li');
+      li.innerHTML = `<b>${s.type}</b><span>${LEVEL_LABEL[s.level] || ''} 문제를 맞혔어요</span>`;
+      strongList.appendChild(li);
+    }
+  }
+
+  // ③ 흔들리는 것 — 왜 틀렸는지
+  $('weakArea').textContent = weak.label;
+  const wrongs = wrongEvidenceList(grade, lr, weak);
+  const wrongTypes = [...new Set(wrongs.map((w) => w.type))];
+  if (weak.correct === weak.total) {
+    $('weakText').textContent = `${weak.total}개를 모두 맞혔어요. ${AREA_NEXT[weak.area] || ''}`;
+  } else if (wrongTypes.length) {
+    $('weakText').textContent = `${weak.total}개 중 ${weak.correct}개를 맞혔어요. 특히 ‘${wrongTypes.slice(0, 2).join('·')}’에서 흔들렸어요.`;
+  } else {
+    $('weakText').textContent = `${weak.total}개 중 ${weak.correct}개를 맞혔어요.`;
+  }
+  const wrongList = $('wrongEvidence');
+  if (wrongList) {
+    wrongList.innerHTML = '';
+    for (const w of wrongs) {
+      const li = document.createElement('li');
+      li.innerHTML = `<b>${w.type}</b><span>${w.text}</span>`;
+      wrongList.appendChild(li);
+    }
+    const pat = patternSentence(lr, wrongs, weak);
+    if (pat) {
+      const li = document.createElement('li');
+      li.className = 'pattern-note';
+      li.innerHTML = `<span>${pat}</span>`;
+      wrongList.appendChild(li);
+    }
+  }
+
+  const band = String(practicalBand(lr));
+  $('stageMetaphor').textContent = (STAGE_METAPHOR[band] || {})[weak.area]
+    || STAGE_METAPHOR_DEFAULT[band] || '';
+
+  // ④ 집에서 먼저 할 것 / ⑤ 5일 문제집에서 확인할 것
+  renderHomeTips(grade, lr, weak);
+  renderPracticeChecks(grade, lr, weak);
+}
+
 function finishLevelCheck() {
   const levelResult = evaluateLevelCheck(window.BOOKS_DATA, state.grade, state.answers);
   state.levelResult = levelResult;
@@ -567,11 +775,12 @@ function finishLevelCheck() {
   const reactionPose = Number(levelResult.band) >= 3 ? 'happy' : 'idle';
 
   $('levelMascotImg').src = ch.sprites[reactionPose] || ch.sprites.happy;
+  $('levelMascotImg').alt = ch.name;
   $('levelSpeech').textContent = ch.lines.result;
   // 배지: 최종 리포트와 같은 기준(학년 / 무엇) 2개 알약 + 같은 간격
   const levelBadge = $('levelGradeBadge');
   levelBadge.textContent = '';
-  [`초${state.grade}`, '레벨 체크 결과'].forEach((text, idx) => {
+  [gradeTag(state.grade), String(state.grade) === 'k7' ? '준비 체크 결과' : '레벨 체크 결과'].forEach((text, idx) => {
     const span = document.createElement('span');
     span.className = 'pill' + (idx > 0 ? ' pill-soft' : '');
     span.textContent = text;
@@ -579,14 +788,13 @@ function finishLevelCheck() {
   });
   $('levelBandTitle').textContent = state.levelResult.bandLabel;
   $('levelScoreNum').textContent = String(state.levelResult.score);
+  $('levelScoreTotal').textContent = `/ ${state.levelResult.total}점`;
   $('levelBandSummary').textContent = state.levelResult.bandSummary;
   $('levelPaceBox').textContent = `풀이 속도 참고: ${state.levelResult.pace}`;
 
   renderAreaBars($('areaBars'), state.levelResult.areaScores);
   renderStagePosition(state.grade, state.levelResult);
-  renderWhyReport(state.grade, state.levelResult);
-  renderPracticeCta('practice', state.grade, state.levelResult);
-  renderCurrentBookPicker(state.grade);
+  renderReport(state.grade, state.levelResult);
   showPanel('levelresult');
 }
 
@@ -817,6 +1025,73 @@ function renderTrackCards(cards) {
   }
 }
 
+/* 단계가 무슨 뜻인지 부모가 바로 읽는 한 줄 — 7세~초6 × 1~4단계 */
+const STAGE_MEANING = {
+  k7: [
+    '그림 세기와 많고 적음부터 놀이처럼 시작하는 단계예요',
+    '세기와 비교가 익숙해지고 모양·순서로 넓히는 단계예요',
+    '그림을 보고 스스로 판단하는 힘이 붙은 단계예요',
+    '규칙과 순서까지 잡혀 예비초등 연산으로 넘어가는 단계예요'
+  ],
+  '1': [
+    '10 만들기와 받아올림 없는 계산부터 시작하는 단계예요',
+    '받아올림·받아내림 계산을 문제로 확인하는 단계예요',
+    '두 단계 문장제와 규칙 문제로 넓히는 단계예요',
+    '조건이 두 개인 문장제와 사고력 문제로 가는 단계예요'
+  ],
+  '2': [
+    '구구단과 두 자리 계산의 기초를 다지는 단계예요',
+    '곱셈·두 자리 계산을 문제로 확인하는 단계예요',
+    '여러 단계가 섞인 문장제로 넓히는 단계예요',
+    '꼬인 문장제와 규칙·사고력 문제로 가는 단계예요'
+  ],
+  '3': [
+    '곱셈·나눗셈과 분수의 기초부터 잡는 단계예요',
+    '기본 계산은 되고 문장제로 확인하는 단계예요',
+    '기본은 잡혔고 긴 문장제로 넓히는 단계예요',
+    '응용·사고력 문제로 생각을 길게 쓰는 단계예요'
+  ],
+  '4': [
+    '세 자리 계산과 큰 수의 기초를 다시 잡는 단계예요',
+    '계산과 개념을 문제로 확인하는 단계예요',
+    '각도·분수·소수를 응용 문제로 넓히는 단계예요',
+    '조건이 여러 개인 서술형·사고력 단계예요'
+  ],
+  '5': [
+    '약수·배수와 분수 계산의 기본을 잡는 단계예요',
+    '혼합 계산과 개념을 문제로 확인하는 단계예요',
+    '분수·소수 응용과 문장제로 넓히는 단계예요',
+    '심화·경시 맛보기까지 가는 응용 단계예요'
+  ],
+  '6': [
+    '분수·소수 나눗셈의 기초를 다시 잡는 단계예요',
+    '비율·원의 넓이 개념을 문제로 확인하는 단계예요',
+    '여러 개념이 섞인 문장제로 넓히는 단계예요',
+    '중학 대비 심화·사고력까지 가는 단계예요'
+  ]
+};
+
+function stageMeaning(grade, band) {
+  const g = String(grade);
+  const list = STAGE_MEANING[g] || STAGE_MEANING['1'];
+  return list[Math.max(0, Math.min(3, Number(band) - 1))];
+}
+
+function renderStartCard(grade, lr) {
+  const plan = practicePlan(grade, lr);
+  const band = plan.band;
+  const name = bandName(grade, band);
+  const desc = $('startDesc');
+  if (desc) {
+    desc.innerHTML = `<b>${gradeTag(grade)} ${band}단계${name ? `(${name})` : ''}부터 시작해요</b> — ${stageMeaning(grade, band)}`;
+  }
+  const go = $('startGo');
+  if (go) {
+    go.href = plan.href;
+    go.textContent = '5일 맞춤 문제집 시작하기';
+  }
+}
+
 function renderFinalReport(record, shareUrl) {
   const ch = state.characters.find((c) => c.id === record.characterId) || currentCharacter();
   applyCharacterTheme(ch);
@@ -848,6 +1123,7 @@ function renderFinalReport(record, shareUrl) {
   $('studyVolumeTip').textContent = plan.tip;
   $('needAdviceText').textContent = rec.needAdvice || NEED_ADVICE[record.need] || NEED_ADVICE.concept;
   renderAreaBars($('finalAreaBars'), lr.areaScores);
+  renderStartCard(record.grade, lr);
 
   showPanel('result');
 }
@@ -937,7 +1213,7 @@ function openHistoryModal() {
       <div class="history-left">
         <img src="${ch.sprites.avatar}" alt="${ch.name}" />
         <div>
-          <strong>${item.studentName} · 초등 ${item.grade}학년 (${score}/${total}점)</strong>
+          <strong>${item.studentName} · ${gradeTag(item.grade)} (${score}/${total}점)</strong>
           <div class="history-meta">${bandLabel} · 추천: ${primaryBook}</div>
         </div>
       </div>
@@ -983,6 +1259,7 @@ function bindEvents() {
       for (const b of $('gradeTabs').querySelectorAll('.grade-btn')) {
         b.classList.toggle('is-active', b === btn);
       }
+      applyGradeIntro();
     });
   }
 
@@ -990,9 +1267,15 @@ function bindEvents() {
   $('btnDunno').addEventListener('click', () => handleAnswer('dunno', null));
   $('btnNextQuestion').addEventListener('click', goNextQuestion);
   $('btnPrevQuestion').addEventListener('click', goPrevQuestion);
-  $('btnToQuiz').addEventListener('click', () => showPanel('quiz'));
+  $('btnResume').addEventListener('click', () => {
+    showPanel('levelcheck');
+    renderCurrentQuestion();
+  });
+  $('btnToQuiz').addEventListener('click', () => {
+    renderCurrentBookPicker(state.grade);
+    showPanel('quiz');
+  });
   $('btnBackToLevel').addEventListener('click', () => showPanel('levelresult'));
-  $('btnRetryFromLevel').addEventListener('click', () => showPanel('intro'));
 
   for (const card of $('needOptions').querySelectorAll('.radio-card')) {
     card.addEventListener('click', () => {
@@ -1079,6 +1362,7 @@ function init() {
   );
   renderCharacterGrid();
   applyCharacterTheme(currentCharacter());
+  applyGradeIntro();
 
   // 공유 링크(#r=...)로 열렸으면 결과 화면을 바로 보여줌
   loadSharedRecordFromHash();

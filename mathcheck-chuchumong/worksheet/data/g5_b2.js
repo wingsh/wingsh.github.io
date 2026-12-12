@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "(12 + 8) × 5 = ?",
+     "visual": "",
      "choices": [
       "101",
       "100",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "36 ÷ (7 - 4) = ?",
+     "visual": "",
      "choices": [
       "14",
       "11",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "15 × 4 - 25 ÷ 5 = ?",
+     "visual": "",
      "choices": [
       "57",
       "55",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "80 - (24 + 16) ÷ 8 = ?",
+     "visual": "",
      "choices": [
       "75",
       "74",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "12500 + 37600 = ?",
+     "visual": "",
      "choices": [
       "50101",
       "50102",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "100000 - 46800 = ?",
+     "visual": "",
      "choices": [
       "53200",
       "53201",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "괄호가 있는 식에서 가장 먼저 계산해야 하는 것은 무엇일까요?",
+     "visual": "",
      "choices": [
       "나눗셈",
       "왼쪽부터 차례대로",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "(20 - 8) × 3 + 4를 계산하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "40",
       "42",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ × 2 + 5 = 17일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "6",
       "8",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1, 3, 5, 7, □에서 규칙에 맞는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "9",
       "10",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□가 1, 2, 3, 4일 때 △가 4, 8, 12, 16이에요. △는 □의 몇 배일까요?",
+     "visual": "",
      "choices": [
       "3배",
       "4배",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 사람에게 12개씩 8명에게 나누어 주고 5개가 남았어요. 사탕은 모두 몇 개였을까요?",
+     "visual": "",
      "choices": [
       "101개",
       "96개",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스 요금 1250원을 4명이 내고 3700원을 더 냈어요. 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "8700원",
       "4950원",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "100000원 중에서 46800원을 쓰고 12000원을 더 받았어요. 지금 가진 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "66200원",
       "11200원",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사과 24개를 6개씩 봉지에 담고 3봉지를 팔았어요. 남은 봉지는 몇 봉지일까요?",
+     "visual": "",
      "choices": [
       "4봉지",
       "3봉지",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 80명을 8명씩 모둠으로 나누고 3모둠을 더 만들었어요. 모둠은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "12개",
       "14개",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 1, 4, 9, 16, □",
+     "visual": "",
      "choices": [
       "24",
       "25",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□가 2, 4, 6, 8일 때 △가 5, 9, 13, 17이에요. □가 10일 때 △는 얼마일까요?",
+     "visual": "",
      "choices": [
       "20",
       "23",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "(□ + 4) × 3 = 27일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "6",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "100 - 3 × 4 + 8 ÷ 2의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "93",
       "91",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "36 × 24 = ?",
+     "visual": "",
      "choices": [
       "864",
       "865",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "144 ÷ 12 = ?",
+     "visual": "",
      "choices": [
       "14",
       "11",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2460 + 3790 = ?",
+     "visual": "",
      "choices": [
       "6251",
       "6249",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8000 - 2650 = ?",
+     "visual": "",
      "choices": [
       "5351",
       "5349",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "4.5 + 2.7 = ?",
+     "visual": "",
      "choices": [
       "7.3",
       "8.2",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "(18 + 6) ÷ 3 × 5 = ?",
+     "visual": "",
      "choices": [
       "40",
       "41",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "12와 18의 최대공약수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "6",
       "5",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "8과 12의 최소공배수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "23",
       "25",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "20과 30의 최대공약수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "10",
       "12",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "6과 9의 최소공배수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "17",
       "20",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "15와 25의 최대공약수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "6",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 36개와 초콜릿 24개를 최대한 많은 봉지에 똑같이 나누어 담으려 해요. 봉지는 몇 개까지 만들 수 있을까요?",
+     "visual": "",
      "choices": [
       "24봉지",
       "6봉지",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 봉지에 사탕 36개와 초콜릿 24개를 똑같이 담으면 한 봉지에 사탕과 초콜릿이 몇 개씩일까요?",
+     "visual": "",
      "choices": [
       "사탕 3개, 초콜릿 2개",
       "사탕 4개, 초콜릿 3개",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스가 8분마다, 지하철이 12분마다 와요. 두 차가 방금 함께 왔다면 다음에 함께 오는 것은 몇 분 뒤일까요?",
+     "visual": "",
      "choices": [
       "20분 뒤",
       "24분 뒤",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "폭 36cm, 길이 24cm인 직사각형 타일을 남김없이 똑같은 정사각형으로 나누려 해요. 가장 큰 정사각형의 한 변은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "24cm",
       "12cm",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이 2460cm와 3790cm의 막대를 똑같은 길이로 자르려 해요. 나누는 길이는 2460과 3790의 공약수 중 하나예요. 두 수의 공통인 약수 중 가장 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "2",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 최대공약수가 6이고 최소공배수가 36일 때, 두 수는 각각 얼마일까요?",
+     "visual": "",
      "choices": [
       "12와 24",
       "6과 36",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "12의 약수 중에서 18의 약수도 되는 수를 모두 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "14",
       "13",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "4의 배수이면서 6의 배수인 두 자리 수 중에서 가장 작은 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "13",
       "14",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "최대공약수가 1인 두 수를 무엇이라고 할까요?",
+     "visual": "",
      "choices": [
       "배수",
       "서로소",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2/3 + 1/4 = ?",
+     "visual": "",
      "choices": [
       "3/7",
       "11/12",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3/4 - 1/6 = ?",
+     "visual": "",
      "choices": [
       "2/12",
       "2/2",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1/2 + 2/5 = ?",
+     "visual": "",
      "choices": [
       "2/10",
       "9/10",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5/6 - 1/4 = ?",
+     "visual": "",
      "choices": [
       "7/12",
       "4/2",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3/5 + 1/2 = ?",
+     "visual": "",
      "choices": [
       "4/7",
       "11/10",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7/8 - 1/2 = ?",
+     "visual": "",
      "choices": [
       "3/8",
       "5/8",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "12/18을 기약분수로 나타내면 얼마일까요?",
+     "visual": "",
      "choices": [
       "3/4",
       "12/18",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2/7과 3/7을 통분하면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "그대로 2/7과 3/7",
       "4/14와 6/14",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/5와 4/7을 분모 35로 통분하면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "21/35와 20/35",
       "21/35와 28/35",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5/6과 7/9를 분모 18로 통분하면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "10/18과 14/18",
       "15/18과 14/18",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "약분할 때 분모와 분자를 무엇으로 나누면 될까요?",
+     "visual": "",
      "choices": [
       "공배수",
       "최소공배수",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 2/3L와 1/4L를 합하면 몇 L일까요?",
+     "visual": "",
      "choices": [
       "11/12L",
       "3/7L",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "피자 3/4판 중에서 1/6판을 먹었어요. 남은 피자는 몇 판일까요?",
+     "visual": "",
      "choices": [
       "2/2판",
       "7/12판",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "줄 5/6m에서 1/4m를 잘라 냈어요. 남은 줄은 몇 m일까요?",
+     "visual": "",
      "choices": [
       "11/12m",
       "4/2m",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "국물 3/5L와 1/2L를 한 냄비에 부었어요. 모두 몇 L일까요?",
+     "visual": "",
      "choices": [
       "3/10L",
       "11/10L",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책을 하루에 1/8씩 6일 동안 읽었어요. 읽은 양은 전체의 얼마일까요?",
+     "visual": "",
      "choices": [
       "6/8",
       "6/48",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1/2 + 1/3 + 1/6의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "2/6",
       "3/11",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3/4 + 1/8의 값과 7/8을 비교하면 어떨까요?",
+     "visual": "",
      "choices": [
       "3/4 + 1/8이 커요",
       "비교할 수 없어요",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "5/6에서 얼마를 빼면 1/2이 될까요?",
+     "visual": "",
      "choices": [
       "2/3",
       "1/4",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "7/12 + 5/12의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "12/24",
       "2/12",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.4 × 6 = ?",
+     "visual": "",
      "choices": [
       "1.4",
       "24",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.3 × 4 = ?",
+     "visual": "",
      "choices": [
       "0.52",
       "4.2",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2.5 × 3 = ?",
+     "visual": "",
      "choices": [
       "7.5",
       "6.5",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.6 × 12 = ?",
+     "visual": "",
      "choices": [
       "0.72",
       "72",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3.2 × 5 = ?",
+     "visual": "",
      "choices": [
       "16.0",
       "15.0",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.05 × 8 = ?",
+     "visual": "",
      "choices": [
       "0.13",
       "0.40",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "밑변 12cm, 높이 7cm인 평행사변형의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "84cm²",
       "42cm²",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "윗변 6cm, 아랫변 10cm, 높이 5cm인 사다리꼴의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "50cm²",
       "80cm²",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "밑변 14cm, 높이 8cm인 삼각형의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "22cm²",
       "112cm²",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.3 × 4에서 3 × 4를 먼저 계산하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "11",
       "12",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "소수에 자연수를 곱할 때 소수점은 어떻게 할까요?",
+     "visual": "",
      "choices": [
       "소수점을 두 칸 옮겨요",
       "소수점을 먼저 지워요",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 병에 0.4L씩 담긴 주스 6병의 양은 모두 몇 L일까요?",
+     "visual": "",
      "choices": [
       "24L",
       "2.4L",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 사람이 1.3m씩 뛰는 멀리뛰기를 4번 했어요. 모두 몇 m일까요?",
+     "visual": "",
      "choices": [
       "4.2m",
       "0.52m",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게 2.5kg인 수박 3개의 무게는 모두 몇 kg일까요?",
+     "visual": "",
      "choices": [
       "75kg",
       "7.5kg",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 변이 0.6m인 정사각형의 둘레는 몇 m일까요?",
+     "visual": "",
      "choices": [
       "0.36m",
       "2.6m",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "가로 3.2m, 세로 5m인 직사각형의 넓이는 몇 m²일까요?",
+     "visual": "",
      "choices": [
       "1.6m²",
       "16m²",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.05 × 8과 0.5 × 8 중에서 더 작은 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "두 수가 같아요",
       "0.05 × 8",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "넓이가 84cm²인 평행사변형의 밑변이 12cm일 때 높이는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "72cm",
       "8cm",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "사다리꼴의 넓이가 40cm²이고 높이가 5cm일 때 윗변과 아랫변의 합은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "16cm",
       "35cm",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1.5 × 6의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.9",
       "9.0",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "4.8 ÷ 4 = ?",
+     "visual": "",
      "choices": [
       "12",
       "1.1",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "9.6 ÷ 8 = ?",
+     "visual": "",
      "choices": [
       "12",
       "0.12",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "10.5 ÷ 5 = ?",
+     "visual": "",
      "choices": [
       "0.21",
       "2.1",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "24 × 35 = ?",
+     "visual": "",
      "choices": [
       "842",
       "841",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "156 ÷ 12 = ?",
+     "visual": "",
      "choices": [
       "15",
       "14",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7000 - 2850 = ?",
+     "visual": "",
      "choices": [
       "4150",
       "4149",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "두 도형이 완전히 겹쳐질 때 무엇이라고 할까요?",
+     "visual": "",
      "choices": [
       "평행",
       "합동",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "세 변의 길이가 각각 같으면 두 삼각형은 합동일까요?",
+     "visual": "",
      "choices": [
       "합동이 아니에요",
       "크기가 달라요",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "한 직선을 따라 접었을 때 완전히 겹쳐지는 도형을 무엇이라고 할까요?",
+     "visual": "",
      "choices": [
       "평행도형",
       "선대칭도형",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "한 점을 중심으로 180도 돌렸을 때 겹쳐지는 도형을 무엇이라고 할까요?",
+     "visual": "",
      "choices": [
       "합동도형",
       "점대칭도형",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "정사각형은 선대칭도형일까요?",
+     "visual": "",
      "choices": [
       "둘 다 아니에요",
       "점대칭도형만이에요",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "국어 85점, 수학 95점, 영어 90점, 과학 90점을 받았어요. 네 과목 평균은 몇 점일까요?",
+     "visual": "",
      "choices": [
       "88점",
       "90점",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "키가 140cm인 네 사람의 평균 키는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "130cm",
       "145cm",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "하루에 읽은 책이 2권, 3권, 4권, 5권, 6권이에요. 하루 평균 몇 권일까요?",
+     "visual": "",
      "choices": [
       "20권",
       "3권",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "4일 동안 걸은 거리가 3km, 5km, 6km, 6km예요. 하루 평균 몇 km일까요?",
+     "visual": "",
      "choices": [
       "4km",
       "5km",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "4.8m인 끈을 4도막으로 똑같이 나누면 한 도막은 몇 m일까요?",
+     "visual": "",
      "choices": [
       "1.2m",
       "1.1m",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "다섯 수의 평균이 8이고 네 수의 합이 30일 때 나머지 한 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "9",
       "10",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "평균이 9인 세 수 중 두 수가 7과 10일 때 나머지 한 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "11",
       "12",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "선대칭도형에서 대칭축은 몇 개까지 있을 수 있을까요?",
+     "visual": "",
      "choices": [
       "여러 개 있을 수 있어요",
       "없어요",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g5_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "정삼각형은 점대칭도형일까요?",
+     "visual": "",
      "choices": [
       "선대칭도형이 아니에요",
       "점대칭도형이에요",

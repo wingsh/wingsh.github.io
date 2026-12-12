@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "37 + 25 = ?",
+     "visual": "",
      "choices": [
       "63",
       "61",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "46 + 38 = ?",
+     "visual": "",
      "choices": [
       "86",
       "85",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "58 + 27 = ?",
+     "visual": "",
      "choices": [
       "84",
       "86",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "24 + 49 = ?",
+     "visual": "",
      "choices": [
       "74",
       "73",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "65 + 19 = ?",
+     "visual": "",
      "choices": [
       "84",
       "85",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "73 + 18 = ?",
+     "visual": "",
      "choices": [
       "91",
       "90",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "10이 6개, 1이 7개인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "69",
       "68",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "78에서 십의 자리 숫자는 무엇일까요?",
+     "visual": "",
      "choices": [
       "6",
       "8",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "10씩 커지는 수 40, 50, 60 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "69",
       "71",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "56과 65 중에서 더 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "60",
       "66",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100보다 1 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "101",
       "98",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1반에 학생이 27명, 2반에 38명 있어요. 두 반 학생은 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "64명",
       "55명",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "문구점에서 공책 46권과 연필 38자루를 샀어요. 산 물건은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "85개",
       "83개",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스에 58명이 타고 있었어요. 다음 정류장에서 27명이 더 타면 몇 명일까요?",
+     "visual": "",
      "choices": [
       "85명",
       "75명",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "현주는 우표를 24장, 소라는 49장 모았어요. 둘이 모은 우표는 모두 몇 장일까요?",
+     "visual": "",
      "choices": [
       "63장",
       "72장",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "과수원에서 사과 65개와 배 19개를 땄어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "85개",
       "83개",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 28 = 53일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "27",
       "26",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "5, 10, 20, 40 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "80",
       "79",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수 카드 2, 5, 7로 만들 수 있는 가장 큰 두 자리 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "57",
       "75",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 46을 더했더니 82가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "36",
       "37",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "52 - 27 = ?",
+     "visual": "",
      "choices": [
       "26",
       "27",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "81 - 46 = ?",
+     "visual": "",
      "choices": [
       "36",
       "35",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "63 - 38 = ?",
+     "visual": "",
      "choices": [
       "25",
       "24",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "90 - 57 = ?",
+     "visual": "",
      "choices": [
       "33",
       "32",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "74 - 29 = ?",
+     "visual": "",
      "choices": [
       "44",
       "45",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "45 - 18 = ?",
+     "visual": "",
      "choices": [
       "28",
       "27",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "43 - 27을 할 때 일의 자리 3에서 7을 뺄 수 없어요. 어떻게 해야 할까요?",
+     "visual": "",
      "choices": [
       "답을 0으로 해요",
       "십의 자리 숫자를 그대로 둬요",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100 - 37은 얼마일까요?",
+     "visual": "",
      "choices": [
       "63",
       "62",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "80 - 60 + 25는 얼마일까요?",
+     "visual": "",
      "choices": [
       "44",
       "45",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "긴바늘이 6, 짧은바늘이 2와 3 사이에서 2에 가까우면 몇 시 30분일까요?",
+     "visual": "",
      "choices": [
       "2시 30분",
       "6시 30분",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "47보다 20 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "26",
       "27",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책이 52권 있었어요. 27권을 빌려주면 남은 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "26권",
       "25권",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학급 문고에 만화책이 81권 있었어요. 46권을 다른 반에 보내면 몇 권이 남을까요?",
+     "visual": "",
      "choices": [
       "36권",
       "34권",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "놀이터에 63명이 있었어요. 38명이 집으로 가면 놀이터에 남은 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "35명",
       "24명",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "저금통에 90원이 있었어요. 57원을 쓰면 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "32원",
       "43원",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "색종이가 74장 있었어요. 29장을 접어서 사용하면 남은 색종이는 몇 장일까요?",
+     "visual": "",
      "choices": [
       "55장",
       "44장",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ - 27 = 35일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "64",
       "61",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "100, 90, 80, 70 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "59",
       "62",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수를 더하면 71이고 한 수가 38이에요. 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "33",
       "35",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "57은 60보다 얼마나 작을까요?",
+     "visual": "",
      "choices": [
       "5",
       "4",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "28 + 15 - 9 = ?",
+     "visual": "",
      "choices": [
       "35",
       "33",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "90 - 35 + 18 = ?",
+     "visual": "",
      "choices": [
       "72",
       "73",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "63 + 27 - 14 = ?",
+     "visual": "",
      "choices": [
       "75",
       "78",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "47 + 26 - 33 = ?",
+     "visual": "",
      "choices": [
       "41",
       "42",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "82 - 45 + 27 = ?",
+     "visual": "",
      "choices": [
       "64",
       "63",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "56 - 19 + 38 = ?",
+     "visual": "",
      "choices": [
       "76",
       "75",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "35 + 27 - 15를 계산할 때 먼저 해야 할 것은 무엇일까요?",
+     "visual": "",
      "choices": [
       "35 - 15를 먼저 계산해요",
       "35 + 27을 먼저 계산해요",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "48 + □ = 72일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "24",
       "23",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100을 만들려면 64에 얼마를 더해야 할까요?",
+     "visual": "",
      "choices": [
       "38",
       "36",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "십의 자리가 5인 두 자리 수 중에서 가장 큰 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "60",
       "61",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "30, 40, 50, 60 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "72",
       "71",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "상자에 사과가 28개 있었어요. 15개를 더 넣고 9개를 꺼냈어요. 상자에 남은 사과는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "33개",
       "35개",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "은행에 90명이 있었어요. 35명이 나가고 18명이 들어왔어요. 지금 은행에 있는 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "74명",
       "73명",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지훈이는 딱지를 63장 가지고 있었어요. 27장을 잃고 14장을 다시 모았어요. 지금 가진 딱지는 몇 장일까요?",
+     "visual": "",
      "choices": [
       "40장",
       "51장",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스에 47명이 타고 있었어요. 26명이 내리고 33명이 타면 버스에 있는 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "54명",
       "53명",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "서점에 책이 82권 있었어요. 45권을 팔고 27권을 다시 들여왔어요. 지금 있는 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "64권",
       "63권",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 38 - 19 = 45일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "27",
       "25",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 합이 64이고 차가 12예요. 더 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "37",
       "38",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1, 4, 9, 16, 25 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "38",
       "36",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수를 4개 더했더니 100이 되었어요. 첫째가 22, 둘째가 18, 셋째가 35일 때 넷째는 얼마일까요?",
+     "visual": "",
      "choices": [
       "26",
       "24",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "63 - 47 = ?",
+     "visual": "",
      "choices": [
       "16",
       "17",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "56 + 39 = ?",
+     "visual": "",
      "choices": [
       "97",
       "94",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "72 - 28 = ?",
+     "visual": "",
      "choices": [
       "46",
       "45",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "48 + 26 = ?",
+     "visual": "",
      "choices": [
       "73",
       "75",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "95 - 68 = ?",
+     "visual": "",
      "choices": [
       "27",
       "29",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "67 + 27 = ?",
+     "visual": "",
      "choices": [
       "94",
       "96",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "80 - 25 - 17은 얼마일까요?",
+     "visual": "",
      "choices": [
       "40",
       "39",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "46 + 27 - 30은 얼마일까요?",
+     "visual": "",
      "choices": [
       "43",
       "45",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "지금이 3시 30분이에요. 25분 뒤는 몇 시 몇 분일까요?",
+     "visual": "",
      "choices": [
       "2시 55분",
       "3시 45분",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "7과 8을 한 번씩 써서 만들 수 있는 두 자리 수 중에서 가장 작은 수는?",
+     "visual": "",
      "choices": [
       "87",
       "78",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "29 다음에 오는 수 중에서 십의 자리가 바뀌는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "30",
       "32",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "하늘에는 풍선이 72개 있었어요. 28개가 날아가고 19개를 더 불었어요. 지금 풍선은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "62개",
       "63개",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "민서는 100원이 있는데 그중 45원짜리 공책을 샀어요. 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "65원",
       "50원",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "과자 46봉지와 주스 27병을 샀어요. 그중 15개를 먹었다면 남은 것은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "58개",
       "48개",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "정류장에 63명이 있었어요. 1호차에 28명이 타고 2호차에 19명이 타면 정류장에 남은 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "26명",
       "17명",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "어제 38쪽, 오늘 47쪽을 읽었어요. 내일 100쪽까지 읽으려면 몇 쪽을 더 읽어야 할까요?",
+     "visual": "",
      "choices": [
       "16쪽",
       "14쪽",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에서 26을 빼고 17을 더했더니 45가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "56",
       "53",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "길이가 100cm인 끈을 38cm와 27cm로 잘랐어요. 남은 끈은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "37",
       "36",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 100, 85, 70, 55, □",
+     "visual": "",
      "choices": [
       "41",
       "39",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수를 더했더니 82가 되었어요. 두 수의 차가 16일 때 더 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "35",
       "33",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "68 + 24 = ?",
+     "visual": "",
      "choices": [
       "92",
       "94",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "83 - 49 = ?",
+     "visual": "",
      "choices": [
       "36",
       "35",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "59 + 33 - 47 = ?",
+     "visual": "",
      "choices": [
       "44",
       "45",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "100 - 46 = ?",
+     "visual": "",
      "choices": [
       "54",
       "56",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "77 + 16 = ?",
+     "visual": "",
      "choices": [
       "92",
       "93",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "46 + 39 - 28 = ?",
+     "visual": "",
      "choices": [
       "58",
       "59",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "10이 9개, 1이 10개인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "99",
       "101",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "64, 66, 68, 70 다음에 오는 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "74",
       "73",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "세 수 45, 54, 49를 작은 수부터 차례로 늘어놓으면 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "45, 49, 54",
       "49, 45, 54",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100에서 10씩 3번 빼면 얼마가 될까요?",
+     "visual": "",
      "choices": [
       "70",
       "69",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "57 다음에 오는 수와 57 앞에 오는 수의 차이는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1",
       "3",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "가게에 음료수가 90개 있었어요. 오전에 37개, 오후에 25개를 팔았어요. 남은 음료수는 몇 개일까요?",
+     "visual": "",
      "choices": [
       "27개",
       "28개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "도서관에 책이 76권 있었어요. 29권을 빌려주고 34권을 새로 받았어요. 지금 책은 몇 권일까요?",
+     "visual": "",
      "choices": [
       "80권",
       "82권",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 58명이 버스를 타려고 해요. 1호차에 27명이 탔어요. 2호차에는 몇 명이 타야 할까요?",
+     "visual": "",
      "choices": [
       "31명",
       "32명",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우리 반은 사탕을 64개, 옆 반은 27개 모았어요. 두 반이 모은 사탕은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "92개",
       "90개",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 줄에 10명씩 7줄로 서 있고 6명이 더 왔어요. 모두 몇 명일까요?",
+     "visual": "",
      "choices": [
       "76명",
       "75명",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ + 47 = 100 - 28일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "26",
       "24",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "수 카드 3, 6, 9 중에서 두 장을 골라 만들 수 있는 가장 큰 두 자리 수는?",
+     "visual": "",
      "choices": [
       "97",
       "69",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 2, 6, 12, 20, 30, □",
+     "visual": "",
      "choices": [
       "44",
       "42",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g1_b3'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 두 수를 더했더니 91이 되었어요. 두 수 중 하나가 47이면 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "44",
       "45",

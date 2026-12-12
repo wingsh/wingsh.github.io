@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2/3 ÷ 4/5 = ?",
+     "visual": "",
      "choices": [
       "10/12",
       "5/6",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3/4 ÷ 3/8 = ?",
+     "visual": "",
      "choices": [
       "2",
       "1",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "5/6 ÷ 10/9 = ?",
+     "visual": "",
      "choices": [
       "2/3",
       "50/54",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1과 1/2 ÷ 3/4 = ?",
+     "visual": "",
      "choices": [
       "3",
       "2",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7/8 ÷ 7/16 = ?",
+     "visual": "",
      "choices": [
       "3",
       "4",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "4/5 ÷ 2/3 = ?",
+     "visual": "",
      "choices": [
       "6/5",
       "8/15",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "분수를 분수로 나눌 때 나누는 분수는 어떻게 할까요?",
+     "visual": "",
      "choices": [
       "분자만 바꿔요",
       "분모와 분자를 바꾸어 곱해요",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1보다 큰 수를 1보다 작은 수로 나누면 결과는 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "항상 1이 돼요",
       "원래보다 작아져요",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2/3 ÷ 1/2의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/3",
       "2/6",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5/8 ÷ 5/8의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "2",
       "3",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3/4 ÷ 2의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "3/2",
       "8/3",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "리본 2/3m를 한 사람에게 4/5m씩 나누어 줄 수 있는 사람은 몇 명일까요?",
+     "visual": "",
      "choices": [
       "6/5명",
       "8/15명",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "케이크 3/4개를 3/8개씩 나누면 몇 조각이 될까요?",
+     "visual": "",
      "choices": [
       "4조각",
       "1조각",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "주스 5/6L를 10/9L씩 병에 담으면 몇 병이 될까요?",
+     "visual": "",
      "choices": [
       "2/3병",
       "3/4병",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "우유 1과 1/2L를 3/4L씩 컵에 담으면 몇 컵이 될까요?",
+     "visual": "",
      "choices": [
       "2컵",
       "3컵",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "천 4/5m를 2/3m씩 잘라 쓰면 몇 도막이 될까요?",
+     "visual": "",
      "choices": [
       "6/5도막",
       "1과 1/5도막",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "2/3 ÷ 1/6의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "6",
       "3",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ ÷ 2/5 = 5/6일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5/3",
       "25/12",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3/5 ÷ 9/10의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "2/3",
       "1/3",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "7/12 ÷ 7/12 × 5/6의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "35/72",
       "5/6",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "4.8 ÷ 0.6 = ?",
+     "visual": "",
      "choices": [
       "8",
       "9",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "7.2 ÷ 1.2 = ?",
+     "visual": "",
      "choices": [
       "5",
       "7",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.96 ÷ 0.4 = ?",
+     "visual": "",
      "choices": [
       "2.4",
       "0.24",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.5 ÷ 0.5 = ?",
+     "visual": "",
      "choices": [
       "2",
       "4",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3.6 ÷ 0.9 = ?",
+     "visual": "",
      "choices": [
       "3",
       "4",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2.4 ÷ 0.08 = ?",
+     "visual": "",
      "choices": [
       "31",
       "29",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "4.8 ÷ 0.6을 계산할 때 두 수의 소수점을 어떻게 할까요?",
+     "visual": "",
      "choices": [
       "왼쪽으로 옮겨요",
       "나누는 수만 옮겨요",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "나누는 수가 1보다 작으면 몫은 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "변하지 않아요",
       "항상 1이 돼요",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.5 ÷ 0.1의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "6",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1.2 ÷ 0.3의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "5",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.75 ÷ 0.25의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "2",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "4.8L의 물을 0.6L씩 병에 담으면 몇 병이 될까요?",
+     "visual": "",
      "choices": [
       "80병",
       "8병",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "무게 7.2kg인 쌀을 1.2kg씩 봉지에 담으면 몇 봉지가 될까요?",
+     "visual": "",
      "choices": [
       "5봉지",
       "60봉지",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "길이 0.96m인 끈을 0.4m씩 자르면 몇 도막이 될까요?",
+     "visual": "",
      "choices": [
       "2.3도막",
       "2.4도막",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "3.6kg의 사탕을 0.9kg씩 나누면 몇 봉지가 될까요?",
+     "visual": "",
      "choices": [
       "40봉지",
       "4봉지",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "2.4L를 0.08L씩 컵에 담으면 몇 컵이 될까요?",
+     "visual": "",
      "choices": [
       "24컵",
       "300컵",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "6 ÷ 0.5의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "13",
       "11",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ ÷ 0.4 = 15일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "8",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1.8 ÷ 0.02의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "92",
       "90",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.36 ÷ 1.2의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1.2",
       "0.03",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2 : 3 = 4 : □에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "7",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "□ : 5 = 6 : 10에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "4",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3 : 4 = 12 : □에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "18",
       "15",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8 : □ = 4 : 3에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "7",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1.5 : 2 = 3 : □에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "6",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "0.4 : 0.6 = □ : 3에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "2",
       "1",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "비례식에서 외항의 곱과 내항의 곱은 어떨까요?",
+     "visual": "",
      "choices": [
       "내항이 더 커요",
       "항상 같아요",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3 : 5 = 9 : 15에서 외항의 곱은 얼마일까요?",
+     "visual": "",
      "choices": [
       "47",
       "46",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3 : 5 = 9 : 15에서 내항의 곱은 얼마일까요?",
+     "visual": "",
      "choices": [
       "47",
       "46",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2 : 7 = □ : 14에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "3",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "비례식을 만족하는지 확인하는 방법은 무엇일까요?",
+     "visual": "",
      "choices": [
       "분자를 곱해요",
       "외항의 곱과 내항의 곱을 비교해요",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지도에서 2cm가 실제 400m를 나타내요. 지도에서 5cm는 실제로 몇 m일까요?",
+     "visual": "",
      "choices": [
       "1200m",
       "2000m",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 3컵에 설탕 2컵을 넣는 비율로 9컵의 물을 넣으면 설탕은 몇 컵일까요?",
+     "visual": "",
      "choices": [
       "6컵",
       "4컵",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "국수 4인분에 500g의 면을 써요. 6인분이면 몇 g이 필요할까요?",
+     "visual": "",
      "choices": [
       "600g",
       "700g",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "가로 4cm, 세로 3cm인 사진을 같은 비율로 크게 만들어 가로가 12cm가 되게 했어요. 세로는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "9cm",
       "8cm",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "어떤 물건 5개의 값이 12000원이에요. 같은 물건 8개의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "18200원",
       "20200원",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "□ : 12 = 15 : 36에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "7",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1.2 : 3.6 = 2 : □에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "6",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "6 : 8 = 9 : 12가 비례식인지 확인할 때 외항의 곱은 얼마일까요?",
+     "visual": "",
      "choices": [
       "71",
       "73",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3 : 4 = □ : 2에서 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "2.5",
       "1.2",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "지름이 10cm인 원의 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "31.4cm",
       "15.7cm",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름이 5cm인 원의 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "10cm",
       "78.5cm",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름이 3cm인 원의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "282.6cm²",
       "18.84cm²",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "지름이 8cm인 원의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "50.24cm²",
       "25.12cm²",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름이 10cm인 원의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "62.8cm²",
       "314cm²",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "지름이 4cm인 원의 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "12.56cm²",
       "25.12cm",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원의 둘레를 구하는 식으로 알맞은 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "지름 × 3.14",
       "반지름 × 3.14",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원의 넓이를 구하는 식으로 알맞은 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "반지름 × 3.14",
       "지름 × 3.14",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "지름이 12cm인 원의 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "24cm",
       "3cm",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "반지름이 2cm인 원의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "4cm²",
       "25.12cm²",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원주율 3.14는 무엇을 나타낼까요?",
+     "visual": "",
      "choices": [
       "원의 둘레를 지름으로 나눈 값",
       "원의 넓이를 반지름으로 나눈 값",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지름이 10cm인 원 모양 접시의 둘레는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "31.4cm",
       "78.5cm",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름이 3cm인 원 모양 쿠키의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "18.84cm²",
       "28.26cm²",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지름이 8m인 원 모양 화단의 넓이는 몇 m²일까요?",
+     "visual": "",
      "choices": [
       "25.12m²",
       "50.24m²",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름이 10m인 원 모양 연못의 둘레는 몇 m일까요?",
+     "visual": "",
      "choices": [
       "314m",
       "62.8m",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 변이 10cm인 정사각형 안에 꼭 맞는 원의 넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "31.4cm²",
       "78.5cm²",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "원의 둘레가 31.4cm일 때 지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "10cm",
       "6.28cm",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "원의 넓이가 78.5cm²일 때 반지름은 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "2.5cm",
       "10cm",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "지름이 6cm인 원의 둘레와 반지름이 3cm인 원의 둘레는 어떻게 될까요?",
+     "visual": "",
      "choices": [
       "같아요",
       "지름이 6cm인 원이 커요",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "한 변이 6cm인 정사각형의 넓이와 지름이 6cm인 원의 넓이 차는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "36cm²",
       "3.44cm²",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름 2cm, 높이 5cm인 원기둥의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "628cm³",
       "62.8cm³",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름 3cm, 높이 10cm인 원기둥의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "28.26cm³",
       "2826cm³",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름 3cm, 높이 4cm인 원뿔의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "28.26cm³",
       "12.56cm³",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름 3cm인 구의 겉넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "1130.4cm²",
       "28.26cm²",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름 3cm인 구의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "113.04cm³",
       "339.12cm³",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "반지름 2cm, 높이 5cm인 원기둥의 겉넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "62.8cm²",
       "87.92cm²",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원기둥의 부피를 구하는 식으로 알맞은 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "밑넓이 × 높이 ÷ 3",
       "밑넓이 + 높이",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원뿔의 부피는 같은 밑면과 높이를 가진 원기둥 부피의 얼마일까요?",
+     "visual": "",
      "choices": [
       "1/3",
       "2배",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "구의 겉넓이를 구하는 식으로 알맞은 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "4 × 원주율 × 반지름 × 반지름",
       "원주율 × 반지름 × 반지름",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "밑넓이가 12.56cm²이고 높이가 5cm인 원기둥의 부피는 얼마일까요?",
+     "visual": "",
      "choices": [
       "6.28cm³",
       "31.4cm³",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "원기둥의 옆넓이를 구하는 식으로 알맞은 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "지름 × 높이",
       "밑넓이 × 높이",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름 2cm, 높이 5cm인 원기둥 모양 통의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "31.4cm³",
       "12.56cm³",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름 3cm, 높이 4cm인 원뿔 모양 고깔의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "113.04cm³",
       "12.56cm³",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름 3cm인 공의 겉넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "113.04cm²",
       "18.84cm²",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름 3cm, 높이 10cm인 원기둥 물통의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "28.26cm³",
       "94.2cm³",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "반지름 2cm, 높이 5cm인 원기둥의 옆넓이는 몇 cm²일까요?",
+     "visual": "",
      "choices": [
       "62.8cm²",
       "12.56cm²",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "밑넓이가 28.26cm²이고 높이가 4cm인 원뿔의 부피는 몇 cm³일까요?",
+     "visual": "",
      "choices": [
       "12.56cm³",
       "37.68cm³",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "원기둥의 부피가 62.8cm³이고 밑넓이가 12.56cm²일 때 높이는 몇 cm일까요?",
+     "visual": "",
      "choices": [
       "4cm",
       "6cm",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "높이가 같은 원기둥과 원뿔의 밑넓이가 같을 때, 원기둥 부피는 원뿔 부피의 몇 배일까요?",
+     "visual": "",
      "choices": [
       "1/3배",
       "2배",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g6_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "반지름이 2배가 되면 원의 넓이는 몇 배가 될까요?",
+     "visual": "",
      "choices": [
       "2배",
       "4배",

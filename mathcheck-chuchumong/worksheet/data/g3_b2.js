@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "47 ÷ 5의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 9, 나머지 2",
       "몫 10, 나머지 2",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "58 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 8, 나머지 2",
       "몫 9, 나머지 2",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "63 ÷ 8의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 7, 나머지 7",
       "몫 8, 나머지 7",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "75 ÷ 9의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 9, 나머지 3",
       "몫 8, 나머지 3",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "86 ÷ 4의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 22, 나머지 2",
       "몫 20, 나머지 2",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "94 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 14, 나머지 3",
       "몫 12, 나머지 3",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "47 ÷ 5의 나머지는 왜 5보다 작아야 할까요?",
+     "visual": "",
      "choices": [
       "나머지는 0이어야 해서",
       "나머지가 나누는 수보다 크면 더 나눌 수 있어서",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "23 ÷ 4의 몫은 얼마일까요?",
+     "visual": "",
      "choices": [
       "4",
       "5",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "23 ÷ 4의 나머지는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5",
       "4",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "나머지가 있을 수 없는 나눗셈은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "48 ÷ 6",
       "45 ÷ 6",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "몫이 7, 나머지가 2, 나누는 수가 6인 나눗셈의 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "46",
       "44",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 47개를 5명에게 똑같이 나누면 한 명이 몇 개씩 받고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "10개씩 받고 0개가 남아요",
       "9개씩 받고 3개가 남아요",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "귤 58개를 한 봉지에 7개씩 담으면 몇 봉지가 되고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "8봉지에 2개가 남아요",
       "8봉지에 3개가 남아요",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "학생 63명이 8명씩 탁자에 앉으려면 탁자가 몇 개 필요하고 몇 명이 남을까요?",
+     "visual": "",
      "choices": [
       "6개가 필요하고 7명이 남아요",
       "7개가 필요하고 1명이 남아요",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "책 75권을 9권씩 묶으면 몇 묶음이 되고 몇 권이 남을까요?",
+     "visual": "",
      "choices": [
       "9묶음에 0권이 남아요",
       "8묶음에 4권이 남아요",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "구슬 86개를 4명이 나누면 한 명이 몇 개씩 받고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "22개씩 받고 0개가 남아요",
       "20개씩 받고 6개가 남아요",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 6으로 나누었더니 몫이 9, 나머지가 4였어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "57",
       "59",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "몫과 나머지가 같은 나눗셈에서 나누는 수가 5이고 몫이 3이에요. 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "20",
       "18",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "사탕 47개를 5명에게 나누어 남은 2개를 한 명이 더 받았어요. 그 사람이 받은 사탕은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "12",
       "11",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "나머지가 3이 될 수 있는 나누는 수는 3보다 커야 할까요?",
+     "visual": "",
      "choices": [
       "나머지는 항상 0이에요",
       "네, 나머지는 나누는 수보다 작아야 해요",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "23 × 4 = ?",
+     "visual": "",
      "choices": [
       "94",
       "92",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "34 × 7 = ?",
+     "visual": "",
      "choices": [
       "238",
       "237",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "46 × 5 = ?",
+     "visual": "",
      "choices": [
       "229",
       "232",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "58 × 3 = ?",
+     "visual": "",
      "choices": [
       "175",
       "173",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "72 × 8 = ?",
+     "visual": "",
      "choices": [
       "575",
       "578",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "87 × 6 = ?",
+     "visual": "",
      "choices": [
       "521",
       "523",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "23 × 4를 계산할 때 20 × 4와 3 × 4로 나누어 더하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "93",
       "94",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "34 × 2와 43 × 2 중에서 답이 더 큰 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "34 × 2",
       "둘이 같아요",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ × 6 = 96일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "16",
       "15",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "25 × 4는 25 × 2의 몇 배일까요?",
+     "visual": "",
      "choices": [
       "3배",
       "같아요",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "48 × 5의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "241",
       "239",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 사과가 23개씩 4상자 있어요. 사과는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "84개",
       "91개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 줄에 의자가 34개씩 7줄 있어요. 의자는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "239개",
       "228개",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 사람에게 딱지를 46장씩 5명에게 나눠 주려면 몇 장이 필요할까요?",
+     "visual": "",
      "choices": [
       "231장",
       "230장",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물건 하나에 58원이에요. 3개를 사면 얼마일까요?",
+     "visual": "",
      "choices": [
       "174원",
       "173원",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 봉지에 72개씩 8봉지 있으면 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "566개",
       "577개",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 6을 곱했더니 522가 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "87",
       "88",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 12, 24, 48, 96, □",
+     "visual": "",
      "choices": [
       "191",
       "192",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "35 × 4 + 35 × 2는 35 × □와 같아요. □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "8",
       "5",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 자리 수 중에서 4를 곱하면 100이 넘는 가장 작은 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "27",
       "25",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "27 × 5 = ?",
+     "visual": "",
      "choices": [
       "135",
       "134",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "43 × 6 = ?",
+     "visual": "",
      "choices": [
       "258",
       "259",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "48 ÷ 5의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 10, 나머지 0",
       "몫 9, 나머지 3",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "67 ÷ 8의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 8, 나머지 3",
       "몫 8, 나머지 4",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "85 ÷ 6의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 15, 나머지 0",
       "몫 14, 나머지 1",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "경민이네 집에서 학교까지 1km 200m이고, 학교에서 도서관까지 800m예요. 모두 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2002",
       "2000",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1cm는 몇 mm일까요?",
+     "visual": "",
      "choices": [
       "9",
       "10",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1km는 몇 m일까요?",
+     "visual": "",
      "choices": [
       "1000",
       "1001",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3cm 5mm는 몇 mm일까요?",
+     "visual": "",
      "choices": [
       "35",
       "37",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2000m는 몇 km일까요?",
+     "visual": "",
      "choices": [
       "2",
       "4",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "45mm는 몇 cm 몇 mm일까요?",
+     "visual": "",
      "choices": [
       "5cm 4mm",
       "45cm",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지우가 1km 300m를 걸었어요. 걸은 거리는 몇 m일까요?",
+     "visual": "",
      "choices": [
       "1300",
       "1302",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "버스가 2km를 달렸어요. 700m를 더 달리면 모두 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2699",
       "2702",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "3km 500m에서 1km 200m를 가면 남은 거리는 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2299",
       "2301",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "연필이 7cm 8mm, 지우개가 43mm예요. 두 길이의 차는 몇 mm일까요?",
+     "visual": "",
      "choices": [
       "34",
       "35",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한강 다리가 1km 800m예요. 왕복하면 몇 m일까요?",
+     "visual": "",
      "choices": [
       "3601",
       "3600",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "8km를 4일 동안 똑같이 나누어 걸으면 하루에 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2001",
       "2000",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "길이가 1m인 막대를 5mm씩 자르면 몇 도막이 될까요?",
+     "visual": "",
      "choices": [
       "200도막",
       "50도막",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "5km 300m와 5300m는 서로 같을까요?",
+     "visual": "",
      "choices": [
       "같아요",
       "5km 300m가 커요",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1m는 1000mm예요. 2m 5cm는 몇 mm일까요?",
+     "visual": "",
      "choices": [
       "2049",
       "2050",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "36 × 4 = ?",
+     "visual": "",
      "choices": [
       "146",
       "144",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "59 × 7 = ?",
+     "visual": "",
      "choices": [
       "412",
       "414",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "92 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 13, 나머지 1",
       "몫 14, 나머지 0",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "76 ÷ 9의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 8, 나머지 5",
       "몫 9, 나머지 0",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3000 - 1450 = ?",
+     "visual": "",
      "choices": [
       "1549",
       "1551",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1250 + 870 = ?",
+     "visual": "",
      "choices": [
       "2120",
       "2122",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1분은 몇 초일까요?",
+     "visual": "",
      "choices": [
       "60",
       "62",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2분은 몇 초일까요?",
+     "visual": "",
      "choices": [
       "119",
       "120",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1분 30초는 몇 초일까요?",
+     "visual": "",
      "choices": [
       "89",
       "90",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "180초는 몇 분일까요?",
+     "visual": "",
      "choices": [
       "4",
       "5",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "3분 15초는 몇 초일까요?",
+     "visual": "",
      "choices": [
       "194",
       "196",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "줄넘기를 2분 40초 동안 했어요. 몇 초 동안 한 걸까요?",
+     "visual": "",
      "choices": [
       "162",
       "160",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "만화를 4분 25초 보았어요. 몇 초일까요?",
+     "visual": "",
      "choices": [
       "267",
       "265",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "운동장을 250초 동안 달렸어요. 몇 분 몇 초일까요?",
+     "visual": "",
      "choices": [
       "3분 50초",
       "4분 5초",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1분에 12장씩 복사해요. 5분 동안 몇 장을 복사할 수 있을까요?",
+     "visual": "",
      "choices": [
       "50장",
       "60장",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "10초에 4문제씩 풀었어요. 60초 동안 몇 문제를 풀까요?",
+     "visual": "",
      "choices": [
       "24문제",
       "20문제",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3분 20초와 3분 30초 중에서 더 긴 것은 어느 것일까요?",
+     "visual": "",
      "choices": [
       "3분 30초",
       "둘이 같아요",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 시간의 2배가 5분 40초예요. 어떤 시간은 몇 분 몇 초일까요?",
+     "visual": "",
      "choices": [
       "2분 40초",
       "3분 20초",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "영화가 1시간 45분이에요. 이는 몇 초일까요?",
+     "visual": "",
      "choices": [
       "6300",
       "6301",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 시간의 3배가 6분이에요. 어떤 시간은 몇 분일까요?",
+     "visual": "",
      "choices": [
       "2",
       "1",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "47 × 6 = ?",
+     "visual": "",
      "choices": [
       "284",
       "283",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "68 × 3 = ?",
+     "visual": "",
      "choices": [
       "203",
       "204",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "96 ÷ 7의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 13, 나머지 5",
       "몫 13, 나머지 3",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "58 ÷ 4의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 13, 나머지 3",
       "몫 14, 나머지 3",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1200 - 675 = ?",
+     "visual": "",
      "choices": [
       "524",
       "526",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "840 + 1970 = ?",
+     "visual": "",
      "choices": [
       "2812",
       "2810",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "□ × 7 = 84일 때 □는 얼마일까요?",
+     "visual": "",
      "choices": [
       "13",
       "12",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "몫이 6, 나머지가 5, 나누는 수가 9일 때 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "60",
       "58",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1시간 20분은 몇 분일까요?",
+     "visual": "",
      "choices": [
       "79",
       "82",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "4분 5초는 몇 초일까요?",
+     "visual": "",
      "choices": [
       "244",
       "245",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "사탕 96개를 7명에게 나누면 한 명이 몇 개씩 받고 몇 개가 남을까요?",
+     "visual": "",
      "choices": [
       "13개씩 받고 6개가 남아요",
       "12개씩 받고 12개가 남아요",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 68개씩 3상자를 옮겼어요. 옮긴 것은 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "194개",
       "203개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "공원까지 2km 450m를 걸었어요. 몇 m일까요?",
+     "visual": "",
      "choices": [
       "2449",
       "2452",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "음악을 3분 30초 듣고 1분 45초를 더 들었어요. 모두 몇 초일까요?",
+     "visual": "",
      "choices": [
       "316",
       "317",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "몫과 나머지가 같고 나누는 수가 7일 때 가능한 나누어지는 수 중 가장 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "49",
       "47",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1800m를 6일 동안 똑같이 나누어 걸으면 하루에 몇 m일까요?",
+     "visual": "",
      "choices": [
       "299",
       "300",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "숫자 카드 3, 4, 5로 만든 가장 큰 두 자리 수에 6을 곱하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "325",
       "323",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1시간은 몇 초일까요?",
+     "visual": "",
      "choices": [
       "3599",
       "3602",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "택배 상자 3개에 47개씩 담았어요. 택배는 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "140개",
       "142개",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g3_b2'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "몫이 12, 나머지가 3, 나누는 수가 5인 나눗셈의 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "62",
       "63",

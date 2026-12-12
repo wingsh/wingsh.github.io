@@ -30,6 +30,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "678 × 47 = ?",
+     "visual": "",
      "choices": [
       "31865",
       "31866",
@@ -44,6 +45,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000 ÷ 37의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 27, 나머지 1",
       "몫 26, 나머지 1",
@@ -58,6 +60,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "98400 + 27600 = ?",
+     "visual": "",
      "choices": [
       "126002",
       "125999",
@@ -72,6 +75,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "700000 - 288000 = ?",
+     "visual": "",
      "choices": [
       "412000",
       "412002",
@@ -86,6 +90,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1456 ÷ 28 = ?",
+     "visual": "",
      "choices": [
       "54",
       "53",
@@ -100,6 +105,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "300500 - 149700 = ?",
+     "visual": "",
      "choices": [
       "150801",
       "150802",
@@ -114,6 +120,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "100만이 12개, 1000이 35개인 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "12034999",
       "12035000",
@@ -128,6 +135,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5000000은 100000이 몇 개 모인 수일까요?",
+     "visual": "",
      "choices": [
       "500개",
       "5000개",
@@ -142,6 +150,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "456789에서 5가 나타내는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "50002",
       "49999",
@@ -156,6 +165,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "가장 작은 여섯 자리 수와 가장 큰 다섯 자리 수의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "3",
       "2",
@@ -170,6 +180,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "278000과 287000과 280700 중에서 가장 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "287000",
       "278000",
@@ -184,6 +195,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "작년 성금 98400원과 올해 성금 27600원을 모았어요. 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "126000원",
       "127000원",
@@ -198,6 +210,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "인구 700000명인 도시에서 288000명이 다른 곳으로 이사했어요. 남은 인구는 몇 명일까요?",
+     "visual": "",
      "choices": [
       "413000명",
       "988000명",
@@ -212,6 +225,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "저수지에 물이 100000L 있었어요. 37L씩 되는 통에 담을 때 가득 담을 수 있는 통은 몇 개일까요?",
+     "visual": "",
      "choices": [
       "2701개",
       "2702개",
@@ -226,6 +240,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 678개씩 47상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "31966개",
       "30866개",
@@ -240,6 +255,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1456장의 종이를 28명에게 똑같이 나누면 한 명이 몇 장씩 받을까요?",
+     "visual": "",
      "choices": [
       "51장",
       "52장",
@@ -254,6 +270,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "규칙을 찾아보세요. 1000000, 100000, 10000, □",
+     "visual": "",
      "choices": [
       "1002",
       "999",
@@ -268,6 +285,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "네 자리 수 중에서 각 자리 숫자의 합이 가장 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "10001",
       "10000",
@@ -282,6 +300,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 100을 곱했더니 3500000이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "35002",
       "35001",
@@ -296,6 +315,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0부터 9까지의 수 중에서 세 번 쓸 수 있는 숫자로 만든 가장 큰 네 자리 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "9990",
       "9989",
@@ -322,6 +342,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "825 × 36 = ?",
+     "visual": "",
      "choices": [
       "29702",
       "29699",
@@ -336,6 +357,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "964 × 57 = ?",
+     "visual": "",
      "choices": [
       "54949",
       "54948",
@@ -350,6 +372,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2000 ÷ 45의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 45, 나머지 20",
       "몫 44, 나머지 21",
@@ -364,6 +387,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1728 ÷ 36 = ?",
+     "visual": "",
      "choices": [
       "48",
       "47",
@@ -378,6 +402,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "123456 + 654321 = ?",
+     "visual": "",
      "choices": [
       "777777",
       "777779",
@@ -392,6 +417,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1000000 - 234567 = ?",
+     "visual": "",
      "choices": [
       "765433",
       "765435",
@@ -406,6 +432,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "곱이 29700이고 한 수가 825일 때 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "37",
       "38",
@@ -420,6 +447,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "964 × 57에서 964 × 50의 값은 얼마일까요?",
+     "visual": "",
      "choices": [
       "48202",
       "48200",
@@ -434,6 +462,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "나누는 수가 45일 때 나올 수 있는 나머지 중 가장 큰 수는 무엇일까요?",
+     "visual": "",
      "choices": [
       "45",
       "44",
@@ -448,6 +477,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1728 ÷ 36의 몫은 얼마일까요?",
+     "visual": "",
      "choices": [
       "47",
       "50",
@@ -462,6 +492,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "몫이 48이고 나누는 수가 36일 때, 나머지를 가장 크게 하면 나누어지는 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1764",
       "1762",
@@ -476,6 +507,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 825개씩 36상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "28700개",
       "29700개",
@@ -490,6 +522,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "964명이 버스 한 대에 57명씩 타면 몇 대가 필요할까요?",
+     "visual": "",
      "choices": [
       "20대",
       "18대",
@@ -504,6 +537,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1728개의 사탕을 36봉지에 똑같이 담으면 한 봉지에 몇 개씩일까요?",
+     "visual": "",
      "choices": [
       "50개",
       "47개",
@@ -518,6 +552,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "123456원과 654321원을 모았어요. 모두 얼마일까요?",
+     "visual": "",
      "choices": [
       "777776원",
       "777778원",
@@ -532,6 +567,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "1000000원에서 234567원을 쓰면 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "1234567원",
       "765533원",
@@ -546,6 +582,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수를 45로 나누었더니 몫이 44, 나머지가 20이었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "2002",
       "2000",
@@ -560,6 +597,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "두 수의 곱이 29700이고 한 수가 36일 때 다른 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "826",
       "824",
@@ -574,6 +612,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "825 × 36과 825 × 40의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "3300",
       "3299",
@@ -588,6 +627,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "몫과 나머지가 같고 나누는 수가 36일 때, 나누어지는 수 중 가장 큰 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1296",
       "1297",
@@ -614,6 +654,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "8/13 + 11/13 = ?",
+     "visual": "",
      "choices": [
       "11/13",
       "19/26",
@@ -628,6 +669,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "15/17 - 9/17 = ?",
+     "visual": "",
      "choices": [
       "7/17",
       "6/17",
@@ -642,6 +684,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "6.78 + 3.45 = ?",
+     "visual": "",
      "choices": [
       "11.23",
       "10.13",
@@ -656,6 +699,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "10 - 4.56 = ?",
+     "visual": "",
      "choices": [
       "5.34",
       "6.44",
@@ -670,6 +714,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "1과 4/7 - 5/7 = ?",
+     "visual": "",
      "choices": [
       "1과 6/7",
       "9/7",
@@ -684,6 +729,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "2와 1/3 - 1과 2/3 = ?",
+     "visual": "",
      "choices": [
       "1과 1/3",
       "1과 2/3",
@@ -698,6 +744,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "2와 3/8을 분모가 8인 가분수로 나타내면 얼마일까요?",
+     "visual": "",
      "choices": [
       "23/8",
       "19/8",
@@ -712,6 +759,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "23/6을 자연수와 분수로 나타내면 얼마일까요?",
+     "visual": "",
      "choices": [
       "3과 1/6",
       "4와 1/6",
@@ -726,6 +774,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "1과 3/5과 8/5 중에서 더 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "두 수가 같아요",
       "8/5",
@@ -740,6 +789,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "0.96은 0.01이 몇 개 모인 수일까요?",
+     "visual": "",
      "choices": [
       "6개",
       "960개",
@@ -754,6 +804,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "5.30과 5.3과 5.03 중에서 가장 큰 수는 어느 것일까요?",
+     "visual": "",
      "choices": [
       "5.3",
       "5.30",
@@ -768,6 +819,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "케이크 1과 4/7을 만들어 5/7을 먹었어요. 남은 케이크는 몇 개분일까요?",
+     "visual": "",
      "choices": [
       "6/7",
       "6/14",
@@ -782,6 +834,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "물 6.78L와 3.45L를 한 통에 부었어요. 모두 몇 L일까요?",
+     "visual": "",
      "choices": [
       "10.13L",
       "10.23L",
@@ -796,6 +849,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "10L의 물에서 4.56L를 사용했어요. 남은 물은 몇 L일까요?",
+     "visual": "",
      "choices": [
       "6.44L",
       "5.34L",
@@ -810,6 +864,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "국수 2와 1/3인분 중에서 1과 2/3인분을 먹었어요. 남은 국수는 몇 인분일까요?",
+     "visual": "",
      "choices": [
       "1과 1/3인분",
       "3/3인분",
@@ -824,6 +879,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "13/8m 되는 테이프와 11/8m 되는 테이프를 이었어요. 모두 몇 m일까요?",
+     "visual": "",
      "choices": [
       "3m",
       "2m",
@@ -838,6 +894,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1에서 0.04씩 네 번 빼면 얼마일까요?",
+     "visual": "",
      "choices": [
       "0.96",
       "0.86",
@@ -852,6 +909,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "3과 5/9에서 1과 7/9를 빼면 얼마일까요?",
+     "visual": "",
      "choices": [
       "2와 2/9",
       "1과 8/9",
@@ -866,6 +924,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "0.75 + 0.25를 두 번 하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "2.50",
       "1.50",
@@ -880,6 +939,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "17/17과 1을 비교하면 어떨까요?",
+     "visual": "",
      "choices": [
       "같아요",
       "비교할 수 없어요",
@@ -906,6 +966,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "135° + 68° = ?",
+     "visual": "",
      "choices": [
       "202°",
       "204°",
@@ -920,6 +981,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "360° - 147° = ?",
+     "visual": "",
      "choices": [
       "214°",
       "213°",
@@ -934,6 +996,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "90° + 45° = ?",
+     "visual": "",
      "choices": [
       "134°",
       "136°",
@@ -948,6 +1011,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "180° - 95° = ?",
+     "visual": "",
      "choices": [
       "84°",
       "85°",
@@ -962,6 +1026,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "31866 + 1295 = ?",
+     "visual": "",
      "choices": [
       "33161",
       "33160",
@@ -976,6 +1041,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "407 × 68 = ?",
+     "visual": "",
      "choices": [
       "27678",
       "27675",
@@ -990,6 +1056,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "삼각형의 세 각이 90도, 45도, 45도일 때 이 삼각형은 어떤 삼각형일까요?",
+     "visual": "",
      "choices": [
       "예각삼각형",
       "직각이등변삼각형",
@@ -1004,6 +1071,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "삼각형의 두 각이 25도, 35도일 때 나머지 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "130도",
       "60도",
@@ -1018,6 +1086,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "사각형의 네 각이 80도, 100도, 80도일 때 나머지 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "90도",
       "100도",
@@ -1032,6 +1101,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "평행사변형에서 한 각이 65도일 때 나머지 세 각은 각각 몇 도일까요?",
+     "visual": "",
      "choices": [
       "65도, 65도, 65도",
       "115도, 115도, 115도",
@@ -1046,6 +1116,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "직사각형의 대각선이 이루는 각이 40도일 때 나머지 한 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "60도",
       "50도",
@@ -1060,6 +1131,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "시계가 7시를 가리킬 때 시침과 분침이 이루는 작은 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "150도",
       "210도",
@@ -1074,6 +1146,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "종이를 두 번 접어 22.5도 각을 만들었어요. 접기 전 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "180도",
       "90도",
@@ -1088,6 +1161,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "삼각형 모양 종이의 두 각이 70도와 50도예요. 나머지 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "120도",
       "60도",
@@ -1102,6 +1176,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "지도에서 세 길이 한 점에서 만나 120도, 90도, 150도를 이루었어요. 세 각의 합은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "360도",
       "270도",
@@ -1116,6 +1191,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "각도기로 잰 각이 135도예요. 직각보다 몇 도 더 큰 각일까요?",
+     "visual": "",
      "choices": [
       "35도",
       "45도",
@@ -1130,6 +1206,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "이등변삼각형의 꼭짓점 각이 40도일 때 나머지 두 각은 각각 몇 도일까요?",
+     "visual": "",
      "choices": [
       "60도",
       "140도",
@@ -1144,6 +1221,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "정오각형 한 꼭짓점에서 대각선을 그으면 삼각형이 몇 개 생길까요?",
+     "visual": "",
      "choices": [
       "3개",
       "2개",
@@ -1158,6 +1236,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "삼각형의 한 각이 120도일 때 나머지 두 각의 합은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "240도",
       "70도",
@@ -1172,6 +1251,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "사각형의 네 각이 모두 같을 때 한 각은 몇 도일까요?",
+     "visual": "",
      "choices": [
       "90도",
       "100도",
@@ -1198,6 +1278,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "628 × 54 = ?",
+     "visual": "",
      "choices": [
       "33913",
       "33912",
@@ -1212,6 +1293,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "27648 ÷ 36 = ?",
+     "visual": "",
      "choices": [
       "770",
       "768",
@@ -1226,6 +1308,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "3080 ÷ 24의 몫과 나머지는?",
+     "visual": "",
      "choices": [
       "몫 129, 나머지 8",
       "몫 128, 나머지 8",
@@ -1240,6 +1323,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "315000 + 178500 = ?",
+     "visual": "",
      "choices": [
       "493501",
       "493500",
@@ -1254,6 +1338,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "900000 - 456800 = ?",
+     "visual": "",
      "choices": [
       "443202",
       "443200",
@@ -1268,6 +1353,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "calc",
      "areaLabel": "연산",
      "prompt": "10000 - 6789 = ?",
+     "visual": "",
      "choices": [
       "3210",
       "3213",
@@ -1282,6 +1368,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 2, 3, 5, 7로 만든 가장 큰 네 자리 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "7533",
       "7532",
@@ -1296,6 +1383,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 2, 3, 5, 7로 만든 가장 작은 네 자리 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "2357",
       "2356",
@@ -1310,6 +1398,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 2, 3, 5, 7로 만든 가장 큰 네 자리 수와 가장 작은 네 자리 수의 차는 얼마일까요?",
+     "visual": "",
      "choices": [
       "5174",
       "5175",
@@ -1324,6 +1413,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 1, 4, 6, 9를 한 번씩 써서 만든 수 중 가장 작은 홀수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "1468",
       "1470",
@@ -1338,6 +1428,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "concept",
      "areaLabel": "개념",
      "prompt": "수 카드 3, 0, 8, 5로 만든 가장 작은 네 자리 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "3058",
       "3060",
@@ -1352,6 +1443,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "한 상자에 407개씩 68상자가 있어요. 모두 몇 개일까요?",
+     "visual": "",
      "choices": [
       "27576개",
       "27676개",
@@ -1366,6 +1458,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "27648장의 종이를 36명에게 똑같이 나누면 한 명이 몇 장씩 받을까요?",
+     "visual": "",
      "choices": [
       "778장",
       "700장",
@@ -1380,6 +1473,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "3080원을 24명이 똑같이 나누면 한 명이 얼마를 내고 얼마가 남을까요?",
+     "visual": "",
      "choices": [
       "128원씩 내고 8원이 남아요",
       "128원씩 내고 9원이 남아요",
@@ -1394,6 +1488,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "315000원과 178500원을 합하면 얼마일까요?",
+     "visual": "",
      "choices": [
       "136500원",
       "494500원",
@@ -1408,6 +1503,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "literacy",
      "areaLabel": "문해",
      "prompt": "900000원 중에서 456800원을 쓰면 남은 돈은 얼마일까요?",
+     "visual": "",
      "choices": [
       "443300원",
       "1356800원",
@@ -1422,6 +1518,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "1부터 9까지의 수 중에서 세 개를 골라 곱이 가장 크게 나오도록 할 때 그 곱은 얼마일까요?",
+     "visual": "",
      "choices": [
       "505",
       "504",
@@ -1436,6 +1533,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "네 수 1, 2, 3, 4를 한 번씩 써서 더하기와 빼기로 0을 만들 수 있을까요?",
+     "visual": "",
      "choices": [
       "알 수 없어요",
       "2를 두 번 써야 만들어요",
@@ -1450,6 +1548,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "어떤 수에 24를 곱했더니 4560이 되었어요. 어떤 수는 얼마일까요?",
+     "visual": "",
      "choices": [
       "189",
       "191",
@@ -1464,6 +1563,7 @@ window.PRACTICE_SETS['g4_b4'] = {
      "area": "thinking",
      "areaLabel": "사고력",
      "prompt": "10000에서 6789를 빼면 얼마일까요?",
+     "visual": "",
      "choices": [
       "3210",
       "3211",

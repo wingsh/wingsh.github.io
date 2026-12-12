@@ -4,16 +4,31 @@
  * 기존 mathcheck의 rules.js 구조를 반영해 DOM·저장소·네트워크 의존성 없이 동작합니다.
  */
 
-const GRADES = ['1', '2', '3', '4', '5', '6'];
+const GRADES = ['k7', '1', '2', '3', '4', '5', '6'];
 const AREAS = ['calc', 'concept', 'literacy', 'thinking'];
+const K7_AREAS = ['count', 'compare', 'shape', 'order', 'pattern'];
 const TESTED = ['1', '2', '3', '4'];
 
 const AREA_LABELS = {
-  calc: '연산',
-  concept: '개념',
-  literacy: '문해·서술',
-  thinking: '사고력'
+  calc: '단순 연산',
+  concept: '개념 이해',
+  literacy: '수학 문해력',
+  thinking: '응용·사고력',
+  count: '수 세기',
+  compare: '많고 적음',
+  shape: '모양·도형',
+  order: '순서',
+  pattern: '규칙 찾기'
 };
+
+/** 학년별 영역 목록 — 7세는 그림 영역 5가지 */
+function areasFor(grade) {
+  return String(grade) === 'k7' ? K7_AREAS.slice() : AREAS.slice();
+}
+
+function gradeTag(grade) {
+  return String(grade) === 'k7' ? '7세' : `초${grade}`;
+}
 
 /** 4갈래 교재 트랙 (학년 사다리와 별개) */
 const TRACKS = ['calc', 'basic', 'deep', 'thinking'];
@@ -36,30 +51,42 @@ function validateData(data) {
   }
   for (const g of GRADES) {
     const check = data.level_check?.[g];
-    if (!check || !Array.isArray(check.questions) || check.questions.length !== 12) {
-      throw new Error(`${g}학년 레벨 체크 문항은 정확히 12개여야 합니다.`);
+    if (!check || !Array.isArray(check.questions) || check.questions.length < 10) {
+      throw new Error(`${g} 레벨 체크 문항이 없습니다.`);
     }
-    const areaCount = Object.fromEntries(AREAS.map((a) => [a, 0]));
+    const want = areasFor(g);
+    const areaCount = Object.fromEntries(want.map((a) => [a, 0]));
     for (const q of check.questions) {
-      if (!AREAS.includes(q.area)) {
+      if (!want.includes(q.area)) {
         throw new Error(`알 수 없는 영역: ${q.area}`);
       }
       if (!Array.isArray(q.choices) || q.choices.length < 2) {
         throw new Error(`문항 ${q.id}의 보기가 부족합니다.`);
+      }
+      for (const c of q.choices) {
+        const ok = typeof c === 'string' || (c && typeof c.text === 'string');
+        if (!ok) throw new Error(`문항 ${q.id}의 보기 형식이 올바르지 않습니다.`);
       }
       if (typeof q.answer !== 'number' || q.answer < 0 || q.answer >= q.choices.length) {
         throw new Error(`문항 ${q.id}의 정답 인덱스가 올바르지 않습니다.`);
       }
       areaCount[q.area] += 1;
     }
-    for (const a of AREAS) {
-      if (areaCount[a] !== 3) {
-        throw new Error(`${g}학년 ${a} 영역은 3문항이어야 합니다 (현재 ${areaCount[a]}문항).`);
+    for (const a of want) {
+      if (!areaCount[a]) {
+        throw new Error(`${g} ${a} 영역 문항이 없습니다.`);
       }
+    }
+    if (!Array.isArray(check.bands) || check.bands.length !== 4) {
+      throw new Error(`${g} 단계 구간(bands) 4개가 필요합니다.`);
+    }
+    const total = check.questions.length;
+    if (Number(check.bands[0].min) !== 0 || Number(check.bands[3].max) !== total) {
+      throw new Error(`${g} 단계 구간이 0~${total}을 덮지 않습니다.`);
     }
     const group = data.grades?.[g];
     if (!group || !Array.isArray(group.ladder) || group.ladder.length === 0) {
-      throw new Error(`${g}학년 교재 계단표(ladder)가 필요합니다.`);
+      throw new Error(`${g} 교재 계단표(ladder)가 필요합니다.`);
     }
     for (const b of group.ladder) {
       if (typeof b.level !== 'number' || b.level < 0 || b.level > 5) {
@@ -69,11 +96,11 @@ function validateData(data) {
     for (const t of TRACKS) {
       const books = group.tracks?.[t]?.books;
       if (!Array.isArray(books) || books.length === 0) {
-        throw new Error(`${g}학년 ${t} 갈래 교재 목록이 필요합니다.`);
+        throw new Error(`${g} ${t} 갈래 교재 목록이 필요합니다.`);
       }
       for (const b of books) {
         if (!b.id || !b.title || !b.publisher) {
-          throw new Error(`${g}학년 ${t} 갈래 교재에 id/title/publisher가 빠졌습니다.`);
+          throw new Error(`${g} ${t} 갈래 교재에 id/title/publisher가 빠졌습니다.`);
         }
       }
     }
@@ -145,11 +172,16 @@ function evaluateLevelCheck(data, grade, answers) {
     answerMap.set(item.questionId, item);
   }
 
+  const areaKeys = Array.isArray(check.areas) && check.areas.length
+    ? check.areas.map((a) => a.key)
+    : areasFor(g);
+  const labelOf = (a) => (check.areas || []).find((x) => x.key === a)?.label || AREA_LABELS[a] || a;
+
   let score = 0;
   let dunnoCount = 0;
   const timesMs = [];
   const areaStats = Object.fromEntries(
-    AREAS.map((area) => [area, { area, label: AREA_LABELS[area], correct: 0, total: 0 }])
+    areaKeys.map((area) => [area, { area, label: labelOf(area), correct: 0, total: 0 }])
   );
   const details = [];
 
@@ -163,23 +195,35 @@ function evaluateLevelCheck(data, grade, answers) {
     if (isCorrect) score += 1;
     if (elapsedMs > 0) timesMs.push(elapsedMs);
 
+    if (!areaStats[q.area]) areaStats[q.area] = { area: q.area, label: labelOf(q.area), correct: 0, total: 0 };
     areaStats[q.area].total += 1;
     if (isCorrect) areaStats[q.area].correct += 1;
+
+    const chosenIndex = isDunno ? null : Number(submitted.choiceIndex);
+    const chosen = chosenIndex === null ? null : q.choices?.[chosenIndex];
+    const chosenText = chosen && typeof chosen === 'object' ? chosen.text : chosen;
+    const trap = Array.isArray(q.trap) && chosenIndex !== null ? q.trap[chosenIndex] : null;
 
     details.push({
       questionId: q.id,
       area: q.area,
-      areaLabel: AREA_LABELS[q.area],
+      areaLabel: labelOf(q.area),
+      type: q.type || '',
+      level: q.level || 'mid',
       correct: isCorrect,
       isDunno,
+      chosenIndex,
+      chosenText: chosenText === undefined ? null : chosenText,
+      trap: trap || null,
       elapsedMs
     });
   }
 
   const bandInfo = levelBand(check, score);
-  const areaList = AREAS.map((a) => areaStats[a]);
-  const weakestArea = [...areaList].sort((a, b) => a.correct - b.correct)[0];
-  const strongestArea = [...areaList].sort((a, b) => b.correct - a.correct)[0];
+  const areaList = areaKeys.map((a) => areaStats[a]).filter(Boolean);
+  const byScore = [...areaList].sort((a, b) => (b.correct / Math.max(1, b.total)) - (a.correct / Math.max(1, a.total)) || b.correct - a.correct);
+  const weakestArea = byScore[byScore.length - 1];
+  const strongestArea = byScore[0];
   const avgMs = timesMs.length ? Math.round(timesMs.reduce((s, v) => s + v, 0) / timesMs.length) : 0;
 
   return {
@@ -378,6 +422,17 @@ function bookRef(b) {
   return { id: b.id, title: b.title, publisher: b.publisher, level: b.level, desc: b.desc };
 }
 
+function areaTotal(areaScores, area) {
+  const row = (areaScores || []).find((a) => a.area === area);
+  return row && Number(row.total) > 0 ? Number(row.total) : 0;
+}
+
+function areaRate(areaScores, area) {
+  const row = (areaScores || []).find((a) => a.area === area);
+  if (!row || !Number(row.total)) return 0;
+  return Number(row.correct) / Number(row.total);
+}
+
 function areaScore(areaScores, area) {
   const item = (areaScores || []).find((a) => a.area === area);
   if (!item) return 0;
@@ -423,6 +478,7 @@ const NEED_ADVICE = {
  */
 function recommendTracks(data, input) {
   const g = String(input?.grade ?? '1');
+  if (g === 'k7') return recommendK7(data, input);
   const group = data.grades?.[g];
   if (!group) {
     throw new Error(`지원하지 않는 학년입니다: ${input?.grade}`);
@@ -494,13 +550,15 @@ function recommendTracks(data, input) {
   };
 
   /* 1) 연산 — calc 3문항 */
-  const calcTier = calcScore >= 3 ? 'strong' : calcScore === 2 ? 'normal' : 'low';
+  const calcTotal = areaTotal(input?.areaScores, 'calc') || 3;
+  const calcRate = calcScore / calcTotal;
+  const calcTier = calcRate >= 0.85 ? 'strong' : calcRate >= 0.5 ? 'normal' : 'low';
   const calcPlan = CALC_PLAN[g];
   let calcReason;
   if (calcTier === 'strong') {
-    calcReason = '계산 3/3이에요. 학년 권을 마저 풀며 속도까지 붙여요.';
+    calcReason = `계산 ${calcScore}/${calcTotal}이에요. 학년 권을 마저 풀며 속도까지 붙여요.`;
   } else if (calcTier === 'normal') {
-    calcReason = '계산 2/3이에요. 학년 권 반복으로 잔실수를 줄여요.';
+    calcReason = `계산 ${calcScore}/${calcTotal}이에요. 학년 권 반복으로 잔실수를 줄여요.`;
   } else if (g === '1') {
     calcReason = '계산이 아직 서툴러요. 기초 연산 책으로 감각부터 다시 잡아요.';
   } else if (Number(g) >= 4) {
@@ -517,21 +575,24 @@ function recommendTracks(data, input) {
   });
 
   /* 2) 기본교과 — 종합 band (주 추천) */
-  const basicKey = band === 3 && litScore <= 1 ? 'lit3' : band;
+  const litTotal = areaTotal(input?.areaScores, 'literacy') || 3;
+  const litRate = litScore / litTotal;
+  const litWeak = litRate <= 0.35;
+  const basicKey = band === 3 && litWeak ? 'lit3' : band;
   const basicPlan = BASIC_PLAN[g][basicKey];
   // 쎈B는 초3에만 출간 → 초3 4단계에서 '응용·서술형' 고민일 때만 병행으로 (B단계 유형 반복)
   const useSenB = g === '3' && band === 4 && need === 'apply';
   let basicReason;
   if (band <= 1) {
-    basicReason = litScore <= 1
+    basicReason = litWeak
       ? '기초 개념을 그림으로 짚고, 문장제는 짧게 끊어 읽어요.'
       : '기초 개념을 그림으로 다시 짚고 시작해요.';
   } else if (band === 2) {
-    basicReason = litScore <= 1
+    basicReason = litWeak
       ? '개념을 잡은 뒤 문장제를 짧게 끊어 읽으며 확인해요.'
       : '개념을 잡고 기본 문제로 확인해요.';
   } else if (band === 3) {
-    basicReason = litScore <= 1
+    basicReason = litWeak
       ? '기본은 되어요. 긴 문장제를 짧게 끊어 읽으며 응용으로 가요.'
       : '기본은 되어요. 유형을 넓혀 응용으로 넘어가요.';
   } else if (g === '1') {
@@ -541,7 +602,7 @@ function recommendTracks(data, input) {
   } else {
     basicReason = '4단계예요. 유형서 쎈으로 응용 문제를 넓혀요.';
   }
-  if (band >= 4 && litScore <= 1) {
+  if (band >= 4 && litWeak) {
     basicReason = useSenB
       ? '응용과 문장제가 고민이라 쎈B로 유형을 반복하고 짧게 끊어 읽어요.'
       : '문장제가 약점이라 긴 문제를 짧게 끊어 읽으며 풀어요.';
@@ -571,12 +632,13 @@ function recommendTracks(data, input) {
         skipCurrentNote: currentInTrack('deep').some((b) => b.id === deepPlan.semi) }
     );
   } else {
-    const goHard = thinkScore >= 3 || need === 'harder';
+    const thinkTotal = areaTotal(input?.areaScores, 'thinking') || 3;
+    const goHard = thinkScore / thinkTotal >= 0.85 || need === 'harder';
     const main = bookById(data, g, 'deep', goHard ? deepPlan.hard : deepPlan.semi);
     const comp = bookById(data, g, 'deep', goHard ? deepPlan.challenge : deepPlan.hard);
     const reason = goHard
-      ? (thinkScore >= 3
-        ? '종합 4단계에 사고력도 3/3이라 심화 최상위로 들어가요.'
+      ? (thinkScore / thinkTotal >= 0.85
+        ? `종합 4단계에 사고력도 ${thinkScore}/${thinkTotal}이라 심화 최상위로 들어가요.`
         : '더 어려운 문제를 원해서 심화 최상위로 들어가요.')
       : '종합 4단계예요. 준심화 최상위S로 심화 문장제를 처음 열어요.';
     deepCard = mk('deep', main, {
@@ -588,17 +650,19 @@ function recommendTracks(data, input) {
 
   /* 4) 사고력 — 학년이 아니라 교과 이수 기준 */
   const thinkPlan = THINK_PLAN[g];
-  const thinkUp = thinkScore >= 3;
+  const thinkTotal2 = areaTotal(input?.areaScores, 'thinking') || 3;
+  const thinkUp = thinkScore / thinkTotal2 >= 0.85;
   const thinkMain = bookById(data, g, 'thinking', thinkUp ? thinkPlan.up : thinkPlan.base);
   const thinkComp = bookById(data, g, 'thinking', thinkUp ? thinkPlan.upComp : thinkPlan.baseComp);
   const thinkReason = thinkUp
-    ? '사고력 3/3이라 한 단계 위 단계로 올려요.'
+    ? `사고력 ${thinkScore}/${thinkTotal2}이라 한 단계 위 단계로 올려요.`
     : '지금 과정에 맞는 단계부터 시작해요.';
   const thinkCard = mk('thinking', thinkMain, { companion: thinkComp, reason: thinkReason });
 
   const cards = [calcCard, basicCard, deepCard, thinkCard];
 
-  const summary = `12문항 ${band}단계 · 연산 ${calcScore}/3 · 사고력 ${thinkScore}/3 기준으로 네 갈래를 골랐어요.`;
+  const totalQ = (input?.areaScores || []).reduce((n, a) => n + Number(a.total || 0), 0) || 12;
+  const summary = `${totalQ}문항 ${band}단계 · 연산 ${calcScore}/${calcTotal} · 사고력 ${thinkScore}/${thinkTotal2} 기준으로 네 갈래를 골랐어요.`;
 
   return {
     version: 2,
@@ -611,6 +675,91 @@ function recommendTracks(data, input) {
     dailyMinutes: mins,
     need,
     cards,
+    summary,
+    studyPlan: studyPlanFor(mins),
+    needAdvice: NEED_ADVICE[need] || NEED_ADVICE.concept
+  };
+}
+
+/* ------------------------------------------------------------------
+ * 7세(입학 전) 추천 — 학년 교과가 아니라 '학교 가기 전 준비' 트랙
+ *   연산      : 기적의 계산법 P1/P2 → 예비초등 1권 (소마셈 K 병행)
+ *   기본교과  : 기적의 유아수학 B/C → 팩토 키즈 기본A
+ *   심화      : 준비 단계 안내 → 팩토 킨더 D → 팩토 키즈 응용A
+ *   사고력    : 팩토 킨더 A/B/C (6~7세)
+ * ------------------------------------------------------------------ */
+function recommendK7(data, input) {
+  const g = 'k7';
+  const group = data.grades?.[g];
+  if (!group) throw new Error('7세 교재 목록이 없습니다.');
+  const band = Math.max(1, Math.min(4, Number(input?.band) || 2));
+  const need = input?.need || 'concept';
+  const mins = Number(input?.dailyMinutes) || 30;
+  const withCompanion = mins >= 30;
+  const currentBookIds = normalizeCurrentBookIds(input);
+  const currentBooks = currentBookList(group, currentBookIds);
+  const pick = (track, id) => bookById(data, g, track, id);
+  const ref = (b) => (b ? { title: b.title, publisher: b.publisher } : null);
+
+  const card = (track, primaryId, opts = {}) => {
+    const primary = pick(track, primaryId);
+    const checked = currentBooks.filter((b) => b.track === track);
+    const same = !!(primary && checked.some((b) => b.id === primary.id));
+    let reason = opts.reason || '';
+    if (same) reason = `지금 풀고 있는 책이에요. 끝까지 마무리해요. ${reason}`;
+    return {
+      track,
+      label: TRACK_LABELS[track],
+      mode: 'book',
+      tags: [track === 'basic' ? '주 추천' : '', same ? '지금 책 이어 풀기' : ''].filter(Boolean),
+      primary: ref(primary),
+      companion: withCompanion && opts.companion ? ref(pick(track, opts.companion)) : null,
+      companionTag: opts.companionTag || '병행',
+      reason
+    };
+  };
+  const guide = (track, headline, reason) => ({
+    track, label: TRACK_LABELS[track], mode: 'guide', tags: ['준비 단계'],
+    primary: null, headline, companion: null, companionTag: '선택', reason
+  });
+
+  const calcCard = band <= 1
+    ? card('calc', 'k7_calc_giP1', { companion: 'k7_calc_somaK', reason: '10까지의 수와 수의 순서부터 놀이처럼 시작해요.' })
+    : band === 2
+      ? card('calc', 'k7_calc_giP2', { companion: 'k7_calc_somaK', reason: '5까지의 더하기·빼기를 손으로 만지며 익혀요.' })
+      : card('calc', 'k7_calc_preGijeok1', { companion: 'k7_calc_somaK', reason: '수직선과 +, - 기호까지 입학 전에 한 번 짚어요.' });
+
+  const basicCard = band <= 1
+    ? card('basic', 'k7_basic_yuaB', { reason: '그림으로 구조적 수 세기를 먼저 다져요.' })
+    : band === 2
+      ? card('basic', 'k7_basic_yuaC', { reason: '10~50까지 수와 덧셈·뺄셈의 원리를 그림으로 익혀요.' })
+      : card('basic', 'k7_basic_factoKidsA', { companion: 'k7_basic_yuaC', reason: '7세~초1 개념 기본서로 수·퍼즐·측정을 넓혀요.' });
+
+  const deepCard = band <= 2
+    ? guide('deep', '지금은 기본교과 먼저', '그림으로 수 감각이 잡힌 뒤에 응용 문제를 시작해요.')
+    : band === 3
+      ? guide('deep', '팩토 킨더 D 맛보기', '연산·공간 영역만 골라 하루 1~2장 맛보기로 써 보세요.')
+      : card('deep', 'k7_deep_factoKidsRespA', { companion: 'k7_deep_factoKinderD', reason: '7세~초1 응용으로 생각을 조금 더 길게 써요.' });
+
+  const thinkCard = band <= 1
+    ? card('thinking', 'k7_think_factoKinderA', { reason: '측정·수 영역부터 그림 퍼즐처럼 풀어요.' })
+    : band === 2
+      ? card('thinking', 'k7_think_factoKinderB', { reason: '퍼즐·기하 영역으로 도형 감각을 키워요.' })
+      : card('thinking', 'k7_think_factoKinderC', { reason: '규칙·문제해결력 영역으로 학교 준비를 마무리해요.' });
+
+  const countRate = areaRate(input?.areaScores, 'count');
+  const summary = `7세 그림 15문항 ${band}단계 · 수 세기 ${Math.round(countRate * 100)}% 기준으로 네 갈래를 골랐어요.`;
+  return {
+    version: 2,
+    grade: g,
+    currentBookIds,
+    band: String(band),
+    calcScore: 0,
+    thinkingScore: 0,
+    literacyScore: 0,
+    dailyMinutes: mins,
+    need,
+    cards: [calcCard, basicCard, deepCard, thinkCard],
     summary,
     studyPlan: studyPlanFor(mins),
     needAdvice: NEED_ADVICE[need] || NEED_ADVICE.concept
