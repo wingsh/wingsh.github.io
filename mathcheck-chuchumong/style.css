@@ -78,6 +78,9 @@ body {
   display: block;
   font-size: 1rem;
   letter-spacing: -0.02em;
+  /* 브랜드명은 단어 중간에서 끊지 않는다 (320px에서 'MathCheck'가 MathChec/k로 쪼개지던 문제) */
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
 
 .brand-sub {
@@ -1181,6 +1184,52 @@ select:focus {
   /* 상단 부제가 320px에서 3줄로 꺾여 로고를 밀어내지 않게 */
   .brand-sub {
     display: none;
+  }
+
+  /* 320px대에서도 브랜드명이 통째로 들어가게: 여백·아바타·버튼 크기를 줄인다 */
+  .topbar {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-title {
+    font-size: 0.95rem;
+  }
+
+  #btnHistory {
+    font-size: 0.88rem;
+    padding: 9px 13px;
+  }
+}
+
+/* 280~340px(갤럭시 폴드 커버 등): 한 번 더 줄여 'MathCheck'가 한 덩어리로 남게 */
+@media (max-width: 340px) {
+  .topbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .brand-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+  }
+
+  #btnHistory {
+    font-size: 0.8rem;
+    padding: 7px 9px;
   }
 }
 
