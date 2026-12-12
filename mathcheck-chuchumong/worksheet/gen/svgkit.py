@@ -664,3 +664,16 @@ def size_three(radii=(10, 16, 24), fills=None):
         body += text(cx, h - 6, ["가", "나", "다"][i], 13)
         x += 2 * r + 18
     return svg(w, h, body, "크기가 다른 세 도형")
+
+
+def shape_choices(entries):
+    """[(보기 이름, 도형)] 네 개를 나란히 — 보기 그림 카드."""
+    cell = 56
+    w = len(entries) * cell + 16
+    h = 78
+    body = ""
+    for i, (label, key) in enumerate(entries):
+        cx = 16 + i * cell + cell / 2 - 8
+        body += f'<g data-k="{key}">' + shape(key, cx, 30, 19, fill="#eef6ff") + "</g>"
+        body += text(cx, h - 12, label, 13, PAL["soft"])
+    return svg(w, h, body, "보기 그림")

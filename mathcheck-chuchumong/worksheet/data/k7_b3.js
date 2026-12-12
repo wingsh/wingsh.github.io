@@ -32,15 +32,15 @@ window.PRACTICE_SETS['k7_b3'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 도토리가 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 5개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 4개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
-      "4",
+      "3",
+      "5",
       "6",
-      "7",
-      "5"
+      "4"
      ],
      "answer": 3,
-     "exp": "찬 칸을 세면 5칸이에요."
+     "exp": "찬 칸을 세면 4칸이에요."
     },
     {
      "id": "k7_b3_k7b3d1q02",
@@ -92,15 +92,15 @@ window.PRACTICE_SETS['k7_b3'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 사과가 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 6개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 4개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
+      "3",
       "5",
-      "7",
-      "8",
-      "6"
+      "6",
+      "4"
      ],
      "answer": 3,
-     "exp": "찬 칸을 세면 6칸이에요."
+     "exp": "찬 칸을 세면 4칸이에요."
     },
     {
      "id": "k7_b3_k7b3d1q06",
@@ -389,13 +389,13 @@ window.PRACTICE_SETS['k7_b3'] = {
      "id": "k7_b3_k7b3d2q04",
      "area": "count",
      "areaLabel": "수 세기",
-     "prompt": "10칸 중에 도토리가 몇 개 있을까요?",
+     "prompt": "10칸 중에 블록이 몇 개 있을까요?",
      "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 9개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "8",
       "10",
       "9",
-      "11"
+      "7"
      ],
      "answer": 2,
      "exp": "찬 칸을 세면 9칸이에요."
@@ -688,15 +688,15 @@ window.PRACTICE_SETS['k7_b3'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 달걀이 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 7개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 5개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
+      "5",
+      "6",
       "7",
-      "8",
-      "9",
-      "6"
+      "4"
      ],
      "answer": 0,
-     "exp": "찬 칸을 세면 7칸이에요."
+     "exp": "찬 칸을 세면 5칸이에요."
     },
     {
      "id": "k7_b3_k7b3d3q04",
@@ -985,7 +985,7 @@ window.PRACTICE_SETS['k7_b3'] = {
      "id": "k7_b3_k7b3d4q02",
      "area": "count",
      "areaLabel": "수 세기",
-     "prompt": "10칸 중에 풍선이 몇 개 있을까요?",
+     "prompt": "10칸 중에 꽃이 몇 송이 있을까요?",
      "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 7개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "7",
@@ -1283,16 +1283,16 @@ window.PRACTICE_SETS['k7_b3'] = {
      "id": "k7_b3_k7b3d5q01",
      "area": "count",
      "areaLabel": "수 세기",
-     "prompt": "10칸 중에 물고기가 몇 마리 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 3개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "prompt": "10칸 중에 사과가 몇 개 있을까요?",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 7개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
-      "3",
-      "5",
-      "2",
-      "4"
+      "7",
+      "9",
+      "6",
+      "8"
      ],
      "answer": 0,
-     "exp": "찬 칸을 세면 3칸이에요."
+     "exp": "찬 칸을 세면 7칸이에요."
     },
     {
      "id": "k7_b3_k7b3d5q02",
@@ -1344,15 +1344,15 @@ window.PRACTICE_SETS['k7_b3'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 달걀이 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 4개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 3개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
-      "6",
       "5",
       "4",
-      "3"
+      "3",
+      "2"
      ],
      "answer": 2,
-     "exp": "찬 칸을 세면 4칸이에요."
+     "exp": "찬 칸을 세면 3칸이에요."
     },
     {
      "id": "k7_b3_k7b3d5q06",

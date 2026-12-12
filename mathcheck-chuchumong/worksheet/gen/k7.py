@@ -96,12 +96,16 @@ def count_item(band, day, idx):
 def ten_frame_item(band, day, idx):
     conf = BAND[band]
     r = rng(band, day, idx, "ten")
-    n = r.randint(3, min(10, conf["max_count"]))
+    n = r.randint(3, min(9, conf["max_count"]))
     name, kind, unit = r.choice(KINDS)
     prompt = f"10칸 중에 {name}{iga(name)} 몇 {unit} 있을까요?"
     visual = S.ten_frames(n, frames=1)
     exp = f"찬 칸을 세면 {n}칸이에요."
-    return item("count", prompt, n, num_wrongs(n, lo=0), exp, visual, {"kind": "dot", "count": n})
+    wrongs = [v for v in num_wrongs(n, lo=0) if int(v) <= 10]
+    for v in (n + 1, n - 1, n + 2, n - 2):
+        if 0 <= v <= 10 and v != n and str(v) not in wrongs and len(wrongs) < 3:
+            wrongs.append(str(v))
+    return item("count", prompt, n, wrongs[:3], exp, visual, {"kind": "dot", "count": n})
 
 
 def merge_item(band, day, idx):

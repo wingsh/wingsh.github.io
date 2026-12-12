@@ -533,7 +533,7 @@ function renderStagePosition(grade, lr) {
 }
 
 /* ---------- 학부모 리포트: ②잘하는 것 ③흔들리는 것 ④집에서 할 것 ⑤5일 문제집 ---------- */
-const LEVEL_LABEL = { low: '기본', mid: '보통', high: '어려운 문제' };
+const LEVEL_LABEL = { low: '기본', mid: '보통', high: '어려운' };
 
 const AREA_HOME = {
   calc: [
@@ -619,7 +619,7 @@ function wrongEvidenceList(grade, lr, weak) {
     if (weak && d.area !== weak.area) continue;
     const q = questionOf(grade, d.questionId);
     const t = detailText(d, q);
-    out.push({ ...t, level: d.level || q?.level || 'mid' });
+    out.push({ ...t, level: d.level || q?.level || 'mid', dunno: !!d.isDunno });
     if (out.length === 3) break;
   }
   return out;
@@ -627,6 +627,9 @@ function wrongEvidenceList(grade, lr, weak) {
 
 function patternSentence(lr, wrongs, weak) {
   if (!wrongs.length) return '';
+  if (wrongs.every((w) => w.dunno)) {
+    return `‘모르겠어요’로 넘긴 문제가 ${wrongs.length}개예요. 틀린 게 아니라 아직 배우지 않은 것일 수 있으니, 그 유형만 짧게 짚어 주세요.`;
+  }
   const levels = wrongs.map((w) => w.level);
   const dunno = (lr.details || []).filter((d) => !d.correct && d.isDunno).length;
   const highOnly = levels.every((l) => l === 'high');
@@ -1104,7 +1107,7 @@ function renderFinalReport(record, shareUrl) {
   // 상단 뱃지: 학년 / 단계만 짧게 (점수는 배지에서 빼 좁은 화면에서도 한 줄로 정렬)
   const meta = $('finalMetaBadge');
   meta.textContent = '';
-  const metaParts = [`초${record.grade}`, lr.bandLabel].filter(Boolean);
+  const metaParts = [gradeTag(record.grade), lr.bandLabel].filter(Boolean);
   metaParts.forEach((text, idx) => {
     const span = document.createElement('span');
     span.className = 'pill' + (idx > 0 ? ' pill-soft' : '');
