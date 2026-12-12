@@ -383,8 +383,8 @@
     border-radius: 14px;
   }
   .gemlings-cheer-row .gem {
-    width: 38px;
-    height: 38px;
+    width: 46px;
+    height: 46px;
     flex: 0 0 auto;
     object-fit: contain;
   }
@@ -618,7 +618,6 @@
     <div class="gemlings-cheer-row" id="quizCheer" aria-hidden="true">
       <img class="gem" id="cheerA" src="../assets/gemlings/8-g07.png" alt="" />
       <p class="cheer-line" id="cheerLine">같이 풀어 보자!</p>
-      <img class="gem" id="cheerB" src="../assets/gemlings/11-g10.png" alt="" />
     </div>
     <div class="qcard">
       <div class="qrow">
@@ -702,13 +701,11 @@
     return '../' + GEM_BASE + g.img;
   }
 
-  /** 문제마다 응원하는 젬링즈 두 마리를 바꾼다 */
+  /** 문제마다 응원하는 젬링즈 한 마리를 바꾼다 */
   function renderCheer() {
     var a = $('cheerA');
-    var b = $('cheerB');
     var line = $('cheerLine');
     if (a) a.src = gemPath(state.qIndex + state.dayIndex * 3);
-    if (b) b.src = gemPath(state.qIndex + state.dayIndex * 3 + 5);
     if (line) line.textContent = GEM_CHEERS[(state.qIndex + state.dayIndex) % GEM_CHEERS.length];
   }
 

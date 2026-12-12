@@ -12,7 +12,7 @@ const LS_KEY = 'chuchumong-mathcheck-results';
 
 const state = {
   grades: {},
-  cheerOffset: 0, // 문제마다 응원 바에 세울 젬링즈 시작 위치
+  cheerOffset: 0, // 문제마다 옆에 세울 젬링즈(한 마리) 위치
   grade: '1',
   studentName: '',
   currentBookIds: [],
@@ -40,35 +40,22 @@ function applyGemlingTheme() {
   if (banner) banner.src = gemlingsGroupImg('banner');
 }
 
-/** 응원 바에 젬링즈 n마리를 세운다 (start 위치부터) */
-function renderCheerRow(rowId, start, count) {
-  const row = $(rowId);
-  if (!row) return [];
-  row.innerHTML = '';
-  const used = [];
-  for (let i = 0; i < count; i += 1) {
-    const g = gemlingAt(start + i);
-    const img = document.createElement('img');
-    img.src = gemlingImg(g);
-    img.alt = '';
-    img.draggable = false;
-    row.appendChild(img);
-    used.push(g);
-  }
-  row.dataset.offset = String(start);
-  return used;
-}
-
-/** 응원 바를 다시 세우고 말풍선 글씨·애니메이션을 바꾼다 */
+/** 문제마다 젬링즈 한 마리만 세우고, 그 친구가 말풍선으로 응원한다 */
 function setCheer(kind, line, animClass) {
-  const row = $('quizCheerRow');
-  if (!row) return;
-  const used = renderCheerRow('quizCheerRow', state.cheerOffset, 3);
-  row.classList.remove('is-pop', 'is-sway');
-  void row.offsetWidth;
-  if (animClass) row.classList.add(animClass);
-  const speaker = used[0];
-  $('quizSpeech').textContent = line || gemlingCheer(kind, speaker);
+  const speaker = gemlingAt(state.cheerOffset);
+  const img = $('quizMascot');
+  if (img) {
+    const next = gemlingImg(speaker);
+    if (img.getAttribute('src') !== next) img.src = next;
+    img.alt = `젬링즈 ${speaker.name}`;
+    img.classList.remove('is-pop', 'is-sway');
+    void img.offsetWidth;
+    if (animClass) img.classList.add(animClass);
+  }
+  const name = $('quizMascotName');
+  if (name) name.textContent = speaker.name;
+  const bubble = $('quizSpeech');
+  if (bubble) bubble.textContent = line || gemlingCheer(kind, speaker);
 }
 
 function showPanel(name) {
@@ -761,6 +748,56 @@ function renderReport(grade, lr) {
   renderPracticeChecks(grade, lr, weak);
 }
 
+/* ---------- 분석 기준: 학부모가 '왜 이 단계·이 약점인지' 바로 확인하는 블록 ---------- */
+function renderCriteria(grade, lr) {
+  const list = $('criteriaList');
+  if (!list) return;
+  const check = window.BOOKS_DATA?.level_check?.[String(grade)];
+  const bands = Array.isArray(check?.bands) ? check.bands : [];
+  const total = Number(lr?.total) || 0;
+  const score = Number(lr?.score) || 0;
+  const band = String(practicalBand(lr));
+  const bandInfo = bands.find((b) => String(b.band) === band);
+  const bandName = bandInfo ? bandInfo.label : `${band}단계`;
+  const ranges = bands.map((b) => `${b.band}단계 ${b.min}~${b.max}`).join(' · ');
+  const strong = lr?.strongestArea;
+  const weak = lr?.weakestArea;
+  const dunno = Number(lr?.dunnoCount) || 0;
+
+  const items = [
+    [
+      '단계',
+      `${total}문항 중 몇 개를 맞혔는지로 1~4단계를 나눠요. 이번 학년은 ${ranges}인데, ${total}문항 중 ${score}개를 맞혀 ${bandName}이에요.`
+    ],
+    [
+      '영역',
+      `영역별 정답률은 그 영역에서 맞힌 수 ÷ 그 영역 문항 수예요. 가장 높은 영역이 ‘잘하는 것’, 가장 낮은 영역이 ‘흔들리는 것’이에요.`
+      + (strong && weak ? ` 이번엔 ${strong.label} ${strong.correct}/${strong.total}, ${weak.label} ${weak.correct}/${weak.total}였어요.` : '')
+    ],
+    [
+      '난이도',
+      '문항마다 기본·보통·어려운을 표시해 두고, 틀린 문제가 어느 난이도에 몰렸는지로 이유를 설명해요. 점수에 난이도 가중치는 두지 않았어요. 맞힌 개수가 더 분명하기 때문이에요.'
+    ],
+    [
+      '모르겠어요·시간',
+      `‘모르겠어요’는 맞힌 수에 넣지 않고 따로 세요.${dunno >= 2 ? ` 이번엔 ${dunno}개라서 시간이 아니라 개념 공백으로 봤어요.` : ''} 풀이 시간은 단계를 바꾸지 않고 ‘풀이 속도 참고’ 한 줄로만 써요.`
+    ],
+    ['비교 기준', '또래 평균과 비교한 결과가 아니라, 이 학년 문항에서의 정답률만 본 결과예요.']
+  ];
+
+  list.innerHTML = '';
+  for (const [title, body] of items) {
+    const li = document.createElement('li');
+    const b = document.createElement('strong');
+    b.textContent = title;
+    const span = document.createElement('span');
+    span.textContent = body;
+    li.appendChild(b);
+    li.appendChild(span);
+    list.appendChild(li);
+  }
+}
+
 function finishLevelCheck() {
   const levelResult = evaluateLevelCheck(window.BOOKS_DATA, state.grade, state.answers);
   state.levelResult = levelResult;
@@ -786,6 +823,7 @@ function finishLevelCheck() {
   renderAreaBars($('areaBars'), state.levelResult.areaScores);
   renderStagePosition(state.grade, state.levelResult);
   renderReport(state.grade, state.levelResult);
+  renderCriteria(state.grade, state.levelResult);
   showPanel('levelresult');
 }
 

@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image:alt" content="젬링즈 수학 난이도 체크 — 학년별 진단과 맞춤 교재 추천" />
-  <link rel="stylesheet" href="style.css?v=26" />
+  <link rel="stylesheet" href="style.css?v=27" />
 </head>
 <body>
   <div class="app-shell">
@@ -76,7 +76,7 @@
         </div>
       </section>
 
-      <!-- 2. 레벨 체크: 문항 풀이 + 젬링즈 여러 마리 응원 바 (답 고르는 곳은 가리지 않음) -->
+      <!-- 2. 레벨 체크: 문항 풀이 + 젬링즈 한 마리 응원 (문제마다 다른 친구) -->
       <section class="panel" id="panel-levelcheck" data-panel="levelcheck" hidden>
         <div class="progress-bar-wrap">
           <div class="progress-meta">
@@ -91,8 +91,8 @@
         <div class="quiz-layout">
           <aside class="stage-card">
             <div class="speech-bubble" id="quizSpeech">천천히 생각해 보자!</div>
-            <div class="gemlings-cheer-row" id="quizCheerRow" aria-hidden="true"></div>
-            <div class="mascot-mini-name">젬링즈 친구들</div>
+            <img class="quiz-mascot" id="quizMascot" src="assets/gemlings/2-g01.png" alt="젬링즈" draggable="false" />
+            <div class="mascot-mini-name" id="quizMascotName">젬링즈</div>
           </aside>
 
           <div class="card question-card">
@@ -147,6 +147,15 @@
             <div class="area-bars" id="areaBars"></div>
           </div>
         </div>
+
+        <!-- 분석 기준: 학부모가 '왜 이 단계·이 약점인지' 확인하는 짧은 블록 -->
+        <details class="card criteria-card" id="criteriaCard">
+          <summary>
+            <span class="criteria-title">이렇게 분석했어요</span>
+            <span class="criteria-sub">단계와 약점을 정한 기준</span>
+          </summary>
+          <ul class="criteria-list" id="criteriaList"></ul>
+        </details>
 
         <div class="card result-hero">
           <div class="result-mascot-col">
@@ -223,7 +232,6 @@
           <div class="gemlings-cheer-row is-slim" aria-hidden="true">
             <img src="assets/gemlings/10-g09.png" alt="" />
             <p class="cheer-line">지금 쓰는 책을 알려주면, 젬링즈가 딱 맞는 다음 책을 찾아줄게요!</p>
-            <img src="assets/gemlings/4-g03.png" alt="" />
           </div>
           <div class="section-head">
             <h2>맞춤 교재 추천을 위한 3가지 질문</h2>
@@ -331,7 +339,7 @@
             <h3>젬링즈 친구들이 함께 응원해요</h3>
             <p class="group-share-note" id="groupShareNote">이 카드를 캡처해 보내면, 친구 부모님도 같은 진단을 받아볼 수 있어요.</p>
           </div>
-          <img class="group-share-img" src="assets/gemlings/18-og-gemlings-main-trio.png" alt="젬링즈 친구들과 함께하는 수학 난이도 체크" width="1200" height="630" loading="lazy" />
+          <img class="group-share-img" src="assets/gemlings/14-group.png" alt="젬링즈 12명 단체 사진" width="1440" height="756" loading="lazy" />
         </div>
       </section>
     </main>
@@ -348,9 +356,9 @@
     </div>
   </div>
 
-  <script src="books.js?v=26"></script>
-  <script src="rules.js?v=26"></script>
+  <script src="books.js?v=27"></script>
+  <script src="rules.js?v=27"></script>
   <script src="gemlings.js?v=27"></script>
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

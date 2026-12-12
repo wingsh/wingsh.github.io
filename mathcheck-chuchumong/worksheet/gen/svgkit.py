@@ -222,7 +222,22 @@ def _glyph(name, cx, cy, r):
     return f'<g data-k="{name}">' + _glyph_inner(name, cx, cy, r) + "</g>"
 
 
+def gem(cx, cy, r=10):
+    """젬링즈 얼굴 배지 — 진단 페이지(index.html) 기준 상대 경로의 실제 그림.
+
+    7세 세기 문제에서 '젬링즈가 몇 마리일까'로 쓸 때만 넣는다(문제집 data는 상대 경로가
+    달라서 쓰지 않는다).
+    """
+    s = r * 3.2
+    return (
+        f'<image href="assets/gemlings/16-badge.png" x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" '
+        f'width="{s:.1f}" height="{s:.1f}" preserveAspectRatio="xMidYMid meet"/>'
+    )
+
+
 def _glyph_inner(name, cx, cy, r):
+    if name == "gem":
+        return gem(cx, cy, r)
     if name == "apple":
         return apple(cx, cy, r)
     if name == "star":
@@ -404,8 +419,8 @@ def place_value_blocks(hundreds=0, tens=0, ones=0):
     return svg(w, h, body, "자릿값 블록")
 
 
-def ten_frames(n, frames=2):
-    """10칸 상자(텐프레임)에 점 n개 — 수 감각·받아올림."""
+def ten_frames(n, frames=2, kind="dot"):
+    """10칸 상자(텐프레임)에 점 n개 — 수 감각·받아올림. kind로 그림을 바꿀 수 있다."""
     cell = 26
     w = frames * (cell * 5 + 12) + 8
     h = cell * 2 + 14
@@ -419,7 +434,10 @@ def ten_frames(n, frames=2):
                 cx = ox + cell / 2 + c * cell
                 cy = 6 + cell / 2 + r * cell
                 if k < n:
-                    body += f'<g data-k="dot">{circle(cx, cy, 8, PAL["blue"])}</g>' 
+                    if kind == "dot":
+                        body += f'<g data-k="dot">{circle(cx, cy, 8, PAL["blue"])}</g>'
+                    else:
+                        body += _glyph(kind, cx, cy, 8)
                 k += 1
     return svg(w, h, body, f"10칸 상자 {n}개")
 
@@ -639,7 +657,9 @@ def compare_two(a, kind_a, b, kind_b):
 def three_rows(rows):
     """rows = [(label, count, kind)] 세 줄 (가/나/다) — 같은 수 찾기."""
     cell = 28
-    w = max(c for _, c, _ in rows) * cell + 60
+    # '젬링즈'처럼 긴 줄 이름이 첫 그림과 겹치지 않게 이름 칸을 넓힌다
+    label_pad = 20 if any(len(str(lab)) > 2 for lab, _, _ in rows) else 0
+    w = max(c for _, c, _ in rows) * cell + 60 + label_pad
     h = len(rows) * 38 + 12
     body = ""
     for row, (label, n, kind) in enumerate(rows):
@@ -647,7 +667,7 @@ def three_rows(rows):
         body += f'<rect x="6" y="{y}" width="{w - 12}" height="32" rx="9" fill="{["#f4f8ff", "#fff8ec", "#f2fff6"][row % 3]}"/>'
         body += text(24, y + 22, label, 14, PAL["soft"])
         for i in range(n):
-            body += _glyph(kind, 48 + i * cell, y + 16, 9)
+            body += _glyph(kind, 48 + label_pad + i * cell, y + 16, 9)
     return svg(w, h, body, "세 줄 비교")
 
 
