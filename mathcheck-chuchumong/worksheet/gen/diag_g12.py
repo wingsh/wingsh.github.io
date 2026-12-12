@@ -167,13 +167,17 @@ def k7_questions():
         visual=S.line_up(["apple", "star", "fish", "gem"]), exp="맨 뒤는 마지막 자리예요. 젬링즈가 서 있어요."))
 
     A = "pattern"
+    # 규칙 그림에서는 같은 젬링즈가 되풀이되어야 아이가 규칙을 읽을 수 있다
+    S.use_gem("k09")
+    GEM_PATTERN_Q13 = S.pattern_row(["gem", "star", "gem", "star"], tail="?")
+    S.use_gem(None)
     qs.append(Q(
         "k7_q13", A, "low", "그림 규칙",
         "규칙대로 이어지면 ?에 올 것은 무엇일까요?",
         "젬링즈", [("별", "별 다음에는 젬링즈가 와요. ?는 젬링즈 다음 자리예요."),
                  ("물고기", "물고기는 이 규칙에 없어요."),
                  ("꽃", "꽃은 이 규칙에 없어요.")],
-        visual=S.pattern_row(["gem", "star", "gem", "star"], tail="?"),
+        visual=GEM_PATTERN_Q13,
         exp="젬링즈, 별이 번갈아 나와요. 그래서 다음은 젬링즈예요."))
     qs.append(Q(
         "k7_q14", A, "mid", "모양 규칙",

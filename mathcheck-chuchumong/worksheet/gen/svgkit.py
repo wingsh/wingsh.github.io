@@ -145,7 +145,12 @@ def shape(name, cx, cy, r=16, fill="none", stroke=None):
 
 # ---------------------------------------------------------------- 1. 세기
 def count_row(n, kind="apple", per_row=5, cell=34, label=""):
-    """같은 그림 n개를 줄 맞춰 늘어놓는다 (세기 문제)."""
+    """같은 그림 n개를 줄 맞춰 늘어놓는다 (세기 문제).
+
+    젬링즈('gem')는 비율이 다른 그림이라 칸을 좀 더 넓혀 캐릭터가 크게 보이게 한다.
+    """
+    if kind == "gem":
+        cell = max(cell, 46)
     rows = max(1, math.ceil(n / per_row))
     cols = min(n, per_row)
     w = cols * cell + 24
@@ -227,6 +232,13 @@ GEM_CHARS = ["k01", "k02", "k03", "k04", "k05", "k06",
              "k07", "k08", "k09", "k10", "k11", "k12"]
 GEM_BASE = "assets/gemlings/"   # index.html(진단) 기준. 문제집은 set_gem_base 로 바꾼다.
 _gem_index = 0
+_fixed_gem = None   # 규칙(패턴) 문제에서는 같은 친구가 되풀이되어야 한다
+
+
+def use_gem(cid=None):
+    """패턴 그림에서 되풀이할 캐릭터를 고정한다. None 이면 다시 돌아가며 쓴다."""
+    global _fixed_gem
+    _fixed_gem = cid
 
 
 def set_gem_base(base):
@@ -245,9 +257,12 @@ def gem(cx, cy, r=10):
     7세 세기·비교·규칙 문제에서 '젬링즈가 몇 마리일까'로 쓸 때만 넣는다.
     """
     global _gem_index
-    cid = GEM_CHARS[_gem_index % len(GEM_CHARS)]
-    _gem_index += 1
-    s = r * 3.2
+    if _fixed_gem:
+        cid = _fixed_gem
+    else:
+        cid = GEM_CHARS[_gem_index % len(GEM_CHARS)]
+        _gem_index += 1
+    s = r * 3.6
     return (
         f'<image href="{GEM_BASE}{cid}-base.webp" x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" '
         f'width="{s:.1f}" height="{s:.1f}" preserveAspectRatio="xMidYMid meet"/>'
@@ -661,7 +676,7 @@ def _inner(s):
 
 def compare_two(a, kind_a, b, kind_b):
     """서로 다른 그림 두 줄 (사과 4개 / 별 3개) — 많고 적음 비교."""
-    cell = 30
+    cell = 40 if "gem" in (kind_a, kind_b) else 30
     w = max(a, b) * cell + 44
     h = 96
     body = ""
@@ -675,7 +690,7 @@ def compare_two(a, kind_a, b, kind_b):
 
 def three_rows(rows):
     """rows = [(label, count, kind)] 세 줄 (가/나/다) — 같은 수 찾기."""
-    cell = 28
+    cell = 34 if any(k == "gem" for _, _, k in rows) else 28
     # '젬링즈'처럼 긴 줄 이름이 첫 그림과 겹치지 않게 이름 칸을 넓힌다
     label_pad = 20 if any(len(str(lab)) > 2 for lab, _, _ in rows) else 0
     w = max(c for _, c, _ in rows) * cell + 60 + label_pad

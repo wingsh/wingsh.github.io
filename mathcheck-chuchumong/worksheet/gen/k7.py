@@ -387,7 +387,9 @@ def gem_pattern_item(band, day, idx):
     nxt = "gem" if len(seq) % 2 == 0 else kb
     correct = "젬링즈" if nxt == "gem" else nb
     prompt = f"젬링즈 · {nb}{iga(nb)} 되풀이돼요. 다음에 올 것은 무엇일까요?"
+    S.use_gem("k" + format((band + day) % 12 + 1, "02d"))
     visual = S.pattern_row(seq, tail="?")
+    S.use_gem(None)
     wrongs = [nb if correct == "젬링즈" else "젬링즈"]
     for _, k, _ in KINDS:
         name = KIND_NAME[k]
@@ -497,6 +499,7 @@ def make_day(band, day, seen=None):
 def set_doc(band):
     # 문제집(days.html)은 한 단계 아래 폴더에서 열리므로 그림 경로를 맞춰 준다
     S.set_gem_base("../assets/gemlings/")
+    S.use_gem(None)
     S.reset_gem_cycle()
     days = []
     seen = set()
