@@ -8,13 +8,13 @@
 | `1-kangchongchu.png` ~ `12-horangchu.png` | 캐릭터별 표정 시트 (2720×1530, 포즈 5개 가로) |
 
 표정 시트의 포즈 순서는 **기본 / 기쁨 / 생각 / 응원 / 얼굴(프로필)** 입니다.
-시트에서 잘라 이 폴더에 넣는 스크립트는 `tools/extract_gemlings.py`,
-단체·응원·배지·공유 미리보기를 만드는 스크립트는 `tools/compose_gemlings.py` 입니다.
+시트에서 잘라 이 폴더에 넣는 스크립트는 `mathcheck-chuchumong/tools/extract_gemlings.py`,
+단체·응원·배지·공유 미리보기를 만드는 스크립트는 `mathcheck-chuchumong/tools/compose_gemlings.py` 입니다.
 
 ```bash
 git clone --depth 1 https://github.com/wingsh/chuchumong-assets.git /tmp/chuchumong-assets
-python3 tools/extract_gemlings.py /tmp/chuchumong-assets mathcheck-chuchumong/assets/gemlings
-python3 tools/compose_gemlings.py mathcheck-chuchumong/assets/gemlings mathcheck-chuchumong/assets/gemlings
+python3 mathcheck-chuchumong/tools/extract_gemlings.py /tmp/chuchumong-assets mathcheck-chuchumong/assets/gemlings
+python3 mathcheck-chuchumong/tools/compose_gemlings.py mathcheck-chuchumong/assets/gemlings mathcheck-chuchumong/assets/gemlings
 ```
 
 ## 파일 이름
