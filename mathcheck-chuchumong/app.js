@@ -38,7 +38,6 @@ function applyCharacterTheme(ch) {
   document.documentElement.style.setProperty('--tint', ch.tint);
   $('headerAvatar').src = ch.sprites.avatar;
   $('headerAvatar').alt = ch.name;
-  $('introMascotImg').src = ch.sprites.idle;
   $('introMascotName').textContent = ch.name;
   $('introMascotArtifact').textContent = ch.artifact;
   $('introSpeech').textContent = ch.lines.idle;
@@ -61,8 +60,8 @@ function renderCharacterGrid() {
     btn.innerHTML = `
       <img src="${ch.sprites.avatar}" alt="${ch.name}" loading="lazy" />
       <strong>${ch.name}</strong>
-      <span>${ch.artifact}</span>
     `;
+    btn.title = `${ch.name} · ${ch.artifact}`;
     btn.addEventListener('click', () => {
       state.selectedCharacterId = ch.id;
       applyCharacterTheme(ch);

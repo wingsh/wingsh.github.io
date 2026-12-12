@@ -109,11 +109,58 @@ body {
 
 .hero-card {
   display: grid;
-  grid-template-columns: 1.3fr 0.9fr;
+  grid-template-columns: 1fr 1.04fr;
   gap: 24px;
   align-items: center;
   margin-bottom: 20px;
   background: linear-gradient(135deg, #ffffff 45%, var(--tint));
+}
+
+/* 메인 히어로: 12마리 단체샷이 주인공 (문제 풀이 화면은 한 마리 유지) */
+.hero-group {
+  width: 100%;
+  gap: 4px;
+}
+
+.group-img {
+  display: block;
+  width: 100%;
+  max-width: 940px;
+  height: auto;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.hero-group .mascot-badge {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 2px;
+}
+
+.mascot-badge-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.hero-group .mascot-badge strong::before {
+  content: '·';
+  margin-right: 8px;
+  color: #cfc6db;
+}
+
+.speech-line {
+  margin: 4px 0 0;
+  max-width: 560px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
 }
 
 .pill {
@@ -1146,11 +1193,100 @@ select:focus {
 .anim-pop { animation: popBounce 0.36s ease; }
 .anim-sway { animation: gentleSway 0.45s ease; }
 
+/* 파트너 선택: 단체샷이 주인공이 되도록 작은 아바타 줄로 정리 */
+.char-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 8px;
+}
+
+.char-grid-compact .char-card {
+  padding: 8px 4px 6px;
+  gap: 2px;
+  border-radius: 14px;
+  border-width: 1.5px;
+}
+
+.char-grid-compact .char-card img {
+  width: 100%;
+  max-width: 52px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.char-grid-compact .char-card strong {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* 리포트 끝 공유 카드: 캡처해서 퍼뜨릴 그림 */
+.group-share-card {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.group-share-copy h3 {
+  margin: 4px 0 0;
+  font-size: 1.06rem;
+  letter-spacing: -0.01em;
+}
+
+.group-share-note {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.group-share-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(36, 33, 43, 0.07);
+}
+
+@media (max-width: 780px) {
+  .group-share-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .char-grid.char-grid-compact {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .char-grid-compact .char-card {
+    padding: 6px 2px 5px;
+  }
+
+  .char-grid-compact .char-card strong {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .char-grid-compact .char-card strong {
+    font-size: 0.64rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-float, .anim-pop, .anim-sway { animation: none !important; }
 }
 
 @media (max-width: 780px) {
+  .hero-group {
+    order: -1;
+  }
+
   .hero-card,
   .quiz-layout,
   .result-hero,
