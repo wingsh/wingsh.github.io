@@ -431,7 +431,9 @@ function renderWhyReport(grade, lr) {
   }
 
   $('strongArea').textContent = strong.label;
-  $('strongText').textContent = `이번 체크에서는 ${strong.total}개 중 ${strong.correct}개를 맞혔어요.`;
+  $('strongText').textContent = strong.correct === 0
+    ? '이번 체크에서는 아직 맞힌 문제가 없어요. 하나씩 같이 풀어 보면 금방 늘어요.'
+    : `이번 체크에서는 ${strong.total}개 중 ${strong.correct}개를 맞혔어요.`;
 
   const areaKey = weak.area || Object.keys(AREA_LABELS).find((k) => AREA_LABELS[k] === weak.label);
   $('weakArea').textContent = weak.label;

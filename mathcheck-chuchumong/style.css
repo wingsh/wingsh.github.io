@@ -96,7 +96,7 @@ body {
 
 .card,
 .hero-card,
-.stage-card {
+.stagepos-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1185,7 +1185,7 @@ select:focus {
 }
 
 /* ---------- 진단 결과: 전체 4단계 중 지금 위치 ---------- */
-.stage-card {
+.stagepos-card {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1193,7 +1193,7 @@ select:focus {
   background: linear-gradient(135deg, #fff, var(--tint));
 }
 
-.stage-line {
+.stagepos-line {
   margin: 0;
   font-size: 1.12rem;
   font-weight: 800;
@@ -1201,27 +1201,27 @@ select:focus {
   letter-spacing: -0.01em;
 }
 
-.stage-line b {
+.stagepos-line b {
   color: var(--accent);
 }
 
-.stage-dots {
+.stagepos-dots {
   display: flex;
   gap: 8px;
 }
 
-.stage-dots .dot {
+.stagepos-dots .dot {
   flex: 1 1 0;
   height: 10px;
   border-radius: 999px;
   background: #eae3f2;
 }
 
-.stage-dots .dot.on {
+.stagepos-dots .dot.on {
   background: var(--accent);
 }
 
-.stage-labels {
+.stagepos-labels {
   display: flex;
   gap: 8px;
   font-size: 0.72rem;
@@ -1229,7 +1229,7 @@ select:focus {
   font-weight: 700;
 }
 
-.stage-labels span {
+.stagepos-labels span {
   flex: 1 1 0;
 }
 
