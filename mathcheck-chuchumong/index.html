@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>츄츄몽 수학 난이도 체크 · MathCheck</title>
   <meta name="robots" content="noindex, nofollow" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
 </head>
 <body>
   <div class="app-shell">
@@ -111,6 +111,14 @@
 
       <!-- 3. 레벨 진단 결과 -->
       <section class="panel" id="panel-levelresult" data-panel="levelresult" hidden>
+        <div class="card stage-card">
+          <p class="stage-line" id="stageLine">초1 전체 4단계 중 2단계</p>
+          <div class="stage-dots" id="stageDots" role="img" aria-label="전체 4단계 중 2단계"></div>
+          <div class="stage-labels" aria-hidden="true">
+            <span>1단계</span><span>2단계</span><span>3단계</span><span>4단계</span>
+          </div>
+        </div>
+
         <div class="card result-hero">
           <div class="result-mascot-col">
             <div class="speech-bubble" id="levelSpeech">끝까지 정말 잘 풀었어!</div>
@@ -128,21 +136,43 @@
           </div>
         </div>
 
+        <div class="card why-card">
+          <div class="section-head">
+            <h3>왜 이 단계일까요?</h3>
+            <span class="muted">이번 12문항에서 나온 결과예요</span>
+          </div>
+          <div class="why-row">
+            <span class="why-tag why-good">잘하는 것</span>
+            <div class="why-body">
+              <strong id="strongArea">연산</strong>
+              <p id="strongText"></p>
+            </div>
+          </div>
+          <div class="why-row">
+            <span class="why-tag why-wobble">아직 흔들리는 것</span>
+            <div class="why-body">
+              <strong id="weakArea">문해·서술</strong>
+              <p id="weakText"></p>
+            </div>
+          </div>
+          <p class="why-metaphor" id="stageMetaphor"></p>
+        </div>
+
         <div class="card">
           <h3>영역별 성취도 (각 3문항)</h3>
           <div class="area-bars" id="areaBars"></div>
-          <div class="practice-cta">
-            <div class="practice-copy">
-              <strong>츄츄몽 5일 문제집 · 초1 1단계</strong>
-              <span>100문제 무료 · 하루 20문제, 정답 확인과 복습까지</span>
-              <span class="practice-wait" hidden>이 학년 문제는 준비 중이에요. 지금은 초1·1단계만 열려 있어요.</span>
-            </div>
-            <a class="btn-secondary practice-go" href="worksheet/days.html?v=11">5일 100문제 풀어보기 →</a>
-          </div>
           <div class="panel-footer">
             <button type="button" class="btn-ghost" id="btnRetryFromLevel">처음부터 다시 풀기</button>
             <button type="button" class="btn-primary btn-lg" id="btnToQuiz">맞춤 문제집 추천받기 →</button>
           </div>
+        </div>
+
+        <div class="practice-cta practice-card">
+          <div class="practice-copy">
+            <strong id="practiceTitle">그래서 5일 문제집은 2단계부터 시작해요.</strong>
+            <span id="practiceDesc">츄츄몽 5일 문제집 · 초1 2단계 · 100문제 무료</span>
+          </div>
+          <a class="btn-primary practice-go" id="practiceGo" href="worksheet/days.html?grade=g1&amp;band=2">2단계 문제집 열기 →</a>
         </div>
       </section>
 
@@ -225,15 +255,6 @@
 
         <div class="track-cards" id="trackCards"></div>
 
-        <div class="practice-cta">
-          <div class="practice-copy">
-            <strong>츄츄몽 5일 문제집 · 초1 1단계</strong>
-            <span>진단이 끝났으니 100문제로 기초를 다져 볼까요?</span>
-            <span class="practice-wait" hidden>이 학년 문제는 준비 중이에요. 지금은 초1·1단계만 열려 있어요.</span>
-          </div>
-          <a class="btn-primary practice-go" href="worksheet/days.html?v=11">5일 100문제 풀어보기 →</a>
-        </div>
-
         <div class="card coaching-card">
           <h3>권장 학습 루틴 &amp; 코칭</h3>
           <div class="coaching-grid">
@@ -266,9 +287,9 @@
     </div>
   </div>
 
-  <script src="books.js?v=13"></script>
-  <script src="rules.js?v=13"></script>
-  <script src="characters.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="books.js?v=14"></script>
+  <script src="rules.js?v=14"></script>
+  <script src="characters.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

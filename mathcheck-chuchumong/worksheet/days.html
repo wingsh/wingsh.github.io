@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>츄츄몽 5일 100문제 · 초1 1단계</title>
+<title>츄츄몽 5일 100문제</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -505,12 +505,40 @@
     .stamp { width: 76px; height: 76px; font-size: 12px; right: 18px; top: 20px; }
     .finish-mini .btn { font-size: 11.5px; }
   }
+  /* 현재 학년·단계 (부모가 바로 알아보게) */
+  .setline {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    margin: 2px 2px 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .setline strong {
+    flex: 0 0 auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pink-soft);
+    border: 1.5px solid var(--pink-line);
+    color: var(--pink-deep);
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .setline span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
 <div class="sheet">
   <!-- 홈: 오늘 할 것 -->
   <section id="view-home">
+    <p class="setline"><strong id="setChip">초1 · 1단계</strong><span id="setRange"></span></p>
     <div class="topbar">
       <div class="stars" id="starRow" role="img" aria-label="모은 별"></div>
       <button type="button" class="mini-toggle" id="btnAll" aria-expanded="false" aria-controls="allList">전체 보기</button>
@@ -598,21 +626,27 @@
   </section>
 </div>
 
-<script src="days.js?v=11"></script>
 <script>
 (function () {
   'use strict';
 
-  var DATA = window.PRACTICE_DATA;
-  var STORE_KEY = 'chuchumong-practice-51-v1';
+  /* 학년·단계는 주소에서 받는다: days.html?grade=g1&band=2 */
+  function clampNum(v, lo, hi) {
+    var n = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    n = n ? Number(n) : lo;
+    return n >= lo && n <= hi ? n : lo;
+  }
+  var params = new URLSearchParams(window.location.search);
+  var GRADE = clampNum(params.get('grade'), 1, 3);
+  var BAND = clampNum(params.get('band'), 1, 4);
+  var SET_KEY = 'g' + GRADE + '_b' + BAND;
+  var BAND_NAMES = ['1단계', '2단계', '3단계', '4단계'];
+  var DATA = null;
+  var STORE_KEY = 'chuchumong-practice-v1-' + SET_KEY;
   var $ = function (id) { return document.getElementById(id); };
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
     '<path class="fill" d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87l-5.9 3.11 1.13-6.58L2.45 9.74l6.6-.96z"/></svg>';
 
-  if (!DATA || !DATA.days || !DATA.days.length) {
-    $('homeNote').textContent = '문제를 불러오지 못했어요. 페이지를 새로 고쳐 주세요.';
-    return;
-  }
 
   var state = { dayIndex: 0, qIndex: 0, answers: [], locked: false };
   var allOpen = false;
@@ -745,7 +779,7 @@
     setAllView(allOpen);
     if (DATA.days.length <= 1) $('restArea').hidden = true;
 
-    $('homeNote').textContent = '지금은 초1·1단계만 열려 있어요. 다른 학년·단계는 이 파일럿을 확인한 뒤 차례로 열 예정이에요.';
+    $('homeNote').textContent = '초' + GRADE + ' ' + BAND_NAMES[BAND - 1] + (DATA.range ? ' · ' + DATA.range : '');
     showView('home');
   }
 
@@ -1015,7 +1049,48 @@
     setDetail($('doneDetail').hidden);
   });
 
-  renderHome();
+  /* ---------- 학년·단계 표시 + 시작 ---------- */
+  function showSet() {
+    var gLabel = '초' + GRADE;
+    var bLabel = BAND_NAMES[BAND - 1];
+    document.title = '츄츄몽 5일 100문제 · ' + gLabel + ' ' + bLabel;
+    $('setChip').textContent = gLabel + ' · ' + bLabel;
+    $('setRange').textContent = (DATA && DATA.levelName) || '';
+    $('setRange').title = (DATA && DATA.range) || '';
+  }
+
+  function boot(data) {
+    showSet();
+    if (!data || !data.days || !data.days.length) {
+      $('homeNote').textContent = '문제를 불러오지 못했어요. 학년·단계를 확인하거나 페이지를 새로 고쳐 주세요.';
+      $('btnStart').disabled = true;
+      return;
+    }
+    DATA = data;
+    showSet();
+    renderHome();
+  }
+
+  window.__bootPractice = boot;
+})();
+</script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  function clampNum(v, lo, hi) {
+    var n = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    n = n ? Number(n) : lo;
+    return n >= lo && n <= hi ? n : lo;
+  }
+  var key = 'g' + clampNum(params.get('grade'), 1, 3) + '_b' + clampNum(params.get('band'), 1, 4);
+  var s = document.createElement('script');
+  s.src = 'data/' + key + '.js?v=14';
+  s.onload = function () {
+    var sets = window.PRACTICE_SETS || {};
+    window.__bootPractice(sets[key] || null);
+  };
+  s.onerror = function () { window.__bootPractice(null); };
+  document.head.appendChild(s);
 })();
 </script>
 </body>

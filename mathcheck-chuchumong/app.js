@@ -150,7 +150,7 @@ function compactRecord(r) {
       bandLabel: lr.bandLabel,
       bandSummary: lr.bandSummary,
       pace: lr.pace,
-      areaScores: (lr.areaScores || []).map((a) => ({ label: a.label, correct: a.correct, total: a.total }))
+      areaScores: (lr.areaScores || []).map((a) => ({ area: a.area, label: a.label, correct: a.correct, total: a.total }))
     },
     recommendation: {
       summary: rec.summary || rec.clampNote || '',
@@ -309,10 +309,175 @@ function renderAreaBars(container, areaScores) {
   }
 }
 
-/* 5일 문제집(초1·1단계) 진입 카드: 지금은 초1만 열려 있어 다른 학년은 준비 중 안내 */
-function updatePracticeWait(grade) {
-  const g = String(grade == null ? state.grade : grade);
-  for (const el of document.querySelectorAll('.practice-wait')) el.hidden = g === '1';
+/* ---------- 진단 결과: 전체 4단계 중 지금 위치 · 이유 · 다음 할 일 ---------- */
+const STAGE_LABELS = ['1단계', '2단계', '3단계', '4단계'];
+
+/* 문항 id별 짧은 유형 이름 — 약한 영역에서 "무엇에서 흔들렸는지"를 부모 말로 */
+const Q_TYPES = {
+  g1_q1: '받아올림이 있는 덧셈',
+  g1_q2: '10을 빌려 오는 뺄셈',
+  g1_q3: '세 수가 섞인 계산',
+  g1_q4: '1 큰 수 찾기',
+  g1_q5: '십의 자리 숫자가 뜻하는 값',
+  g1_q6: '10개씩 묶어 수 만들기',
+  g1_q7: '두 사람 수를 합치는 문장제',
+  g1_q8: '빼고 다시 더하는 두 단계 문장제',
+  g1_q9: '내리고 타는 두 단계 문장제',
+  g1_q10: '규칙 찾기',
+  g1_q11: '□가 들어간 덧셈',
+  g1_q12: '합과 차로 두 수 찾기',
+  g2_q1: '구구단 곱셈',
+  g2_q2: '받아올림이 있는 두 자리 덧셈',
+  g2_q3: '세 수 혼합 계산',
+  g2_q4: '십의 자리 0의 뜻',
+  g2_q5: 'm와 cm의 관계',
+  g2_q6: '가장 큰 세 자리 수 만들기',
+  g2_q7: '묶음 곱셈 문장제',
+  g2_q8: '곱하고 빼는 두 단계 문장제',
+  g2_q9: '겹쳐 붙인 길이 구하기',
+  g2_q10: '규칙 찾기',
+  g2_q11: '거꾸로 생각하는 덧셈',
+  g2_q12: '합과 차로 두 수 찾기',
+  g3_q1: '나눗셈',
+  g3_q2: '두 자리 곱하기 한 자리',
+  g3_q3: '나눗셈',
+  g3_q4: '분수의 뜻',
+  g3_q5: '분과 초의 관계',
+  g3_q6: '분수의 크기 비교',
+  g3_q7: '묶음 곱셈 문장제',
+  g3_q8: '똑같이 나누는 문장제',
+  g3_q9: '거꾸로 생각하는 뺄셈',
+  g3_q10: '규칙 찾기',
+  g3_q11: '몫과 나머지로 원래 수 찾기',
+  g3_q12: '거짓 조건으로 찾기'
+};
+
+/* 흔들리는 영역도 모두 맞혔을 때: 다음에 넓혀 볼 곳 */
+const AREA_NEXT = {
+  calc: '다음은 받아올림·받아내림이 섞인 계산으로 넓혀 볼 차례예요.',
+  concept: '다음은 개념을 말로 설명하고 도형·단위까지 넓혀 볼 차례예요.',
+  literacy: '다음은 조건이 두세 개 겹치는 긴 문장제로 넓혀 볼 차례예요.',
+  thinking: '다음은 규칙을 스스로 찾아야 하는 문제로 넓혀 볼 차례예요.'
+};
+
+/* 단계별 일상 비유 — 흔들리는 영역에 맞춰 한 줄 */
+const STAGE_METAPHOR = {
+  '1': {
+    calc: '자전거 보조바퀴를 단 채로 앞으로는 잘 가는데, 페달을 끝까지 힘 있게 밟는 건 아직 익숙하지 않은 단계예요.',
+    concept: '노래를 흥얼흥얼 따라 부르는데, 가사 뜻은 아직 하나씩 물어봐야 하는 단계예요.',
+    literacy: '짧은 동화는 술술 읽는데, 몇 줄짜리 이야기에서 누가 몇 개인지 물으면 놓치는 단계예요.',
+    thinking: '정해진 길은 잘 걷는데, “네가 알아서 찾아봐” 하면 잠깐 멈추는 단계예요.'
+  },
+  '2': {
+    calc: '자전거는 혼자 타는데, 오르막에서 기어를 바꾸는 법은 이제 막 배우는 단계예요.',
+    concept: '레시피대로는 잘 만드는데, 왜 그 재료를 넣는지는 아직 설명하기 어려운 단계예요.',
+    literacy: '한 문장은 잘 읽는데, 두 문장을 이어서 따져야 할 때 한 번 더 읽게 되는 단계예요.',
+    thinking: '그림 퍼즐은 잘 맞추는데, 규칙을 스스로 찾아야 하는 퍼즐에서 멈추는 단계예요.'
+  },
+  '3': {
+    calc: '혼자 자전거는 타는데, 코너에서만 속도가 조금 느려지는 단계예요.',
+    concept: '요리는 혼자 하는데, 손님이 바뀌면 양을 다시 재야 하는 단계예요.',
+    literacy: '짧은 글은 바로 이해하는데, 길어진 이야기에서 조건을 두 개 동시에 챙길 때 흔들리는 단계예요.',
+    thinking: '정답이 하나인 문제는 잘 푸는데, “왜 그런지 설명해 봐”에서 잠깐 멈추는 단계예요.'
+  },
+  '4': {
+    calc: '자전거로 먼 길도 가는데, 가끔 속도를 내다 브레이크를 늦게 잡는 단계예요.',
+    concept: '설명은 잘 하는데, 아주 가끔 용어를 헷갈려 되물어야 하는 단계예요.',
+    literacy: '긴 이야기도 끝까지 읽는데, 조건이 세 개쯤 겹치면 한 번 다시 읽는 단계예요.',
+    thinking: '어려운 퍼즐도 잘 푸는데, 새로운 규칙을 만나면 잠깐 생각을 고르는 단계예요.'
+  }
+};
+
+const STAGE_METAPHOR_DEFAULT = {
+  '1': '이제 첫걸음을 뗀 단계예요. 한 가지씩 손에 익히면 금방 다음 단계로 올라가요.',
+  '2': '기본은 손에 익었어요. 문제로 한 번 더 확인하면 단단해지는 단계예요.',
+  '3': '혼자서도 잘 해내요. 조금 꼬인 문제로 넓혀 볼 때인 단계예요.',
+  '4': '쉬운 문제는 지루할 수 있어요. 생각을 길게 쓰는 문제가 잘 맞는 단계예요.'
+};
+
+function practicalBand(lr) {
+  const n = Number(lr && lr.band);
+  return n >= 1 && n <= 4 ? n : 2;
+}
+
+/* 맨 위: "초1 전체 4단계 중 2단계" + 점 4개 */
+function renderStagePosition(grade, lr) {
+  const band = practicalBand(lr);
+  const line = $('stageLine');
+  if (line) {
+    line.innerHTML = `초${grade} 전체 4단계 중 <b>${band}단계</b>`;
+  }
+  const dots = $('stageDots');
+  if (dots) {
+    dots.innerHTML = '';
+    STAGE_LABELS.forEach((label, idx) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (idx < band ? ' on' : '');
+      dots.appendChild(dot);
+    });
+    dots.setAttribute('aria-label', `전체 4단계 중 ${band}단계`);
+  }
+}
+
+/* 근거: 잘하는 영역 / 흔들리는 영역과 그 안에서 틀린 유형 */
+function renderWhyReport(grade, lr) {
+  const areas = Array.isArray(lr.areaScores) ? lr.areaScores : [];
+  if (!areas.length) return;
+  const sorted = [...areas].sort((a, b) => b.correct - a.correct || a.total - b.total);
+  const strong = lr.strongestArea || sorted[0];
+  let weak = lr.weakestArea || sorted[sorted.length - 1];
+  if (weak && strong && weak.area === strong.area && sorted.length > 1) {
+    weak = sorted.find((a) => a.area !== strong.area) || weak;
+  }
+
+  $('strongArea').textContent = strong.label;
+  $('strongText').textContent = `이번 체크에서는 ${strong.total}개 중 ${strong.correct}개를 맞혔어요.`;
+
+  const areaKey = weak.area || Object.keys(AREA_LABELS).find((k) => AREA_LABELS[k] === weak.label);
+  $('weakArea').textContent = weak.label;
+  const details = Array.isArray(lr.details) ? lr.details : null;
+  const wrongTypes = (details || [])
+    .filter((d) => (d.area || areaKey) === areaKey && !d.correct)
+    .map((d) => Q_TYPES[d.questionId])
+    .filter(Boolean);
+  if (!details) {
+    // 공유 링크처럼 문항별 기록이 없는 경우: 틀린 유형을 단정하지 않는다
+    $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요.`;
+  } else if (!wrongTypes.length) {
+    $('weakText').textContent = `이번 체크에서는 ${weak.label}도 ${weak.total}개를 모두 맞혔어요. ${AREA_NEXT[areaKey] || ''}`;
+  } else {
+    const list = [...new Set(wrongTypes)].slice(0, 2).join('·');
+    $('weakText').textContent = `이번 체크에서는 ${weak.total}개 중 ${weak.correct}개를 맞혔어요. 특히 ‘${list}’에서 흔들렸어요.`;
+  }
+
+  const band = String(practicalBand(lr));
+  const metaphor = (STAGE_METAPHOR[band] || {})[areaKey] || STAGE_METAPHOR_DEFAULT[band] || '';
+  $('stageMetaphor').textContent = metaphor;
+}
+
+/* 하단: 그 단계 5일 문제집으로 바로 */
+function practicePlan(grade, lr) {
+  const band = practicalBand(lr);
+  return {
+    band,
+    href: `worksheet/days.html?grade=g${grade}&band=${band}`,
+    title: `그래서 5일 문제집은 ${band}단계부터 시작해요.`,
+    desc: `츄츄몽 5일 문제집 · 초${grade} ${band}단계 · 100문제 무료`,
+    label: `${band}단계 문제집 열기 →`
+  };
+}
+
+function renderPracticeCta(prefix, grade, lr) {
+  const plan = practicePlan(grade, lr);
+  const title = $(prefix + 'Title');
+  const desc = $(prefix + 'Desc');
+  const go = $(prefix + 'Go');
+  if (title) title.textContent = plan.title;
+  if (desc) desc.textContent = plan.desc;
+  if (go) {
+    go.href = plan.href;
+    go.textContent = plan.label;
+  }
 }
 
 function finishLevelCheck() {
@@ -338,8 +503,10 @@ function finishLevelCheck() {
   $('levelPaceBox').textContent = `풀이 속도 참고: ${state.levelResult.pace}`;
 
   renderAreaBars($('areaBars'), state.levelResult.areaScores);
+  renderStagePosition(state.grade, state.levelResult);
+  renderWhyReport(state.grade, state.levelResult);
+  renderPracticeCta('practice', state.grade, state.levelResult);
   renderCurrentBookPicker(state.grade);
-  updatePracticeWait();
   showPanel('levelresult');
 }
 
@@ -601,7 +768,6 @@ function renderFinalReport(record, shareUrl) {
   $('studyVolumeTip').textContent = plan.tip;
   $('needAdviceText').textContent = rec.needAdvice || NEED_ADVICE[record.need] || NEED_ADVICE.concept;
   renderAreaBars($('finalAreaBars'), lr.areaScores);
-  updatePracticeWait(record.grade);
 
   showPanel('result');
 }
