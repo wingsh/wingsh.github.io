@@ -222,15 +222,34 @@ def _glyph(name, cx, cy, r):
     return f'<g data-k="{name}">' + _glyph_inner(name, cx, cy, r) + "</g>"
 
 
-def gem(cx, cy, r=10):
-    """젬링즈 얼굴 배지 — 진단 페이지(index.html) 기준 상대 경로의 실제 그림.
+# 젬링즈 12명 — '젬링즈가 몇 마리' 문제에 한 마리씩 다른 친구가 나오게 돌려 쓴다.
+GEM_CHARS = ["k01", "k02", "k03", "k04", "k05", "k06",
+             "k07", "k08", "k09", "k10", "k11", "k12"]
+GEM_BASE = "assets/gemlings/"   # index.html(진단) 기준. 문제집은 set_gem_base 로 바꾼다.
+_gem_index = 0
 
-    7세 세기 문제에서 '젬링즈가 몇 마리일까'로 쓸 때만 넣는다(문제집 data는 상대 경로가
-    달라서 쓰지 않는다).
+
+def set_gem_base(base):
+    global GEM_BASE
+    GEM_BASE = base
+
+
+def reset_gem_cycle():
+    global _gem_index
+    _gem_index = 0
+
+
+def gem(cx, cy, r=10):
+    """젬링즈 한 마리 — 12명이 순서대로 돌아가며 나온다.
+
+    7세 세기·비교·규칙 문제에서 '젬링즈가 몇 마리일까'로 쓸 때만 넣는다.
     """
+    global _gem_index
+    cid = GEM_CHARS[_gem_index % len(GEM_CHARS)]
+    _gem_index += 1
     s = r * 3.2
     return (
-        f'<image href="assets/gemlings/16-badge.png" x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" '
+        f'<image href="{GEM_BASE}{cid}-base.webp" x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" '
         f'width="{s:.1f}" height="{s:.1f}" preserveAspectRatio="xMidYMid meet"/>'
     )
 

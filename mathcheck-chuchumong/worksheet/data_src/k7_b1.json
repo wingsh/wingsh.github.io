@@ -95,15 +95,15 @@
     },
     {
      "area": "compare",
-     "prompt": "도토리와 꽃 중에서 더 많은 것은 어느 것일까요?",
-     "correct": "도토리",
+     "prompt": "젬링즈와 사과 중에서 더 많은 것은 어느 것일까요?",
+     "correct": "사과",
      "distractors": [
-      "꽃",
+      "젬링즈",
       "둘이 같아요",
       "알 수 없어요"
      ],
-     "exp": "도토리 3개, 꽃 2개라서 도토리가 더 많아요.",
-     "visual": "<svg viewBox=\"0 0 134 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"122\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"dot\"><circle cx=\"26\" cy=\"33\" r=\"5.5\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"56\" cy=\"33\" r=\"5.5\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"86\" cy=\"33\" r=\"5.5\" fill=\"#9b7ede\"/></g><rect x=\"6\" y=\"58\" width=\"122\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"flower\"><circle cx=\"31.2\" cy=\"75.0\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"27.606888370749726\" cy=\"79.9454938847348\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"21.793111629250273\" cy=\"78.05648331192086\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"21.793111629250273\" cy=\"71.94351668807914\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"27.606888370749726\" cy=\"70.0545061152652\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"26\" cy=\"75\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"flower\"><circle cx=\"61.2\" cy=\"75.0\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"57.60688837074973\" cy=\"79.9454938847348\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"51.79311162925028\" cy=\"78.05648331192086\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"51.79311162925028\" cy=\"71.94351668807914\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"57.60688837074973\" cy=\"70.0545061152652\" r=\"6.0\" fill=\"#9b7ede\"/><circle cx=\"56\" cy=\"75\" r=\"3.4\" fill=\"#ffd166\"/></g></svg>",
+     "exp": "젬링즈 2마리, 사과 3개라서 사과가 더 많아요.",
+     "visual": "<svg viewBox=\"0 0 134 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"122\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"gem\"><image href=\"../assets/gemlings/k01-base.webp\" x=\"10.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k02-base.webp\" x=\"40.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><rect x=\"6\" y=\"58\" width=\"122\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"apple\"><circle cx=\"26\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M26 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"32\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 32 63)\"/></g><g data-k=\"apple\"><circle cx=\"56\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M56 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"62\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 62 63)\"/></g><g data-k=\"apple\"><circle cx=\"86\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M86 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"92\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 92 63)\"/></g></svg>",
      "id": "k7b1d1q06"
     },
     {
@@ -341,18 +341,18 @@
     },
     {
      "area": "count",
-     "prompt": "도토리는 모두 몇 개일까요?",
-     "correct": "3",
+     "prompt": "젬링즈가 몇 마리인지 세어 보세요.",
+     "correct": "4",
      "distractors": [
-      "4",
-      "2",
-      "5"
+      "5",
+      "3",
+      "6"
      ],
-     "exp": "도토리를 하나씩 짚어 세면 3개예요.",
-     "visual": "<svg viewBox=\"0 0 126 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 3개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"dot\"><circle cx=\"35.0\" cy=\"33.0\" r=\"5.5\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"69.0\" cy=\"33.0\" r=\"5.5\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"103.0\" cy=\"33.0\" r=\"5.5\" fill=\"#9b7ede\"/></g></svg>",
+     "exp": "젬링즈를 하나씩 짚어 세면 4마리예요.",
+     "visual": "<svg viewBox=\"0 0 160 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 4개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/k03-base.webp\" x=\"19.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k04-base.webp\" x=\"53.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k05-base.webp\" x=\"87.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k06-base.webp\" x=\"121.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
      "marks": {
-      "kind": "dot",
-      "count": 3
+      "kind": "gem",
+      "count": 4
      },
      "id": "k7b1d2q03"
     },
@@ -572,15 +572,15 @@
     },
     {
      "area": "pattern",
-     "prompt": "사과 · 물고기이 되풀이돼요. 다음에 올 것은 무엇일까요?",
+     "prompt": "젬링즈 · 물고기가 되풀이돼요. 다음에 올 것은 무엇일까요?",
      "correct": "물고기",
      "distractors": [
+      "젬링즈",
       "사과",
-      "달걀",
-      "풍선"
+      "달걀"
      ],
-     "exp": "사과 · 물고기 순서가 되풀이돼서 다음은 물고기예요.",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"apple\"><circle cx=\"34.0\" cy=\"31.0\" r=\"9\" fill=\"#ff6b6b\"/><path d=\"M34.0 22.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"40.0\" cy=\"20.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 40.0 20.0)\"/></g><g data-k=\"fish\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"65.0,31.0 59.0,26.0 59.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"78.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"apple\"><circle cx=\"114.0\" cy=\"31.0\" r=\"9\" fill=\"#ff6b6b\"/><path d=\"M114.0 22.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"120.0\" cy=\"20.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 120.0 20.0)\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
+     "exp": "젬링즈, 물고기가 번갈아 나와요. 그래서 다음은 물고기예요.",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/k07-base.webp\" x=\"19.6\" y=\"16.6\" width=\"28.8\" height=\"28.8\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"fish\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"65.0,31.0 59.0,26.0 59.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"78.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k08-base.webp\" x=\"99.6\" y=\"16.6\" width=\"28.8\" height=\"28.8\" preserveAspectRatio=\"xMidYMid meet\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
      "id": "k7b1d2q19"
     },
     {
@@ -715,15 +715,15 @@
     },
     {
      "area": "compare",
-     "prompt": "풍선과 사과 중에서 더 많은 것은 어느 것일까요?",
-     "correct": "사과",
+     "prompt": "젬링즈와 풍선 중에서 더 많은 것은 어느 것일까요?",
+     "correct": "풍선",
      "distractors": [
-      "풍선",
+      "젬링즈",
       "둘이 같아요",
       "알 수 없어요"
      ],
-     "exp": "풍선 3개, 사과 4개라서 사과가 더 많아요.",
-     "visual": "<svg viewBox=\"0 0 164 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"152\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"balloon\"><ellipse cx=\"26\" cy=\"33\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M26 43 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"56\" cy=\"33\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M56 43 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"86\" cy=\"33\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M86 43 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><rect x=\"6\" y=\"58\" width=\"152\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"apple\"><circle cx=\"26\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M26 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"32\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 32 63)\"/></g><g data-k=\"apple\"><circle cx=\"56\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M56 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"62\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 62 63)\"/></g><g data-k=\"apple\"><circle cx=\"86\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M86 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"92\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 92 63)\"/></g><g data-k=\"apple\"><circle cx=\"116\" cy=\"75\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M116 65 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"122\" cy=\"63\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 122 63)\"/></g></svg>",
+     "exp": "젬링즈 3마리, 풍선 5개라서 풍선가 더 많아요.",
+     "visual": "<svg viewBox=\"0 0 194 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"182\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"gem\"><image href=\"../assets/gemlings/k09-base.webp\" x=\"10.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k10-base.webp\" x=\"40.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k11-base.webp\" x=\"70.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><rect x=\"6\" y=\"58\" width=\"182\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"balloon\"><ellipse cx=\"26\" cy=\"75\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M26 85 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"56\" cy=\"75\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M56 85 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"86\" cy=\"75\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M86 85 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"116\" cy=\"75\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M116 85 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"146\" cy=\"75\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M146 85 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
      "id": "k7b1d3q08"
     },
     {
@@ -901,18 +901,18 @@
    "items": [
     {
      "area": "count",
-     "prompt": "풍선은 모두 몇 개일까요?",
-     "correct": "2",
+     "prompt": "젬링즈가 몇 마리인지 세어 보세요.",
+     "correct": "4",
      "distractors": [
+      "5",
       "3",
-      "1",
-      "4"
+      "6"
      ],
-     "exp": "풍선를 하나씩 짚어 세면 2개예요.",
-     "visual": "<svg viewBox=\"0 0 92 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 2개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"balloon\"><ellipse cx=\"35.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M35.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"69.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M69.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
+     "exp": "젬링즈를 하나씩 짚어 세면 4마리예요.",
+     "visual": "<svg viewBox=\"0 0 160 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 4개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/k12-base.webp\" x=\"19.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k01-base.webp\" x=\"53.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k02-base.webp\" x=\"87.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k03-base.webp\" x=\"121.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
      "marks": {
-      "kind": "balloon",
-      "count": 2
+      "kind": "gem",
+      "count": 4
      },
      "id": "k7b1d4q01"
     },
@@ -969,18 +969,18 @@
     },
     {
      "area": "count",
-     "prompt": "여기 있는 사과는 몇 개일까요?",
-     "correct": "3",
+     "prompt": "젬링즈는 모두 몇 마리일까요?",
+     "correct": "2",
      "distractors": [
-      "4",
-      "2",
-      "5"
+      "3",
+      "1",
+      "4"
      ],
-     "exp": "사과를 하나씩 짚어 세면 3개예요.",
-     "visual": "<svg viewBox=\"0 0 126 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 3개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"apple\"><circle cx=\"35.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M35.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"41.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 41.0 21.0)\"/></g><g data-k=\"apple\"><circle cx=\"69.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M69.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"75.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 75.0 21.0)\"/></g><g data-k=\"apple\"><circle cx=\"103.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M103.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"109.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 109.0 21.0)\"/></g></svg>",
+     "exp": "젬링즈를 하나씩 짚어 세면 2마리예요.",
+     "visual": "<svg viewBox=\"0 0 92 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 2개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/k04-base.webp\" x=\"19.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k05-base.webp\" x=\"53.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
      "marks": {
-      "kind": "apple",
-      "count": 3
+      "kind": "gem",
+      "count": 2
      },
      "id": "k7b1d4q05"
     },
@@ -1283,15 +1283,15 @@
     },
     {
      "area": "compare",
-     "prompt": "풍선과 블록 중에서 더 많은 것은 어느 것일까요?",
-     "correct": "풍선",
+     "prompt": "젬링즈와 물고기 중에서 더 많은 것은 어느 것일까요?",
+     "correct": "물고기",
      "distractors": [
-      "블록",
+      "젬링즈",
       "둘이 같아요",
       "알 수 없어요"
      ],
-     "exp": "풍선 3개, 블록 2개라서 풍선가 더 많아요.",
-     "visual": "<svg viewBox=\"0 0 134 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"122\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"balloon\"><ellipse cx=\"26\" cy=\"33\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M26 43 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"56\" cy=\"33\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M56 43 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"86\" cy=\"33\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M86 43 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><rect x=\"6\" y=\"58\" width=\"122\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"block\"><rect x=\"18.0\" y=\"67.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"48.0\" y=\"67.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
+     "exp": "젬링즈 2마리, 물고기 5마리라서 물고기가 더 많아요.",
+     "visual": "<svg viewBox=\"0 0 194 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"182\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"gem\"><image href=\"../assets/gemlings/k06-base.webp\" x=\"10.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k07-base.webp\" x=\"40.0\" y=\"17.0\" width=\"32.0\" height=\"32.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><rect x=\"6\" y=\"58\" width=\"182\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"fish\"><ellipse cx=\"26\" cy=\"75\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"16,75 10,70 10,80\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"30.5\" cy=\"73.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"56\" cy=\"75\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"46,75 40,70 40,80\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"60.5\" cy=\"73.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"86\" cy=\"75\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"76,75 70,70 70,80\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"90.5\" cy=\"73.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"116\" cy=\"75\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"106,75 100,70 100,80\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"120.5\" cy=\"73.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"146\" cy=\"75\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"136,75 130,70 130,80\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"150.5\" cy=\"73.5\" r=\"1.6\" fill=\"#2f3542\"/></g></svg>",
      "id": "k7b1d5q06"
     },
     {
@@ -1476,15 +1476,15 @@
     },
     {
      "area": "pattern",
-     "prompt": "꽃 · 물고기이 되풀이돼요. 다음에 올 것은 무엇일까요?",
+     "prompt": "젬링즈 · 물고기가 되풀이돼요. 다음에 올 것은 무엇일까요?",
      "correct": "물고기",
      "distractors": [
-      "꽃",
+      "젬링즈",
       "사과",
       "달걀"
      ],
-     "exp": "꽃 · 물고기 순서가 되풀이돼서 다음은 물고기예요.",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"flower\"><circle cx=\"39.2\" cy=\"31.0\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"35.60688837074973\" cy=\"35.9454938847348\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"29.793111629250273\" cy=\"34.056483311920864\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"29.793111629250273\" cy=\"27.94351668807914\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"35.60688837074973\" cy=\"26.0545061152652\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"34.0\" cy=\"31.0\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"fish\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"65.0,31.0 59.0,26.0 59.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"78.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"flower\"><circle cx=\"119.2\" cy=\"31.0\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"115.60688837074973\" cy=\"35.9454938847348\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"109.79311162925028\" cy=\"34.056483311920864\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"109.79311162925028\" cy=\"27.94351668807914\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"115.60688837074973\" cy=\"26.0545061152652\" r=\"5.3999999999999995\" fill=\"#9b7ede\"/><circle cx=\"114.0\" cy=\"31.0\" r=\"3.4\" fill=\"#ffd166\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
+     "exp": "젬링즈, 물고기가 번갈아 나와요. 그래서 다음은 물고기예요.",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/k08-base.webp\" x=\"19.6\" y=\"16.6\" width=\"28.8\" height=\"28.8\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"fish\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"65.0,31.0 59.0,26.0 59.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"78.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/k09-base.webp\" x=\"99.6\" y=\"16.6\" width=\"28.8\" height=\"28.8\" preserveAspectRatio=\"xMidYMid meet\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
      "id": "k7b1d5q20"
     }
    ]

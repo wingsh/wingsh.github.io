@@ -2069,3 +2069,84 @@ select:focus {
     font-size: 0.95rem;
   }
 }
+
+/* ---------- 젬링즈 12친구 (인트로) ---------- */
+.gemling-roster-card {
+  margin-top: 16px;
+}
+
+.gemling-roster {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gemling-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px 9px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #fff, var(--tint));
+  min-width: 0;
+}
+
+.gemling-chip img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.gemling-chip strong {
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+}
+
+.gemling-chip span {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 리포트 갈래 카드 옆 얼굴 */
+.track-card {
+  position: relative;
+}
+
+.track-mascot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.track-card .track-head {
+  padding-right: 46px;
+}
+
+@media (max-width: 780px) {
+  .gemling-roster {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .gemling-roster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gemling-chip img {
+    width: 48px;
+    height: 48px;
+  }
+}

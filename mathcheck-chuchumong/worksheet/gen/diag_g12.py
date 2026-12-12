@@ -62,6 +62,8 @@ C = "'"  # 따옴표 없이 쓰기 편하게
 # =====================================================================
 def k7_questions():
     qs = []
+    S.set_gem_base("assets/gemlings/")
+    S.reset_gem_cycle()
     A = "count"
     # --- 세기 ---
     qs.append(Q(
@@ -147,8 +149,8 @@ def k7_questions():
         "셋째", [("둘째", "앞에서부터 하나씩 세어 보세요."),
                  ("넷째", "표시된 것 앞에 두 명이 있어요."),
                  ("다섯째", "표시를 지나서 세면 안 돼요.")],
-        visual=S.line_up(["apple", "star", "fish", "balloon", "flower"], marked=2),
-        exp="앞에서 첫째, 둘째, 셋째 자리에 있어요."))
+        visual=S.line_up(["apple", "star", "gem", "fish", "flower"], marked=2),
+        exp="앞에서 첫째, 둘째, 셋째 자리예요. 빨간 표시는 셋째, 젬링즈 자리예요."))
     qs.append(Q(
         "k7_q11", A, "mid", "크기 순서",
         "가장 작은 것은 어느 것일까요?",
@@ -159,10 +161,10 @@ def k7_questions():
     qs.append(Q(
         "k7_q12", A, "high", "처음과 끝",
         "맨 뒤에 있는 것은 어느 것일까요?",
-        "꽃", [("사과", "사과는 맨 앞에 있어요."),
-               ("별", "별은 두 번째예요."),
-               ("물고기", "물고기는 세 번째예요.")],
-        visual=S.line_up(["apple", "star", "fish", "flower"]), exp="맨 뒤는 마지막 자리, 꽃이에요."))
+        "젬링즈", [("사과", "사과는 맨 앞에 있어요."),
+                 ("별", "별은 두 번째예요."),
+                 ("물고기", "물고기는 세 번째예요.")],
+        visual=S.line_up(["apple", "star", "fish", "gem"]), exp="맨 뒤는 마지막 자리예요. 젬링즈가 서 있어요."))
 
     A = "pattern"
     qs.append(Q(

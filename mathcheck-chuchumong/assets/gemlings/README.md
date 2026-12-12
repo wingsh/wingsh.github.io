@@ -1,54 +1,55 @@
-# 젬링즈(Gemlings) 이미지 넣는 곳
+# 젬링즈(Gemlings) 이미지 — 츄츄몽 원본에서 잘라 씁니다
 
-새 젬링즈 디자인이 나오면 **이 폴더에 파일만 넣으면** 화면에 반영됩니다.
+원본은 `wingsh/chuchumong-assets` 저장소의 츄츄몽 시트입니다.
 
-## 1. 파일 이름만 맞춰 덮어쓰기 (코드 수정 없음)
+| 원본 | 내용 |
+| --- | --- |
+| `1-chuchumong-guide.png` | 12명 전체 가이드 시트 (2336×1752) |
+| `1-kangchongchu.png` ~ `12-horangchu.png` | 캐릭터별 표정 시트 (2720×1530, 포즈 5개 가로) |
 
-| 파일 | 쓰이는 곳 | 비고 |
-| --- | --- | --- |
-| `g01.svg` ~ `g12.svg` | 문제 풀이 한 마리씩(문제마다 다른 친구), 5일 문제집 응원 줄 | 캐릭터 한 마리 그림 |
-| `2-g01.png` ~ `13-g12.png` | 실제 젬링즈 12명 낱개 그림(384×384 투명 PNG) — `gemlings.js`가 이 파일을 쓴다 | |
-| `group.svg` | (예비) 단체 그림 SVG | 지금 화면은 `14-group.png`를 쓴다 |
-| `14-group.png` | 메인 히어로·리포트 끝 공유 카드 | 12마리 단체 1440×756 |
-| `18-og-gemlings-main-trio.png` | 공유 미리보기 og:image | 1200×630 |
-| `cheer.svg` | 중간 쉬기 · 진단 결과 · 최종 결과의 응원 그림 | 4마리 가로형 |
-| `badge.svg` | 상단 브랜드 아이콘, 5일 문제집 오늘/끝 화면 | 작은 정사각(96×96) |
-| `flag.svg` | 진단 결과 '지금 위치' 막대 위 깃발 | 46px 원 안에 들어감 |
-| `og-gemlings-group.png` | 공유 미리보기(og:image), 리포트 끝 공유 카드 | **1200×630 PNG** |
+표정 시트의 포즈 순서는 **기본 / 기쁨 / 생각 / 응원 / 얼굴(프로필)** 입니다.
+시트에서 잘라 이 폴더에 넣는 스크립트는 `tools/extract_gemlings.py`,
+단체·응원·배지·공유 미리보기를 만드는 스크립트는 `tools/compose_gemlings.py` 입니다.
 
-- 파일 이름을 그대로 쓰면 `gemlings.js`도, `index.html`도 고칠 필요가 없습니다.
-- 확장자를 바꾸려면(예: `g01.png`) `gemlings.js`의 `GEMLINGS[].img`와 `GEMLINGS_GROUP` 값만 바꾸면 됩니다.
-- 캐릭터 이름·강조색은 `gemlings.js`의 `GEMLINGS` 배열에서 바꿉니다(지금 이름은 보석 이름을 쓴 임시값).
-
-## 2. 공유 미리보기(og:image)는 PNG로
-
-카카오톡·페이스북 등은 og:image로 svg를 쓰지 못합니다. 그래서 `og-gemlings-group.svg`를
-1200×630으로 캡처해 `og-gemlings-group.png`로 저장해 둡니다.
-
-```
-python3 assets/gemlings/make_og.py     # playwright(chromium) 필요
+```bash
+git clone --depth 1 https://github.com/wingsh/chuchumong-assets.git /tmp/chuchumong-assets
+python3 tools/extract_gemlings.py /tmp/chuchumong-assets mathcheck-chuchumong/assets/gemlings
+python3 tools/compose_gemlings.py mathcheck-chuchumong/assets/gemlings mathcheck-chuchumong/assets/gemlings
 ```
 
-## 3. 플레이스홀더 다시 만들기
+## 파일 이름
 
-지금 들어 있는 보석 그림은 임시 플레이스홀더입니다.
+| 파일 | 쓰이는 곳 |
+| --- | --- |
+| `k01`~`k12` `-base.webp` | 기본(인사) — 쉬는 화면, 5일 문제집 응원 줄 |
+| `k01`~`k12` `-happy.webp` | 기쁨(정답) — 정답 격려, 문제집 끝 화면 |
+| `k01`~`k12` `-think.webp` | 생각(힌트) — 문제를 푸는 동안 |
+| `k01`~`k12` `-cheer.webp` | 응원(안내) — 모르겠어요·응원 |
+| `k01`~`k12` `-face.webp` | 얼굴(프로필) — 12친구 소개, 갈래 카드, 상단 아이콘 |
+| `grp-main.webp` | 12명 단체 — 메인 히어로·리포트 끝 공유 카드 (1440×780) |
+| `grp-cheer.webp` | 4명 응원 — 중간 쉬기·진단 결과·최종 결과 (1200×360) |
+| `badge-face.webp` / `.png` | 강총츄 얼굴 — 상단 브랜드 아이콘 |
+| `og-main.jpg` | 공유 미리보기 og:image (1200×630) |
 
+낱개 그림은 384×384 투명 WebP 입니다. 이름·역할·포즈 파일은 `gemlings.js`의
+`GEMLINGS` 배열에서 바꿉니다(이름은 강총츄·명멍츄·나옹츄·여우츄·곰곰츄·다람츄·
+양양츄·사슴츄·삐약츄·햄츄·판다츄·호랑츄).
+
+## 7세 문제의 캐릭터
+
+`worksheet/gen/svgkit.py`의 `gem()` 이 12명을 차례로 돌려 그립니다.
+7세 진단(15문항)과 5일 문제집 k7 4세트에는 "젬링즈가 몇 마리일까요" 세기,
+젬링즈와 사물 견주기, 젬링즈가 나오는 규칙 문제가 들어 있습니다.
+
+## 이전 그림
+
+AI로 만든 대체 그림(`2-g01.png`~`13-g12.png`, `14-group.png`, `15-cheer.png`,
+`16-badge.png`, `17-flag.png`, `18-og-gemlings-main-trio.png`)과 SVG 플레이스홀더는
+실제 츄츄몽 그림으로 바꾸면서 지웠습니다. 필요하면 git 기록에서 되살릴 수 있습니다.
+
+```bash
+git show bd63755:mathcheck-chuchumong/assets/gemlings/14-group.png > 14-group.png
 ```
-python3 assets/gemlings/make_placeholders.py
-```
-
-## 4. 예전 츄츄몽 그림
-
-`characters.js`(5MB base64 스프라이트)와 `assets/chuchumong-group.png`,
-`assets/og-chuchumong-group.png`, `worksheet/img/chu_*.png`는 젬링즈 전환과 함께
-저장소에서 지웠습니다. 필요하면 git 기록에서 되살릴 수 있습니다.
-
-```
-git show 241c0e5:mathcheck-chuchumong/characters.js > characters.js
-git show 241c0e5:mathcheck-chuchumong/assets/og-chuchumong-group.png > og-chuchumong-group.png
-```
-
-## 5. 저장 키는 그대로 둡니다
 
 `localStorage` 키(`chuchumong-mathcheck-results`, `chuchumong-practice-v1-*`)는
 이미 진단을 본 사람의 '최근 기록'과 5일 문제집 별 기록을 잃지 않으려고 이름을 바꾸지

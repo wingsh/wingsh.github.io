@@ -40,12 +40,35 @@ function applyGemlingTheme() {
   if (banner) banner.src = gemlingsGroupImg('banner');
 }
 
+/** 인트로 아래 '젬링즈 12친구' — 12명 얼굴과 이름·역할을 한 번에 보여준다 */
+function renderGemlingRoster() {
+  const list = $('gemlingRoster');
+  if (!list) return;
+  list.innerHTML = GEMLINGS.map((g) => `
+    <li class="gemling-chip" style="--chip:${g.accent}">
+      <img src="${gemlingImg(g, 'face')}" alt="" loading="lazy" width="384" height="384" />
+      <strong>${g.name}</strong>
+      <span>${g.role}</span>
+    </li>`).join('');
+}
+
 /** 문제마다 젬링즈 한 마리만 세우고, 그 친구가 말풍선으로 응원한다 */
+const POSE_BY_KIND = {
+  idle: 'base',
+  think: 'think',
+  praise: 'happy',
+  dunno: 'cheer',
+  encourage: 'cheer',
+  break: 'cheer',
+  result: 'happy',
+  final: 'happy'
+};
+
 function setCheer(kind, line, animClass) {
   const speaker = gemlingAt(state.cheerOffset);
   const img = $('quizMascot');
   if (img) {
-    const next = gemlingImg(speaker);
+    const next = gemlingImg(speaker, POSE_BY_KIND[kind] || 'base');
     if (img.getAttribute('src') !== next) img.src = next;
     img.alt = `젬링즈 ${speaker.name}`;
     img.classList.remove('is-pop', 'is-sway');
@@ -1006,9 +1029,19 @@ function legacyCards(rec) {
 function renderTrackCards(cards) {
   const wrap = $('trackCards');
   wrap.innerHTML = '';
+  // 갈래마다 다른 젬링즈가 옆에 서서 이유를 설명하는 느낌
+  const TRACK_GEMLING = { calc: 'k10', basic: 'k01', deep: 'k08', thinking: 'k03' };
   for (const c of cards) {
     const card = document.createElement('article');
     card.className = `card track-card track-${c.track}${c.track === 'basic' ? ' is-main' : ''}${c.mode === 'guide' ? ' is-guide' : ''}`;
+
+    const gem = GEMLINGS.find((g) => g.id === TRACK_GEMLING[c.track]) || GEMLINGS[0];
+    const mascot = document.createElement('img');
+    mascot.className = 'track-mascot';
+    mascot.src = gemlingImg(gem, 'face');
+    mascot.alt = '';
+    mascot.loading = 'lazy';
+    card.appendChild(mascot);
 
     const head = document.createElement('div');
     head.className = 'track-head';
@@ -1389,6 +1422,7 @@ function init() {
     ])
   );
   applyGemlingTheme();
+  renderGemlingRoster();
   applyGradeIntro();
 
   // 공유 링크(#r=...)로 열렸으면 결과 화면을 바로 보여줌

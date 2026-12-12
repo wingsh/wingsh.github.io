@@ -383,8 +383,8 @@
     border-radius: 14px;
   }
   .gemlings-cheer-row .gem {
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     flex: 0 0 auto;
     object-fit: contain;
   }
@@ -524,6 +524,8 @@
 
   @media (max-width: 340px) {
     body { padding: 12px 10px 40px; }
+    .gemlings-cheer-row .gem { width: 34px; height: 34px; }
+    .gemlings-cheer-row #cheerC { display: none; }
     .star { width: 30px; height: 30px; }
     .stars { gap: 4px; }
     .mini-toggle { padding: 6px 9px; font-size: 11px; }
@@ -577,7 +579,7 @@
     <p class="starcap" id="starCap"></p>
 
     <div class="today" id="todayCard">
-      <img class="today-chu" id="todayChu" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
+      <img class="today-chu" id="todayChu" src="../assets/gemlings/badge-face.webp" alt="젬링즈" />
       <p class="today-kicker" id="todayKicker">오늘은 Day 1!</p>
       <h1 class="today-title" id="todayTitle"></h1>
       <p class="today-meta" id="todayMeta">20문제</p>
@@ -617,7 +619,9 @@
       <span id="quizBar"></span>
     </div>
     <div class="gemlings-cheer-row" id="quizCheer" aria-hidden="true">
-      <img class="gem" id="cheerA" src="../assets/gemlings/8-g07.png" alt="" />
+      <img class="gem" id="cheerA" src="../assets/gemlings/k01-base.webp" alt="" />
+      <img class="gem" id="cheerB" src="../assets/gemlings/k05-cheer.webp" alt="" />
+      <img class="gem" id="cheerC" src="../assets/gemlings/k09-happy.webp" alt="" />
       <p class="cheer-line" id="cheerLine">같이 풀어 보자!</p>
     </div>
     <div class="qcard">
@@ -640,7 +644,7 @@
   <section id="view-done" hidden>
     <div class="finish">
       <div class="stamp" id="doneStamp">참 잘<br>했어요</div>
-      <img class="finish-chu" id="doneMascot" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
+      <img class="finish-chu" id="doneMascot" src="../assets/gemlings/badge-face.webp" alt="젬링즈" />
       <p class="finish-title" id="doneTitle">Day 1 끝!</p>
       <p class="finish-next" id="doneNext"></p>
       <button type="button" class="btn btn-primary finish-main" id="btnHome">오늘은 여기까지</button>
@@ -663,7 +667,7 @@
   </section>
 </div>
 
-<script src="../gemlings.js?v=27"></script>
+<script src="../gemlings.js?v=28"></script>
 <script>
 (function () {
   'use strict';
@@ -697,17 +701,35 @@
   var GEM_BASE = (typeof GEMLING_ASSET_BASE !== 'undefined') ? GEMLING_ASSET_BASE : 'assets/gemlings/';
   var GEM_CHEERS = ['같이 풀어 보자!', '천천히 생각해도 괜찮아!', '끝까지 읽어 보자!', '잘하고 있어, 계속 가자!'];
 
-  function gemPath(i) {
-    if (!GEM) return '../' + GEM_BASE + 'g07.svg';
-    var g = GEM[((i % GEM.length) + GEM.length) % GEM.length];
-    return '../' + GEM_BASE + g.img;
+  function gemOf(i) {
+    if (!GEM) return null;
+    return GEM[((i % GEM.length) + GEM.length) % GEM.length];
   }
 
-  /** 문제마다 응원하는 젬링즈 한 마리를 바꾼다 */
+  /** 포즈별 그림 경로 (base·happy·think·cheer·face) */
+  function gemPath(i, pose) {
+    var g = gemOf(i);
+    var name = (g && g.poses && (g.poses[pose || 'base'] || g.poses.base)) || 'k01-base.webp';
+    return '../' + GEM_BASE + name;
+  }
+
+  function gemName(i) {
+    var g = gemOf(i);
+    return g ? g.name : '젬링즈';
+  }
+
+  /** 문제마다 응원하는 젬링즈 세 마리를 바꾼다 */
   function renderCheer() {
-    var a = $('cheerA');
+    var at = state.qIndex + state.dayIndex * 3;
+    var poses = [['cheerA', 'base'], ['cheerB', 'cheer'], ['cheerC', 'happy']];
+    poses.forEach(function (pair, n) {
+      var img = $(pair[0]);
+      if (img) {
+        img.src = gemPath(at + n * 4, pair[1]);
+        img.alt = '';
+      }
+    });
     var line = $('cheerLine');
-    if (a) a.src = gemPath(state.qIndex + state.dayIndex * 3);
     if (line) line.textContent = GEM_CHEERS[(state.qIndex + state.dayIndex) % GEM_CHEERS.length];
   }
 
@@ -785,7 +807,7 @@
       $('todayKicker').textContent = '별 5개 다 모았어!';
       $('todayTitle').textContent = '5일을 모두 끝냈어요';
       $('todayMeta').hidden = true;
-      $('todayChu').src = '../assets/gemlings/16-badge.png';
+      $('todayChu').src = gemPath(11, 'happy');
       $('btnStart').textContent = 'Day 1부터 다시 풀기';
       card.dataset.day = '0';
     } else {
@@ -793,7 +815,8 @@
       $('todayKicker').textContent = '오늘은 Day ' + day.day + '!';
       $('todayTitle').textContent = day.title;
       $('todayMeta').hidden = false;
-      $('todayChu').src = '../assets/gemlings/16-badge.png';
+      $('todayChu').src = gemPath(ti, 'face');
+      $('todayChu').alt = gemName(ti);
       $('btnStart').textContent = '시작하기';
       card.dataset.day = String(ti);
     }
@@ -964,7 +987,7 @@
 
     var verdict = $('qVerdict');
     verdict.className = 'verdict ' + (correct ? 'ok' : 'no');
-    verdict.innerHTML = '<img src="' + gemPath(state.qIndex + (correct ? 0 : 6)) + '" alt="" />' +
+    verdict.innerHTML = '<img src="' + gemPath(state.qIndex + (correct ? 0 : 6), correct ? 'happy' : 'cheer') + '" alt="" />' +
       '<span>' + (correct ? '정답이에요! 잘했어요.' : '아쉬워요. 정답은 ' + (q.answer + 1) + '번이에요.') + '</span>';
     $('qExp').textContent = q.exp;
     $('btnNext').textContent = state.qIndex + 1 < DATA.days[state.dayIndex].items.length ? '다음 문제 →' : '결과 보기';
@@ -1018,7 +1041,7 @@
         : '별 ' + DATA.days.filter(function (d) { return !!scores[d.day]; }).length + '개를 모았어요';
       $('doneStamp').innerHTML = '참 잘<br>했어요';
     }
-    $('doneMascot').src = '../assets/gemlings/16-badge.png';
+    $('doneMascot').src = gemPath(idx, 'happy');
 
     $('btnNextDay').hidden = !nextDay && !allDone;
     $('btnNextDay').textContent = allDone ? 'Day 1부터 다시 풀기' : (nextDay ? 'Day ' + nextDay.day + '도 풀기' : '');

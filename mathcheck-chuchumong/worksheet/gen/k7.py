@@ -75,7 +75,25 @@ def num_wrongs(n, spread=2, lo=0):
 
 
 # ---------------------------------------------------------------- 수 세기
+def gem_count_item(band, day, idx):
+    """젬링즈가 몇 마리인지 세기 — 12명이 문제마다 다른 친구로 나온다."""
+    conf = BAND[band]
+    r = rng(band, day, idx, "gemcount")
+    n = r.randint(2, conf["max_count"])
+    form = (band + day + idx) % 3
+    prompts = [
+        "젬링즈는 모두 몇 마리일까요?",
+        "여기 있는 젬링즈는 몇 마리일까요?",
+        "젬링즈가 몇 마리인지 세어 보세요.",
+    ]
+    visual = S.count_row(n, "gem", per_row=5 if n <= 10 else 6)
+    exp = f"젬링즈를 하나씩 짚어 세면 {n}마리예요."
+    return item("count", prompts[form], n, num_wrongs(n), exp, visual, {"kind": "gem", "count": n})
+
+
 def count_item(band, day, idx):
+    if (band + day) % 2 == 1:
+        return gem_count_item(band, day, idx)
     conf = BAND[band]
     r = rng(band, day, idx, "count")
     n = r.randint(2, conf["max_count"])
@@ -149,7 +167,26 @@ def pan_item(band, day, idx):
     return item("compare", prompt, correct, ["오른쪽" if correct == "왼쪽" else "왼쪽", "둘이 같아요", "가만히 있어요"], exp, visual)
 
 
+def gem_more_item(band, day, idx):
+    """젬링즈 줄과 사물 줄을 견주기 — 한쪽은 꼭 캐릭터 그림."""
+    conf = BAND[band]
+    r = rng(band, day, idx, "gemmore")
+    a = r.randint(2, conf["max_count"])
+    b = a
+    while b == a:
+        b = r.randint(1, conf["max_count"])
+    nb, kb, _ = r.choice([k for k in KINDS if k[1] in ("apple", "star", "fish", "balloon", "flower")])
+    prompt = f"젬링즈와 {nb} 중에서 더 많은 것은 어느 것일까요?"
+    visual = S.compare_two(a, "gem", b, kb)
+    correct = "젬링즈" if a > b else nb
+    exp = f"젬링즈 {a}마리, {nb} {b}{COUNTER[kb]}라서 {correct}가 더 많아요."
+    wrongs = [nb if correct == "젬링즈" else "젬링즈", "둘이 같아요", "알 수 없어요"]
+    return item("compare", prompt, correct, wrongs, exp, visual)
+
+
 def more_item(band, day, idx):
+    if (band + day) % 2 == 0:
+        return gem_more_item(band, day, idx)
     conf = BAND[band]
     r = rng(band, day, idx, "more")
     a = r.randint(2, conf["max_count"])
@@ -341,7 +378,30 @@ def size_item(band, day, idx):
 
 
 # ---------------------------------------------------------------- 규칙
+def gem_pattern_item(band, day, idx):
+    """젬링즈와 사물이 번갈아 나오는 규칙 — 캐릭터가 규칙 문제에도 나온다."""
+    conf = BAND[band]
+    r = rng(band, day, idx, "gempat")
+    nb, kb, _ = r.choice([k for k in KINDS if k[1] in ("star", "apple", "fish", "flower")])
+    seq = (["gem", kb] * 4)[: conf["pattern_len"]]
+    nxt = "gem" if len(seq) % 2 == 0 else kb
+    correct = "젬링즈" if nxt == "gem" else nb
+    prompt = f"젬링즈 · {nb}{iga(nb)} 되풀이돼요. 다음에 올 것은 무엇일까요?"
+    visual = S.pattern_row(seq, tail="?")
+    wrongs = [nb if correct == "젬링즈" else "젬링즈"]
+    for _, k, _ in KINDS:
+        name = KIND_NAME[k]
+        if name != correct and name not in wrongs:
+            wrongs.append(name)
+        if len(wrongs) == 3:
+            break
+    exp = f"젬링즈, {nb}{iga(nb)} 번갈아 나와요. 그래서 다음은 {correct}예요."
+    return item("pattern", prompt, correct, wrongs, exp, visual)
+
+
 def pattern_item(band, day, idx):
+    if (band + day) % 3 == 0:
+        return gem_pattern_item(band, day, idx)
     conf = BAND[band]
     r = rng(band, day, idx, "pattern")
     period = 2 if band <= 2 else 3
@@ -435,6 +495,9 @@ def make_day(band, day, seen=None):
 
 
 def set_doc(band):
+    # 문제집(days.html)은 한 단계 아래 폴더에서 열리므로 그림 경로를 맞춰 준다
+    S.set_gem_base("../assets/gemlings/")
+    S.reset_gem_cycle()
     days = []
     seen = set()
     for day in range(1, 6):
