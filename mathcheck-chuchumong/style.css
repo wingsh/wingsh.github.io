@@ -136,7 +136,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  gap: 2px 8px;
+  gap: 2px 0;
   margin-top: 2px;
 }
 
@@ -147,10 +147,10 @@ body {
   color: var(--muted);
 }
 
-.hero-group .mascot-badge strong::before {
+.hero-group .mascot-badge > * + *::before {
   content: '·';
-  margin-right: 8px;
-  color: #cfc6db;
+  margin: 0 6px;
+  color: #c9c0d6;
 }
 
 .speech-line {
@@ -1195,8 +1195,14 @@ select:focus {
 
 /* 파트너 선택: 단체샷이 주인공이 되도록 작은 아바타 줄로 정리 */
 .char-grid-compact {
-  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
+}
+
+@media (min-width: 700px) {
+  .char-grid.char-grid-compact {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 }
 
 .char-grid-compact .char-card {
@@ -1222,7 +1228,7 @@ select:focus {
 /* 리포트 끝 공유 카드: 캡처해서 퍼뜨릴 그림 */
 .group-share-card {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: 1fr 1.32fr;
   gap: 20px;
   align-items: center;
   margin-top: 18px;
@@ -1283,8 +1289,10 @@ select:focus {
 }
 
 @media (max-width: 780px) {
+  /* 좁은 화면에서는 단체샷이 카드 폭을 꽉 쓰도록 (12마리가 조금이라도 크게) */
   .hero-group {
     order: -1;
+    margin: 0 -24px;
   }
 
   .hero-card,
