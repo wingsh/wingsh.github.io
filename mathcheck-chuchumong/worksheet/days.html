@@ -454,7 +454,9 @@
   .score-msg { margin: 2px 0 0; font-size: 13px; color: #55505c; }
 
   .bars { margin-top: 12px; display: grid; gap: 7px; }
-  .barrow { display: grid; grid-template-columns: 44px 1fr 52px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #55505c; }
+  /* 영역 이름 칸은 글자 길이에 맞춰 늘어난다 (7세 '많고 적음·모양·도형·규칙 찾기'처럼 긴 이름 대응) */
+  .barrow { display: grid; grid-template-columns: minmax(44px, 5.6em) 1fr 52px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #55505c; }
+  .barrow > span:first-child { word-break: keep-all; }
   .track { height: 10px; background: #f4e7ea; border-radius: 999px; overflow: hidden; }
   .track > span { display: block; height: 100%; background: var(--pink); border-radius: 999px; }
 
@@ -981,7 +983,14 @@
 
     var bars = $('doneBars');
     bars.innerHTML = '';
-    ['calc', 'concept', 'literacy', 'thinking'].forEach(function (key) {
+    // 영역 키는 세트 데이터(areaLabel)에서 가져온다 — 7세는 5영역(수 세기·많고 적음·모양·순서·규칙),
+    // 초1~6은 4영역. 데이터에 없는 영역이 채점 결과에 있으면 뒤에 붙인다.
+    var areaOrder = (DATA && DATA.areaLabel) ? Object.keys(DATA.areaLabel) : [];
+    Object.keys(areaStat).forEach(function (key) {
+      if (areaOrder.indexOf(key) < 0) areaOrder.push(key);
+    });
+    if (!areaOrder.length) areaOrder = ['calc', 'concept', 'literacy', 'thinking'];
+    areaOrder.forEach(function (key) {
       var s = areaStat[key];
       if (!s) return;
       var pct = Math.round(s.correct / s.total * 100);
