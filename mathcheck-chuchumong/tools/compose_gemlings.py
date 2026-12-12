@@ -81,6 +81,13 @@ def group_banner(src: Path, out: Path, w: int = 1440, h: int = 780) -> None:
     print(out.name, out.stat().st_size // 1024, "KB")
 
 
+def hero_banner(banner: Path, out: Path, top: int = 165, bottom: int = 765) -> None:
+    """메인 히어로용 — 단체 배너에서 위아래 빈 여백만 잘라 12명을 크게 보여 준다."""
+    im = Image.open(banner).convert("RGB")
+    im.crop((0, top, im.width, min(bottom, im.height))).save(out, "WEBP", quality=90, method=6)
+    print(out.name, out.stat().st_size // 1024, "KB")
+
+
 def cheer_strip(src: Path, out: Path, ids, w: int = 1200, h: int = 360) -> None:
     canvas = background(w, h, (255, 253, 250), (246, 241, 255))
     for i, cid in enumerate(ids):
@@ -120,6 +127,7 @@ if __name__ == "__main__":
     out_dir = Path(sys.argv[2])
     out_dir.mkdir(parents=True, exist_ok=True)
     group_banner(src, out_dir / "grp-main.webp")
+    hero_banner(out_dir / "grp-main.webp", out_dir / "grp-hero.webp")
     cheer_strip(src, out_dir / "grp-cheer.webp", ["k02", "k01", "k03", "k12"])
     badge(src, out_dir / "badge-face.webp", out_dir / "badge-face.png")
     og_image(src, out_dir / "grp-main.webp", out_dir / "og-main.jpg")

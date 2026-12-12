@@ -109,31 +109,70 @@ body {
 
 .hero-card {
   display: grid;
-  grid-template-columns: 1fr 1.04fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   align-items: center;
   margin-bottom: 20px;
-  background: linear-gradient(135deg, #ffffff 45%, var(--tint));
+  padding: 22px 24px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--tint) 100%);
+  text-align: center;
+}
+
+/* 히어로 머리: 작은 안내 뱃지 + 제목 */
+.hero-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-head h1 {
+  margin: 6px 0 0;
 }
 
 /* 메인 히어로: 젬링즈 단체 배너가 주인공 (캐릭터 선택 없음) */
 .hero-group {
   width: 100%;
-  gap: 4px;
+  margin: 2px 0 0;
 }
 
-/* 히어로 아래 시작 버튼 줄 — 두 칸을 모두 차지 */
+/* 단체사진 아래 한 줄 — 설명 없이 굵게 */
+.hero-slogan {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.hero-slogan b {
+  color: var(--accent);
+}
+
+/* 히어로 아래 학년 선택·시작 줄 */
 .hero-start {
   grid-column: 1 / -1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  margin-top: 2px;
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
 }
 
 .hero-start .btn-primary {
-  width: min(520px, 100%);
+  width: 100%;
+}
+
+.hero-start .start-note {
+  text-align: center;
 }
 
 .start-note {
@@ -145,8 +184,11 @@ body {
 .group-img {
   display: block;
   width: 100%;
-  max-width: 940px;
+  max-width: 100%;
   height: auto;
+  /* 그림은 절대 잘리지 않게(contain) 높이만 화면에 맞춰 줄인다 */
+  max-height: min(48vh, 480px);
+  object-fit: contain;
   margin: 0 auto;
   border-radius: 18px;
   user-select: none;
@@ -1425,9 +1467,12 @@ select:focus {
 @media (max-width: 780px) {
   /* 좁은 화면에서는 단체샷이 카드 폭을 꽉 쓰도록 (12마리가 조금이라도 크게) */
   .hero-group {
-    order: -1;
     margin: 0 -24px;
     width: calc(100% + 48px);
+  }
+
+  .hero-actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-card,
@@ -1608,10 +1653,10 @@ select:focus {
   color: var(--accent);
 }
 
-/* ---------- 메인 학년 버튼 6개: 같은 크기 2열×3행 ---------- */
+/* ---------- 메인 학년 버튼: 4열(7세는 두 칸) → 넓으면 7열 한 줄 ---------- */
 .grade-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -1622,15 +1667,13 @@ select:focus {
   white-space: nowrap;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 640px) {
   .grade-tabs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
-}
 
-@media (min-width: 900px) {
-  .grade-tabs {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  .grade-tabs .grade-btn-k7 {
+    grid-column: auto;
   }
 }
 
@@ -1756,26 +1799,15 @@ select:focus {
 
 /* ============ v19: 7세·24/30문항·그림 문제·5단 리포트 ============ */
 
-/* 7세 버튼: 좁은 화면에서는 한 줄 전체, 6학년 버튼은 2열×3행 그대로 */
+/* 7세 버튼: 좁은 화면(4열)에서는 두 칸, 640px 이상(7열)에서는 한 칸 */
+@media (max-width: 639px) {
+  .grade-tabs .grade-btn-k7 {
+    grid-column: span 2;
+  }
+}
+
 .grade-tabs .grade-btn-k7 {
-  grid-column: 1 / -1;
   font-weight: 800;
-}
-
-@media (min-width: 520px) {
-  .grade-tabs .grade-btn-k7 {
-    grid-column: span 3;
-  }
-}
-
-@media (min-width: 900px) {
-  .grade-tabs {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-
-  .grade-tabs .grade-btn-k7 {
-    grid-column: auto;
-  }
 }
 
 .intro-note {
@@ -2114,6 +2146,12 @@ select:focus {
   color: var(--muted);
   text-align: center;
   word-break: keep-all;
+}
+
+.gemling-chip-month {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  opacity: 0.9;
 }
 
 /* 리포트 갈래 카드 옆 얼굴 */

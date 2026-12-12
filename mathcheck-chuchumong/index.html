@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image:alt" content="젬링즈 수학 난이도 체크 — 학년별 진단과 맞춤 교재 추천" />
-  <link rel="stylesheet" href="style.css?v=29" />
+  <link rel="stylesheet" href="style.css?v=30" />
 </head>
 <body>
   <div class="app-shell">
@@ -34,43 +34,38 @@
     </header>
 
     <main class="main-wrap">
-      <!-- 1. 인트로: 학년 선택 + 젬링즈 단체 (캐릭터 선택 없음) -->
+      <!-- 1. 인트로: 제목 → 단체사진 → 임팩트 한 줄 → 학년 선택·시작 -->
       <section class="panel" id="panel-intro" data-panel="intro">
         <div class="hero-card">
-          <div class="hero-copy">
+          <div class="hero-head">
             <span class="pill" id="introPill">24문항 · 약 6~8분</span>
             <h1 id="introTitle">젬링즈와 함께<br />수학 실력을 체크해 볼까요?</h1>
-            <p class="lead" id="introLead">
-              단순 연산·개념 이해·수학 문해력·응용 사고력 24문항을 풀면, 연산·기본교과·심화·사고력 네 갈래로 지금 딱 맞는 교재를 골라 드려요.
-            </p>
-            <p class="intro-note" id="introNote" hidden>부모님이 문제를 읽어주셔도 좋아요. 그림을 보고 답해도 괜찮아요.</p>
-            <div class="intro-form">
-              <div class="field">
-                <label for="studentName">탐험가 이름 (선택)</label>
-                <input id="studentName" type="text" maxlength="20" placeholder="예: 민수, 서연" autocomplete="off" />
-              </div>
-              <div class="field">
-                <span class="field-label">학년 선택</span>
-                <div class="grade-tabs" id="gradeTabs" role="radiogroup" aria-label="학년 선택">
-                  <button type="button" class="grade-btn grade-btn-k7" data-grade="k7">7세</button>
-                  <button type="button" class="grade-btn is-active" data-grade="1">1학년</button>
-                  <button type="button" class="grade-btn" data-grade="2">2학년</button>
-                  <button type="button" class="grade-btn" data-grade="3">3학년</button>
-                  <button type="button" class="grade-btn" data-grade="4">4학년</button>
-                  <button type="button" class="grade-btn" data-grade="5">5학년</button>
-                  <button type="button" class="grade-btn" data-grade="6">6학년</button>
-                </div>
-              </div>
-            </div>
           </div>
 
-          <div class="hero-mascot hero-group">
-            <img id="introGroupImg" class="group-img" src="assets/gemlings/grp-main.webp" alt="젬링즈 12명 단체" width="1440" height="780" />
-            <p class="speech-line" id="introSpeech">문제를 풀 때마다 젬링즈 친구들이 번갈아 응원해 줄 거예요!</p>
+          <div class="hero-group">
+            <img id="introGroupImg" class="group-img" src="assets/gemlings/grp-hero.webp" alt="젬링즈 12명 단체" width="1440" height="600" />
           </div>
+
+          <p class="hero-slogan" id="introSlogan">젬링즈 12친구, 함께 출발!</p>
 
           <div class="hero-start">
-            <button type="button" class="btn-primary btn-lg btn-block" id="btnStart">24문항 레벨 체크 시작하기</button>
+            <div class="field">
+              <span class="field-label">학년 선택</span>
+              <div class="grade-tabs" id="gradeTabs" role="radiogroup" aria-label="학년 선택">
+                <button type="button" class="grade-btn grade-btn-k7" data-grade="k7">7세</button>
+                <button type="button" class="grade-btn is-active" data-grade="1">1학년</button>
+                <button type="button" class="grade-btn" data-grade="2">2학년</button>
+                <button type="button" class="grade-btn" data-grade="3">3학년</button>
+                <button type="button" class="grade-btn" data-grade="4">4학년</button>
+                <button type="button" class="grade-btn" data-grade="5">5학년</button>
+                <button type="button" class="grade-btn" data-grade="6">6학년</button>
+              </div>
+            </div>
+            <p class="intro-note" id="introNote" hidden>부모님이 문제를 읽어주셔도 좋아요. 그림을 보고 답해도 괜찮아요.</p>
+            <div class="hero-actions">
+              <input id="studentName" type="text" maxlength="20" placeholder="탐험가 이름 (선택)" aria-label="탐험가 이름 (선택)" autocomplete="off" />
+              <button type="button" class="btn-primary btn-lg" id="btnStart">24문항 레벨 체크 시작하기</button>
+            </div>
             <span class="start-note">가입 없이 무료 · 결과는 이 기기에만 저장돼요</span>
           </div>
         </div>
@@ -364,9 +359,9 @@
     </div>
   </div>
 
-  <script src="books.js?v=29"></script>
-  <script src="rules.js?v=29"></script>
-  <script src="gemlings.js?v=29"></script>
-  <script src="app.js?v=29"></script>
+  <script src="books.js?v=30"></script>
+  <script src="rules.js?v=30"></script>
+  <script src="gemlings.js?v=30"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>

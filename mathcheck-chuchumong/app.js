@@ -37,7 +37,7 @@ function applyGemlingTheme() {
     badge.alt = '젬링즈';
   }
   const banner = $('introGroupImg');
-  if (banner) banner.src = gemlingsGroupImg('banner');
+  if (banner) banner.src = gemlingsGroupImg('hero');
 }
 
 /** 인트로 아래 '젬링즈 12친구' — 12명 얼굴과 이름·역할을 한 번에 보여준다 */
@@ -45,10 +45,10 @@ function renderGemlingRoster() {
   const list = $('gemlingRoster');
   if (!list) return;
   list.innerHTML = GEMLINGS.map((g) => `
-    <li class="gemling-chip" style="--chip:${g.accent}">
+    <li class="gemling-chip" style="--chip:${g.accent}" title="${gemlingLabel(g)}">
       <img src="${gemlingImg(g, 'face')}" alt="" loading="lazy" width="384" height="384" />
+      <span class="gemling-chip-month">${g.month}월 ${g.stone}</span>
       <strong>${g.name}</strong>
-      <span>${g.role}</span>
     </li>`).join('');
 }
 
