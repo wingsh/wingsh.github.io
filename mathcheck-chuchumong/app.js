@@ -9,13 +9,11 @@
    - /api/results   -> localStorage (key chuchumong-mathcheck-results, max 20)
 */
 const LS_KEY = 'chuchumong-mathcheck-results';
-/* 파트너 선택 목록은 메인에서 제거(2026-12-12 Joe #1073·뮤즈 #1074).
-   01 깡총츄 한 명과 함께 가고, 01~12 목록 UI는 두지 않는다. */
-const DEFAULT_CHARACTER_ID = '01_rabbit';
 
 const state = {
   characters: [],
   grades: {},
+  selectedCharacterId: '01_rabbit',
   grade: '1',
   studentName: '',
   currentBookIds: [],
@@ -31,7 +29,7 @@ const state = {
 const $ = (id) => document.getElementById(id);
 
 function currentCharacter() {
-  return state.characters.find((c) => c.id === DEFAULT_CHARACTER_ID) || state.characters[0];
+  return state.characters.find((c) => c.id === state.selectedCharacterId) || state.characters[0];
 }
 
 function applyCharacterTheme(ch) {
@@ -51,6 +49,30 @@ function showPanel(name) {
     el.hidden = el.dataset.panel !== name;
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderCharacterGrid() {
+  const grid = $('charGrid');
+  grid.innerHTML = '';
+  for (const ch of state.characters) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `char-card${ch.id === state.selectedCharacterId ? ' is-selected' : ''}`;
+    btn.innerHTML = `
+      <img src="${ch.sprites.avatar}" alt="${ch.name}" loading="lazy" />
+      <strong>${ch.name}</strong>
+      <span>${ch.artifact}</span>
+    `;
+    btn.addEventListener('click', () => {
+      state.selectedCharacterId = ch.id;
+      applyCharacterTheme(ch);
+      for (const card of grid.querySelectorAll('.char-card')) {
+        card.classList.remove('is-selected');
+      }
+      btn.classList.add('is-selected');
+    });
+    grid.appendChild(btn);
+  }
 }
 
 /* ---------- localStorage (replaces server data/results.json) ---------- */
@@ -809,6 +831,7 @@ function init() {
       }
     ])
   );
+  renderCharacterGrid();
   applyCharacterTheme(currentCharacter());
 
   // 공유 링크(#r=...)로 열렸으면 결과 화면을 바로 보여줌
