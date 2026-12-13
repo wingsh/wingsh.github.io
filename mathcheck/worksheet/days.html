@@ -667,7 +667,7 @@
   </section>
 </div>
 
-<script src="../gemlings.js?v=32"></script>
+<script src="../gemlings.js?v=33"></script>
 <script>
 (function () {
   'use strict';
@@ -917,6 +917,7 @@
 
   /* ---------- 문제 풀이 ---------- */
   function startDay(idx) {
+    if (!DATA || !DATA.days[idx]) return;
     state.dayIndex = idx;
     state.qIndex = 0;
     state.answers = new Array(DATA.days[idx].items.length).fill(null);
@@ -1116,6 +1117,7 @@
 
   /* ---------- 이벤트 ---------- */
   $('btnStart').addEventListener('click', function () {
+    if (!DATA) { if (window.__loadPractice) window.__loadPractice(); return; }
     startDay(Number($('todayCard').dataset.day || 0));
   });
   $('btnAll').addEventListener('click', function () { setAllView(!allOpen); });
@@ -1156,8 +1158,15 @@
   function boot(data) {
     showSet();
     if (!data || !data.days || !data.days.length) {
-      $('homeNote').textContent = '문제를 불러오지 못했어요. 학년·단계를 확인하거나 페이지를 새로 고쳐 주세요.';
-      $('btnStart').disabled = true;
+      /* 문제 파일을 끝내 못 받았을 때 — 화면을 비워 두지 않고 다시 받을 버튼을 살려 둔다 */
+      $('todayKicker').textContent = '잠깐 문제를 못 받았어요';
+      $('todayTitle').textContent = '한 번만 다시 눌러 줄래?';
+      $('todayMeta').hidden = false;
+      $('todayMeta').textContent = '인터넷이 잠깐 끊겼을 수 있어요';
+      $('homeNote').textContent = '문제를 불러오지 못했어요. 다시 눌러도 안 되면 학년·단계를 확인해 주세요.';
+      var btn = $('btnStart');
+      btn.disabled = false;
+      btn.textContent = '다시 불러오기';
       return;
     }
     DATA = data;
@@ -1165,7 +1174,15 @@
     renderHome();
   }
 
+  function bootWaiting(tryNo) {
+    if (DATA) return;
+    $('homeNote').textContent = tryNo > 1
+      ? '문제를 다시 불러오는 중이에요… (' + (tryNo - 1) + '번째 재시도)'
+      : '문제를 불러오는 중이에요…';
+  }
+
   window.__bootPractice = boot;
+  window.__bootPracticeWaiting = bootWaiting;
 })();
 </script>
 <script>
@@ -1178,14 +1195,37 @@
   }
   var gRaw = String(params.get('grade') || '1');
   var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
-  var s = document.createElement('script');
-  s.src = 'data/' + key + '.js?v=32';
-  s.onload = function () {
-    var sets = window.PRACTICE_SETS || {};
-    window.__bootPractice(sets[key] || null);
-  };
-  s.onerror = function () { window.__bootPractice(null); };
-  document.head.appendChild(s);
+  var VERSION = '33';
+  var MAX_TRIES = 3;
+  var tries = 0;
+  var busy = false;
+
+  /* 한 번 실패는 회선·캐시 탓일 때가 많다 — 오류 화면을 띄우기 전에 조용히 다시 받아 본다 */
+  function load() {
+    if (busy) return;
+    busy = true;
+    tries += 1;
+    if (window.__bootPracticeWaiting) window.__bootPracticeWaiting(tries);
+    var s = document.createElement('script');
+    s.src = 'data/' + key + '.js?v=' + VERSION +
+      (tries > 1 ? '&retry=' + tries + '-' + Date.now() : '');
+    s.onload = function () {
+      busy = false;
+      var sets = window.PRACTICE_SETS || {};
+      if (sets[key]) { window.__bootPractice(sets[key]); return; }
+      if (tries < MAX_TRIES) { setTimeout(load, 400 * tries); return; }
+      window.__bootPractice(null);
+    };
+    s.onerror = function () {
+      busy = false;
+      if (tries < MAX_TRIES) { setTimeout(load, 400 * tries); return; }
+      window.__bootPractice(null);
+    };
+    document.head.appendChild(s);
+  }
+
+  window.__loadPractice = function () { tries = 0; busy = false; load(); };
+  load();
 })();
 </script>
 </body>
