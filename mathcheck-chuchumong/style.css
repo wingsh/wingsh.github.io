@@ -142,7 +142,7 @@ body {
 /* 단체사진 아래 한 줄 — 설명 없이 굵게 */
 .hero-slogan {
   margin: 0;
-  font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+  font-size: clamp(1.2rem, 3.6vw, 1.85rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.25;

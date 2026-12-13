@@ -47,7 +47,7 @@ function renderGemlingRoster() {
   list.innerHTML = GEMLINGS.map((g) => `
     <li class="gemling-chip" style="--chip:${g.accent}" title="${gemlingLabel(g)}">
       <img src="${gemlingImg(g, 'face')}" alt="" loading="lazy" width="384" height="384" />
-      <span class="gemling-chip-month">${g.month}월 · ${g.stone}</span>
+      <span class="gemling-chip-month">${g.month}월 ${g.stone}</span>
     </li>`).join('');
 }
 
