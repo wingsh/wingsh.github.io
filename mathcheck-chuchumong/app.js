@@ -1,4 +1,4 @@
-/* Gemlings MathCheck — static (no-server) client.
+/* 젬링즈 수학 모험 (Gemlings Math Adventure) — static (no-server) client.
    Ported from public/app.js. All API calls replaced by local calls:
    - /api/bootstrap  -> window.BOOKS_DATA + GEMLINGS (gemlings.js manifest)
    - /api/questions -> BOOKS_DATA.level_check[grade], answer stripped
@@ -40,15 +40,14 @@ function applyGemlingTheme() {
   if (banner) banner.src = gemlingsGroupImg('hero');
 }
 
-/** 인트로 아래 '젬링즈 12친구' — 12명 얼굴과 이름·역할을 한 번에 보여준다 */
+/** 인트로 아래 '젬링즈 12친구' — 12명 얼굴과 달·보석 이름만 한 번에 보여준다 */
 function renderGemlingRoster() {
   const list = $('gemlingRoster');
   if (!list) return;
   list.innerHTML = GEMLINGS.map((g) => `
     <li class="gemling-chip" style="--chip:${g.accent}" title="${gemlingLabel(g)}">
       <img src="${gemlingImg(g, 'face')}" alt="" loading="lazy" width="384" height="384" />
-      <span class="gemling-chip-month">${g.month}월 ${g.stone}</span>
-      <strong>${g.name}</strong>
+      <span class="gemling-chip-month">${g.month}월 · ${g.stone}</span>
     </li>`).join('');
 }
 
@@ -197,28 +196,28 @@ function clearHashFromUrl() {
 const GRADE_INTRO = {
   k7: {
     pill: '그림 15문항 · 약 4~5분',
-    title: '학교 가기 전,<br />그림으로 준비 체크해 볼까요?',
+    title: '젬링즈 수학 모험',
     lead: '수 세기·많고 적음·모양·순서·규칙을 그림 15문항으로 확인하고, 7세에게 딱 맞는 교재 네 갈래를 골라 드려요.',
     start: '그림 15문항 준비 체크 시작하기',
     note: true
   },
   '1': {
     pill: '24문항 · 약 6~8분',
-    title: '젬링즈와 함께<br />수학 실력을 체크해 볼까요?',
+    title: '젬링즈 수학 모험',
     lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 24문항을 풀면, 네 갈래로 지금 딱 맞는 교재를 골라 드려요.',
     start: '24문항 레벨 체크 시작하기',
     note: false
   },
   '2': {
     pill: '24문항 · 약 6~8분',
-    title: '젬링즈와 함께<br />수학 실력을 체크해 볼까요?',
+    title: '젬링즈 수학 모험',
     lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 24문항으로 지금 단계를 확인하고 교재를 골라 드려요.',
     start: '24문항 레벨 체크 시작하기',
     note: false
   },
   '3': {
     pill: '30문항 · 약 8~10분',
-    title: '젬링즈와 함께<br />수학 실력을 체크해 볼까요?',
+    title: '젬링즈 수학 모험',
     lead: '단순 연산·개념 이해·수학 문해력·응용 사고력 30문항으로 지금 단계를 확인하고 교재를 골라 드려요.',
     start: '30문항 레벨 체크 시작하기',
     note: false

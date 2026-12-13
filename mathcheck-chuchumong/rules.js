@@ -1,4 +1,4 @@
-/* Chuchumong MathCheck rules (browser port of lib/rules.js). No modules, no fetch. */
+/* 젬링즈 수학 모험 rules (browser port of lib/rules.js). No modules, no fetch. */
 /**
  * 순수 함수 기반 수학 난이도 진단 및 교재 추천 엔진
  * 기존 mathcheck의 rules.js 구조를 반영해 DOM·저장소·네트워크 의존성 없이 동작합니다.

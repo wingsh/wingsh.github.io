@@ -188,9 +188,9 @@ function gemlingsGroupImg(key) {
   return GEMLING_ASSET_BASE + (GEMLINGS_GROUP[key] || '');
 }
 
-/** 12친구 카드 라벨 — '1월 가넷 · 호랑링' */
+/** 12친구 카드 라벨 — '1월 · 가넷' (소개 화면에는 ~링 이름을 쓰지 않는다) */
 function gemlingLabel(gemling) {
-  return `${gemling.month}월 ${gemling.stone} · ${gemling.name}`;
+  return `${gemling.month}월 · ${gemling.stone}`;
 }
 
 /** 응원 바에 돌아가며 세울 캐릭터 (인덱스가 커져도 안전하게 순환) */
