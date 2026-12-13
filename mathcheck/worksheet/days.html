@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>젬링즈 5일 100문제</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --pink: #7c5cd6;
+    --pink-deep: #6344c0;
+    --pink-soft: #f4f0ff;
+    --pink-line: #ded5ff;
+    --ink: #33303a;
+    --muted: #7d7683;
+    --ground: #fdf6ef;
+    --paper: #fffdf9;
+    --ok: #2a9d6f;
+    --ok-soft: #eaf8f1;
+    --no: #e0605c;
+    --no-soft: #fdeeed;
+    --star: #ffc94d;
+    --star-line: #e6a100;
+    --radius: 18px;
+    --shadow: 0 8px 20px rgba(51, 48, 58, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    padding: 18px 14px 48px;
+    background: radial-gradient(circle at top center, #f3eeff, var(--ground) 60%);
+    font-family: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    min-height: 100vh;
+  }
+
+  .sheet { max-width: 640px; margin: 0 auto; }
+
+  /* ---------- 버튼 ---------- */
+  .btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: transform 0.06s ease, background 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--pink); color: #fff; border-color: var(--pink); }
+  .btn-primary:hover { background: var(--pink-deep); border-color: var(--pink-deep); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--pink-line); }
+  .btn-ghost:hover { background: var(--pink-soft); }
+  .btn:focus-visible { outline: 3px solid #ffc2d2; outline-offset: 2px; }
+
+  /* ---------- 별 진행 바 ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper);
+    border: 2px solid var(--pink-line);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    padding: 7px 10px 7px 12px;
+    margin-bottom: 8px;
+  }
+  .stars { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; justify-content: center; }
+  .star { position: relative; flex: 0 0 auto; width: 34px; height: 34px; }
+  .star svg { display: block; width: 100%; height: 100%; }
+  .star .fill { fill: #fff; stroke: var(--pink-line); stroke-width: 1.7; stroke-linejoin: round; }
+  .star.on .fill { fill: var(--star); stroke: var(--star-line); }
+  .star .tick {
+    position: absolute;
+    right: -3px;
+    bottom: -2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--ok);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--paper);
+  }
+  .mini-toggle {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    background: #fff;
+    border: 1.5px solid #f0e6ea;
+    border-radius: 999px;
+    padding: 7px 11px;
+    cursor: pointer;
+  }
+  .mini-toggle:hover { color: var(--pink-deep); border-color: var(--pink-line); background: var(--pink-soft); }
+  .mini-toggle:focus-visible { outline: 3px solid #ffc2d2; outline-offset: 2px; }
+
+  .starcap {
+    margin: 0 0 14px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ---------- 오늘 할 것 ---------- */
+  .today {
+    text-align: center;
+    background: var(--paper);
+    border: 2px solid var(--pink-line);
+    border-radius: 24px;
+    box-shadow: 0 12px 26px rgba(124, 92, 214, 0.12);
+    padding: 16px 16px 18px;
+  }
+  .today-chu { display: block; width: 104px; height: 104px; margin: 0 auto; object-fit: contain; }
+  .today-kicker {
+    margin: 4px 0 2px;
+    font-family: 'Gaegu', 'Nanum Gothic', cursive;
+    font-size: clamp(21px, 6vw, 25px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--pink-deep);
+  }
+  .today-title {
+    margin: 0;
+    font-size: clamp(14.5px, 4.2vw, 16px);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .today-meta {
+    margin: 4px 0 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #b8aebc;
+  }
+  .btn-start {
+    width: 100%;
+    margin-top: 13px;
+    padding: 16px 18px;
+    font-size: 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #9575ea, var(--pink));
+    border: 2px solid #6f4fd0;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(124, 92, 214, 0.28);
+  }
+  .btn-start:hover { background: linear-gradient(180deg, #8465e0, var(--pink-deep)); border-color: var(--pink-deep); }
+
+  /* ---------- 다음 날들 ---------- */
+  .rest { margin-top: 14px; }
+  .rest-cap { margin: 0 0 7px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: #a9a1b1;
+    background: #fff;
+    border: 1.5px dashed #e9dee4;
+    border-radius: 999px;
+    padding: 8px 13px;
+    cursor: pointer;
+  }
+  .chip:hover { color: var(--pink-deep); border-color: var(--pink-line); background: var(--pink-soft); }
+  .chip:focus-visible { outline: 3px solid #ffc2d2; outline-offset: 2px; }
+  .chip.done { color: var(--ok); border-style: solid; border-color: #c3e9d7; background: var(--ok-soft); }
+
+  .bubble {
+    position: relative;
+    margin-top: 10px;
+    background: var(--pink-soft);
+    border: 1.5px solid var(--pink-line);
+    border-radius: 16px;
+    padding: 12px 13px;
+  }
+  .bubble::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: var(--tail-x, 22px);
+    width: 12px;
+    height: 12px;
+    background: var(--pink-soft);
+    border-left: 1.5px solid var(--pink-line);
+    border-top: 1.5px solid var(--pink-line);
+    transform: rotate(45deg);
+  }
+  .b-text { margin: 0; font-size: 13px; font-weight: 800; color: #6b5560; }
+  .b-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .b-actions .btn { flex: 1 1 0; padding: 10px 8px; font-size: 12.5px; }
+
+  /* ---------- 전체 보기 (부모용) ---------- */
+  .allview { display: grid; gap: 8px; }
+  .allday {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    background: var(--paper);
+    border: 1.5px solid #f2e8ec;
+    border-radius: 15px;
+    padding: 11px 12px;
+    cursor: pointer;
+  }
+  .allday:hover { border-color: var(--pink-line); background: #fff; }
+  .allday:focus-visible { outline: 3px solid #ffc2d2; outline-offset: 2px; }
+  .ad-badge {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+    display: grid;
+    place-items: center;
+    font-family: 'Gaegu', cursive;
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .ad-badge b { display: block; font-size: 20px; }
+  .ad-body { flex: 1 1 auto; min-width: 0; }
+  .ad-title { display: block; font-size: 13.5px; font-weight: 800; }
+  .ad-meta { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  .ad-state {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: right;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .ad-state.now { color: var(--pink-deep); }
+  .ad-state.done { color: var(--ok); }
+
+  .note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff8ea;
+    border: 1px dashed #f0dcc0;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .footlink { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .footlink a { color: var(--pink-deep); font-weight: 700; text-decoration: none; }
+  .footlink a:hover { text-decoration: underline; }
+
+  /* ---------- 문제 풀이 ---------- */
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .quiz-top .btn { padding: 7px 12px; font-size: 12.5px; }
+  .quiz-top .grow { flex: 1 1 auto; }
+  .daytag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--pink-deep);
+    background: var(--pink-soft);
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+  .counter { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+  .bar { height: 8px; border-radius: 999px; background: #f4e7ea; overflow: hidden; margin-bottom: 12px; }
+  .bar > span { display: block; height: 100%; width: 0; background: var(--pink); border-radius: 999px; transition: width 0.25s ease; }
+
+  .qcard {
+    background: var(--paper);
+    border: 2px solid var(--pink-line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 14px 14px;
+  }
+  .qrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--pink);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .qnum { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+  .prompt {
+    margin: 6px 0 14px;
+    font-size: clamp(17px, 4.6vw, 20px);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .choices { display: grid; gap: 8px; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--pink-line);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    min-height: 52px;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--pink); background: var(--pink-soft); }
+  .choice:focus-visible { outline: 3px solid #ffc2d2; outline-offset: 2px; }
+  .choice:disabled { cursor: default; }
+  .choice .num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pink-soft);
+    color: var(--pink-deep);
+    font-size: 13px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .choice .txt { flex: 1 1 auto; min-width: 0; }
+  .choice .mark { flex: 0 0 auto; font-weight: 800; font-size: 16px; }
+
+  .choice.is-correct { border-color: var(--ok); background: var(--ok-soft); }
+  .choice.is-correct .num { background: #d5f0e3; color: var(--ok); }
+  .choice.is-correct .mark { color: var(--ok); }
+  .choice.is-wrong { border-color: var(--no); background: var(--no-soft); }
+  .choice.is-wrong .num { background: #fbdcdb; color: var(--no); }
+  .choice.is-wrong .mark { color: var(--no); }
+  .choice.is-dim { opacity: 0.55; }
+
+  .feedback { margin-top: 12px; }
+  .verdict {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .q-visual { display: flex; justify-content: center; margin: 4px 0 12px; padding: 10px; border-radius: 16px; background: #fbfcff; border: 1px solid #e6ebf3; }
+  .q-visual svg { width: 100%; max-width: 320px; max-height: 240px; height: auto; }
+  .verdict img { width: 34px; height: 34px; object-fit: contain; }
+
+  /* 문제 풀이 중 여러 젬링즈가 번갈아 응원 — 보기 카드 위쪽, 얇게 */
+  .gemlings-cheer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 2px 10px;
+    padding: 6px 10px;
+    background: var(--pink-soft);
+    border: 1px solid var(--pink-line);
+    border-radius: 14px;
+  }
+  .gemlings-cheer-row .gem {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    object-fit: contain;
+  }
+  .gemlings-cheer-row .cheer-line {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .verdict.ok { color: var(--ok); }
+  .verdict.no { color: var(--no); }
+  .exp {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #55505c;
+    background: #fbf6f8;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .feedback .btn { width: 100%; padding: 14px; font-size: 15.5px; }
+
+  /* ---------- 끝! 축하 화면 ---------- */
+  .finish {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: var(--paper);
+    border: 2px solid var(--pink-line);
+    border-radius: 24px;
+    box-shadow: 0 12px 26px rgba(124, 92, 214, 0.12);
+    padding: 22px 16px 18px;
+  }
+  .stamp {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 86px;
+    height: 86px;
+    border: 3px double var(--pink);
+    border-radius: 50%;
+    color: var(--pink-deep);
+    display: grid;
+    place-items: center;
+    font-family: 'Gaegu', 'Nanum Gothic', cursive;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    opacity: 0.92;
+    transform: rotate(-11deg);
+    animation: stamp-in 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+  }
+  @keyframes stamp-in {
+    0% { transform: rotate(-11deg) scale(1.35); opacity: 0; }
+    60% { opacity: 0.92; }
+    100% { transform: rotate(-11deg) scale(1); opacity: 0.92; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stamp { animation: none; }
+  }
+  .finish-chu { display: block; width: 96px; height: 96px; margin: 0 auto; object-fit: contain; }
+  .finish-title {
+    margin: 6px 0 2px;
+    font-family: 'Gaegu', 'Nanum Gothic', cursive;
+    font-size: clamp(26px, 7.6vw, 32px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--pink-deep);
+  }
+  .finish-next { margin: 0; font-size: 13.5px; font-weight: 700; color: #6b6672; }
+  .finish-main { width: 100%; margin-top: 14px; padding: 15px; font-size: 16.5px; }
+  .finish-mini { display: flex; gap: 6px; margin-top: 8px; }
+  .finish-mini .btn { flex: 1 1 0; padding: 11px 8px; font-size: 12.5px; }
+
+  .detail {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--pink-line);
+    text-align: left;
+  }
+  .score-line { margin: 0; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .score-big {
+    margin: 0;
+    font-family: 'Gaegu', cursive;
+    font-size: 34px;
+    line-height: 1.15;
+    color: var(--pink-deep);
+  }
+  .score-msg { margin: 2px 0 0; font-size: 13px; color: #55505c; }
+  .criteria-line { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #7b7484; }
+
+  .bars { margin-top: 12px; display: grid; gap: 7px; }
+  /* 영역 이름 칸은 글자 길이에 맞춰 늘어난다 (7세 '많고 적음·모양·도형·규칙 찾기'처럼 긴 이름 대응) */
+  .barrow { display: grid; grid-template-columns: minmax(44px, 5.6em) 1fr 52px; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #55505c; }
+  .barrow > span:first-child { word-break: keep-all; }
+  .track { height: 10px; background: #f4e7ea; border-radius: 999px; overflow: hidden; }
+  .track > span { display: block; height: 100%; background: var(--pink); border-radius: 999px; }
+
+  .section-title {
+    margin: 16px 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .review { display: grid; gap: 8px; }
+  .review-item {
+    background: #fff;
+    border: 1.5px solid var(--pink-line);
+    border-radius: 14px;
+    padding: 11px;
+    font-size: 13px;
+  }
+  .review-item .rq { font-weight: 800; }
+  .review-item .ra { margin-top: 6px; color: #6c6674; }
+  .review-item .ra b { color: var(--no); }
+  .review-item .ra b.ok { color: var(--ok); }
+  .review-item .re { margin-top: 6px; color: #6c6674; }
+  .perfect {
+    background: var(--ok-soft);
+    border: 1.5px solid #bfe8d5;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #236f52;
+  }
+
+  @media (min-width: 420px) {
+    .qcard { padding: 20px 18px 16px; }
+    .choices { gap: 10px; }
+    .choice { font-size: 17px; padding: 13px 14px; }
+    .today-chu { width: 116px; height: 116px; }
+  }
+
+  @media (max-width: 340px) {
+    body { padding: 12px 10px 40px; }
+    .gemlings-cheer-row .gem { width: 34px; height: 34px; }
+    .gemlings-cheer-row #cheerC { display: none; }
+    .star { width: 30px; height: 30px; }
+    .stars { gap: 4px; }
+    .mini-toggle { padding: 6px 9px; font-size: 11px; }
+    .today { padding: 14px 12px 16px; }
+    .today-chu { width: 92px; height: 92px; }
+    .btn-start { font-size: 16.5px; padding: 14px; }
+    .ad-badge { width: 40px; height: 40px; }
+    .ad-badge b { font-size: 18px; }
+    .choice { font-size: 15px; padding: 10px; }
+    .stamp { width: 76px; height: 76px; font-size: 12px; right: 18px; top: 20px; }
+    .finish-mini .btn { font-size: 11.5px; }
+  }
+  /* 현재 학년·단계 (부모가 바로 알아보게) */
+  .setline {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    margin: 2px 2px 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .setline strong {
+    flex: 0 0 auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pink-soft);
+    border: 1.5px solid var(--pink-line);
+    color: var(--pink-deep);
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .setline span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <!-- 홈: 오늘 할 것 -->
+  <section id="view-home">
+    <p class="setline"><strong id="setChip">초1 · 1단계</strong><span id="setRange"></span></p>
+    <div class="topbar">
+      <div class="stars" id="starRow" role="img" aria-label="모은 별"></div>
+      <button type="button" class="mini-toggle" id="btnAll" aria-expanded="false" aria-controls="allList">전체 보기</button>
+    </div>
+    <p class="starcap" id="starCap"></p>
+
+    <div class="today" id="todayCard">
+      <img class="today-chu" id="todayChu" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
+      <p class="today-kicker" id="todayKicker">오늘은 Day 1!</p>
+      <h1 class="today-title" id="todayTitle"></h1>
+      <p class="today-meta" id="todayMeta">20문제</p>
+      <button type="button" class="btn btn-start" id="btnStart">시작하기</button>
+    </div>
+
+    <div class="rest" id="restArea">
+      <p class="rest-cap" id="restCap">다음에 해요</p>
+      <div class="chips" id="restList"></div>
+      <div class="bubble" id="chipBubble" hidden>
+        <p class="b-text" id="bubbleText"></p>
+        <div class="b-actions">
+          <button type="button" class="btn btn-primary" id="bubbleToday"></button>
+          <button type="button" class="btn btn-ghost" id="bubbleOpen"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="allview" id="allList" hidden></div>
+
+    <p class="note" id="homeNote"></p>
+    <p class="footlink">
+      <a href="./index.html">시간 읽기 학습지 보기</a> ·
+      <a href="../">난이도 진단으로 돌아가기</a>
+    </p>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section id="view-quiz" hidden>
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost" id="btnQuit">← 그만두기</button>
+      <span class="grow"></span>
+      <span class="daytag" id="quizDayTag">Day 1</span>
+      <span class="counter" id="quizCounter">1 / 20</span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="문제 진행" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="quizProgress">
+      <span id="quizBar"></span>
+    </div>
+    <div class="gemlings-cheer-row" id="quizCheer" aria-hidden="true">
+      <img class="gem" id="cheerA" src="../assets/gemlings/2-g01.png" alt="" />
+      <img class="gem" id="cheerB" src="../assets/gemlings/6-g05.png" alt="" />
+      <img class="gem" id="cheerC" src="../assets/gemlings/10-g09.png" alt="" />
+      <p class="cheer-line" id="cheerLine">같이 풀어 보자!</p>
+    </div>
+    <div class="qcard">
+      <div class="qrow">
+        <span class="pill" id="qArea">연산</span>
+        <span class="qnum" id="qNum">Q1</span>
+      </div>
+      <div class="q-visual" id="qVisual" hidden></div>
+      <h2 class="prompt" id="qPrompt">문제</h2>
+      <div class="choices" id="qChoices"></div>
+      <div class="feedback" id="qFeedback" hidden>
+        <p class="verdict" id="qVerdict"></p>
+        <p class="exp" id="qExp"></p>
+        <button type="button" class="btn btn-primary" id="btnNext">다음 문제 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 끝! 축하 -->
+  <section id="view-done" hidden>
+    <div class="finish">
+      <div class="stamp" id="doneStamp">참 잘<br>했어요</div>
+      <img class="finish-chu" id="doneMascot" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
+      <p class="finish-title" id="doneTitle">Day 1 끝!</p>
+      <p class="finish-next" id="doneNext"></p>
+      <button type="button" class="btn btn-primary finish-main" id="btnHome">오늘은 여기까지</button>
+      <div class="finish-mini" id="doneMini">
+        <button type="button" class="btn btn-ghost" id="btnNextDay">다음 날도 풀기</button>
+        <button type="button" class="btn btn-ghost" id="btnRetryDay">이 날 다시 풀기</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btnDetail" aria-expanded="false" aria-controls="doneDetail" style="margin-top:8px;font-size:12px;padding:9px 14px;">점수 보기</button>
+
+      <div class="detail" id="doneDetail" hidden>
+        <p class="score-line" id="doneDayLabel"></p>
+        <p class="score-big" id="doneScore"></p>
+        <p class="score-msg" id="doneMsg"></p>
+        <div class="bars" id="doneBars"></div>
+        <p class="criteria-line">점수는 오늘 20문항 중 맞힌 개수, 영역 막대는 영역별 정답률이에요.</p>
+        <h2 class="section-title" id="reviewTitle">틀린 문제 복습</h2>
+        <div class="review" id="doneReview"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="../gemlings.js?v=32"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* 학년·단계는 주소에서 받는다: days.html?grade=g1&band=2 */
+  function clampNum(v, lo, hi) {
+    var n = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    n = n ? Number(n) : lo;
+    return n >= lo && n <= hi ? n : lo;
+  }
+  var params = new URLSearchParams(window.location.search);
+  var GRADE_RAW = String(params.get('grade') || '1');
+  var GRADE_K7 = /^k7$/i.test(GRADE_RAW);
+  var GRADE = GRADE_K7 ? 'k7' : clampNum(GRADE_RAW, 1, 6);
+  var BAND = clampNum(params.get('band'), 1, 4);
+  var SET_KEY = (GRADE_K7 ? 'k7' : 'g' + GRADE) + '_b' + BAND;
+  var GRADE_LABEL = GRADE_K7 ? '7세' : '초' + GRADE;
+  var BAND_NAMES = ['1단계', '2단계', '3단계', '4단계'];
+  var DATA = null;
+  var STORE_KEY = 'chuchumong-practice-v1-' + SET_KEY;
+  var $ = function (id) { return document.getElementById(id); };
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path class="fill" d="M12 2.8l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.87l-5.9 3.11 1.13-6.58L2.45 9.74l6.6-.96z"/></svg>';
+
+
+  var state = { dayIndex: 0, qIndex: 0, answers: [], locked: false };
+  var allOpen = false;
+
+  /* ---------- 젬링즈 (gemlings.js 공용 매니페스트) ---------- */
+  var GEM = (typeof GEMLINGS !== 'undefined' && GEMLINGS.length) ? GEMLINGS : null;
+  var GEM_BASE = (typeof GEMLING_ASSET_BASE !== 'undefined') ? GEMLING_ASSET_BASE : 'assets/gemlings/';
+  var GEM_CHEERS = ['같이 풀어 보자!', '천천히 생각해도 괜찮아!', '끝까지 읽어 보자!', '잘하고 있어, 계속 가자!'];
+
+  function gemOf(i) {
+    if (!GEM) return null;
+    return GEM[((i % GEM.length) + GEM.length) % GEM.length];
+  }
+
+  /** 포즈별 그림 경로 (base·happy·think·cheer·face) */
+  function gemPath(i, pose) {
+    var g = gemOf(i);
+    var name = (g && g.poses && (g.poses[pose || 'base'] || g.poses.base)) || '2-g01.png';
+    return '../' + GEM_BASE + name;
+  }
+
+  function gemName(i) {
+    var g = gemOf(i);
+    return g ? g.name : '젬링즈';
+  }
+
+  /** 문제마다 응원하는 젬링즈 세 마리를 바꾼다 */
+  function renderCheer() {
+    var at = state.qIndex + state.dayIndex * 3;
+    var poses = [['cheerA', 'base'], ['cheerB', 'cheer'], ['cheerC', 'happy']];
+    poses.forEach(function (pair, n) {
+      var img = $(pair[0]);
+      if (img) {
+        img.src = gemPath(at + n * 4, pair[1]);
+        img.alt = '';
+      }
+    });
+    var line = $('cheerLine');
+    if (line) line.textContent = GEM_CHEERS[(state.qIndex + state.dayIndex) % GEM_CHEERS.length];
+  }
+
+  /* ---------- 저장 기록 ---------- */
+  function loadScores() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveScore(day, score, total) {
+    var all = loadScores();
+    var prev = all[day] || {};
+    all[day] = {
+      last: score,
+      total: total,
+      best: typeof prev.best === 'number' ? Math.max(prev.best, score) : score,
+      at: new Date().toISOString().slice(0, 10)
+    };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+
+  function showView(name) {
+    ['home', 'quiz', 'done'].forEach(function (v) {
+      $('view-' + v).hidden = v !== name;
+    });
+  }
+
+  /* ---------- 오늘 할 날 ---------- */
+  function todayIndex(scores) {
+    for (var i = 0; i < DATA.days.length; i++) {
+      if (!scores[DATA.days[i].day]) return i;
+    }
+    return -1;
+  }
+
+  /* ---------- 별 5개 ---------- */
+  function renderStars(scores) {
+    var row = $('starRow');
+    row.innerHTML = '';
+    var got = 0;
+    var names = [];
+    DATA.days.forEach(function (day) {
+      var done = !!scores[day.day];
+      if (done) { got += 1; names.push('Day ' + day.day); }
+      var star = document.createElement('span');
+      star.className = 'star' + (done ? ' on' : '');
+      star.title = 'Day ' + day.day + (done ? ' 끝냈어요' : '');
+      star.innerHTML = STAR_SVG + (done ? '<span class="tick">✓</span>' : '');
+      row.appendChild(star);
+    });
+    row.setAttribute('aria-label', '별 ' + got + '개 모았어요' + (names.length ? ' (' + names.join(', ') + ')' : ''));
+
+    var cap;
+    if (got === 0) cap = '첫 별을 모아볼까?';
+    else if (got >= DATA.days.length) cap = '별 5개 다 모았어요!';
+    else cap = '별 ' + got + '개 모았어요';
+    $('starCap').textContent = cap;
+    return got;
+  }
+
+  /* ---------- 홈 ---------- */
+  function hideBubble() {
+    $('chipBubble').hidden = true;
+  }
+
+  function renderHome() {
+    var scores = loadScores();
+    var ti = todayIndex(scores);
+    hideBubble();
+    renderStars(scores);
+
+    var card = $('todayCard');
+    if (ti === -1) {
+      $('todayKicker').textContent = '별 5개 다 모았어!';
+      $('todayTitle').textContent = '5일을 모두 끝냈어요';
+      $('todayMeta').hidden = true;
+      $('todayChu').src = gemPath(11, 'happy');
+      $('btnStart').textContent = 'Day 1부터 다시 풀기';
+      card.dataset.day = '0';
+    } else {
+      var day = DATA.days[ti];
+      $('todayKicker').textContent = '오늘은 Day ' + day.day + '!';
+      $('todayTitle').textContent = day.title;
+      $('todayMeta').hidden = false;
+      $('todayChu').src = gemPath(ti, 'face');
+      $('todayChu').alt = gemName(ti);
+      $('btnStart').textContent = '시작하기';
+      card.dataset.day = String(ti);
+    }
+
+    /* 다음 날들: 오늘 할 날만 빼고 작은 칩으로 */
+    var chips = $('restList');
+    chips.innerHTML = '';
+    DATA.days.forEach(function (day, idx) {
+      if (idx === ti) return;
+      var done = !!scores[day.day];
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (done ? ' done' : '');
+      chip.textContent = 'Day ' + day.day + (done ? ' ✓' : '');
+      chip.addEventListener('click', function () { showBubble(idx); });
+      chips.appendChild(chip);
+    });
+    if (ti === -1) {
+      $('restCap').textContent = '다시 풀 날을 골라도 좋아요';
+    } else {
+      $('restCap').textContent = '다음에 해요';
+    }
+
+    /* 부모용 전체 보기 */
+    var list = $('allList');
+    list.innerHTML = '';
+    DATA.days.forEach(function (day, idx) {
+      var saved = scores[day.day];
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'allday';
+      row.innerHTML = '<span class="ad-badge">DAY<b>' + day.day + '</b></span>' +
+        '<span class="ad-body"><span class="ad-title"></span><span class="ad-meta">20문제</span></span>' +
+        '<span class="ad-state"></span>';
+      row.querySelector('.ad-title').textContent = day.title;
+      var st = row.querySelector('.ad-state');
+      if (idx === ti) { st.className = 'ad-state now'; st.textContent = '오늘'; }
+      else if (saved) { st.className = 'ad-state done'; st.textContent = saved.best + '/' + saved.total; st.title = '최고 점수'; }
+      else { st.textContent = '다음에'; }
+      row.addEventListener('click', function () { startDay(idx); });
+      list.appendChild(row);
+    });
+    setAllView(allOpen);
+    if (DATA.days.length <= 1) $('restArea').hidden = true;
+
+    $('homeNote').textContent = GRADE_LABEL + ' ' + BAND_NAMES[BAND - 1] + (DATA.range ? ' · ' + DATA.range : '');
+    showView('home');
+  }
+
+  function setAllView(open) {
+    allOpen = open;
+    $('allList').hidden = !open;
+    $('restArea').hidden = open;
+    $('btnAll').textContent = open ? '접기' : '전체 보기';
+    $('btnAll').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* 친절한 말풍선 — 막지 않고 안내만 */
+  function showBubble(idx) {
+    var scores = loadScores();
+    var ti = todayIndex(scores);
+    var day = DATA.days[idx];
+    var done = !!scores[day.day];
+
+    $('bubbleText').textContent = done
+      ? 'Day ' + day.day + '는 이미 끝냈어! 또 풀어볼까?'
+      : (ti >= 0 ? 'Day ' + DATA.days[ti].day + ' 먼저 끝내볼까?' : 'Day ' + day.day + '을 풀어볼까?');
+
+    var bToday = $('bubbleToday');
+    var bOpen = $('bubbleOpen');
+    var todayIdx = done ? -1 : ti;
+
+    if (todayIdx >= 0 && todayIdx !== idx) {
+      bToday.hidden = false;
+      bToday.textContent = 'Day ' + DATA.days[todayIdx].day + ' 할래';
+      bToday.dataset.day = String(todayIdx);
+    } else {
+      bToday.hidden = true;
+    }
+    bOpen.hidden = false;
+    bOpen.textContent = done ? 'Day ' + day.day + ' 다시 풀기' : 'Day ' + day.day + ' 열기';
+    bOpen.dataset.day = String(idx);
+
+    $('chipBubble').hidden = false;
+    /* 말풍선 꼬리를 누른 칩 쪽으로 */
+    var bubble = $('chipBubble');
+    var chips = Array.prototype.filter.call($('restList').children, function (c) {
+      return c.textContent.indexOf('Day ' + day.day) === 0;
+    });
+    if (chips[0]) {
+      var cr = chips[0].getBoundingClientRect();
+      var br = bubble.getBoundingClientRect();
+      var x = Math.round(cr.left - br.left + cr.width / 2 - 6);
+      x = Math.max(14, Math.min(x, Math.round(br.width) - 26));
+      bubble.style.setProperty('--tail-x', x + 'px');
+    }
+  }
+
+  /* ---------- 문제 풀이 ---------- */
+  function startDay(idx) {
+    state.dayIndex = idx;
+    state.qIndex = 0;
+    state.answers = new Array(DATA.days[idx].items.length).fill(null);
+    state.locked = false;
+    $('quizDayTag').textContent = 'Day ' + DATA.days[idx].day;
+    $('quizProgress').setAttribute('aria-valuemax', String(DATA.days[idx].items.length));
+    showView('quiz');
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function renderQuestion() {
+    var day = DATA.days[state.dayIndex];
+    var q = day.items[state.qIndex];
+    var total = day.items.length;
+
+    state.locked = false;
+    $('quizCounter').textContent = (state.qIndex + 1) + ' / ' + total;
+    $('quizBar').style.width = ((state.qIndex + 1) / total * 100) + '%';
+    $('quizProgress').setAttribute('aria-valuenow', String(state.qIndex + 1));
+    $('qArea').textContent = q.areaLabel;
+    $('qNum').textContent = 'Q' + (state.qIndex + 1);
+    $('qPrompt').textContent = q.prompt;
+    var vbox = $('qVisual');
+    if (q.visual) { vbox.innerHTML = q.visual; vbox.hidden = false; }
+    else { vbox.innerHTML = ''; vbox.hidden = true; }
+    $('qFeedback').hidden = true;
+    renderCheer();
+
+    var box = $('qChoices');
+    box.innerHTML = '';
+    q.choices.forEach(function (text, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice';
+      btn.innerHTML = '<span class="num">' + (i + 1) + '</span>' +
+        '<span class="txt"></span><span class="mark"></span>';
+      btn.querySelector('.txt').textContent = text;
+      btn.addEventListener('click', function () { pick(i, btn); });
+      box.appendChild(btn);
+    });
+  }
+
+  function pick(choiceIndex, clicked) {
+    if (state.locked) return;
+    state.locked = true;
+
+    var q = DATA.days[state.dayIndex].items[state.qIndex];
+    var correct = choiceIndex === q.answer;
+    state.answers[state.qIndex] = choiceIndex;
+
+    var buttons = $('qChoices').querySelectorAll('.choice');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      b.disabled = true;
+      var mark = b.querySelector('.mark');
+      if (i === q.answer) {
+        b.classList.add('is-correct');
+        mark.textContent = '○';
+      } else if (i === choiceIndex) {
+        b.classList.add('is-wrong');
+        mark.textContent = '×';
+      } else {
+        b.classList.add('is-dim');
+      }
+    }
+    if (clicked) clicked.setAttribute('aria-pressed', 'true');
+
+    var verdict = $('qVerdict');
+    verdict.className = 'verdict ' + (correct ? 'ok' : 'no');
+    verdict.innerHTML = '<img src="' + gemPath(state.qIndex + (correct ? 0 : 6), correct ? 'happy' : 'cheer') + '" alt="" />' +
+      '<span>' + (correct ? '정답이에요! 잘했어요.' : '아쉬워요. 정답은 ' + (q.answer + 1) + '번이에요.') + '</span>';
+    $('qExp').textContent = q.exp;
+    $('btnNext').textContent = state.qIndex + 1 < DATA.days[state.dayIndex].items.length ? '다음 문제 →' : '결과 보기';
+    $('qFeedback').hidden = false;
+  }
+
+  function next() {
+    var items = DATA.days[state.dayIndex].items;
+    if (state.qIndex + 1 < items.length) {
+      state.qIndex += 1;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      finish();
+    }
+  }
+
+  /* ---------- 끝! 축하 + 점수(접기) ---------- */
+  function finish() {
+    var idx = state.dayIndex;
+    var day = DATA.days[idx];
+    var items = day.items;
+    var score = 0;
+    var areaStat = {};
+    var wrong = [];
+
+    items.forEach(function (q, i) {
+      var mine = state.answers[i];
+      var ok = mine === q.answer;
+      if (ok) score += 1;
+      areaStat[q.area] = areaStat[q.area] || { label: q.areaLabel, total: 0, correct: 0 };
+      areaStat[q.area].total += 1;
+      if (ok) areaStat[q.area].correct += 1;
+      else wrong.push({ q: q, mine: mine, n: i + 1 });
+    });
+
+    saveScore(day.day, score, items.length);
+
+    var scores = loadScores();
+    var allDone = DATA.days.every(function (d) { return !!scores[d.day]; });
+    var nextDay = idx + 1 < DATA.days.length ? DATA.days[idx + 1] : null;
+
+    if (allDone) {
+      $('doneTitle').textContent = '별 5개 다 모았어!';
+      $('doneNext').textContent = '5일을 모두 끝냈어요. 정말 대단해!';
+      $('doneStamp').innerHTML = '다<br>모았어';
+    } else {
+      $('doneTitle').textContent = 'Day ' + day.day + ' 끝!';
+      $('doneNext').textContent = nextDay
+        ? '내일은 Day ' + nextDay.day + ' — ' + nextDay.title
+        : '별 ' + DATA.days.filter(function (d) { return !!scores[d.day]; }).length + '개를 모았어요';
+      $('doneStamp').innerHTML = '참 잘<br>했어요';
+    }
+    $('doneMascot').src = gemPath(idx, 'happy');
+
+    $('btnNextDay').hidden = !nextDay && !allDone;
+    $('btnNextDay').textContent = allDone ? 'Day 1부터 다시 풀기' : (nextDay ? 'Day ' + nextDay.day + '도 풀기' : '');
+    $('btnNextDay').dataset.day = String(allDone ? 0 : idx + 1);
+
+    $('doneDayLabel').textContent = 'Day ' + day.day + ' · ' + day.title;
+    $('doneScore').textContent = score + ' / ' + items.length;
+    var rate = score / items.length;
+    var msg;
+    if (rate === 1) { msg = '모두 맞혔어요! 정말 멋져요.'; }
+    else if (rate >= 0.8) { msg = '잘했어요! 틀린 문제만 한 번 더 보면 완벽해요.'; }
+    else if (rate >= 0.5) { msg = '좋아요. 틀린 문제 풀이를 읽고 다시 풀어 봐요.'; }
+    else { msg = '괜찮아요. 해설을 읽고 같은 날을 한 번 더 풀어 봐요.'; }
+    $('doneMsg').textContent = msg;
+
+    var bars = $('doneBars');
+    bars.innerHTML = '';
+    // 영역 키는 세트 데이터(areaLabel)에서 가져온다 — 7세는 5영역(수 세기·많고 적음·모양·순서·규칙),
+    // 초1~6은 4영역. 데이터에 없는 영역이 채점 결과에 있으면 뒤에 붙인다.
+    var areaOrder = (DATA && DATA.areaLabel) ? Object.keys(DATA.areaLabel) : [];
+    Object.keys(areaStat).forEach(function (key) {
+      if (areaOrder.indexOf(key) < 0) areaOrder.push(key);
+    });
+    if (!areaOrder.length) areaOrder = ['calc', 'concept', 'literacy', 'thinking'];
+    areaOrder.forEach(function (key) {
+      var s = areaStat[key];
+      if (!s) return;
+      var pct = Math.round(s.correct / s.total * 100);
+      var row = document.createElement('div');
+      row.className = 'barrow';
+      row.innerHTML = '<span>' + s.label + '</span>' +
+        '<span class="track"><span style="width:' + pct + '%"></span></span>' +
+        '<span>' + s.correct + '/' + s.total + '</span>';
+      bars.appendChild(row);
+    });
+
+    var review = $('doneReview');
+    review.innerHTML = '';
+    if (!wrong.length) {
+      var p = document.createElement('div');
+      p.className = 'perfect';
+      p.textContent = '틀린 문제가 없어요. 오늘은 여기까지! 내일 다음 Day에 도전해 봐요.';
+      review.appendChild(p);
+      $('reviewTitle').textContent = '복습';
+    } else {
+      $('reviewTitle').textContent = '틀린 문제 복습 (' + wrong.length + '문제)';
+      wrong.forEach(function (w) {
+        var item = document.createElement('div');
+        item.className = 'review-item';
+        item.innerHTML = '<div class="rq"></div><div class="ra"></div><div class="re"></div>';
+        item.querySelector('.rq').textContent = 'Q' + w.n + '. ' + w.q.prompt;
+        var ra = item.querySelector('.ra');
+        var mineText = w.mine === null || w.mine === undefined ? '고르지 않음' : w.q.choices[w.mine];
+        ra.innerHTML = '내 답 <b></b> · 정답 <b class="ok"></b>';
+        ra.querySelectorAll('b')[0].textContent = mineText;
+        ra.querySelectorAll('b')[1].textContent = w.q.choices[w.q.answer];
+        item.querySelector('.re').textContent = '풀이: ' + w.q.exp;
+        review.appendChild(item);
+      });
+    }
+
+    setDetail(false);
+    showView('done');
+    window.scrollTo(0, 0);
+  }
+
+  function setDetail(open) {
+    $('doneDetail').hidden = !open;
+    $('btnDetail').textContent = open ? '점수 접기' : '점수 보기';
+    $('btnDetail').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $('btnStart').addEventListener('click', function () {
+    startDay(Number($('todayCard').dataset.day || 0));
+  });
+  $('btnAll').addEventListener('click', function () { setAllView(!allOpen); });
+  $('bubbleToday').addEventListener('click', function () {
+    startDay(Number(this.dataset.day));
+  });
+  $('bubbleOpen').addEventListener('click', function () {
+    startDay(Number(this.dataset.day));
+  });
+  $('btnNext').addEventListener('click', next);
+  $('btnQuit').addEventListener('click', function () {
+    var done = state.answers.filter(function (a) { return a !== null; }).length;
+    if (done === 0 || window.confirm('그만둘까요? 지금까지 푼 문제는 점수로 저장되지 않아요.')) {
+      renderHome();
+      window.scrollTo(0, 0);
+    }
+  });
+  $('btnRetryDay').addEventListener('click', function () { startDay(state.dayIndex); });
+  $('btnNextDay').addEventListener('click', function () {
+    var target = Number(this.dataset.day);
+    if (target >= 0 && target < DATA.days.length) startDay(target);
+  });
+  $('btnHome').addEventListener('click', function () { renderHome(); window.scrollTo(0, 0); });
+  $('btnDetail').addEventListener('click', function () {
+    setDetail($('doneDetail').hidden);
+  });
+
+  /* ---------- 학년·단계 표시 + 시작 ---------- */
+  function showSet() {
+    var gLabel = GRADE_LABEL;
+    var bLabel = BAND_NAMES[BAND - 1];
+    document.title = '젬링즈 5일 100문제 · ' + gLabel + ' ' + bLabel;
+    $('setChip').textContent = gLabel + ' · ' + bLabel;
+    $('setRange').textContent = (DATA && DATA.levelName) || '';
+    $('setRange').title = (DATA && DATA.range) || '';
+  }
+
+  function boot(data) {
+    showSet();
+    if (!data || !data.days || !data.days.length) {
+      $('homeNote').textContent = '문제를 불러오지 못했어요. 학년·단계를 확인하거나 페이지를 새로 고쳐 주세요.';
+      $('btnStart').disabled = true;
+      return;
+    }
+    DATA = data;
+    showSet();
+    renderHome();
+  }
+
+  window.__bootPractice = boot;
+})();
+</script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  function clampNum(v, lo, hi) {
+    var n = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+    n = n ? Number(n) : lo;
+    return n >= lo && n <= hi ? n : lo;
+  }
+  var gRaw = String(params.get('grade') || '1');
+  var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
+  var s = document.createElement('script');
+  s.src = 'data/' + key + '.js?v=32';
+  s.onload = function () {
+    var sets = window.PRACTICE_SETS || {};
+    window.__bootPractice(sets[key] || null);
+  };
+  s.onerror = function () { window.__bootPractice(null); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

@@ -1,122 +1,369 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>다음 한 권 추천 | 수학 탐험대</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>젬링즈 수학 모험</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="7세~초6 학년별 수학 체크와 맞춤 교재·5일 문제집. 젬링즈 친구들과 함께해요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="젬링즈 수학 모험" />
+  <meta property="og:title" content="젬링즈 수학 모험" />
+  <meta property="og:description" content="7세~초6 학년별 수학 체크와 맞춤 교재·5일 문제집. 젬링즈 친구들과 함께해요." />
+  <meta name="twitter:description" content="7세~초6 학년별 수학 체크와 맞춤 교재·5일 문제집. 젬링즈 친구들과 함께해요." />
+  <meta property="og:url" content="https://wingsh.github.io/mathcheck/" />
+  <link rel="canonical" href="https://wingsh.github.io/mathcheck/" />
+  <meta property="og:image" content="https://wingsh.github.io/mathcheck/assets/gemlings/2-og-group-castle-rainbow.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image:alt" content="젬링즈 수학 모험 — 학년별 진단과 맞춤 교재 추천" />
+  <link rel="stylesheet" href="style.css?v=32" />
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
-    <symbol id="mark" viewBox="0 0 36 36"><path d="M4 8q8-3 14 3 6-6 14-3v20q-8-3-14 3-6-6-14-3Z" fill="#ffdf80" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 11v20M8 15l6 2m8 0 6-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="rabbit" viewBox="0 0 110 94"><path d="m15 29 3 6 6 3-6 3-3 6-3-6-6-3 6-3zM92 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffca57" stroke="#3a2433" stroke-width="1.7" stroke-linejoin="round"/><path d="M37 42C25 11 32 4 39 6c7 2 13 13 15 29 1-17 7-31 14-30 10 1 11 13 3 36 13 5 23 14 23 27 0 16-19 22-39 22s-39-6-39-22c0-13 8-21 21-26Z" fill="#fff2f2" stroke="#3a2433" stroke-width="3"/><path d="m39 17 7 20m20-22-4 21" stroke="#ed9bb2" stroke-linecap="round" stroke-width="5"/><circle cx="43" cy="64" r="2.8" fill="#3a2433"/><circle cx="67" cy="64" r="2.8" fill="#3a2433"/><path d="M50 71q5 8 10 0" fill="none" stroke="#3a2433" stroke-width="2.4" stroke-linecap="round"/><path d="M30 71h7m36 0h7" stroke="#efa7b8" stroke-linecap="round" stroke-width="4"/></symbol>
-    <symbol id="bear" viewBox="0 0 110 94"><path d="m15 18 3 6 6 3-6 3-3 6-3-6-6-3 6-3zM94 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffca57" stroke="#243530" stroke-width="1.7" stroke-linejoin="round"/><path d="M24 49c-18-10-10-30 2-31 10-2 17 4 19 10q10-2 20 0c4-11 17-14 24-6 8 7 7 19-3 27 16 19 8 40-31 40S8 67 24 49Z" fill="#ffda9e" stroke="#243530" stroke-width="3"/><circle cx="26" cy="31" r="5" fill="#f4ad77"/><circle cx="82" cy="31" r="5" fill="#f4ad77"/><circle cx="42" cy="56" r="2.6" fill="#243530"/><circle cx="68" cy="56" r="2.6" fill="#243530"/><ellipse cx="55" cy="70" rx="14" ry="10" fill="#fff0cd"/><path d="M51 66q4-3 8 0l-4 4zm4 4v3m-5 1q2 3 5-1 2 4 5 1" fill="#243530" stroke="#243530" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="fox" viewBox="0 0 110 94"><path d="m55 4 3 6 6 3-6 3-3 6-3-6-6-3 6-3zM99 34l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffca57" stroke="#382d50" stroke-width="1.7" stroke-linejoin="round"/><path d="M22 50 17 16q14 0 28 24 10-4 20 0 14-24 28-24l-5 34c15 14 6 36-33 39-39-3-48-25-33-39Z" fill="#ffb37c" stroke="#382d50" stroke-width="3" stroke-linejoin="round"/><path d="m24 27 3 19 10-4zm62 0-3 19-10-4z" fill="#fff0ea"/><path d="M20 61q21-9 35 9 14-18 35-9c4 14-10 23-35 25-25-2-39-11-35-25Z" fill="#fff0ea"/><circle cx="41" cy="59" r="2.6" fill="#382d50"/><circle cx="69" cy="59" r="2.6" fill="#382d50"/><path d="M50 71q5-3 10 0l-5 5Z" fill="#382d50" stroke="#382d50" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="star" viewBox="0 0 44 44"><path d="m22 3 5.6 12 13.4 1.2-9.9 9.2 2.8 13.2L22 32l-11.9 6.6 2.8-13.2L3 16.2 16.4 15Z" fill="#ffda6a" stroke="#2c2934" stroke-width="2.4" stroke-linejoin="round"/></symbol>
-  </svg>
-  <main class="shell">
-    <header class="top"><span class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>수학 탐험대</span><span class="pilot">검수용 파일럿</span></header>
-    <nav aria-label="진행 단계" class="progress"><ol>
-      <li aria-current="step"><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>1</i></span>학년 선택</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>2</i></span>레벨 체크</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>3</i></span>진단 결과</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>4</i></span>맞춤 설문</li><li><span class="stop"><svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg><i>5</i></span>추천</li>
-    </ol></nav>
-    <section id="intro" class="panel">
-      <div class="intro-head"><p class="eyebrow">초등 1~3학년</p><h1 tabindex="-1">다음 한 권 추천</h1><p class="lede">지금 나에게 맞는 수학 문제집을 찾아봐요.</p></div>
-      <h2 class="prompt">먼저, 몇 학년인가요?</h2>
-      <div class="grade-list">
-        <button type="button" class="grade g1" data-grade="1" disabled><svg aria-hidden="true"><use href="#rabbit"/></svg><strong>초1</strong><span>토끼 탐험대</span></button>
-        <button type="button" class="grade g2" data-grade="2" disabled><svg aria-hidden="true"><use href="#bear"/></svg><strong>초2</strong><span>곰 탐험대</span></button>
-        <button type="button" class="grade g3" data-grade="3" disabled><svg aria-hidden="true"><use href="#fox"/></svg><strong>초3</strong><span>여우 탐험대</span></button>
-      </div>
-      <p id="load-status" class="hint" role="status">추천표를 불러오는 중이에요.</p>
-      <noscript><p class="hint">추천 결과를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
-    </section>
-    <section id="levelcheck" class="panel" hidden>
-      <button class="back" type="button" id="back-grade2" aria-label="학년 선택으로 돌아가기">‹ 학년 다시 고르기</button>
-      <div class="counter-bar">
-        <p class="counter-text" id="level-reaction" role="status">0/12 문제 골랐어요</p>
-        <span class="counter-track" aria-hidden="true"><i id="level-bar"></i></span>
-      </div>
-      <header class="banner">
-        <div><p class="eyebrow" data-team></p><h2 id="level-title" tabindex="-1">레벨 체크</h2><p id="level-lede">12문제만 풀면 지금 단계를 알려 줄게요.</p></div>
-        <svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg>
-      </header>
-      <form id="level-form">
-        <div id="level-questions" aria-live="polite"></div>
-      </form>
-    </section>
-    <section id="levelresult" class="panel" hidden>
-      <button class="back" type="button" id="back-level" aria-label="레벨 체크 다시 보기">‹ 레벨 체크 다시 보기</button>
-      <header class="banner result-banner" data-slot="level">
-        <div><p class="eyebrow" data-team></p><h2 id="lr-title" tabindex="-1">지금 단계</h2><p class="level-badge" id="lr-level"></p><p id="lr-band-line" class="band-line"></p><p class="weak-line" id="lr-weak"></p><ul class="area-scores" id="lr-areas"></ul><p class="bubble result-speech" id="lr-speech">12문제 다 풀었어요! 먼저 지금 단계부터 볼까요?</p></div>
-        <div class="sticker" aria-hidden="true"><svg class="mascot"><use data-mascot href="#rabbit"/></svg><svg class="star"><use href="#star"/></svg></div>
-      </header>
-      <div class="result-details" data-slot="guardian">
-        <p class="pace-line" id="lr-pace"></p>
-        <details class="sample" data-slot="sample" aria-label="샘플 문제 보기">
-          <summary><span class="sample-title">무료 샘플 문제 보기</span><span class="sample-meta">10문항 · 준비 중</span></summary>
-          <div class="sample-body"><p>지금 단계에 맞는 샘플 문제 10문항을 준비하고 있어요. 준비되면 여기에서 바로 풀어 볼 수 있어요.</p></div>
-        </details>
-        <button class="primary cta" type="button" id="to-survey">내 아이에게 딱 맞는 다음 문제집 추천받기 <span aria-hidden="true">→</span></button>
-        <p class="hint note">세 가지만 더 고르면 지금 단계에 맞는 다음 한 권을 골라 드려요. 선택한 답은 저장하지 않아요.</p>
-        <div class="actions"><button type="button" class="back" id="lr-restart">처음부터 ↻</button></div>
-      </div>
-    </section>
-    <section id="quiz" class="panel" hidden>
-      <button class="back" type="button" id="back-levelresult" aria-label="진단 결과로 돌아가기">‹ 진단 결과로</button>
-      <header class="banner">
-        <div><p class="eyebrow" data-team></p><h2 id="quiz-title" tabindex="-1">수학 탐험대 출발!</h2><p>딱 세 가지만 골라 주세요.</p><p id="reaction" class="reaction" role="status"></p></div>
-        <svg aria-hidden="true"><use data-mascot href="#rabbit"/></svg>
-      </header>
-      <form id="answers" autocomplete="off">
-        <fieldset><legend class="visually-hidden">지금 푸는 책이 뭔가요?</legend><div class="spoken" aria-hidden="true"><svg><use data-mascot href="#rabbit"/></svg><p class="bubble">지금 푸는 책이 뭔가요?</p></div>
-          <label for="book" class="visually-hidden">지금 푸는 책</label><select id="book" name="book" required></select>
-          <div id="approx" hidden><label for="level">그 책은 어느 정도인가요?</label><select name="level" id="level" disabled><option value="unsure">잘 모르겠어요</option><option value="1">개념 · 기본</option><option value="2">기본 + 응용</option><option value="3">응용 · 유형</option><option value="4">심화</option></select><p class="hint">고른 학년과 단계가 비슷한 책을 기준으로 추천해요.</p></div>
-        </fieldset>
-        <fieldset><legend class="visually-hidden">어디에서 제일 막히나요?</legend><div class="spoken" aria-hidden="true"><svg><use data-mascot href="#rabbit"/></svg><p class="bubble">어디에서 제일 막히나요?</p></div>
-          <div class="choice-list two">
-            <label><input type="radio" name="need" value="calc" required><span>연산 실수</span></label>
-            <label><input type="radio" name="need" value="concept"><span>개념이 헷갈려요</span></label>
-            <label><input type="radio" name="need" value="apply"><span>응용 · 서술형</span></label>
-            <label><input type="radio" name="need" value="harder"><span>더 어려운 걸 원해요</span></label>
-          </div>
-        </fieldset>
-        <fieldset><legend class="visually-hidden">하루에 수학은 얼마나 하나요?</legend><div class="spoken" aria-hidden="true"><svg><use data-mascot href="#rabbit"/></svg><p class="bubble">하루에 수학은 얼마나 하나요?</p></div>
-          <div class="choice-list three">
-            <label><input type="radio" name="minutes" value="20" required><span>20분</span></label>
-            <label><input type="radio" name="minutes" value="30"><span>30분</span></label>
-            <label><input type="radio" name="minutes" value="60"><span>1시간</span></label>
-          </div>
-        </fieldset>
-        <button class="primary" type="submit">다음 한 권 보기 <span aria-hidden="true">→</span></button>
-      </form>
-    </section>
-    <section id="result" class="panel" hidden>
-      <header class="banner result-banner" data-slot="child">
-        <div><p class="eyebrow" data-team></p><h2 id="result-title" tabindex="-1">탐험 성공!</h2><p class="level-badge" id="pick-level" hidden></p><p class="bubble result-speech">끝까지 골라 줘서 고마워요! 내가 찾은 다음 한 권이야.</p></div>
-        <div class="sticker" aria-hidden="true"><svg class="mascot"><use data-mascot href="#rabbit"/></svg><svg class="star"><use href="#star"/></svg></div>
-      </header>
-      <div class="result-details" data-slot="guardian">
-        <div class="recommendation" data-slot="free">
-          <p class="eyebrow">다음 한 권</p>
-          <h3 id="pick-title"></h3>
-          <p id="pick-reason"></p><p class="dose-line" id="pick-dose" hidden></p>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <img id="headerAvatar" class="brand-avatar" src="assets/gemlings/16-badge.png" alt="젬링즈" />
+        <div>
+          <strong class="brand-title">젬링즈 수학 모험</strong>
+          <span class="brand-sub">7세~초6 수학 난이도 진단 &amp; 교재 추천</span>
         </div>
-        <!-- Muse: replace this section's presentation without changing recommendation logic. -->
-        <aside class="premium" data-slot="paid-placeholder" aria-label="준비 중인 유료 학습 플랜">
-          <div><p class="eyebrow">유료 학습 플랜 · 준비 중</p><h3>12주 학습 플랜</h3></div>
-          <!-- Replace with the approved Kmong link after launch authorization. -->
-          <button type="button" disabled>크몽 링크 준비 중</button>
-          <p>플랜에는 진도표, 대안 2권, 막힐 때 대처법이 담길 예정이에요.</p>
-        </aside>
-        <p class="hint note">검수용 임시 추천표입니다. 구매 전 현재 풀 단원과 학기를 확인해 주세요.</p>
-        <div class="actions"><button type="button" class="back" id="edit">‹ 답 다시 고르기</button><button type="button" class="back" id="restart">처음부터 ↻</button></div>
       </div>
-    </section>
-    <footer>선택한 답은 이 화면에서만 쓰고 저장하지 않아요.</footer>
-  </main>
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="btnHistory">최근 기록</button>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- 1. 인트로: 제목 → 단체사진 → 임팩트 한 줄 → 학년 선택·시작 -->
+      <section class="panel" id="panel-intro" data-panel="intro">
+        <div class="hero-card">
+          <div class="hero-head">
+            <span class="pill" id="introPill">24문항 · 약 6~8분</span>
+            <h1 id="introTitle">젬링즈 수학 모험</h1>
+          </div>
+
+          <div class="hero-group">
+            <img id="introGroupImg" class="group-img" src="assets/gemlings/1-group-castle-rainbow.png" alt="성 앞 무지개 아래 모인 젬링즈 12명" width="2720" height="1530" />
+          </div>
+
+          <p class="hero-slogan" id="introSlogan">우리 아이 수학, 어디서 시작할까요?</p>
+
+          <div class="hero-start">
+            <div class="field">
+              <span class="field-label">수준 체크 · 학년 선택</span>
+              <div class="grade-tabs" id="gradeTabs" role="radiogroup" aria-label="학년 선택">
+                <button type="button" class="grade-btn grade-btn-k7" data-grade="k7">7세</button>
+                <button type="button" class="grade-btn is-active" data-grade="1">1학년</button>
+                <button type="button" class="grade-btn" data-grade="2">2학년</button>
+                <button type="button" class="grade-btn" data-grade="3">3학년</button>
+                <button type="button" class="grade-btn" data-grade="4">4학년</button>
+                <button type="button" class="grade-btn" data-grade="5">5학년</button>
+                <button type="button" class="grade-btn" data-grade="6">6학년</button>
+              </div>
+            </div>
+            <p class="intro-note" id="introNote" hidden>부모님이 문제를 읽어주셔도 좋아요. 그림을 보고 답해도 괜찮아요.</p>
+            <div class="hero-actions">
+              <input id="studentName" type="text" maxlength="20" placeholder="탐험가 이름 (선택)" aria-label="탐험가 이름 (선택)" autocomplete="off" />
+              <button type="button" class="btn-primary btn-lg" id="btnStart">24문항 레벨 체크 시작하기</button>
+            </div>
+            <span class="start-note">가입 없이 무료 · 결과는 이 기기에만 저장돼요</span>
+          </div>
+        </div>
+
+        <div class="card gemling-roster-card">
+          <div class="section-head">
+            <h2>젬링즈 12친구</h2>
+            <span class="muted">문제마다 다른 친구가 옆에서 같이 풀어요</span>
+          </div>
+          <ul class="gemling-roster" id="gemlingRoster"></ul>
+        </div>
+      </section>
+
+      <!-- 2. 레벨 체크: 문항 풀이 + 젬링즈 한 마리 응원 (문제마다 다른 친구) -->
+      <section class="panel" id="panel-levelcheck" data-panel="levelcheck" hidden>
+        <div class="progress-bar-wrap">
+          <div class="progress-meta">
+            <span id="qCounter">1 / 12</span>
+            <span class="area-tag" id="qAreaTag">연산</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="qProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-layout">
+          <aside class="stage-card">
+            <div class="speech-bubble" id="quizSpeech">천천히 생각해 보자!</div>
+            <img class="quiz-mascot" id="quizMascot" src="assets/gemlings/12-g11.png" alt="젬링즈" draggable="false" />
+            <div class="mascot-mini-name" id="quizMascotName">젬링즈</div>
+          </aside>
+
+          <div class="card question-card">
+            <div class="question-card-head">
+              <span class="q-num-chip" id="qNumChip">Q1</span>
+            </div>
+            <p class="q-read-note" id="qReadNote" hidden>부모님이 읽어주셔도 좋아요</p>
+            <div class="question-visual" id="qVisual" hidden></div>
+            <h2 class="question-prompt" id="qPrompt">문제를 불러오는 중...</h2>
+            <div class="choices-grid" id="choicesGrid"></div>
+            <div class="dunno-row">
+              <button type="button" class="btn-dunno" id="btnDunno">잘 모르겠어요 (넘어가기)</button>
+            </div>
+            <div class="quiz-nav">
+              <button type="button" class="btn-ghost" id="btnPrevQuestion">← 이전 문제</button>
+            </div>
+            <div class="feedback-bar" id="feedbackBar" hidden>
+              <span id="feedbackText"></span>
+              <button type="button" class="btn-secondary" id="btnNextQuestion">다음 문제 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-1. 중간 쉬기 -->
+      <section class="panel" id="panel-break" data-panel="break" hidden>
+        <div class="card break-card">
+          <div class="speech-bubble" id="breakSpeech">잠깐 쉬어가요! 절반 넘게 풀었어요</div>
+          <img id="breakMascotImg" class="cheer-img anim-float" alt="젬링즈 친구들" src="assets/gemlings/15-cheer.png" />
+          <p class="break-line" id="breakLine">이제 절반 남았어요. 물 한 모금 마시고 이어가요.</p>
+          <button type="button" class="btn-primary btn-lg" id="btnResume">이어서 풀기</button>
+        </div>
+      </section>
+
+      <!-- 3. 레벨 진단 결과: ①지금 위치 ②잘하는 것 ③흔들리는 것 ④집에서 할 것 ⑤5일 문제집 -->
+      <section class="panel" id="panel-levelresult" data-panel="levelresult" hidden>
+        <div class="card stagepos-card">
+          <p class="step-kicker">1 · 지금 위치</p>
+          <p class="stagepos-headline" id="stageHeadline">이번 체크에서는 초1 기초 다지기 단계예요</p>
+          <div class="stagepos-track" id="stageTrack" role="img" aria-label="이제 시작에서 아주 잘해요 사이 현재 위치">
+            <div class="stagepos-fill" id="stageTrackFill"></div>
+            <div class="stagepos-flag" id="stageFlag" aria-hidden="true">
+              <img id="stageFlagImg" src="assets/gemlings/17-flag.png" alt="" />
+            </div>
+          </div>
+          <div class="stagepos-ends" aria-hidden="true"><span>이제 시작</span><span>아주 잘해요</span></div>
+          <p class="stagepos-line" id="stageLine">초1 전체 4단계 중 2단계</p>
+          <div class="stagepos-scoreline" id="stageScoreLine"></div>
+
+          <div class="stagepos-areas">
+            <p class="stagepos-sub">영역별 정답률</p>
+            <div class="area-bars" id="areaBars"></div>
+          </div>
+        </div>
+
+        <!-- 분석 기준: 학부모가 '왜 이 단계·이 약점인지' 확인하는 짧은 블록 -->
+        <details class="card criteria-card" id="criteriaCard">
+          <summary>
+            <span class="criteria-title">이렇게 분석했어요</span>
+            <span class="criteria-sub">단계와 약점을 정한 기준</span>
+          </summary>
+          <ul class="criteria-list" id="criteriaList"></ul>
+        </details>
+
+        <div class="card result-hero">
+          <div class="result-mascot-col">
+            <div class="speech-bubble" id="levelSpeech">끝까지 정말 잘 풀었어!</div>
+            <img id="levelMascotImg" class="cheer-img anim-pop" alt="젬링즈 친구들" src="assets/gemlings/15-cheer.png" />
+          </div>
+          <div class="result-summary-col">
+            <div class="pill-row" id="levelGradeBadge"></div>
+            <h2 id="levelBandTitle">2단계 · 기본 탄탄</h2>
+            <div class="score-big">
+              <strong id="levelScoreNum">9</strong>
+              <span id="levelScoreTotal">/ 12점</span>
+            </div>
+            <p class="lead" id="levelBandSummary"></p>
+            <div class="pace-box" id="levelPaceBox"></div>
+          </div>
+        </div>
+
+        <div class="card why-card">
+          <div class="section-head">
+            <h3><span class="step-num">2</span> 잘하는 것</h3>
+            <span class="muted">맞힌 문제로 확인했어요</span>
+          </div>
+          <div class="why-row">
+            <span class="why-tag why-good" id="strongArea">개념 이해</span>
+            <div class="why-body">
+              <p id="strongText"></p>
+            </div>
+          </div>
+          <ul class="evidence-list" id="strongEvidence"></ul>
+        </div>
+
+        <div class="card why-card">
+          <div class="section-head">
+            <h3><span class="step-num">3</span> 아직 흔들리는 것</h3>
+            <span class="muted">왜 틀렸는지까지</span>
+          </div>
+          <div class="why-row">
+            <span class="why-tag why-wobble" id="weakArea">수학 문해력</span>
+            <div class="why-body">
+              <p id="weakText"></p>
+            </div>
+          </div>
+          <ul class="evidence-list wrong-list" id="wrongEvidence"></ul>
+          <p class="why-metaphor" id="stageMetaphor"></p>
+        </div>
+
+        <div class="card home-card">
+          <div class="section-head">
+            <h3><span class="step-num">4</span> 집에서 먼저 할 것</h3>
+            <span class="muted">오늘부터 10분이면 돼요</span>
+          </div>
+          <ol class="tip-list" id="homeTips"></ol>
+        </div>
+
+        <div class="card practice-card">
+          <div class="section-head">
+            <h3><span class="step-num">5</span> 5일 문제집에서 확인할 것</h3>
+          </div>
+          <ul class="tip-list check-list" id="practiceChecks"></ul>
+          <p class="practice-hint" id="practiceHint">맞춤 문제집 추천을 받으면, 이 단계에 맞는 5일 문제집을 바로 시작할 수 있어요.</p>
+        </div>
+
+        <div class="card">
+          <div class="panel-footer">
+            <button type="button" class="btn-primary btn-lg btn-block" id="btnToQuiz">맞춤 문제집 추천 받기 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 학습 상황 설문 -->
+      <section class="panel" id="panel-quiz" data-panel="quiz" hidden>
+        <div class="card">
+          <div class="gemlings-cheer-row is-slim" aria-hidden="true">
+            <img src="assets/gemlings/4-g03.png" alt="" />
+            <p class="cheer-line">지금 쓰는 책을 알려주면, 젬링즈가 딱 맞는 다음 책을 찾아줄게요!</p>
+          </div>
+          <div class="section-head">
+            <h2>맞춤 교재 추천을 위한 3가지 질문</h2>
+            <span class="muted">지금 쓰는 책과 같은 책이 최선이면 '지금 책 이어 풀기'로 표시해 드려요</span>
+          </div>
+
+          <form id="surveyForm" class="survey-form">
+            <div class="survey-group">
+              <label for="currentBookPicker">1. 지금 풀고 있거나 최근에 끝낸 문제집이 있나요?</label>
+              <p class="pick-hint">여러 권이면 갈래를 열어 모두 체크해 주세요. 갈래마다 체크한 책과 비교해 추천해요.</p>
+              <div class="book-picker" id="currentBookPicker" role="group" aria-label="지금 풀고 있는 교재 (여러 권 선택 가능)"></div>
+              <p class="pick-summary" id="currentBookSummary"></p>
+            </div>
+
+            <div class="survey-group">
+              <span class="field-label">2. 수학 공부할 때 가장 고민되는 부분은 무엇인가요?</span>
+              <div class="radio-grid" id="needOptions">
+                <label class="radio-card">
+                  <input type="radio" name="need" value="calc" />
+                  <strong>연산 실수</strong>
+                  <span>계산이 느리거나 잔실수가 잦아요</span>
+                </label>
+                <label class="radio-card is-selected">
+                  <input type="radio" name="need" value="concept" checked />
+                  <strong>개념 이해</strong>
+                  <span>새 단원 설명을 쉽게 익히고 싶어요</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="need" value="apply" />
+                  <strong>응용·서술형</strong>
+                  <span>문장제나 살짝 꼬인 문제에서 막혀요</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="need" value="harder" />
+                  <strong>더 어려운 문제</strong>
+                  <span>기본은 쉬워해서 심화·사고력에 도전하고 싶어요</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="survey-group">
+              <span class="field-label">3. 하루에 수학에 쓸 수 있는 시간은 어느 정도인가요?</span>
+              <div class="time-tabs" id="timeTabs">
+                <button type="button" class="time-btn" data-minutes="20">하루 20분 (가볍게)</button>
+                <button type="button" class="time-btn is-active" data-minutes="30">하루 30분 (표준)</button>
+                <button type="button" class="time-btn" data-minutes="60">하루 60분 (충분히)</button>
+              </div>
+            </div>
+
+            <div class="panel-footer">
+              <button type="button" class="btn-ghost" id="btnBackToLevel">← 진단 결과로</button>
+              <button type="submit" class="btn-primary btn-lg" id="btnSubmitRecommend">최종 추천 리포트 보기</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. 최종 문제집 추천 및 공유 리포트 -->
+      <section class="panel" id="panel-result" data-panel="result" hidden>
+        <div class="card final-hero">
+          <div class="result-mascot-col">
+            <div class="speech-bubble" id="finalSpeech">너에게 딱 맞는 문제집을 찾았어!</div>
+            <img id="finalMascotImg" class="cheer-img anim-pop" src="assets/gemlings/15-cheer.png" alt="젬링즈 친구들" />
+          </div>
+          <div class="final-copy">
+            <div class="pill-row final-meta" id="finalMetaBadge"></div>
+            <h2 id="finalHeadline">민수 탐험가를 위한 맞춤 수학 처방</h2>
+            <p class="lead" id="finalSummaryNote"></p>
+            <div class="share-box">
+              <input type="text" id="shareUrlInput" readonly aria-label="결과 공유 링크" />
+              <button type="button" class="btn-secondary" id="btnCopyShare">링크 복사</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-cards" id="trackCards"></div>
+
+        <div class="card start-card">
+          <p class="start-desc" id="startDesc"></p>
+          <a class="btn-primary btn-lg btn-block start-go" id="startGo" href="worksheet/days.html?grade=g1&amp;band=2">5일 맞춤 문제집 시작하기</a>
+          <span class="start-note">100문제 무료 · 하루 20문제씩 5일</span>
+        </div>
+
+        <div class="card coaching-card">
+          <h3>권장 학습 루틴 &amp; 코칭</h3>
+          <div class="coaching-grid">
+            <div class="coach-item">
+              <strong id="studyVolumeTitle">하루 3~4쪽 (주 5회)</strong>
+              <p id="studyVolumeTip"></p>
+            </div>
+            <div class="coach-item">
+              <strong>집중 보완 포인트</strong>
+              <p id="needAdviceText"></p>
+            </div>
+          </div>
+          <div class="area-bars compact" id="finalAreaBars"></div>
+          <div class="panel-footer">
+            <button type="button" class="btn-primary" id="btnRestartAll">새로 진단하기</button>
+          </div>
+        </div>
+
+        <div class="card group-share-card">
+          <div class="group-share-copy">
+            <p class="step-kicker">젬링즈</p>
+            <h3>젬링즈 친구들이 함께 응원해요</h3>
+            <p class="group-share-note" id="groupShareNote">이 카드를 캡처해 보내면, 친구 부모님도 같은 진단을 받아볼 수 있어요.</p>
+          </div>
+          <img class="group-share-img" src="assets/gemlings/14-group.png" alt="젬링즈 12명 단체 사진" width="1440" height="756" loading="lazy" />
+        </div>
+      </section>
+    </main>
+
+    <!-- 최근 저장된 기록 모달 -->
+    <div class="modal-backdrop" id="historyModal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+        <div class="section-head">
+          <h2 id="historyTitle">최근 저장된 진단 기록</h2>
+          <button type="button" class="btn-ghost" id="btnCloseHistory">닫기</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="books.js?v=32"></script>
+  <script src="rules.js?v=32"></script>
+  <script src="gemlings.js?v=33"></script>
+  <script src="app.js?v=32"></script>
 </body>
 </html>
