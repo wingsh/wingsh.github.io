@@ -26,7 +26,7 @@
  *   15-cheer.png 4명 응원 (중간 쉬기·진단 결과·최종 결과)
  *   16-badge.png 깡총링 얼굴 (상단 브랜드 아이콘)
  *   17-flag.png  멍멍링 얼굴 (진단 결과 위치 막대 깃발)
- *   18-og-gemlings-main-trio.png 공유 미리보기 1200×630 (index.html <meta> 경로도 함께 바꿀 것)
+ *   2-og-group-castle-rainbow.png 공유 미리보기 1200×630 (index.html <meta> 경로도 함께 바꿀 것)
  */
 const GEMLING_ASSET_BASE = 'assets/gemlings/';
 
@@ -170,12 +170,12 @@ const GEMLINGS = [
 
 /* 단체 그림·공용 그림 — 새 디자인 파일명으로 바꾸면 화면 전체에 반영된다 */
 const GEMLINGS_GROUP = {
-  hero: '14-group.png',
+  hero: '1-group-castle-rainbow.png',
   banner: '14-group.png',
   cheer: '15-cheer.png',
   badge: '16-badge.png',
   flag: '17-flag.png',
-  og: '18-og-gemlings-main-trio.png'
+  og: '2-og-group-castle-rainbow.png'
 };
 
 /** 캐릭터 그림 경로 — pose 를 주지 않으면 기본(인사) 자세 */
