@@ -162,6 +162,14 @@
     box-shadow: 0 8px 18px rgba(124, 92, 214, 0.28);
   }
   .btn-start:hover { background: linear-gradient(180deg, #8465e0, var(--pink-deep)); border-color: var(--pink-deep); }
+  .btn:disabled { cursor: default; }
+  .btn-start:disabled,
+  .btn-start:disabled:hover {
+    background: #e9e4f3;
+    border-color: #d6cdea;
+    color: #8b8299;
+    box-shadow: none;
+  }
 
   /* ---------- 다음 날들 ---------- */
   .rest { margin-top: 14px; }
@@ -583,7 +591,7 @@
       <p class="today-kicker" id="todayKicker">오늘은 Day 1!</p>
       <h1 class="today-title" id="todayTitle"></h1>
       <p class="today-meta" id="todayMeta">20문제</p>
-      <button type="button" class="btn btn-start" id="btnStart">시작하기</button>
+      <button type="button" class="btn btn-start" id="btnStart" disabled aria-busy="true">불러오는 중...</button>
     </div>
 
     <div class="rest" id="restArea">
@@ -803,6 +811,9 @@
     renderStars(scores);
 
     var card = $('todayCard');
+    var startBtn = $('btnStart');
+    startBtn.disabled = false;
+    startBtn.removeAttribute('aria-busy');
     if (ti === -1) {
       $('todayKicker').textContent = '별 5개 다 모았어!';
       $('todayTitle').textContent = '5일을 모두 끝냈어요';
@@ -815,9 +826,10 @@
       $('todayKicker').textContent = '오늘은 Day ' + day.day + '!';
       $('todayTitle').textContent = day.title;
       $('todayMeta').hidden = false;
+      $('todayMeta').textContent = day.items.length + '문제';
       $('todayChu').src = gemPath(ti, 'face');
       $('todayChu').alt = gemName(ti);
-      $('btnStart').textContent = '시작하기';
+      startBtn.textContent = '시작하기';
       card.dataset.day = String(ti);
     }
 
@@ -1166,6 +1178,7 @@
       $('homeNote').textContent = '문제를 불러오지 못했어요. 다시 눌러도 안 되면 학년·단계를 확인해 주세요.';
       var btn = $('btnStart');
       btn.disabled = false;
+      btn.removeAttribute('aria-busy');
       btn.textContent = '다시 불러오기';
       return;
     }
@@ -1176,10 +1189,18 @@
 
   function bootWaiting(tryNo) {
     if (DATA) return;
+    /* 기다리는 동안은 시작 버튼이 눌리는 것처럼 보이지 않게 */
+    var btn = $('btnStart');
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = tryNo > 1 ? '다시 불러오는 중...' : '불러오는 중...';
     $('homeNote').textContent = tryNo > 1
       ? '문제를 다시 불러오는 중이에요… (' + (tryNo - 1) + '번째 재시도)'
       : '문제를 불러오는 중이에요…';
   }
+
+  /* 데이터가 오기 전에도 학년·단계 표시가 주소와 맞게 */
+  showSet();
 
   window.__bootPractice = boot;
   window.__bootPracticeWaiting = bootWaiting;
@@ -1197,34 +1218,63 @@
   var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
   var VERSION = '33';
   var MAX_TRIES = 3;
+  var TIMEOUT_MS = 7000;   /* 응답이 아예 안 오면 이 시간에 실패로 본다 */
   var tries = 0;
+  var attemptNo = 0;
   var busy = false;
+  var delivered = false;
+
+  function deliver() {
+    if (delivered) return true;
+    var sets = window.PRACTICE_SETS || {};
+    if (!sets[key]) return false;
+    delivered = true;
+    window.__bootPractice(sets[key]);
+    return true;
+  }
 
   /* 한 번 실패는 회선·캐시 탓일 때가 많다 — 오류 화면을 띄우기 전에 조용히 다시 받아 본다 */
   function load() {
     if (busy) return;
     busy = true;
     tries += 1;
+    var myNo = ++attemptNo;
     if (window.__bootPracticeWaiting) window.__bootPracticeWaiting(tries);
+
     var s = document.createElement('script');
+    var timer = null;
+    var settled = false;
+
+    function finish(gotScript) {
+      if (settled) return;
+      settled = true;
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (gotScript && deliver()) {
+        if (myNo === attemptNo) busy = false;
+        return;
+      }
+      if (myNo !== attemptNo) return;   /* 이미 다음 시도가 시작됨 — 그쪽이 마무리한다 */
+      busy = false;
+      if (tries < MAX_TRIES) { setTimeout(load, 400 * tries); return; }
+      window.__bootPractice(null);
+    }
+
+    s.onload = function () { finish(true); };
+    s.onerror = function () { finish(false); };
+    /* 응답이 안 오고 멈춰 있는 채로 두지 않는다 — 기한이 지나면 실패로 보고 재시도 */
+    timer = setTimeout(function () { finish(false); }, TIMEOUT_MS);
+
     s.src = 'data/' + key + '.js?v=' + VERSION +
       (tries > 1 ? '&retry=' + tries + '-' + Date.now() : '');
-    s.onload = function () {
-      busy = false;
-      var sets = window.PRACTICE_SETS || {};
-      if (sets[key]) { window.__bootPractice(sets[key]); return; }
-      if (tries < MAX_TRIES) { setTimeout(load, 400 * tries); return; }
-      window.__bootPractice(null);
-    };
-    s.onerror = function () {
-      busy = false;
-      if (tries < MAX_TRIES) { setTimeout(load, 400 * tries); return; }
-      window.__bootPractice(null);
-    };
     document.head.appendChild(s);
   }
 
-  window.__loadPractice = function () { tries = 0; busy = false; load(); };
+  window.__loadPractice = function () {
+    if (busy) attemptNo += 1;   /* 진행 중이던 요청은 무효로 */
+    tries = 0;
+    busy = false;
+    load();
+  };
   load();
 })();
 </script>
