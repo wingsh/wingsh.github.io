@@ -18,6 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image:alt" content="젬링즈 수학 모험 — 학년별 진단과 맞춤 교재 추천" />
+  <link rel="preload" as="image" imagesrcset="assets/gemlings/1-1-group-castle-rainbow-480w.webp 480w, assets/gemlings/2-1-group-castle-rainbow-768w.webp 768w, assets/gemlings/3-1-group-castle-rainbow-1080w.webp 1080w, assets/gemlings/4-1-group-castle-rainbow-1440w.webp 1440w, assets/gemlings/5-1-group-castle-rainbow-1920w.webp 1920w" imagesizes="(min-width: 1088px) 956px, calc(100vw - 84px)" fetchpriority="high" />
   <link rel="stylesheet" href="style.css?v=32" />
 </head>
 <body>
@@ -45,7 +46,10 @@
           </div>
 
           <div class="hero-group">
-            <img id="introGroupImg" class="group-img" src="assets/gemlings/1-group-castle-rainbow.png" alt="성 앞 무지개 아래 모인 젬링즈 12명" width="2720" height="1530" />
+            <picture>
+              <source type="image/webp" srcset="assets/gemlings/1-1-group-castle-rainbow-480w.webp 480w, assets/gemlings/2-1-group-castle-rainbow-768w.webp 768w, assets/gemlings/3-1-group-castle-rainbow-1080w.webp 1080w, assets/gemlings/4-1-group-castle-rainbow-1440w.webp 1440w, assets/gemlings/5-1-group-castle-rainbow-1920w.webp 1920w" sizes="(min-width: 1088px) 956px, calc(100vw - 84px)" />
+              <img id="introGroupImg" class="group-img" src="assets/gemlings/1-group-castle-rainbow.png" alt="성 앞 무지개 아래 모인 젬링즈 12명" width="2720" height="1530" fetchpriority="high" />
+            </picture>
           </div>
 
           <p class="hero-slogan" id="introSlogan">우리 아이 수학, 어디서 시작할까요?</p>
