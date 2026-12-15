@@ -84,6 +84,12 @@
       .hint { font-size: 13px; color: var(--mut); margin: 6px 0 0; }
       .cap-note { font-size: 13px; color: var(--red-deep); font-weight: 700; margin: 6px 0 0; }
       .need-pick { color: var(--red-deep); font-weight: 700; }
+      .fare-when { margin: 12px 0; display: grid; gap: 9px; }
+      .fare-when label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; font-size: 14px; font-weight: 700; }
+      .fare-when select { max-width: 100%; min-height: 44px; border: 2px solid var(--ink); color: var(--ink); background: #fff; border-radius: 12px; padding: 6px 10px; font: inherit; font-size: 16px; }
+      .fare-when .hint { margin: 0; }
+      .plan .b { min-width: 0; overflow-wrap: anywhere; }
+      .res-chips .chip { max-width: 100%; white-space: normal; }
       .two-col { display: flex; gap: 30px; flex-wrap: wrap; }
       .two-col .field { margin-top: 18px; }
       .seg { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -303,6 +309,13 @@
         details.info summary { min-height: 44px; display: flex; align-items: center; }
         footer a, .fold-body a, .src a, .memo a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px; }
       }
+      @media (max-width: 420px) {
+        .grid > .card:first-child { width: 100%; }
+        .bar-fill { height: auto; min-height: 32px; min-width: 98px; padding: 4px 7px; }
+        .bar-fill > span { min-width: 0; }
+        .bar-fill small { display: block; white-space: normal; margin: 0; overflow-wrap: anywhere; }
+        .fare-when { grid-template-columns: minmax(0, 1fr); }
+      }
     </style>
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4619135327388613"
@@ -351,7 +364,7 @@
             <div class="seg city" role="group" aria-label="도시 선택">
               <button type="button" data-city="tokyo" aria-pressed="true"><span class="t">도쿄</span><span class="d">나리타·하네다</span></button>
               <button type="button" data-city="osaka" aria-pressed="false"><span class="t">오사카</span><span class="d">간사이공항</span></button>
-              <button type="button" data-city="kyoto" aria-pressed="false"><span class="t">교토</span><span class="d">공항 없음 · 간사이공항+하루카</span></button>
+              <button type="button" data-city="kyoto" aria-pressed="false"><span class="t">교토</span><span class="d">간사이·이타미공항</span></button>
               <button type="button" data-city="fukuoka" aria-pressed="false"><span class="t">후쿠오카</span><span class="d">후쿠오카공항</span></button>
             </div>
           </div>
@@ -359,15 +372,15 @@
           <div class="field" id="apField">
             <span class="flabel">어느 공항으로 와요?</span>
             <div class="seg ap" role="group" aria-label="공항 선택" id="apAll">
-              <button type="button" data-ap="kix" aria-pressed="true"><span class="t">간사이공항</span><span class="d">한국 직항 · 라피트 왕복 ¥3,340</span></button>
-              <button type="button" data-ap="kobe" aria-pressed="false"><span class="t">고베공항</span><span class="d">인천 직항 · 왕복 ¥1,520</span></button>
-              <button type="button" data-ap="itami" aria-pressed="false"><span class="t">이타미공항</span><span class="d">국내선 전용 · 왕복 ¥880</span></button>
+              <button type="button" data-ap="kix" aria-pressed="true"><span class="t">간사이공항</span><span class="d" id="fare-kix">한국 직항 · 라피트 왕복 ¥3,340</span></button>
+              <button type="button" data-ap="kobe" aria-pressed="false"><span class="t">고베공항</span><span class="d" id="fare-kobe">인천 직항 · 왕복 ¥1,520</span></button>
+              <button type="button" data-ap="itami" aria-pressed="false"><span class="t">이타미공항</span><span class="d" id="fare-itami">국내선 전용 · 왕복 ¥880</span></button>
               <button type="button" data-ap="narita" aria-pressed="false"><span class="t">나리타공항</span><span class="d">스카이라이너 왕복 ¥4,500</span></button>
               <button type="button" data-ap="haneda" aria-pressed="false"><span class="t">하네다공항</span><span class="d">모노레일 왕복 ¥1,000</span></button>
               <button type="button" data-ap="fukuoka" aria-pressed="false"><span class="t">후쿠오카공항</span><span class="d">지하철 왕복 ¥520</span></button>
             </div>
             <p class="hint" id="apHint"></p>
-            <p class="hint" id="kyotoNote" hidden>교토에는 공항이 없어요. 간사이공항으로 와서 하루카로 교토역까지 가요(지정석 편도 ¥3,590 · 약 75~80분).</p>
+            <p class="hint" id="kyotoNote" hidden>교토역까지 간사이공항에서는 하루카, 이타미공항에서는 리무진버스를 비교해요.</p>
             <p class="hint" id="regionNote" hidden>선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요.</p>
           </div>
 
@@ -426,8 +439,19 @@
             </div>
             </div>
           <div class="field" id="osakaField" hidden>
-            <span class="flabel">주유패스로 무료입장할 곳</span>
+            <span class="flabel">오사카에서 방문할 곳</span>
             <div class="checks" id="attrList"></div>
+            <div class="fare-when" id="attractionWhen" hidden>
+              <label id="umedaWhen" hidden>우메다 입장 시간
+                <select id="umedaTime">
+                  <option value="">시간 선택</option>
+                  <option value="early">15:00까지 · 무료</option>
+                  <option value="late">15:00 이후 · ¥1,800</option>
+                </select>
+              </label>
+              <div id="visitDays" class="fare-when" hidden></div>
+              <p class="hint">첫날은 1일차예요. 주유패스 사용일에 방문한 곳만 혜택을 받아요. 우메다는 15시 이후 10% 할인이에요.</p>
+            </div>
             <span class="flabel" style="margin-top:16px">엔조이 에코 카드 요일</span>
             <div class="seg eco" role="group" aria-label="엔조이 에코 카드 요일">
               <button type="button" data-eco="0" aria-pressed="true"><span class="t">평일</span><span class="d">1일 ¥820</span></button>
@@ -437,7 +461,7 @@
             <p class="hint" id="ecoHint">평일·주말 중 하나로 계산해요.</p>
             <details class="info"><summary>섞이면?</summary><p>섞이면 평균으로 보세요.</p></details>
             <p class="hint" id="osakaHint">관광지 체크박스에서 갈 곳을 골라주세요.</p>
-            <details class="info"><summary>계산 기준</summary><p>고른 곳은 입장료 0원, 시설마다 1회예요.</p></details>
+            <details class="info"><summary>계산 기준</summary><p>패스 사용일에 방문하는 시설마다 1회씩 계산해요. 휴관일·현장 매진·시간 지정 여부는 방문 전에 확인하세요.</p></details>
           </div>
 
           <div class="field" id="fukuokaField" hidden>
@@ -448,6 +472,8 @@
               <button type="button" id="trainInc" aria-label="왕복 횟수 늘리기">+</button>
             </div>
             <p class="hint">1회 약 ¥11,000이에요.</p>
+            <div id="trainDays" class="fare-when" hidden></div>
+            <p id="trainNote" class="hint" hidden>당일 왕복 기준이에요. 연속 3일 또는 5일 안에 든 왕복만 패스로 계산하고 나머지는 따로 더해요.</p>
             <p class="cap-note" id="trainCap" hidden>근교 왕복은 3회까지만 계산해요.</p>
             <p class="cap-note" id="trainErr" hidden>숫자만 입력해 주세요. 0~3회 범위예요.</p>
           </div>
@@ -477,7 +503,7 @@
           <div class="res-chips" id="resChips"></div>
           <div class="empty-guide" id="emptyGuide" hidden>
             <svg viewBox="22 8 96 96" aria-hidden="true"><use href="#neko-warn"/></svg>
-            <p>갈 곳을 골라주면<br />바로 계산해 줄게요!</p>
+            <p id="emptyMsg">갈 곳을 골라주면<br />바로 계산해 줄게요!</p>
           </div>
           </div>
           <div class="perf" aria-hidden="true"></div>
@@ -584,7 +610,7 @@
               <tbody>
                 <tr><td>교토 지하철·버스 1일권</td><td class="num">¥1,100</td><td class="memo">교토시 버스·지하철 전 노선 · <a href="https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html" target="_blank" rel="noopener">출처</a></td></tr>
                 <tr><td>하루카 (간사이공항↔교토)</td><td class="num">¥3,590</td><td class="memo">지정석 · 자유석 ¥3,060 · 외국 여권 편도권 ¥2,700 · 약 75~80분</td></tr>
-                <tr><td>교토에는 공항이 없어요</td><td class="num">—</td><td class="memo">간사이공항으로 와서 하루카로 교토역까지 · 고베·이타미공항은 직행 없음</td></tr>
+                <tr><td>이타미공항↔교토역</td><td class="num">¥1,500</td><td class="memo">리무진버스 편도 · 왕복 ¥3,000 · <a href="https://www.hankyu-kankobus.co.jp/limousine/route/itm/" target="_blank" rel="noopener">한큐관광버스</a></td></tr>
                 <tr><td><b>계산에 쓰는 1회 요금</b></td><td class="num"><b>¥190</b></td><td class="memo">오사카와 같은 기준(1구간)으로 비교해요</td></tr>
               </tbody>
             </table>
@@ -611,11 +637,13 @@
             <a href="https://www.tokyometro.jp/ticket/types/pasmo/index.html" target="_blank" rel="noopener">메트로 IC 운임</a> ·
             <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/index.php" target="_blank" rel="noopener">게이세이</a> ·
             <a href="https://osaka-amazing-pass.com/howto_about_1day.html" target="_blank" rel="noopener">오사카 주유패스</a> ·
+            <a href="https://osaka-amazing-pass.com/kr/service_free.html" target="_blank" rel="noopener">시설별 무료 조건</a> ·
+            <a href="https://osaka-amazing-pass.com/kr/service_privilege.html" target="_blank" rel="noopener">우메다 할인</a> ·
             <a href="https://subway.osakametro.co.jp/guide/page/enjoy-eco.php" target="_blank" rel="noopener">Osaka Metro</a> ·
             <a href="https://www.nankai.co.jp/traffic/express/rapit.html" target="_blank" rel="noopener">난카이</a> ·
             <a href="https://www.city.kyoto.lg.jp/kotsu/page/0000028378.html" target="_blank" rel="noopener">교토시</a> ·
             <a href="https://subway.city.fukuoka.lg.jp/fare/card/oneday.php" target="_blank" rel="noopener">후쿠오카시 지하철</a> ·
-            <a href="https://www.jrkyushu.co.jp/english/railpass/railpass.html" target="_blank" rel="noopener">JR 규슈</a>
+            <a href="https://www.jrkyushu.co.jp/english/railpass/index.html" target="_blank" rel="noopener">JR 규슈</a>
           </div>
           </details>
         </div>
@@ -626,11 +654,11 @@
         <h2 class="display">자주 묻는 것만</h2>
         <details>
           <summary>오사카 주유패스는 얼마인가요?</summary>
-          <p>1일권 3,500엔, 2일권 5,000엔이에요(2026년 12월 기준). 교통만 쓰면 거의 손해예요. 무료입장 관광지 2~3곳 이상 갈 때 이득이에요.</p>
+          <p>1일권 3,500엔, 연속 2일권 5,000엔이에요. 방문일이 다르면 무료입장이 적용되지 않을 수 있어요. 우메다 공중정원은 15시까지 무료, 이후에는 10% 할인으로 성인 1,800엔이에요.</p>
         </details>
         <details>
           <summary>도쿄 지하철 패스는 몇 시간권이 이득인가요?</summary>
-          <p>보통 거리(209엔)를 하루 4회 이상 타면 이득이에요. 짧은 구간(178엔)은 4회, 먼 구간(252엔)은 3회부터예요. 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔(2026년 3월 기준). 72시간권이 하루 667엔으로 제일 싸요.</p>
+          <p>24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이에요. 4일 이상이면 여러 장을 순서대로 쓰거나 남은 날에 교통카드를 쓰는 조합도 비교해요. 도쿄 메트로·도에이 지하철 이용 기준이에요.</p>
         </details>
         <details>
           <summary>패스 없이 교통카드만 써도 되나요?</summary>
@@ -638,7 +666,7 @@
         </details>
         <details>
           <summary>JR 북큐슈 레일패스는 언제 이득인가요?</summary>
-          <p>북큐슈 3일권 15,000엔이에요. 하카타↔유후인 왕복 약 11,000엔이라, 근교 왕복을 두 번 가까이 타야 본전이에요. 하카타 안에서만 움직이면 지하철 1일권 640엔이 훨씬 싸요. 외국 여권(단기 체류)만 살 수 있어요.</p>
+          <p>북큐슈 3일권은 15,000엔, 5일권은 17,000엔이에요. 연속된 사용 기간 안에 이용하는 열차만 포함돼요. 근교 왕복 횟수와 이용일을 입력해 비교해 보세요.</p>
         </details>
         <details>
           <summary>나리타공항에서 도쿄 시내까지 뭐가 싸요?</summary>
@@ -646,7 +674,7 @@
         </details>
         <details>
           <summary>교토에는 공항이 있나요?</summary>
-          <p>없어요. 간사이공항으로 와서 하루카로 교토역까지 가요. 지정석 편도 ¥3,590, 자유석 ¥3,060, 외국 여권 하루카 편도권은 ¥2,700이에요. 약 75~80분 걸려요. 고베·이타미공항으로 오면 교토 직행이 없어서 간사이공항으로 오는 게 편해요.</p>
+          <p>교토 시내에는 공항이 없어요. 간사이공항에서 교토역까지는 하루카 지정석 편도 3,590엔, 이타미공항에서는 직행 리무진버스 편도 1,500엔으로 계산해요.</p>
         </details>
         <details>
           <summary>이 계산기 요금은 언제 기준인가요?</summary>
@@ -744,7 +772,7 @@
             "name": "오사카 주유패스는 얼마인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "2026년 12월 기준 1일권 3,500엔, 2일권 5,000엔입니다. 2025년 4월에 1일권이 3,300엔에서 3,500엔으로 올랐고, 2일권은 5,500엔에서 5,000엔으로 내렸습니다. 교통만 쓸 거면 1일권 금액으로는 거의 손해라서 무료입장 관광지를 2~3곳 이상 갈 때 이득입니다."
+              "text": "1일권 3,500엔, 연속 2일권 5,000엔이에요. 방문일이 다르면 무료입장이 적용되지 않을 수 있어요. 우메다 공중정원은 15시까지 무료, 이후에는 10% 할인으로 성인 1,800엔이에요."
             }
           },
           {
@@ -752,7 +780,7 @@
             "name": "도쿄 지하철 패스는 몇 시간권이 이득인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "보통 거리(IC 209엔)를 하루 4회 이상 탄다면 Tokyo Subway Ticket이 이득입니다. 짧은 구간이면 4회, 먼 구간이면 3회부터입니다. 2026년 3월부터 24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이고 72시간권이 하루 667엔으로 가장 쌉니다. 사흘이 넘어가면 72시간권을 끊고 남은 날은 스이카로 다니는 것이 계산상 가장 싸요."
+              "text": "24시간권 1,000엔, 48시간권 1,500엔, 72시간권 2,000엔이에요. 4일 이상이면 여러 장을 순서대로 쓰거나 남은 날에 교통카드를 쓰는 조합도 비교해요. 도쿄 메트로·도에이 지하철 이용 기준이에요."
             }
           },
           {
@@ -768,7 +796,7 @@
             "name": "JR 북큐슈 레일패스는 언제 이득인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "북큐슈 3일권이 15,000엔입니다. 하카타와 유후인 왕복이 약 11,000엔이므로 근교 기차 왕복을 두 번 가까이 타야 본전입니다. 하카타 안에서만 움직인다면 지하철 1일권 640엔이 훨씬 쌉니다. 레일패스는 외국 여권(단기 체류)만 살 수 있습니다."
+              "text": "북큐슈 3일권은 15,000엔, 5일권은 17,000엔이에요. 연속된 사용 기간 안에 이용하는 열차만 포함돼요. 근교 왕복 횟수와 이용일을 입력해 비교해 보세요."
             }
           },
           {
@@ -784,7 +812,7 @@
             "name": "교토에는 공항이 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "교토에는 공항이 없습니다. 간사이공항으로 와서 하루카로 교토역까지 갑니다. 지정석 편도 3,590엔, 자유석 3,060엔, 외국 여권 하루카 편도권은 2,700엔이며 약 75~80분 걸립니다."
+              "text": "교토 시내에는 공항이 없어요. 간사이공항에서 교토역까지는 하루카 지정석 편도 3,590엔, 이타미공항에서는 직행 리무진버스 편도 1,500엔으로 계산해요."
             }
           },
           {
@@ -819,6 +847,8 @@
           osaka: { round: 3340, one: 1670, label: "라피트 왕복", note: "간사이공항↔난바 라피트 편도 ¥1,670, 왕복 ¥3,340으로 계산했어요. 공항급행(¥970)이나 하루카(오사카 ¥2,910)도 있어요." },
           kobe: { round: 1520, one: 760, label: "고베공항 왕복", note: "고베공항↔산노미야 포트라이너 ¥340 + JR 산노미야↔오사카 ¥420, 편도 ¥760 · 왕복 ¥1,520으로 계산했어요." },
           fukuoka: { round: 520, one: 260, label: "지하철 공항 왕복", note: "하카타↔공항 지하철 편도 ¥260, 왕복 ¥520이에요. 1일권을 쓰는 날이면 이 구간도 무료예요." },
+          kyotoItami: { round: 3000, one: 1500, label: "이타미공항↔교토역 리무진버스 왕복", note: "직행버스 성인 편도 ¥1,500 기준이에요." },
+          kyotoKobe: { round: 0, excluded: true, note: "고베공항↔교토 이동비는 비교에서 제외했어요. 실제 이동 구간의 요금을 별도로 확인하세요." },
           kyotoHarukaKix: { round: 7180, one: 3590, label: "하루카 왕복", note: "간사이공항↔교토 하루카 지정석 편도 ¥3,590, 왕복 ¥7,180으로 계산했어요. 자유석은 편도 ¥3,060, 외국 여권 하루카 편도권은 ¥2,700이에요." }
         };
 
@@ -839,7 +869,8 @@
           dist: 209,
           weekend: false,
           metroOnly: false,
-          trainTrips: 0
+          trainTrips: 0,
+          umedaTime: "", visitDays: {}, trainDays: []
         };
 
         function $(id) { return document.getElementById(id); }
@@ -858,28 +889,39 @@
             var n = parseInt(q[k], 10);
             return (isFinite(n) && n >= lo && n <= hi) ? n : cur;
           }
-          if (CITY_NAME[q.c]) state.city = q.c;
-          var apGiven = !!q.ap;
+          if (Object.prototype.hasOwnProperty.call(CITY_NAME, q.c)) state.city = q.c;
+          // Accept both older TourCheck links and NekoCheck's canonical airport names.
+          var ap = ({ nrt: "narita", hnd: "haneda", itm: "itami", ukb: "kobe", fuk: "fukuoka" })[q.ap] || q.ap;
           state.days = num("d", 1, 7, state.days);
           state.rides = num("r", 1, 8, state.rides);
           state.trainTrips = num("t", 0, 3, state.trainTrips);
           if (q.a === "0" || q.a === "1") state.airport = q.a === "1";
           if (q.w === "0" || q.w === "1" || q.w === "2") state.weekend = q.w === "2" ? "mix" : q.w === "1";
-          if (q.ap === "kobe" || q.ap === "kix" || q.ap === "itami" || q.ap === "narita" || q.ap === "haneda" || q.ap === "fukuoka") state.airportFrom = q.ap;
-          if (!apGiven) state.airportFrom = state.city === "tokyo" ? "narita" : (state.city === "osaka" || state.city === "kyoto") ? "kix" : "fukuoka";
+          if (Object.prototype.hasOwnProperty.call(AIR_REGION, ap)) state.airportFrom = ap;
+          else state.airportFrom = state.city === "tokyo" ? "narita" : (state.city === "osaka" || state.city === "kyoto") ? "kix" : "fukuoka";
           if (q.m === "0" || q.m === "1") state.metroOnly = q.m === "1";
           if ([178, 209, 252].indexOf(parseInt(q.s, 10)) >= 0) state.dist = parseInt(q.s, 10);
           if (q.x !== undefined) {
             var keys = q.x.split(",");
             ATTR.forEach(function (a) { state.attr[a.key] = keys.indexOf(a.key) >= 0; });
           }
+          if (q.u === "early" || q.u === "late") state.umedaTime = q.u;
+          ATTR.forEach(function (a) { state.visitDays[a.key] = num("v_" + a.key, 1, state.days, 0); });
+          for (var j = 0; j < state.trainTrips; j++) state.trainDays[j] = num("jr" + j, 1, state.days, 0);
+          fareCity = state.city;
         }
         function stateQuery() {
           var x = ATTR.filter(function (a) { return state.attr[a.key]; }).map(function (a) { return a.key; }).join(",");
+          var visits = ATTR.map(function (a) {
+            return state.attr[a.key] && state.visitDays[a.key] ? "&v_" + a.key + "=" + state.visitDays[a.key] : "";
+          }).join("");
+          var trips = state.trainDays.slice(0, state.trainTrips).map(function (day, i) {
+            return day ? "&jr" + i + "=" + day : "";
+          }).join("");
           return "c=" + state.city + "&d=" + state.days + "&r=" + state.rides + "&a=" + (state.airport ? 1 : 0)
             + (state.city === "tokyo" ? "&s=" + state.dist + "&m=" + (state.metroOnly ? 1 : 0) : "")
-            + (state.city === "osaka" ? "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&x=" + x : "")
-            + (state.city === "fukuoka" ? "&t=" + state.trainTrips : "")
+            + (state.city === "osaka" ? "&w=" + (state.weekend === "mix" ? 2 : state.weekend ? 1 : 0) + "&x=" + x + visits + (state.attr.umeda && state.umedaTime ? "&u=" + state.umedaTime : "") : "")
+            + (state.city === "fukuoka" ? "&t=" + state.trainTrips + trips : "")
             + "&ap=" + state.airportFrom;
         }
         function shareUrl() { return location.origin + location.pathname + "?" + stateQuery(); }
@@ -894,15 +936,10 @@
         function yen(y) { return "¥" + Math.round(y).toLocaleString("ko-KR"); }
 
         function airInfo(s) {
-          /* 교토: 공항이 없어 간사이공항 하루카가 기본. 고베·이타미로 와도 교토 직행이
-             없어 간사이공항 하루카 기준으로 계산하고 안내에 명시한다. */
           if (s.city === "kyoto") {
             if (s.airportFrom === "kix") return AIR.kyotoHarukaKix;
-            if (s.airportFrom === "kobe" || s.airportFrom === "itami") return {
-              round: 7180, one: 3590, label: "하루카 왕복",
-              note: "고베·이타미공항에서 교토까지 직행이 없어요. 간사이공항 하루카(지정석 편도 ¥3,590, 왕복 ¥7,180) 기준으로 계산했어요. 간사이공항으로 오는 게 편해요."
-            };
-            return AIR[s.airportFrom];
+            if (s.airportFrom === "itami") return AIR.kyotoItami;
+            if (s.airportFrom === "kobe") return AIR.kyotoKobe;
           }
           if (s.airportFrom === "kobe") return AIR.kobe;
           if (s.airportFrom === "itami") return AIR.itami;
@@ -910,6 +947,47 @@
           return AIR[s.airportFrom];
         }
 
+
+        // Count whole-day equivalents only, not speculative extra rides across midnight.
+        // Enumerate all short itineraries (at most 7 days), including leftover IC days.
+        function tokyoBundle(days, daily, metroOnly) {
+          var best = null;
+          for (var n72 = Math.floor(days / 3); n72 >= 0; n72--) {
+            for (var n48 = Math.floor((days - 3 * n72) / 2); n48 >= 0; n48--) {
+              var rest = days - 3 * n72 - 2 * n48;
+              for (var n24 = rest; n24 >= 0; n24--) {
+                if (!n72 && !n48 && !n24) continue;
+                var ic = rest - n24;
+                var total = 2000 * n72 + 1500 * n48 + (metroOnly ? 700 : 1000) * n24 + daily * ic;
+                if (best && best.cost <= total) continue;
+                var parts = [];
+                if (n72) parts.push("72시간권 × " + n72);
+                if (n48) parts.push("48시간권 × " + n48);
+                if (n24) parts.push((metroOnly ? "메트로 전용 " : "") + "24시간권 × " + n24);
+                if (ic) parts.push("교통카드 " + ic + "일");
+                best = { cost: total, parts: parts };
+              }
+            }
+          }
+          return best;
+        }
+
+        // Find the consecutive validity window with the most covered value.
+        function bestWindow(days, length, events) {
+          var best = { start: 1, value: 0, covered: 0 };
+          for (var start = 1; start <= Math.max(1, days - length + 1); start++) {
+            var value = 0, covered = 0;
+            events.forEach(function (event) {
+              if (event.day >= start && event.day < start + length) { value += event.value; covered++; }
+            });
+            if (value > best.value) best = { start: start, value: value, covered: covered };
+          }
+          return best;
+        }
+
+        function dayLabel(window, length) {
+          return window.start + (length === 1 ? "" : "~" + (window.start + length - 1)) + "일차";
+        }
         /* ── 계산 ───────────────────────────── */
         function calc(sIn) {
           var s = sIn || state;
@@ -917,11 +995,25 @@
           var cardPerDay = unit * s.rides;
           var cardTransit = cardPerDay * s.days;
 
-          var attrValue = 0, attrCount = 0;
+          var attrValue = 0, attrCount = 0, visits = [], trips = [], pending = "";
           if (s.city === "osaka") {
-            ATTR.forEach(function (a) {
-              if (s.attr[a.key]) { attrValue += a.price; attrCount++; }
+            var selected = ATTR.filter(function (a) { return s.attr[a.key]; });
+            attrCount = selected.length;
+            selected.forEach(function (a) {
+              attrValue += a.price;
+              var day = s.days === 1 || attrCount === 1 ? 1 : (s.visitDays || {})[a.key];
+              if (!(day >= 1 && day <= s.days)) pending = "관광지별 방문일을 골라주세요";
+              var fee = a.key === "umeda" && s.umedaTime === "late" ? 1800 : 0;
+              visits.push({ day: day, value: a.price - fee });
             });
+            if (s.attr.umeda && s.umedaTime !== "early" && s.umedaTime !== "late") pending = "우메다 입장 시간을 골라주세요";
+          }
+          if (s.city === "fukuoka" && s.trainTrips > 1) {
+            for (var i = 0; i < s.trainTrips; i++) {
+              var date = s.days === 1 ? 1 : (s.trainDays || [])[i];
+              if (!(date >= 1 && date <= s.days)) pending = "근교 기차 왕복일을 골라주세요";
+              trips.push({ day: date, value: JR_TRIP });
+            }
           }
 
           var jrValue = (s.city === "fukuoka") ? s.trainTrips * JR_TRIP : 0;
@@ -934,25 +1026,13 @@
           }
 
           if (s.city === "tokyo") {
-            var cov = Math.min(s.days, 3);
-            var ticket = [0, 1000, 1500, 2000][cov];
-            var ticketName = (cov === 1 ? "24시간" : cov === 2 ? "48시간" : "72시간");
+            var bundle = tokyoBundle(s.days, cardPerDay, s.metroOnly);
             add({
               key: "subway",
-              name: "Tokyo Subway Ticket " + ticketName + "권",
-              desc: cov < s.days
-                ? "처음 " + cov + "일 패스 + 남은 " + (s.days - cov) + "일은 교통카드"
-                : "도쿄 메트로·도에이 전 노선 무제한",
-              cost: ticket + (s.days - cov) * cardPerDay
+              name: s.metroOnly ? "도쿄 메트로 조합" : "Tokyo Subway Ticket",
+              desc: bundle.parts.join(" + ") + " · 하루를 24시간으로 가정한 비교예요.",
+              cost: bundle.cost
             });
-            if (s.metroOnly) {
-              add({
-                key: "metro24",
-                name: s.days === 1 ? "도쿄 메트로 24시간권" : "도쿄 메트로 24시간권 × " + s.days + "일",
-                desc: "메트로 노선만 탈 때 · 도에이·JR은 따로 내요 · 하루 ¥700",
-                cost: s.days * 700
-              });
-            }
             add({
               key: "card",
               name: "스이카·PASMO 교통카드만",
@@ -962,29 +1042,34 @@
           }
 
           if (s.city === "osaka") {
-            add({
-              key: "ap1",
-              name: "오사카 주유패스 1일권",
-              desc: attrCount > 0
-                ? "관광지 " + attrCount + "곳 무료 + 1일 교통" + (s.days > 1 ? " (나머지 " + (s.days - 1) + "일은 교통카드)" : "")
-                : "관광지 선택 없음 · 1일 교통만",
-              cost: 3500 + (s.days - 1) * cardPerDay
-            });
-            if (s.days >= 2) {
-              add({
-                key: "ap2",
-                name: "오사카 주유패스 2일권",
-                desc: "연속 2일 · 관광지 " + attrCount + "곳 무료" + (s.days > 2 ? " + 남은 " + (s.days - 2) + "일은 교통카드" : ""),
-                cost: 5000 + (s.days - 2) * cardPerDay
+            if (!pending && attrCount > 0) {
+              [1, 2].forEach(function (length) {
+                if (length > s.days) return;
+                var win = bestWindow(s.days, length, visits);
+                var unpaid = attrValue - win.value;
+                var when = attrCount === 1 && s.days > 1 ? "방문일 포함" : dayLabel(win, length);
+                add({
+                  key: "ap" + length,
+                  name: "오사카 주유패스 " + length + "일권",
+                  desc: when + " · " + win.covered + "곳에 혜택 적용" + (unpaid ? " · 별도 입장료 " + yen(unpaid) : "")
+                    + (s.days > length ? " · 나머지 " + (s.days - length) + "일 교통카드" : ""),
+                  cost: (length === 1 ? 3500 : 5000) + (s.days - length) * cardPerDay,
+                  entry: unpaid
+                });
               });
+              // Without exact times, only count arrival-day visits for the 28h airport edition.
+              if (s.airport && s.airportFrom === "kix" && (s.days === 1 || attrCount > 1)) {
+                var covered = visits.reduce(function (sum, v) { return sum + (v.day === 1 ? v.value : 0); }, 0);
+                add({
+                  key: "ap28",
+                  name: "오사카 주유패스 28시간권",
+                  desc: "간사이공항에서 시작 · 난카이 편도 운임 ¥970 반영 · 첫날 방문만 적용한 추정액",
+                  cost: 5300 + (s.days - 1) * cardPerDay,
+                  entry: attrValue - covered,
+                  airSave: 970
+                });
+              }
             }
-            add({
-              key: "ap28",
-              name: "오사카 주유패스 28시간권",
-              desc: "간사이공항판 · 난바행 난카이 1회 포함(공항급행 ¥970 상당) · 관광지 " + attrCount + "곳 무료" + (s.days > 1 ? " (나머지 " + (s.days - 1) + "일은 교통카드)" : ""),
-              cost: 5300 + (s.days - 1) * cardPerDay,
-              airSave: (s.airport && s.city === "osaka" && s.airportFrom === "kix") ? 970 : 0
-            });
             add({
               key: "eco",
               name: "엔조이 에코 카드 × " + s.days + "일",
@@ -1005,7 +1090,7 @@
             add({
               key: "kyoto1day",
               name: s.days === 1 ? "교토 지하철·버스 1일권" : "교토 지하철·버스 1일권 × " + s.days + "일",
-              desc: "교토시 버스·지하철 전 노선 무제한 · 공항 이동은 하루카 따로",
+              desc: "교토시 버스·지하철 전 노선 무제한 · 공항 이동 별도",
               cost: s.days * 1100
             });
             add({
@@ -1025,22 +1110,22 @@
               jr: jrValue,
               coversAirport: s.airportFrom === "fukuoka"
             });
-            if (s.trainTrips > 0 && s.days >= 3) {
-              add({
-                key: "subjr3",
-                name: "지하철 1일권 + JR 북큐슈 3일권",
-                desc: "근교 왕복 " + s.trainTrips + "회를 JR 패스로 · ¥15,000",
-                cost: s.days * 640 + 15000,
-                coversAirport: s.airportFrom === "fukuoka"
-              });
-            }
-            if (s.trainTrips > 0 && s.days >= 5) {
-              add({
-                key: "subjr5",
-                name: "지하철 1일권 + JR 북큐슈 5일권",
-                desc: "근교 왕복 " + s.trainTrips + "회를 JR 패스로 · ¥17,000",
-                cost: s.days * 640 + 17000,
-                coversAirport: s.airportFrom === "fukuoka"
+            if (trips.length > 1 && !pending) {
+              [3, 5].forEach(function (length) {
+                if (length === 5 && s.days <= 3) return;
+                var win = bestWindow(s.days, length, trips);
+                var extra = s.trainTrips - win.covered;
+                var passCost = length === 3 ? 15000 : 17000;
+                var useSubway = s.days * 640 + (s.airportFrom === "fukuoka" ? 0 : air) <= cardTransit + air;
+                add({
+                  key: "jr" + length,
+                  name: (useSubway ? "지하철 1일권" : "교통카드") + " + JR 북큐슈 " + length + "일권",
+                  desc: dayLabel(win, length) + " 연속 사용 · 왕복 " + win.covered + "회 포함"
+                    + (extra ? " · 별도 왕복 " + extra + "회 " + yen(extra * JR_TRIP) : ""),
+                  cost: useSubway ? s.days * 640 : cardTransit,
+                  jr: passCost + extra * JR_TRIP,
+                  coversAirport: useSubway && s.airportFrom === "fukuoka"
+                });
               });
             }
             add({
@@ -1066,7 +1151,7 @@
             delta: delta,
             unit: unit,
             air: air,
-            attrCount: attrCount
+            attrCount: attrCount, pending: pending
           };
         }
 
@@ -1074,6 +1159,9 @@
         function verdict(r) {
           var d = r.delta;
           var best = r.bestPass;
+          if (r.pending) return {
+            cls: "idle", pill: "일정 확인 필요", label: "차액", msg: r.pending, bubble: r.pending
+          };
           if (state.city === "osaka" && r.attrCount === 0) {
             return {
               cls: "idle",
@@ -1088,7 +1176,7 @@
               cls: "ok",
               pill: "패스가 이득이에요",
               label: "패스로 아끼는 돈",
-              msg: CITY_NAME[state.city] + "는 <strong>" + best.name + "</strong>이 제일 싸요. 교통카드로 다니는 것보다 약 <strong>" + won(d) + "</strong> (" + yen(d) + ") 아껴요.",
+              msg: CITY_NAME[state.city] + "에서 비교한 조합 중 <strong>" + best.name + "</strong>이 제일 싸요. 교통카드로 다니는 것보다 약 <strong>" + won(d) + "</strong> (" + yen(d) + ") 아껴요.",
               bubble: "패스가 약 " + won(d) + " 이득이에요!"
             };
           }
@@ -1097,16 +1185,16 @@
               cls: "warn",
               pill: "교통카드가 나아요",
               label: "패스로 더 내는 돈",
-              msg: "이 일정은 패스 사면 손해예요. 그냥 <strong>교통카드로 찍고 다니세요</strong>. 패스를 끊으면 약 <strong>" + won(-d) + "</strong> (" + yen(-d) + ") 더 들어요.",
+              msg: "비교한 패스 조합보다 <strong>교통카드</strong>가 저렴해요. 패스 조합은 약 <strong>" + won(-d) + "</strong> (" + yen(-d) + ") 더 들어요.",
               bubble: "이 일정은 교통카드가 나아요!"
             };
           }
           return {
             cls: "idle",
-            pill: "거의 본전이에요",
+            pill: d < 0 ? "교통카드가 조금 저렴해요" : d > 0 ? "패스가 조금 저렴해요" : "비용이 같아요",
             label: "차액",
-            msg: "패스와 교통카드가 " + (d > 0 ? yen(d) + " 차이로 패스가 조금 싸요" : d < 0 ? yen(-d) + " 차이로 패스가 조금 비싸요" : "딱 같아요") + ". 이 정도면 본전이라 굳이 패스를 고를 이유는 없어요. 교통카드로 다니셔도 돼요.",
-            bubble: "거의 본전이에요!"
+            msg: d === 0 ? "패스와 교통카드의 예상 비용이 같아요." : (d < 0 ? "교통카드가 " : "패스가 ") + yen(Math.abs(d)) + " 저렴해요. 작은 차이라 실제 이용 구간에 따라 달라질 수 있어요.",
+            bubble: d === 0 ? "비용이 같아요!" : (d < 0 ? "교통카드가 " : "패스가 ") + yen(Math.abs(d)) + " 저렴해요!"
           };
         }
 
@@ -1127,13 +1215,13 @@
         var PRE = {
           tokyo: [
             "Tokyo Subway Ticket은 해외 방문자용이에요. 일본에서 살 때는 여권으로 확인해요. (<a href=\"https://www.tokyometro.jp/ticket/value/travel/pdf/info_ticket_en.pdf\" target=\"_blank\" rel=\"noopener\">공식 안내</a>)",
-            "시간은 종이권이 처음 개찰을 지날 때부터, IC권은 산 시각부터 흘러요. 24·48·72시간이에요.",
+            "24·48·72시간권을 1·2·3일로 보고 순차 사용을 가정해요. 실제 사용 시작 시각과 이용 조건을 확인하세요.",
             "도쿄 메트로와 도에이 노선만 돼요. JR·사철은 따로 내야 해요."
           ],
           kyoto: [
             "교토에는 공항이 없어요. 간사이공항으로 와서 하루카(지정석 ¥3,590 · 자유석 ¥3,060 · 외국 여권 편도권 ¥2,700)로 교토역까지 약 75~80분이에요.",
             "교토 지하철·버스 1일권은 ¥1,100이에요. 버스·지하철 전 노선을 하루 종일 탈 수 있어요.",
-            "하루카는 교토역까지 직행이에요. 고베·이타미공항으로 오면 교토 직행이 없어 간사이공항으로 오는 게 편해요."
+            "이타미공항에서 교토역까지는 직행 리무진버스가 있어요. 성인 편도 ¥1,500이에요."
           ],
           osaka: [
             "주유패스는 산 날부터 3개월 안에 사용을 시작해야 해요.",
@@ -1141,7 +1229,7 @@
             "시설마다 1회만 들어가요. 못 써도 환불이 안 돼요."
           ],
           fukuoka: [
-            "JR 규슈 레일패스는 단기 체류 외국 여권으로만 살 수 있어요.",
+            "JR 규슈 레일패스는 단기 체류 외국 여권으로만 살 수 있어요. 3일권·5일권은 연속해서 사용해야 해요.",
             "지하철 1일권 ¥640은 공항선까지 포함이에요. 하카타↔공항 편도는 ¥260이에요.",
             "근교 기차 왕복은 약 ¥11,000(자유석)으로 봤어요. 지정석이면 더 비싸요."
           ]
@@ -1150,22 +1238,27 @@
         function tipsFor(r) {
           var t = [];
           if (state.city === "tokyo") {
-            t.push("나리타에서 바로 지하철을 탄다면 ‘스카이라이너 & Tokyo Subway Ticket’ 세트가 따로 사는 것보다 싸요.");
+            if (r.best.key === "subway") t.push(r.best.desc);
+            if (state.airport && state.airportFrom === "narita") t.push("나리타에서 바로 지하철을 탄다면 ‘스카이라이너 & Tokyo Subway Ticket’ 세트가 따로 사는 것보다 싸요.");
             t.push("Tokyo Subway Ticket은 메트로·도에이만 돼요. JR 야마노테선은 따로 내야 해요.");
             if (state.metroOnly) t.push("메트로 24시간권은 도에이·JR이 안 돼요. 아사쿠사·신주쿠·오에도선(도에이)을 타면 따로 내야 해요.");
             t.push("하루 2회 이하로 타면 스이카가 나아요. 위 횟수를 낮춰서 확인해 보세요.");
           } else if (state.city === "kyoto") {
-            t.push("교토에는 공항이 없어요. 간사이공항 하루카가 기본이에요.");
-            if (state.airportFrom === "kobe" || state.airportFrom === "itami") t.push("고베·이타미공항에서 교토까지 직행이 없어요. 간사이공항으로 오는 게 편해요.");
-            t.push("교토 지하철·버스 1일권 ¥1,100은 버스·지하철 전 노선이에요. 하루 5회 이상 타면 본전이에요.");
+            if (state.airport) t.push(airInfo(state).note);
+            t.push("교토 지하철·버스 1일권은 ¥1,100이에요. 실제 타는 노선의 운임을 확인해 주세요.");
           } else if (state.city === "osaka") {
-            if (state.attr.umeda) t.push("우메다 스카이빌딩은 주유패스로 15시까지만 무료예요. 야경 보러 갈 거면 입장료를 따로 내야 해요.");
+            if (state.attr.umeda) t.push("우메다 스카이빌딩은 주유패스로 15시까지만 무료예요. 이후에는 10% 할인으로 ¥1,800을 내요.");
+            if (state.umedaTime === "late" && state.attr.umeda && !r.pending) {
+              var ap1 = r.plans.find(function (p) { return p.key === "ap1"; });
+              t.push("입장료를 포함하면 주유패스 1일권 조합은 " + yen(ap1.total) + ", 교통카드는 " + yen(r.baseline.total) + "이에요.");
+            }
             if (state.attr.cruise) t.push("도톤보리 리버크루즈는 당일 현장에서 시간 지정 승선권으로 바꿔야 해요. 저녁 배는 일찍 마감돼요.");
-            if (state.airport) t.push("공항 도착 당일부터 바로 움직인다면 28시간권(¥5,300, 난바행 공항열차 1회 포함)도 비교해 보세요.");
+            if (state.airport && state.airportFrom === "kix") t.push("공항 도착 당일부터 바로 움직인다면 28시간권(¥5,300, 난바행 공항열차 1회 포함)도 비교해 보세요.");
             if (r.attrCount === 0) t.push("관광지를 하나도 안 고르면 주유패스는 거의 항상 손해예요. 교통만 비교하면 돼요.");
             if (state.airportFrom === "kobe") t.push("고베공항으로 오면 공항 왕복이 ¥1,520이라 간사이공항(¥3,340)보다 ¥1,820 싸요.");
           } else {
-            t.push("JR 북큐슈 3일권 ¥15,000은 하카타↔유후인 왕복(약 ¥11,000)을 두 번 가까이 타야 본전이에요.");
+            if (!r.pending && /^jr/.test(r.best.key)) t.push(r.best.desc);
+            t.push("JR 북큐슈 패스는 연속 3일 또는 5일만 유효해요. 왕복마다 하루 안에 다녀오는 일정으로 비교해요.");
             t.push("지하철 1일권 ¥640은 공항선까지 커버해요. 공항 오가는 날에 특히 이득이에요.");
             t.push("JR 규슈 레일패스는 외국 여권(단기 체류)만 살 수 있어요.");
           }
@@ -1179,36 +1272,38 @@
         }
         var _synced = false;
         function paint() {
+          syncSchedule();
           var r = calc();
           var v = verdict(r);
+          var waiting = !!r.pending || (state.city === "osaka" && r.attrCount === 0);
 
           $("statusPill").className = "status " + v.cls;
           $("statusPill").textContent = v.pill;
           $("bigLabel").textContent = v.label;
           $("condNote").textContent = CITY_NAME[state.city] + " · " + state.days + "일 · 하루 " + state.rides + "회 기준";
-          if (state.city === "osaka" && r.attrCount === 0) {
+          if (waiting) {
             $("bigNum").textContent = "–";
-            $("bigYen").textContent = "관광지를 고르면 계산해요";
+            $("bigYen").textContent = r.pending ? "추가 선택 필요" : "관광지를 고르면 계산해요";
           } else {
             $("bigNum").textContent = won(Math.abs(r.delta));
             $("bigYen").textContent = "약 " + yen(Math.abs(r.delta));
           }
           $("statusMsg").innerHTML = v.msg;
-          $("breakEven").innerHTML = (state.city === "osaka" && r.attrCount === 0)
+          $("breakEven").innerHTML = waiting
             ? "" : breakEven();
           $("osakaHint").className = (state.city === "osaka" && r.attrCount === 0) ? "need-pick" : "hint";
           $("osakaHint").textContent = (state.city === "osaka" && r.attrCount === 0) ? "관광지 체크박스에서 갈 곳을 골라주세요." : "관광지 " + r.attrCount + "곳 선택했어요.";
-          var pickLine = (state.city === "osaka" && r.attrCount === 0)
+          var pickLine = r.pending || ((state.city === "osaka" && r.attrCount === 0)
             ? "관광지 체크박스에서 갈 곳을 골라주세요."
-            : "";
+            : "");
           if (pickLine) $("breakEven").innerHTML = '<span class="need-pick" style="display:block">' + pickLine + '</span>';
 
           var sm = $("stickyMain");
           sm.className = "s-main " + v.cls;
-          sm.innerHTML = (state.city === "osaka" && r.attrCount === 0) ? "관광지를 골라주세요"
+          sm.innerHTML = r.pending ? "일정 확인 필요" : (state.city === "osaka" && r.attrCount === 0) ? "관광지를 골라주세요"
             : v.cls === "ok" ? "패스로 <b>" + yen(Math.abs(r.delta)) + "</b> 절약"
             : v.cls === "warn" ? "교통카드가 <b>" + yen(Math.abs(r.delta)) + "</b> 절약"
-            : "거의 본전이에요";
+            : v.bubble;
           $("bubble").textContent = v.bubble;
 
           $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + barName(r.bestPass.name) + (r.bestPass.entry ? " + 입장료" : "") + "</small>";
@@ -1217,28 +1312,29 @@
           $("barPass").style.width = Math.max(24, Math.round(r.bestPass.total / barMax * 100)) + "%";
           $("barCard").style.width = Math.max(24, Math.round(r.baseline.total / barMax * 100)) + "%";
           $("nekoFace").setAttribute("href", v.cls === "warn" ? "#neko-warn" : "#neko-ok");
-          var needPick = state.city === "osaka" && r.attrCount === 0;
+          var needPick = waiting;
           $("emptyGuide").hidden = !needPick;
+          $("emptyMsg").textContent = r.pending || "갈 곳을 고르면 바로 계산해 줄게요!";
           $("resChips").hidden = needPick;
           all(".bar-row").forEach(function (el) { el.hidden = needPick; });
           if (needPick) $("moreDetails").open = true;
 
           $("airNote").textContent = state.airport
-            ? airInfo(state).label + " " + yen(r.air) + " 포함 · " + airInfo(state).note + (crossRegion(state) ? " 선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요." : "")
+            ? airInfo(state).excluded ? airInfo(state).note : airInfo(state).label + " " + yen(r.air) + " 포함 · " + airInfo(state).note + (crossRegion(state) ? " 선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요." : "")
             : "공항↔시내 이동은 빼고 시내 교통만 비교했어요.";
 
           $("bigNum").className = "n " + v.cls;
           var CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
           var c1 = v.cls === "ok" ? '<span class="chip ok">' + CK + r.bestPass.name + ' 추천</span>'
             : v.cls === "warn" ? '<span class="chip warn">교통카드로 다니는 게 나아요</span>'
-            : '<span class="chip">거의 본전이에요</span>';
+            : '<span class="chip">' + v.pill + '</span>';
           var be = $("breakEven").textContent;
           var mm = be.match(/하루\s*(\d+)회 이상/);
           var c2 = (state.city === "osaka" && r.attrCount === 0) ? '<span class="chip pick">갈 곳을 고르면 계산해요 · 지금은 교통만 비교</span>' : "";
           $("resChips").innerHTML = c1 + c2;
 
-          $("planList").innerHTML = r.plans.map(function (p) {
-            var isBest = (p === r.best);
+          $("planList").innerHTML = r.pending ? "" : r.plans.map(function (p) {
+            var isBest = (!waiting && Math.abs(r.delta) > 100 && p === r.best);
             return '<div class="plan' + (isBest ? " is-best" : "") + '">'
               + '<div class="b"><div class="n">' + p.name
               + (isBest ? '<span class="badge">추천</span>' : "")
@@ -1247,14 +1343,74 @@
           }).join("");
 
           $("preList").innerHTML = PRE[state.city].map(function (x) { return "<li>" + x + "</li>"; }).join("");
-          $("liveLine").textContent = CITY_NAME[state.city] + " " + sm.textContent + ". " + $("breakEven").textContent;
+          $("liveLine").textContent = CITY_NAME[state.city] + " " + (r.pending || sm.textContent) + ". " + $("breakEven").textContent;
           $("tipList").innerHTML = tipsFor(r).map(function (x) { return "<li>" + x + "</li>"; }).join("");
 
-          $("airHint").textContent = airInfo(state).label + " " + yen(airInfo(state).round) + "으로 계산해요.";
+          var route = airInfo(state);
+          $("airHint").textContent = !state.airport ? "공항 이동비 미포함" : route.excluded ? route.note : route.label + " " + yen(route.round) + "으로 계산해요.";
           if (_synced) syncUrl(); _synced = true;
         }
 
         var fareCity = state.city;
+
+        function dayInput(key, name, selected) {
+          var options = '<option value="">일차 선택</option>';
+          for (var day = 1; day <= state.days; day++) {
+            options += '<option value="' + day + '"' + (selected === day ? " selected" : "") + '>' + day + '일차</option>';
+          }
+          return '<label>' + name + '<select data-schedule="' + key + '">' + options + '</select></label>';
+        }
+
+        function syncSchedule() {
+          var chosen = ATTR.filter(function (a) { return state.attr[a.key]; });
+          var visits = $("visitDays"), trains = $("trainDays");
+          var askDay = state.days > 1 && chosen.length > 1;
+          $("attractionWhen").hidden = !state.attr.umeda && !askDay;
+          $("umedaWhen").hidden = !state.attr.umeda;
+          $("umedaTime").value = state.umedaTime;
+          visits.hidden = !askDay;
+          trains.hidden = state.days <= 1 || state.trainTrips < 2;
+          $("trainNote").hidden = state.trainTrips < 2;
+          ATTR.forEach(function (a) {
+            if (state.visitDays[a.key] > state.days || !state.attr[a.key]) delete state.visitDays[a.key];
+          });
+          state.trainDays.length = state.trainTrips;
+          for (var i = 0; i < state.trainTrips; i++) {
+            if (state.trainDays[i] > state.days) state.trainDays[i] = 0;
+          }
+          // Do not replace focused selects on every repaint.
+          var visitKey = state.days + ":" + chosen.map(function (a) { return a.key; }).join(",");
+          if (visits.getAttribute("data-options") !== visitKey) {
+            visits.setAttribute("data-options", visitKey);
+            visits.innerHTML = !askDay ? "" : chosen.map(function (a) {
+              return dayInput(a.key, a.name, state.visitDays[a.key]);
+            }).join("");
+          }
+          var trainKey = state.days + ":" + state.trainTrips;
+          if (trains.getAttribute("data-options") !== trainKey) {
+            trains.setAttribute("data-options", trainKey);
+            var rows = "";
+            if (!trains.hidden) {
+              for (var n = 0; n < state.trainTrips; n++) rows += dayInput("jr" + n, (n + 1) + "번째 왕복", state.trainDays[n]);
+            }
+            trains.innerHTML = rows;
+          }
+        }
+
+        $("umedaTime").addEventListener("change", function () {
+          state.umedaTime = this.value;
+          paint();
+        });
+        function scheduleChanged(e) {
+          var key = e.target.getAttribute("data-schedule");
+          if (!key) return;
+          var date = Number(e.target.value);
+          if (key.slice(0, 2) === "jr") state.trainDays[Number(key.slice(2))] = date;
+          else state.visitDays[key] = date;
+          paint();
+        }
+        $("visitDays").addEventListener("change", scheduleChanged);
+        $("trainDays").addEventListener("change", scheduleChanged);
 
         function render() {
           all(".seg.city button").forEach(function (b) {
@@ -1291,7 +1447,7 @@
           $("osakaField").hidden = state.city !== "osaka";
           /* 공항 선택은 도시와 완전히 따로: 6개 공항을 항상 다 보여준다. */
           $("apField").hidden = false;
-          $("kyotoNote").hidden = state.city !== "kyoto";
+          $("kyotoNote").hidden = state.city !== "kyoto" || !state.airport;
           $("regionNote").hidden = !(state.airport && crossRegion(state));
           var AP_HINT = {
             kix: "한국에서 오는 직항은 대부분 간사이공항으로 와요. 교토 숙소면 하루카(¥3,590)로 가요.",
@@ -1302,6 +1458,10 @@
             fukuoka: "후쿠오카공항은 지하철로 하카타까지 5분이에요. 편도 ¥260, 왕복 ¥520이에요."
           };
           $("apHint").textContent = AP_HINT[state.airportFrom] || "";
+          if (state.city === "kyoto" && !crossRegion(state)) $("apHint").textContent = airInfo(state).note;
+          $("fare-kix").textContent = state.city === "kyoto" ? "교토역 하루카 왕복 ¥7,180" : "난바 라피트 왕복 ¥3,340";
+          $("fare-kobe").textContent = state.city === "kyoto" ? "교토 이동비 별도" : "오사카 왕복 ¥1,520";
+          $("fare-itami").textContent = state.city === "kyoto" ? "교토역 버스 왕복 ¥3,000" : "우메다 왕복 ¥880";
           all(".seg.ap button").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-ap") === state.airportFrom ? "true" : "false");
           });
@@ -1491,6 +1651,7 @@
           inp.addEventListener("change", function () {
             var k = inp.getAttribute("data-attr");
             state.attr[k] = inp.checked;
+            if (k === "umeda" && !inp.checked) state.umedaTime = "";
             inp.parentNode.classList.toggle("is-on", inp.checked);
             paint();
           });
