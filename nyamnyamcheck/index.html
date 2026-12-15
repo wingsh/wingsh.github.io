@@ -58,7 +58,7 @@
   <header class="topbar">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0E7A5F" stroke="#2F3B34" stroke-width="3.5"/><path d="M13 38 C13 25 21 19 32 19 C43 19 51 25 51 38 C51 47 43 52 32 52 C21 52 13 47 13 38Z" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round"/><path d="M24 21 Q28 13 32 19 Q36 13 40 21" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="35" r="2.8" fill="#2F3B34"/><circle cx="39" cy="35" r="2.8" fill="#2F3B34"/><path d="M27 41 Q32 50 37 41Z" fill="#FF8FA3" stroke="#2F3B34" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="brand-text"><span class="brand-first">냠</span>냠체크</span></a>
     <label class="search">
-      <input id="q" type="search" autocomplete="off" placeholder="식당 이름, 메뉴 검색" aria-label="식당 이름, 메뉴 검색">
+      <input id="q" type="search" autocomplete="off" placeholder="인물, 식당, 메뉴 검색" aria-label="인물, 식당, 메뉴 검색">
       <button class="search-clear" id="q-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </label>
     <div class="top-actions">
@@ -258,6 +258,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="search.js"></script>
 <script>
 "use strict";
 const ASSET_VERSION = "29";
@@ -267,7 +268,7 @@ const CREDITS_URL = "credits.html";
 const PAGE_SIZE = Infinity;
 
 const STR = {
-  searchPh: "식당 이름, 메뉴 검색",
+  searchPh: "인물, 식당, 메뉴 검색",
   allPeople: "전체",
   allRegions: "전체 지역",
   allCourses: "코스 선택",
@@ -358,7 +359,8 @@ const personRole = (p) => L(p, "role");
 const has = (v) => v != null && String(v).trim() !== "";
 /* Show a person only when data identifies one. */
 function cardMeta(p, person) {
-  return (person ? personName(person) + " · " : "") + p.region;
+  const credit = nyamSearch.credit(p, person, query);
+  return [person && personName(person), credit, p.region].filter(Boolean).join(" · ");
 }
 function detailSub(p, person) {
   const parts = [];
@@ -441,14 +443,7 @@ function filteredPlaces() {
     else if (filterStar) list = list.filter((p) => p.person === filterStar);
     if (filterRegion) list = list.filter((p) => p.region === filterRegion);
   }
-  if (query) {
-    const q = query.toLowerCase();
-    list = list.filter((p) =>
-      (p.name || "").toLowerCase().includes(q) ||
-      (p.name_en || "").toLowerCase().includes(q) ||
-      (p.menu || "").toLowerCase().includes(q) ||
-      (p.menu_en || "").toLowerCase().includes(q));
-  }
+  if (query) list = list.filter((p) => nyamSearch.matches(p, peopleById[p.person], query));
   if (sortByDistance && userLoc) {
     const withD = [], withoutD = [];
     list.forEach((p) => (placeDist(p) == null ? withoutD : withD).push(p));
