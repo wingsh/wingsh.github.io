@@ -147,4 +147,8 @@ test('policy accurately describes clean sharing, legacy request limits, and no r
   assert.match(privacy, /입국일·출국일·생년월일을 주소에 넣지 않습니다/);
   assert.match(privacy, /과거 망고체크 링크는 열기 전의 주소 요청에 그 값이 포함될 수 있습니다/);
   assert.match(privacy, /다른 도구에서는 여행 일수나 탑승 횟수/);
+  assert.match(privacy, /‘일정 링크 복사’를 누르면.*출발일, 숙소 이름, 직접 추가한 장소 이름/);
+  assert.match(privacy, /마지막 일정을 같은 브라우저에서 다시 열 수 있도록 기기에 자동 저장.*이 자동 저장 기능은 일정을 서버로 보내지 않으며/);
+  assert.match(privacy, /TourCheck creates an itinerary link when you choose to copy it/);
+  assert.match(privacy, /TourCheck automatically saves the last itinerary on your device/);
 });

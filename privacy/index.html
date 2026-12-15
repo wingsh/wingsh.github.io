@@ -119,12 +119,13 @@
       </section>
 
       <section class="card" aria-labelledby="s1">
-        <h2 id="s1"><span class="n">1</span>수집하지 않는 정보</h2>
+        <h2 id="s1"><span class="n">1</span>입력값과 공유 링크</h2>
         <ul>
           <li><b>망고체크</b>는 입국일·출국일·생년월일을 주소에 넣지 않습니다. 링크 복사 버튼도 입력값 대신 망고체크의 기본 주소만 복사합니다.</li>
           <li>이미 입력값이 든 과거 망고체크 링크는 열기 전의 주소 요청에 그 값이 포함될 수 있습니다. 페이지가 열리면 그 항목은 현재 주소에서 제거하고 다시 입력칸으로 불러오지 않습니다. 과거 링크는 다시 공유하지 마세요.</li>
-          <li>다른 도구에서는 여행 일수나 탑승 횟수 등 개인을 식별하지 않는 계산 조건이 공유 주소에 포함될 수 있습니다.</li>
-          <li>이름·여권번호·예약번호 같은 정보는 <b>입력받지 않습니다.</b> 화면에서도 입력하지 않도록 안내하고 있습니다.</li>
+          <li><b>네코체크</b> 등 다른 도구에서는 여행 일수나 탑승 횟수 같은 계산 조건이 공유 주소에 포함될 수 있습니다.</li>
+          <li><b>투어체크</b>에서 ‘일정 링크 복사’를 누르면 일정 설정이 담긴 링크가 만들어집니다. 입력한 경우 출발일, 숙소 이름, 직접 추가한 장소 이름 등도 링크에 포함될 수 있으며, 링크를 받은 사람이 그 내용을 볼 수 있습니다.</li>
+          <li>이름·여권번호·예약번호는 입력에 필요하지 않습니다. 숙소·장소 이름처럼 자유롭게 적을 수 있는 칸에도 이런 개인정보를 적지 마세요. 공유 링크를 외부 메신저나 게시판에 올리면 해당 서비스의 개인정보처리방침이 적용됩니다.</li>
           <li>회원가입·로그인 기능이 없고, 광고 목적 외의 방문자 추적 도구(자체 분석 스크립트)를 두지 않습니다.</li>
         </ul>
         <p class="note">냠냠체크의 ‘내 위치’ 버튼을 누르면 브라우저가 위치 권한을 물어봅니다. 허용하셔도 좌표는 기기 안에서 ‘가까운 순’ 정렬에만 쓰이고 전송되지 않으며, 권한은 브라우저 설정에서 언제든 끌 수 있습니다.</p>
@@ -134,7 +135,8 @@
         <h2 id="s2"><span class="n">2</span>브라우저에 남는 값(쿠키·로컬 저장소)</h2>
         <ul>
           <li>사이트가 직접 만드는 <b>로그인·식별 쿠키는 없습니다.</b></li>
-          <li>편의 기능을 위해 브라우저 저장소(localStorage)에 <b>화면 설정</b>(예: 냠냠체크 목록 접기 상태, 성지순례 방문 체크)만 남습니다. 이 값은 기기에만 있고 저희에게 오지 않습니다.</li>
+          <li>일부 도구는 목록 접기 상태나 방문 체크 같은 <b>화면 설정</b>을 브라우저 저장소(localStorage)에 남깁니다.</li>
+          <li><b>투어체크</b>는 마지막 일정을 같은 브라우저에서 다시 열 수 있도록 기기에 자동 저장합니다. 입력한 출발일·숙소 이름·직접 추가한 장소 이름 등이 포함될 수 있습니다. 이 자동 저장 기능은 일정을 서버로 보내지 않으며, 저장 내용은 브라우저에서 사이트 데이터를 지우면 삭제됩니다.</li>
           <li>광고·지도·글꼴 같은 외부 서비스가 아래 3·4·5항의 범위에서 자체 쿠키를 쓸 수 있습니다.</li>
         </ul>
       </section>
@@ -186,10 +188,10 @@
 
       <section class="card en" aria-labelledby="sen">
         <h2 id="sen" class="display">Privacy Policy — English summary</h2>
-        <p>MangoCheck (망고체크, including NekoCheck and NyamNyamCheck) is a set of free travel and local guides that run entirely in your browser.</p>
+        <p>The Check Series includes MangoCheck, NekoCheck, TourCheck and NyamNyamCheck. The tools process your inputs in your browser.</p>
         <ul>
-          <li><b>What we do not collect.</b> MangoCheck processes arrival and departure dates and a child’s date of birth in your browser. It does not put those inputs in the address, copied link or browser storage. If you open an older link that already includes such inputs, the original request can include them. The page then removes those parameters from the address without restoring them into the form. Do not share older links. Other tools may include non-identifying settings such as trip length in share links. We have no accounts and do not ask for names or passport numbers. The “my location” button on NyamNyamCheck uses your browser’s location permission only to sort places by distance on your device; the coordinates are not transmitted.</li>
-          <li><b>Cookies and local storage.</b> We set no first-party tracking or login cookies. A few convenience settings (for example, whether the list panel is collapsed, or which places you checked off) are kept in your browser’s local storage and never reach us.</li>
+          <li><b>Inputs and share links.</b> MangoCheck processes arrival and departure dates and a child’s date of birth in your browser. It does not put those inputs in the address, copied link or browser storage. If you open an older link that already includes such inputs, the original request can include them. The page then removes those parameters from the address without restoring them into the form. Do not share older links. NekoCheck may include settings such as trip length and ride count in share links. TourCheck creates an itinerary link when you choose to copy it; it may include an optional departure date, accommodation names and custom place names. Anyone who receives the link can see those details. Do not enter personal information such as a person's name, passport number or booking reference in free-text fields. If you share a link on another service, that service’s privacy policy applies. The “my location” button on NyamNyamCheck uses your browser’s location permission only to sort places by distance on your device; the coordinates are not transmitted.</li>
+          <li><b>Cookies and local storage.</b> We set no first-party tracking or login cookies. Some tools keep preferences such as collapsed panels and checkmarks in your browser’s local storage. TourCheck automatically saves the last itinerary on your device so you can reopen it in the same browser. This draft may include an optional departure date, accommodation names and custom place names. The autosave does not send the itinerary to a server. You can remove it by clearing the site’s browser data.</li>
           <li><b>Advertising (Google AdSense).</b> This site displays ads through Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. You can opt out of personalized advertising in <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> or at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</li>
           <li><b>Affiliate disclosure.</b> As a Coupang Partners participant, we earn a commission from qualifying purchases made through some product links. Prices, shipping, and returns are governed by Coupang, and you pay the same price as on Coupang.</li>
           <li><b>Third-party services.</b> Maps are rendered with OpenStreetMap tiles and Leaflet; videos are embedded with YouTube’s privacy-enhanced mode; fonts are served by jsDelivr and Google Fonts. These providers may receive your IP address when their content is loaded. Links to official government, airline, and railway sites are subject to those sites’ own policies.</li>
