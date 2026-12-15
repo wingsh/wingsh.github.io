@@ -6,7 +6,7 @@ import {Script} from 'node:vm';
 
 const html = readFileSync(new URL('../nekocheck/index.html', import.meta.url), 'utf8');
 const source = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
-const script = new Script(source.replace(/\}\)\(\);\s*$/, 'globalThis.app = {state, stateQuery, calc}; })();'));
+const script = new Script(source.replace(/\}\)\(\);\s*$/, 'globalThis.app = {state, stateQuery, calc, paint, renderOsakaBooking}; })();'));
 
 // Exercise the page's real startup, handlers and rendered messages, without loading ads.
 function open(query = '') {
@@ -18,6 +18,7 @@ function open(query = '') {
       addEventListener(key, fn) { this.handlers[key] = fn; },
       getAttribute(key) { return this.attributes[key]; },
       setAttribute(key, value) { this.attributes[key] = value; },
+      removeAttribute(key) { delete this.attributes[key]; },
       get textContent() { return (this.innerHTML || '').replace(/<[^>]+>/g, ''); },
       set textContent(value) { this.innerHTML = value; },
       fire(key, value, field) {
@@ -157,5 +158,66 @@ test('Tokyo: all 336 day/ride/distance/metro settings agree with a separate shor
         assert.equal(page.calc({...page.state, days, rides, dist, metroOnly}).best.total, cost[days]);
       }
     }
+  }
+});
+
+const approvedKlookUrl = 'https://affiliate.klook.com/redirect?aid=148301&aff_adid=1652656&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F82312-amazing-pass-osaka';
+const richOsaka = 'c=osaka&x=castle,umeda,cruise,tsutenkaku&r=8&u=early';
+
+test('Osaka: a single disclosed booking link guides standard 1-day or 2-day selection', () => {
+  const [one, two] = [
+    open(osaka + '&u=early'),
+    open(richOsaka + '&d=2&ap=kix&a=0&v_castle=1&v_umeda=2&v_cruise=1&v_tsutenkaku=2')
+  ];
+  for (const [page, days] of [[one, 1], [two, 2]]) {
+    assert.equal(page.calc().best.key, 'ap' + days);
+    assert.equal(page.get('osakaBooking').hidden, false);
+    assert.equal(page.get('osakaBookingLink').getAttribute('href'), approvedKlookUrl);
+    assert.equal(page.get('osakaBookingLink').textContent, '클룩에서 [일반] ' + days + '일권 선택');
+    assert.match(page.get('osakaBookingHelp').textContent, /이타미공항판/);
+  }
+  assert.match(html, /제휴 링크 · 이 링크로 구매하면 수수료를 받을 수 있어요/);
+  assert.match(html, /id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.equal((html.match(/id="osakaBookingLink"/g) || []).length, 1);
+});
+
+test('Osaka booking: ineligible winning products, cities and incomplete inputs remain hidden', () => {
+  for (const [query, winner] of [
+    ['c=osaka&d=1&r=8&a=0&x=castle', 'eco'],
+    [osaka + '&u=late', 'card'],
+    [osaka, null],
+    [osaka + '&u=early&d=2', null],
+    ['c=osaka&d=1&r=8&a=0', null],
+    ['c=tokyo&d=7&r=8', 'subway'],
+    ['c=kyoto&d=7&r=8', 'kyoto1day'],
+    ['c=fukuoka&d=7&r=8', 'sub']
+  ]) {
+    const page = open(query);
+    if (winner) assert.equal(page.calc().best.key, winner, query);
+    assert.equal(page.get('osakaBooking').hidden, true, query);
+    assert.equal(page.get('osakaBookingLink').getAttribute('href'), undefined, query);
+  }
+});
+
+test('Osaka booking: rerender clears stale URL; delta 100, ties and empty config fail closed', () => {
+  const page = open(osaka + '&u=early');
+  const r = page.calc();
+  assert.equal(page.get('osakaBooking').hidden, false);
+  page.get('umedaTime').fire('change', 'late');
+  assert.equal(page.get('osakaBooking').hidden, true);
+  assert.equal(page.get('osakaBookingLink').getAttribute('href'), undefined);
+  page.get('umedaTime').fire('change', 'early');
+  assert.equal(page.get('osakaBooking').hidden, false);
+  page.state.city = 'tokyo';
+  page.paint();
+  assert.equal(page.get('osakaBookingLink').textContent, '');
+  for (const [result, url] of [
+    [{...r, delta: 100}, approvedKlookUrl], [{...r, delta: 0}, approvedKlookUrl],
+    [{...r, pending: '확인 필요'}, approvedKlookUrl],
+    [{...r, bestPass: {key: 'ap28'}}, approvedKlookUrl], [r, '']
+  ]) {
+    page.renderOsakaBooking(result, 'osaka', url);
+    assert.equal(page.get('osakaBooking').hidden, true);
+    assert.equal(page.get('osakaBookingLink').getAttribute('href'), undefined);
   }
 });

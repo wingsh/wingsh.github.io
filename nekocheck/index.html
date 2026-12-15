@@ -186,6 +186,17 @@
       .bar-fill.card { background: var(--pink); }
       .bar-fill small { font-weight: 500; color: var(--mut); margin-left: 6px; font-size: 12px; }
       .break-even { font-size: 14px; margin: 10px 0 0; }
+      .osaka-booking {
+        margin-top: 12px; padding: 12px; border: 2px solid var(--ink); border-radius: 14px; background: #fff;
+      }
+      .osaka-booking p { margin: 0 0 8px; font-size: 13px; color: var(--mut); }
+      .osaka-booking p:first-child { color: var(--ink); font-weight: 700; }
+      .osaka-booking a {
+        display: flex; align-items: center; justify-content: center; padding: 8px 10px; min-height: 44px;
+        border: 2px solid var(--ink); border-radius: 10px; background: var(--mint); color: var(--ink);
+        text-align: center; font-weight: 800;
+      }
+      .osaka-booking a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
       .neko-box {
         display: flex; gap: 12px; align-items: flex-start; background: #FFF1D6;
         border: 3px solid var(--ink); border-radius: 18px; padding: 10px 14px; margin-top: 14px;
@@ -517,6 +528,12 @@
             <div class="bar-track"><div class="bar-fill card" id="barCard"><span id="factCard">–</span></div></div>
           </div>
           <p class="break-even" id="breakEven"></p>
+          <aside class="osaka-booking" id="osakaBooking" aria-label="오사카 주유패스 제휴 링크" hidden>
+            <p>제휴 링크 · 이 링크로 구매하면 수수료를 받을 수 있어요.</p>
+            <p id="osakaBookingHelp"></p>
+            <a id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"
+              aria-describedby="osakaBookingHelp"></a>
+          </aside>
           <div class="neko-box">
             <svg viewBox="22 8 96 96" aria-hidden="true"><use id="nekoFace" href="#neko-ok"/></svg>
             <div>
@@ -1270,11 +1287,35 @@
           return n.replace("Tokyo Subway Ticket ", "도쿄 지하철 ").replace("오사카 주유패스 ", "주유패스 ")
             .replace("엔조이 에코 카드", "엔조이 에코").replace("지하철 1일권 + JR 북큐슈 ", "지하철+JR ").replace("도쿄 메트로 ", "메트로 ").replace(" × ", "×");
         }
+        // Public, owner-supplied tracking URL for Klook activity 82312 only.
+        // Both standard variants share a product page; do not add an unverified SKU or trip details.
+        var OSAKA_BOOKING_URL = "https://affiliate.klook.com/redirect?aid=148301&aff_adid=1652656&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F82312-amazing-pass-osaka";
+        var OSAKA_STANDARD_PASSES = { ap1: "1일권", ap2: "2일권" };
+
+        function renderOsakaBooking(r, city, href) {
+          var panel = $("osakaBooking"), link = $("osakaBookingLink"), help = $("osakaBookingHelp");
+          var days = r.bestPass.key === "ap1" || r.bestPass.key === "ap2"
+            ? OSAKA_STANDARD_PASSES[r.bestPass.key] : "";
+          var show = !!href && city === "osaka" && r.attrCount > 0 && !r.pending && r.delta > 100 && !!days;
+          panel.hidden = !show;
+          if (!show) {
+            link.removeAttribute("href");
+            link.textContent = "";
+            help.textContent = "";
+            return;
+          }
+          link.setAttribute("href", href);
+          link.textContent = "클룩에서 [일반] " + days + " 선택";
+          help.textContent = "상품 옵션에서 ‘오사카 주유패스 " + days
+            + "’을 선택하세요. 이타미공항판은 다른 상품이에요. 실제 판매가는 계산기와 다를 수 있어요.";
+        }
+
         var _synced = false;
         function paint() {
           syncSchedule();
           var r = calc();
           var v = verdict(r);
+          renderOsakaBooking(r, state.city, OSAKA_BOOKING_URL);
           var waiting = !!r.pending || (state.city === "osaka" && r.attrCount === 0);
 
           $("statusPill").className = "status " + v.cls;
