@@ -182,6 +182,10 @@ width: 30px; min-height: 30px; align-self: center; color: var(--muted); backgrou
 border: 2px solid rgba(59, 47, 74, .4); border-radius: 999px;
 }
 .stay-x:hover { color: var(--ink); border-color: var(--ink); background: var(--pink); }
+.stay-affiliate { margin-top: 4px; }
+.stay-affiliate a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--ink-2); font-size: 12px; font-weight: 700; text-underline-offset: 3px; }
+.stay-affiliate a:hover { color: var(--ink); }
+.stay-affiliate p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .day-lodge { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 2px 0 9px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .day-lodge > svg { width: 13px; height: 13px; flex: none; }
 .day-lodge .dl-name { color: var(--ink); font-weight: 800; }
@@ -1122,6 +1126,10 @@ crossorigin="anonymous"></script>
 </span>
 </button>
 <button type="button" class="stay-x" id="stayClear" aria-label="숙소 지정 초기화" title="숙소 초기화" hidden>✕</button>
+</div>
+<div class="stay-affiliate" id="stayAffiliate" hidden>
+<a href="https://www.trip.com/t/ZVOZE68rZX2" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="stayAffiliateDisclosure">오사카 숙소 가격 보기 · 트립닷컴 <span aria-hidden="true">↗</span></a>
+<p id="stayAffiliateDisclosure">제휴 링크로 예약하면 수수료를 받을 수 있어요.</p>
 </div>
 </div>
 <p class="setup-note" id="setupHint">스타일을 고르면 초안이 바로 나와요. 마음에 안 드는 칸만 눌러서 바꾸세요.</p>
@@ -2550,6 +2558,7 @@ $("stayBtnSub").textContent = state.perNight
 : (state.lodge ? "여행 내내 같은 숙소 · 눌러서 바꾸기" : "동네나 호텔을 골라 동선에 반영해요");
 btn.classList.toggle("is-set", set);
 $("stayClear").hidden = !set;
+$("stayAffiliate").hidden = state.city !== "osaka" || anyLodge();
 }
 function stayHit(a, h, q) {
 var hay = (h.n + " " + h.j + " " + (h.d || "") + " " + hoodLabel(a)).toLowerCase();
