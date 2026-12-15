@@ -380,6 +380,10 @@ background: var(--sky); border: 2px solid var(--ink); border-radius: 999px; colo
 padding: 5px 12px; min-height: 36px; font-size: 12px; font-weight: 800; box-shadow: var(--sh-sm);
 }
 .df-map:hover { background: var(--leaf); }
+.route-legs { flex-basis: 100%; min-width: 0; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.route-legs summary { width: fit-content; cursor: pointer; padding: 8px 0; }
+.route-legs a { display: block; color: inherit; padding: 8px 2px; overflow-wrap: anywhere; text-underline-offset: 3px; }
+@media print { .route-legs { display: none; } }
 .df-map svg { width: 12px; height: 12px; }
 .df-sum { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: auto; }
 
@@ -1187,7 +1191,7 @@ crossorigin="anonymous"></script>
 </div>
 <div class="rm-body" id="rmBody"></div>
 <div class="rm-foot">
-<span class="rm-tip">‘구글맵 동선 열기’를 누르면 그날 코스가 경유지로 한 번에 열립니다. 이동 수단은 전철 기준이에요.</span>
+<span class="rm-tip">구글맵 도보 동선은 긴 날에 나눠서 열려요. 대중교통은 각 구간의 출발지와 도착지를 확인하세요.</span>
 <button type="button" class="act" id="routePrintBtn">PDF로 저장</button>
 </div>
 </div>
@@ -1227,7 +1231,7 @@ crossorigin="anonymous"></script>
 <div>
 <div class="pc-label"><span class="pc-dot"></span>다른 도구 · 네코체크 (일본 교통패스 계산기)</div>
 <h2>이 일정, 교통패스가 이득일까요?</h2>
-<p id="passNote">일정을 짜다 보면 하루에 몇 번 움직이는지 감이 와요. 그 숫자를 네코체크에 넣으면 패스와 교통카드 중 뭐가 싼지 바로 나옵니다.</p>
+<p id="passNote">교통패스와 교통카드를 비교하기 전에 실제 탑승 횟수를 확인해 주세요.</p>
 </div>
 <div class="pc-act">
 <a class="go" id="passLink" href="/nekocheck/">네코체크에서 계산하기
@@ -1883,6 +1887,7 @@ var AIRPORTS = [
 ];
 var CITY_REGION = { tokyo: "kanto", osaka: "kansai", fukuoka: "kyushu" };
 var CITY_DEFAULT_AP = { tokyo: "nrt", osaka: "kix", fukuoka: "fuk" };
+var NEKO_AIRPORT = { nrt: "narita", hnd: "haneda", kix: "kix", itm: "itami", ukb: "kobe", fuk: "fukuoka" };
 function airport(v) { for (var i = 0; i < AIRPORTS.length; i++) if (AIRPORTS[i].v === v) return AIRPORTS[i]; return null; }
 
 /* ── 모노톤 미니 아이콘 (이모지 대신) ── */
@@ -1909,7 +1914,7 @@ search: isvg('<circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4 20 20"/>'
 };
 
 /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
-var state = { city: "tokyo", ap: "nrt", dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null, start: null };
+var state = { city: "tokyo", ap: "nrt", manualAirport: false, dur: 3, style: "first", weather: "sun", lodge: null, perNight: false, nights: [], plan: [], times: [], sel: null, area: 0, view: null, start: null };
 /* 일정 뽀개기 — 완료 체크는 이 기기에만 저장, 공유 링크에는 넣지 않는다 */
 var doneMap = {};
 var lastStamp = null;
@@ -1983,26 +1988,51 @@ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p
 function placeQuery(p) {
 return p.j + " " + CITIES[p.c].jp;
 }
-/* 그날 코스를 구글맵 다중 경유지로 열기 — 숙소가 있으면 호텔이 출발지·도착지 */
-function mapsDirUrl(row, di) {
-var stops = [];
-row.forEach(function (id) { var p = place(id); if (p) stops.push(p); });
-if (!stops.length) return "";
-var wires = stops.map(function (p) { return placeQuery(p); });
-var mL = (di === undefined || di === null) ? null : morningLodge(di);
-var eL = (di === undefined || di === null) ? null : eveningLodge(di);
-var origin, dest, way;
-if (mL && eL) { origin = lodgeQuery(mL); dest = lodgeQuery(eL); way = wires.slice(); }
-else if (mL) { origin = lodgeQuery(mL); dest = wires[wires.length - 1]; way = wires.slice(0, -1); }
-else if (eL) { origin = wires[0]; dest = lodgeQuery(eL); way = wires.slice(1); }
-else {
-if (wires.length < 2) return "";
-origin = wires[0]; dest = wires[wires.length - 1]; way = wires.slice(1, -1);
-}
-var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin) +
-"&destination=" + encodeURIComponent(dest) + "&travelmode=transit";
+/* 모바일 웹은 경유지 최대 3개, Maps URL은 최대 2,048자.
+   https://developers.google.com/maps/documentation/urls/get-started#directions
+   각 구간의 도착지를 다음 구간의 출발지로 써서 숙소와 모든 경유지를 유지한다. */
+function routeUrl(stops, mode) {
+var url = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(stops[0]) +
+"&destination=" + encodeURIComponent(stops[stops.length - 1]) + "&travelmode=" + mode;
+var way = stops.slice(1, -1);
 if (way.length) url += "&waypoints=" + way.map(function (q) { return encodeURIComponent(q); }).join("%7C");
 return url;
+}
+function mapsDirLinks(row, di, className) {
+var places = row.map(place).filter(Boolean);
+var stops = places.map(placeQuery);
+var names = places.map(function (p) { return p.n; });
+if (!stops.length) return "";
+var start = morningLodge(di), end = eveningLodge(di);
+if (start) { stops.unshift(lodgeQuery(start)); names.unshift("출발 숙소"); }
+if (end) { stops.push(lodgeQuery(end)); names.push("도착 숙소"); }
+if (stops.length < 2) return "";
+/* Google Maps 대중교통은 경유지를 무시하므로 구간별 링크를 따로 제공한다. */
+var multi = stops.length > 2;
+var mode = multi ? "walking" : "transit";
+var links = [];
+for (var first = 0; first < stops.length - 1;) {
+var last = Math.min(first + 4, stops.length - 1);
+var url = routeUrl(stops.slice(first, last + 1), mode);
+while (url.length > 2048 && last > first + 1) {
+last--;
+url = routeUrl(stops.slice(first, last + 1), mode);
+}
+links.push({ url: url, from: stops[first], to: stops[last] });
+first = last;
+}
+var overview = links.map(function (link, i) {
+var label = multi ? "구글맵 도보 동선" : "구글맵 대중교통";
+if (links.length > 1) label += " " + (i + 1) + "/" + links.length;
+return '<a class="' + className + '" href="' + esc(link.url) + '" target="_blank" rel="noopener" aria-label="' +
+esc(label + ": " + link.from + " → " + link.to + " (새 창)") + '">' + ICON.pin + label + " ↗</a>";
+}).join("");
+if (!multi) return overview;
+var legs = stops.slice(1).map(function (to, i) {
+return '<a href="' + esc(routeUrl([stops[i], to], "transit")) + '" target="_blank" rel="noopener">' +
+(i + 1) + ". " + esc(names[i]) + " → " + esc(names[i+1]) + " ↗</a>";
+});
+return overview + '<details class="route-legs"><summary>대중교통 ' + legs.length + '구간 보기</summary>' + legs.join("") + "</details>";
 }
 /* ── 시간 도우미 ─────────────────────── */
 function toMin(t) { return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10); }
@@ -2208,7 +2238,7 @@ var parts = String(tok).split(".");
 var a = parseInt(parts[0], 10);
 if (isNaN(a)) return null;
 if (parts[1] === "c") {
-var nm = (name || "").trim();
+var nm = (name || "").trim().slice(0, 40);
 return { a: a, h: null, n: nm || null };
 }
 if (parts[1] !== undefined && parts[1] !== "") {
@@ -2300,6 +2330,7 @@ return row.map(function (id) { return id || "x"; }).join(".");
 function shareURL() {
 var url = location.origin + location.pathname + "?c=" + state.city + "&ap=" + state.ap + "&d=" + state.dur + "&s=" + state.style + "&p=" + planParam();
 var t = timeParam();
+if (state.manualAirport) url += "&manualAp=1";
 if (state.weather === "rain") url += "&w=rain";
 if (state.perNight) {
 if (nightsFilled()) {
@@ -2373,6 +2404,7 @@ if (c && CITIES[c]) state.city = c;
 var ap = q.get("ap");
 if (ap && airport(ap)) state.ap = ap;
 else state.ap = CITY_DEFAULT_AP[state.city];
+state.manualAirport = !!(airport(ap) && (q.get("manualAp") === "1" || ap !== CITY_DEFAULT_AP[state.city]));
 var d = parseInt(q.get("d"), 10);
 if (d === 3 || d === 4 || d === 5) state.dur = d;
 var s = q.get("s");
@@ -2765,6 +2797,7 @@ function setCity(c) {
 if (!CITIES[c] || c === state.city) return;
 if (!confirmOverwrite()) { syncSegs(); return; }
 state.city = c;
+if (!state.manualAirport) state.ap = CITY_DEFAULT_AP[c];
 state.lodge = null;
 state.perNight = false;
 state.nights = [];
@@ -2982,7 +3015,7 @@ parts.push(slotHTML(di, si));
 });
 var fee = 0;
 row.forEach(function (id) { var pl = place(id); if (pl && typeof pl.pr === "number") fee += pl.pr; });
-var mapUrl = (count >= 2 || (count >= 1 && (morningLodge(di) || eveningLodge(di)))) ? mapsDirUrl(row, di) : "";
+var mapLinks = mapsDirLinks(row, di, "df-map");
 var areaTxt = names.length ? names.join(" → ") : (isCustom() ? "아직 비어 있어요" : "자유시간");
 var n = slotCount(di);
 var add = n >= MAX_SLOTS
@@ -3003,7 +3036,7 @@ html += '<article class="day' + (dayShown(di) ? " is-shown" : "") + '" data-day=
 dayLodgeHTML(di) +
 '<div class="slots">' + parts.join("") + "</div>" +
 '<div class="day-foot">' + add +
-(mapUrl ? '<a class="df-map" href="' + mapUrl + '" target="_blank" rel="noopener">' + ICON.pin + "구글맵 동선 열기 ↗</a>" : "") +
+mapLinks +
 (fee > 0 ? '<span class="df-fee">입장료 약 ' + fee.toLocaleString("ko-KR") + "엔 · 요금을 확인한 곳만, 식사·쇼핑 제외</span>" : "") +
 (count ? '<span class="df-sum">' + count + "곳 · " + esc(routeSummary(row).text) + "</span>" : "") +
 "</div>" +
@@ -3177,9 +3210,13 @@ var moveTxt = !total
 : perDay < 0.05
 ? "짠 일정은 하루 안에서 동네를 거의 옮기지 않아요."
 : "하루 평균 <b>" + (Math.round(perDay * 10) / 10) + "번</b> 동네를 옮겨요.";
-$("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " " + moveTxt;
 var rides = Math.max(3, Math.round(perDay) + 1);
-$("passLink").setAttribute("href", "/nekocheck/?c=" + state.city + "&ap=" + state.ap + "&d=" + state.dur + "&r=" + rides);
+var rideNote = total
+? "하루 <b>" + rides + "회</b>는 동네 이동으로 추정한 값이에요. 걷는 구간과 환승을 고려해 네코체크에서 실제 탑승 횟수로 바꿔 주세요."
+: "네코체크에서 실제 탑승 횟수를 입력해 주세요.";
+$("passNote").innerHTML = esc(CITIES[state.city].pass.note) + " " + moveTxt + "<br>" + rideNote;
+$("passLink").setAttribute("href", "/nekocheck/?c=" + state.city + "&ap=" + NEKO_AIRPORT[state.ap] + "&d=" + state.dur +
+(total ? "&r=" + rides : ""));
 var pc = $("placeCount");
 if (pc) pc.textContent = Object.keys(PLACES).length;
 var pt = $("printTitle");
@@ -3335,6 +3372,7 @@ html += '<div class="rd rd-slim">' +
 '<span class="rd-empty">' +
 (stops.length ? esc(stops[0].p.n) + " 한 곳 — " : "아직 비었어요 — ") +
 "두 곳 이상 고르면 동선이 그려져요.</span>" +
+mapsDirLinks(row, di, "rd-map") +
 "</div>";
 return;
 }
@@ -3354,7 +3392,7 @@ html += '<section class="rd">' +
 '<span class="rd-seq">' + seqHTML + "</span>" +
 '<span class="day-badge ' + sum.tone + '">' + ICON.pin + sum.text + "</span>" +
 (dayLodgeTxt(di) ? '<span class="rd-home">' + ICON.pin + esc(dayLodgeTxt(di)) + "</span>" : "") +
-'<a class="rd-map" href="' + mapsDirUrl(row, di) + '" target="_blank" rel="noopener">' + ICON.pin + "구글맵 동선 열기 ↗</a>" +
+mapsDirLinks(row, di, "rd-map") +
 "</div>" +
 '<ol class="rd-line">' +
 stops.map(function (s, i) {
@@ -3535,7 +3573,9 @@ var b = e.target.closest("button[data-city]");
 if (b) setCity(b.getAttribute("data-city"));
 });
 function setAirport(v) {
-if (!airport(v) || v === state.ap) return;
+if (!airport(v)) return;
+if (v === state.ap && state.manualAirport) return;
+state.manualAirport = true;
 state.ap = v;
 render();
 }

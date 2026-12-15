@@ -41,7 +41,7 @@
   <header class="topbar">
     <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0E7A5F" stroke="#2F3B34" stroke-width="3.5"/><path d="M13 38 C13 25 21 19 32 19 C43 19 51 25 51 38 C51 47 43 52 32 52 C21 52 13 47 13 38Z" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round"/><path d="M24 21 Q28 13 32 19 Q36 13 40 21" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="35" r="2.8" fill="#2F3B34"/><circle cx="39" cy="35" r="2.8" fill="#2F3B34"/><path d="M27 41 Q32 50 37 41Z" fill="#FF8FA3" stroke="#2F3B34" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="brand-text"><span class="brand-first">Nyamnyam</span> Check</span></a>
     <label class="search">
-      <input id="q" type="search" autocomplete="off" placeholder="Search restaurant or menu" aria-label="Search restaurant or menu">
+      <input id="q" type="search" autocomplete="off" placeholder="Search celebrity, restaurant or menu" aria-label="Search celebrity, restaurant or menu">
       <button class="search-clear" id="q-clear" type="button" aria-label="Clear search" hidden>✕</button>
     </label>
     <div class="top-actions">
@@ -82,6 +82,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../search.js"></script>
 <script>
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
@@ -94,7 +95,7 @@ const PAGE_SIZE = Infinity; /* Show all places at once (160 now) — no "more" p
 
 /* ===== I18N-EN-START ===== */
 const STR = {
-  searchPh: "Search restaurant or menu",
+  searchPh: "Search celebrity, restaurant or menu",
   allPeople: "All",
   allRegions: "All regions",
   allCourses: "Pick a course",
@@ -197,6 +198,8 @@ const has = (v) => v != null && String(v).trim() !== "";
 function cardMeta(p, person) {
   const parts = [];
   if (person) parts.push(personName(person));
+  const credit = nyamSearch.credit(p, person, query);
+  if (credit) parts.push(credit);
   parts.push(LANG === "en" ? regionEn(p.region) : p.region);
   return parts.join(" · ");
 }
@@ -283,14 +286,7 @@ function filteredPlaces() {
     else if (filterStar) list = list.filter((p) => p.person === filterStar);
     if (filterRegion) list = list.filter((p) => p.region === filterRegion);
   }
-  if (query) {
-    const q = query.toLowerCase();
-    list = list.filter((p) =>
-      (p.name || "").toLowerCase().includes(q) ||
-      (p.name_en || "").toLowerCase().includes(q) ||
-      (p.menu || "").toLowerCase().includes(q) ||
-      (p.menu_en || "").toLowerCase().includes(q));
-  }
+  if (query) list = list.filter((p) => nyamSearch.matches(p, peopleById[p.person], query));
   if (sortByDistance && userLoc) {
     const withD = [], withoutD = [];
     list.forEach((p) => (placeDist(p) == null ? withoutD : withD).push(p));
