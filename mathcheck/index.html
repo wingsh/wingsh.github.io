@@ -20,6 +20,15 @@
   <meta property="og:image:alt" content="젬링즈 수학 모험 — 학년별 진단과 맞춤 교재 추천" />
   <link rel="preload" as="image" imagesrcset="assets/gemlings/1-1-group-castle-rainbow-480w.webp 480w, assets/gemlings/2-1-group-castle-rainbow-768w.webp 768w, assets/gemlings/3-1-group-castle-rainbow-1080w.webp 1080w, assets/gemlings/4-1-group-castle-rainbow-1440w.webp 1440w, assets/gemlings/5-1-group-castle-rainbow-1920w.webp 1920w" imagesizes="(min-width: 1088px) 956px, calc(100vw - 84px)" fetchpriority="high" />
   <link rel="stylesheet" href="style.css?v=32" />
+  <style>
+    #newQuizActions[hidden] { display: none; }
+    #checkpointOption, #checkpointPrompt, #reportShare { margin-top: 12px; }
+    #checkpointOption { display: block; font-size: .9rem; }
+    #checkpointOption[hidden] { display: none; }
+    #checkpointOption input { margin-right: 4px; }
+    #reportShare summary { cursor: pointer; font-weight: 700; }
+    #sharePreview { margin: 8px 0; padding-inline-start: 22px; text-align: start; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -58,21 +67,27 @@
             <div class="field">
               <span class="field-label">수준 체크 · 학년 선택</span>
               <div class="grade-tabs" id="gradeTabs" role="radiogroup" aria-label="학년 선택">
-                <button type="button" class="grade-btn grade-btn-k7" data-grade="k7">7세</button>
-                <button type="button" class="grade-btn is-active" data-grade="1">1학년</button>
-                <button type="button" class="grade-btn" data-grade="2">2학년</button>
-                <button type="button" class="grade-btn" data-grade="3">3학년</button>
-                <button type="button" class="grade-btn" data-grade="4">4학년</button>
-                <button type="button" class="grade-btn" data-grade="5">5학년</button>
-                <button type="button" class="grade-btn" data-grade="6">6학년</button>
+                <button type="button" class="grade-btn grade-btn-k7" data-grade="k7" role="radio" aria-checked="false" tabindex="-1">7세</button>
+                <button type="button" class="grade-btn is-active" data-grade="1" role="radio" aria-checked="true" tabindex="0">1학년</button>
+                <button type="button" class="grade-btn" data-grade="2" role="radio" aria-checked="false" tabindex="-1">2학년</button>
+                <button type="button" class="grade-btn" data-grade="3" role="radio" aria-checked="false" tabindex="-1">3학년</button>
+                <button type="button" class="grade-btn" data-grade="4" role="radio" aria-checked="false" tabindex="-1">4학년</button>
+                <button type="button" class="grade-btn" data-grade="5" role="radio" aria-checked="false" tabindex="-1">5학년</button>
+                <button type="button" class="grade-btn" data-grade="6" role="radio" aria-checked="false" tabindex="-1">6학년</button>
               </div>
             </div>
             <p class="intro-note" id="introNote" hidden>부모님이 문제를 읽어주셔도 좋아요. 그림을 보고 답해도 괜찮아요.</p>
-            <div class="hero-actions">
+            <div id="checkpointPrompt" hidden>
+              <p id="checkpointSummary"></p>
+              <button type="button" class="btn-primary" id="btnContinueSaved">저장한 문제 이어서 풀기</button>
+              <button type="button" class="btn-secondary" id="btnDiscardSaved">기록 지우기</button>
+            </div>
+            <div class="hero-actions" id="newQuizActions">
               <input id="studentName" type="text" maxlength="20" placeholder="탐험가 이름 (선택)" aria-label="탐험가 이름 (선택)" autocomplete="off" />
               <button type="button" class="btn-primary btn-lg" id="btnStart">24문항 레벨 체크 시작하기</button>
             </div>
-            <span class="start-note">가입 없이 무료 · 결과는 이 기기에만 저장돼요</span>
+            <label id="checkpointOption"><input type="checkbox" id="saveQuizProgress" /> 이 기기에서 이어 풀기 (이름 없이 24시간 저장)</label>
+            <span class="start-note">가입 없이 무료 · 결과는 이 기기에 저장돼요. 공유는 선택이에요.</span>
           </div>
         </div>
 
@@ -129,7 +144,7 @@
       <!-- 2-1. 중간 쉬기 -->
       <section class="panel" id="panel-break" data-panel="break" hidden>
         <div class="card break-card">
-          <div class="speech-bubble" id="breakSpeech">잠깐 쉬어가요! 절반 넘게 풀었어요</div>
+          <h2 class="speech-bubble" id="breakSpeech">잠깐 쉬어가요! 절반 넘게 풀었어요</h2>
           <img id="breakMascotImg" class="cheer-img anim-float" alt="젬링즈 친구들" src="assets/gemlings/15-cheer.png" />
           <p class="break-line" id="breakLine">이제 절반 남았어요. 물 한 모금 마시고 이어가요.</p>
           <button type="button" class="btn-primary btn-lg" id="btnResume">이어서 풀기</button>
@@ -140,7 +155,7 @@
       <section class="panel" id="panel-levelresult" data-panel="levelresult" hidden>
         <div class="card stagepos-card">
           <p class="step-kicker">1 · 지금 위치</p>
-          <p class="stagepos-headline" id="stageHeadline">이번 체크에서는 초1 기초 다지기 단계예요</p>
+          <h2 class="stagepos-headline" id="stageHeadline">이번 체크에서는 초1 기초 다지기 단계예요</h2>
           <div class="stagepos-track" id="stageTrack" role="img" aria-label="이제 시작에서 아주 잘해요 사이 현재 위치">
             <div class="stagepos-fill" id="stageTrackFill"></div>
             <div class="stagepos-flag" id="stageFlag" aria-hidden="true">
@@ -243,7 +258,7 @@
             <p class="cheer-line">지금 쓰는 책을 알려주면, 젬링즈가 딱 맞는 다음 책을 찾아줄게요!</p>
           </div>
           <div class="section-head">
-            <h2>맞춤 교재 추천을 위한 3가지 질문</h2>
+            <h2 id="surveyTitle">맞춤 교재 추천을 위한 3가지 질문</h2>
             <span class="muted">지금 쓰는 책과 같은 책이 최선이면 '지금 책 이어 풀기'로 표시해 드려요</span>
           </div>
 
@@ -309,10 +324,20 @@
             <div class="pill-row final-meta" id="finalMetaBadge"></div>
             <h2 id="finalHeadline">민수 탐험가를 위한 맞춤 수학 처방</h2>
             <p class="lead" id="finalSummaryNote"></p>
-            <div class="share-box">
-              <input type="text" id="shareUrlInput" readonly aria-label="결과 공유 링크" />
-              <button type="button" class="btn-secondary" id="btnCopyShare">링크 복사</button>
-            </div>
+            <details id="reportShare">
+              <summary>결과 공유</summary>
+              <p class="muted">이름 없이 공유해요. 링크를 받은 사람은 아래 내용을 볼 수 있어요.</p>
+              <ul id="sharePreview"></ul>
+              <p class="muted">이름, 문항별 답안, 기록 날짜는 포함하지 않아요.</p>
+              <button type="button" class="btn-secondary" id="btnCreateShare">위 내용으로 링크 만들기</button>
+              <div id="shareLinkActions" hidden>
+                <div class="share-box">
+                  <input type="text" id="shareUrlInput" readonly aria-label="이름 없는 결과 공유 링크" />
+                  <button type="button" class="btn-secondary" id="btnCopyShare">링크 복사</button>
+                </div>
+                <p class="muted" id="shareStatus" role="status"></p>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -361,6 +386,8 @@
           <button type="button" class="btn-ghost" id="btnCloseHistory">닫기</button>
         </div>
         <div class="history-list" id="historyList"></div>
+        <button type="button" class="btn-secondary" id="btnDeleteHistory" hidden>이 기기의 진단 기록 모두 삭제</button>
+        <p id="historyStatus" class="muted" role="status"></p>
       </div>
     </div>
   </div>
@@ -368,6 +395,6 @@
   <script src="books.js?v=32"></script>
   <script src="rules.js?v=32"></script>
   <script src="gemlings.js?v=33"></script>
-  <script src="app.js?v=32"></script>
+  <script src="app-v34.js"></script>
 </body>
 </html>
