@@ -32,6 +32,9 @@
     }
     #checkpointOption[hidden] { display: none; }
     #checkpointOption input { margin-right: 4px; }
+    .save-warning:not(:empty) { margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff8e6; color: var(--ink); font-size: .86rem; }
+    #diagnosisSaveStatus:not(:empty) { position: sticky; top: 8px; z-index: 2; }
+    .save-warning:empty { margin: 0; }
     #reportShare summary { cursor: pointer; font-weight: 700; }
     #sharePreview { margin: 8px 0; padding-inline-start: 22px; text-align: start; }
   </style>
@@ -52,6 +55,7 @@
     </header>
 
     <main class="main-wrap" id="appMain">
+      <p id="diagnosisSaveStatus" class="save-warning" role="status"></p>
       <!-- 1. 인트로: 제목 → 단체사진 → 임팩트 한 줄 → 학년 선택·시작 -->
       <section class="panel" id="panel-intro" data-panel="intro">
         <div class="hero-card">
@@ -338,6 +342,7 @@
           <div class="final-copy">
             <div class="pill-row final-meta" id="finalMetaBadge"></div>
             <h2 id="finalHeadline">민수 탐험가를 위한 맞춤 수학 처방</h2>
+            <p class="save-warning" id="reportSaveStatus" role="status"></p>
             <p class="lead" id="finalSummaryNote"></p>
             <details id="reportShare" data-evidence-ui>
               <summary>결과 공유</summary>
@@ -410,6 +415,6 @@
   <script src="books.js?v=32"></script>
   <script src="rules.js?v=32"></script>
   <script src="gemlings.js?v=33"></script>
-  <script src="app-v37.js"></script>
+  <script src="app-v38.js"></script>
 </body>
 </html>
