@@ -574,6 +574,8 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  #worksheetSaveStatus:empty { margin: 0; }
+  #worksheetSaveStatus:not(:empty) { padding: 8px 12px; border-radius: 12px; background: #fff8e6; color: #312832; }
 </style>
 </head>
 <body>
@@ -658,6 +660,7 @@
       <img class="finish-chu" id="doneMascot" src="../assets/gemlings/16-badge.png" alt="젬링즈" />
       <p class="finish-title" id="doneTitle">Day 1 끝!</p>
       <p class="finish-next" id="doneNext"></p>
+      <p class="note" id="worksheetSaveStatus" role="status"></p>
       <button type="button" class="btn btn-primary finish-main" id="btnHome">오늘은 여기까지</button>
       <div class="finish-mini" id="doneMini">
         <button type="button" class="btn btn-ghost" id="btnNextDay">다음 날도 풀기</button>
@@ -760,7 +763,10 @@
       best: typeof prev.best === 'number' ? Math.max(prev.best, score) : score,
       at: new Date().toISOString().slice(0, 10)
     };
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch (e) {}
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(all));
+      return true;
+    } catch (e) { return false; }
   }
 
   function showView(name) {
@@ -1040,7 +1046,7 @@
       else wrong.push({ q: q, mine: mine, n: i + 1 });
     });
 
-    saveScore(day.day, score, items.length);
+    var saved = saveScore(day.day, score, items.length);
 
     var scores = loadScores();
     var allDone = DATA.days.every(function (d) { return !!scores[d.day]; });
@@ -1120,7 +1126,9 @@
     }
 
     setDetail(false);
+    $('worksheetSaveStatus').textContent = '';
     showView('done');
+    if (!saved) $('worksheetSaveStatus').textContent = '이 브라우저에 오늘 기록을 저장하지 못했어요. 지금은 점수와 풀이를 볼 수 있지만, 새로고침하면 오늘 기록은 남지 않아요.';
     window.scrollTo(0, 0);
   }
 
