@@ -22,8 +22,14 @@
   <link rel="stylesheet" href="style.css?v=32" />
   <style>
     #newQuizActions[hidden], [data-evidence-ui][hidden] { display: none; }
-    #checkpointOption, #checkpointPrompt, #reportShare { margin-top: 12px; }
+    #checkpointPrompt, #reportShare { margin-top: 12px; }
     #checkpointOption { display: block; font-size: .9rem; }
+    @media (min-width: 781px) {
+      #studentName { grid-row: span 2; align-self: end; }
+    }
+    @media (max-width: 340px) {
+      #panel-intro .hero-card { gap: 8px; }
+    }
     #checkpointOption[hidden] { display: none; }
     #checkpointOption input { margin-right: 4px; }
     #reportShare summary { cursor: pointer; font-weight: 700; }
@@ -32,7 +38,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
+    <header class="topbar" id="appHeader">
       <div class="brand" id="brandHome" role="button" tabindex="0">
         <img id="headerAvatar" class="brand-avatar" src="assets/gemlings/16-badge.png" alt="젬링즈" />
         <div>
@@ -45,7 +51,7 @@
       </div>
     </header>
 
-    <main class="main-wrap">
+    <main class="main-wrap" id="appMain">
       <!-- 1. 인트로: 제목 → 단체사진 → 임팩트 한 줄 → 학년 선택·시작 -->
       <section class="panel" id="panel-intro" data-panel="intro">
         <div class="hero-card">
@@ -76,7 +82,6 @@
                 <button type="button" class="grade-btn" data-grade="6" role="radio" aria-checked="false" tabindex="-1">6학년</button>
               </div>
             </div>
-            <p class="intro-note" id="introNote" hidden>부모님이 문제를 읽어주셔도 좋아요. 그림을 보고 답해도 괜찮아요.</p>
             <div id="checkpointPrompt" hidden>
               <p id="checkpointSummary"></p>
               <button type="button" class="btn-primary" id="btnContinueSaved">저장한 문제 이어서 풀기</button>
@@ -84,9 +89,10 @@
             </div>
             <div class="hero-actions" id="newQuizActions">
               <input id="studentName" type="text" maxlength="20" placeholder="탐험가 이름 (선택)" aria-label="탐험가 이름 (선택)" autocomplete="off" />
+              <label id="checkpointOption"><input type="checkbox" id="saveQuizProgress" /> 이 기기에서 이어 풀기 (이름 없이 24시간 저장)</label>
               <button type="button" class="btn-primary btn-lg" id="btnStart">24문항 레벨 체크 시작하기</button>
             </div>
-            <label id="checkpointOption"><input type="checkbox" id="saveQuizProgress" /> 이 기기에서 이어 풀기 (이름 없이 24시간 저장)</label>
+            <p class="intro-note" id="introNote" hidden>부모님이 문제를 읽어주셔도 좋아요. 그림을 보고 답해도 괜찮아요.</p>
             <span class="start-note">가입 없이 무료 · 결과는 이 기기에 저장돼요. 공유는 선택이에요.</span>
           </div>
         </div>
@@ -404,6 +410,6 @@
   <script src="books.js?v=32"></script>
   <script src="rules.js?v=32"></script>
   <script src="gemlings.js?v=33"></script>
-  <script src="app-v36.js"></script>
+  <script src="app-v37.js"></script>
 </body>
 </html>
