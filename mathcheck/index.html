@@ -37,6 +37,11 @@
     .save-warning:empty { margin: 0; }
     #reportShare summary { cursor: pointer; font-weight: 700; }
     #sharePreview { margin: 8px 0; padding-inline-start: 22px; text-align: start; }
+    /* 자동 포커스(공유 링크 첫 진입 등)에만 테두리를 숨기고 키보드 Tab 포커스 링은 남긴다 */
+    [data-programmatic-focus="true"]:focus,
+    [data-programmatic-focus="true"]:focus-visible { outline: none; }
+    /* 링크를 버튼 모양으로 쓸 때 다른 버튼과 같게 밑줄을 없앤다 */
+    a.btn-secondary { text-decoration: none; }
   </style>
 </head>
 <body>
@@ -416,6 +421,6 @@
   <script src="books.js?v=32"></script>
   <script src="rules.js?v=32"></script>
   <script src="gemlings.js?v=33"></script>
-  <script src="app-v39.js"></script>
+  <script src="app-v40.js"></script>
 </body>
 </html>
