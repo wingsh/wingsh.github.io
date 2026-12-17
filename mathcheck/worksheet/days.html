@@ -162,6 +162,7 @@
     box-shadow: 0 8px 18px rgba(124, 92, 214, 0.28);
   }
   .btn-start:hover { background: linear-gradient(180deg, #8465e0, var(--pink-deep)); border-color: var(--pink-deep); }
+  .worksheet-save-note { margin: 8px 0; }
   .btn:disabled { cursor: default; }
   .btn-start:disabled,
   .btn-start:disabled:hover {
@@ -591,6 +592,7 @@
       <p class="today-kicker" id="todayKicker">오늘은 Day 1!</p>
       <h1 class="today-title" id="todayTitle"></h1>
       <p class="today-meta" id="todayMeta">20문제</p>
+      <p class="note worksheet-save-note" id="saveRuleHome">하루 문제를 모두 풀면 이 기기에 저장돼요. 중간에 나가거나 새로고침하면 그날은 처음부터 다시 풀어요.</p>
       <button type="button" class="btn btn-start" id="btnStart" disabled aria-busy="true">불러오는 중...</button>
     </div>
 
@@ -623,6 +625,7 @@
       <span class="daytag" id="quizDayTag">Day 1</span>
       <span class="counter" id="quizCounter">1 / 20</span>
     </div>
+    <p class="note worksheet-save-note" id="saveRuleQuiz">중간 답은 저장되지 않아요. 새로고침하면 오늘 첫 문제로 돌아가요.</p>
     <div class="bar" role="progressbar" aria-label="문제 진행" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1" id="quizProgress">
       <span id="quizBar"></span>
     </div>
@@ -1142,7 +1145,7 @@
   $('btnNext').addEventListener('click', next);
   $('btnQuit').addEventListener('click', function () {
     var done = state.answers.filter(function (a) { return a !== null; }).length;
-    if (done === 0 || window.confirm('그만둘까요? 지금까지 푼 문제는 점수로 저장되지 않아요.')) {
+    if (done === 0 || window.confirm('그만둘까요? 오늘 푼 답은 저장되지 않아요. 다음에 이 날을 처음부터 다시 풀어요.')) {
       renderHome();
       window.scrollTo(0, 0);
     }
