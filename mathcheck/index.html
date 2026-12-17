@@ -21,7 +21,7 @@
   <link rel="preload" as="image" imagesrcset="assets/gemlings/1-1-group-castle-rainbow-480w.webp 480w, assets/gemlings/2-1-group-castle-rainbow-768w.webp 768w, assets/gemlings/3-1-group-castle-rainbow-1080w.webp 1080w, assets/gemlings/4-1-group-castle-rainbow-1440w.webp 1440w, assets/gemlings/5-1-group-castle-rainbow-1920w.webp 1920w" imagesizes="(min-width: 1088px) 956px, calc(100vw - 84px)" fetchpriority="high" />
   <link rel="stylesheet" href="style.css?v=32" />
   <style>
-    #newQuizActions[hidden] { display: none; }
+    #newQuizActions[hidden], [data-evidence-ui][hidden] { display: none; }
     #checkpointOption, #checkpointPrompt, #reportShare { margin-top: 12px; }
     #checkpointOption { display: block; font-size: .9rem; }
     #checkpointOption[hidden] { display: none; }
@@ -154,26 +154,26 @@
       <!-- 3. 레벨 진단 결과: ①지금 위치 ②잘하는 것 ③흔들리는 것 ④집에서 할 것 ⑤5일 문제집 -->
       <section class="panel" id="panel-levelresult" data-panel="levelresult" hidden>
         <div class="card stagepos-card">
-          <p class="step-kicker">1 · 지금 위치</p>
+          <p class="step-kicker" id="stageKicker">1 · 지금 위치</p>
           <h2 class="stagepos-headline" id="stageHeadline">이번 체크에서는 초1 기초 다지기 단계예요</h2>
-          <div class="stagepos-track" id="stageTrack" role="img" aria-label="이제 시작에서 아주 잘해요 사이 현재 위치">
+          <div class="stagepos-track" id="stageTrack" data-evidence-ui role="img" aria-label="이제 시작에서 아주 잘해요 사이 현재 위치">
             <div class="stagepos-fill" id="stageTrackFill"></div>
             <div class="stagepos-flag" id="stageFlag" aria-hidden="true">
               <img id="stageFlagImg" src="assets/gemlings/17-flag.png" alt="" />
             </div>
           </div>
-          <div class="stagepos-ends" aria-hidden="true"><span>이제 시작</span><span>아주 잘해요</span></div>
-          <p class="stagepos-line" id="stageLine">초1 전체 4단계 중 2단계</p>
+          <div class="stagepos-ends" id="stageEnds" data-evidence-ui aria-hidden="true"><span>이제 시작</span><span>아주 잘해요</span></div>
+          <p class="stagepos-line" id="stageLine" data-evidence-ui>초1 전체 4단계 중 2단계</p>
           <div class="stagepos-scoreline" id="stageScoreLine"></div>
 
-          <div class="stagepos-areas">
+          <div class="stagepos-areas" id="stageAreas" data-evidence-ui>
             <p class="stagepos-sub">영역별 정답률</p>
             <div class="area-bars" id="areaBars"></div>
           </div>
         </div>
 
         <!-- 분석 기준: 학부모가 '왜 이 단계·이 약점인지' 확인하는 짧은 블록 -->
-        <details class="card criteria-card" id="criteriaCard">
+        <details class="card criteria-card" id="criteriaCard" data-evidence-ui>
           <summary>
             <span class="criteria-title">이렇게 분석했어요</span>
             <span class="criteria-sub">단계와 약점을 정한 기준</span>
@@ -181,7 +181,7 @@
           <ul class="criteria-list" id="criteriaList"></ul>
         </details>
 
-        <div class="card result-hero">
+        <div class="card result-hero" id="levelEvidenceSummary" data-evidence-ui>
           <div class="result-mascot-col">
             <div class="speech-bubble" id="levelSpeech">끝까지 정말 잘 풀었어!</div>
             <img id="levelMascotImg" class="cheer-img anim-pop" alt="젬링즈 친구들" src="assets/gemlings/15-cheer.png" />
@@ -198,7 +198,7 @@
           </div>
         </div>
 
-        <div class="card why-card">
+        <div class="card why-card" id="strongCard" data-evidence-ui>
           <div class="section-head">
             <h3><span class="step-num">2</span> 잘하는 것</h3>
             <span class="muted">맞힌 문제로 확인했어요</span>
@@ -212,7 +212,7 @@
           <ul class="evidence-list" id="strongEvidence"></ul>
         </div>
 
-        <div class="card why-card">
+        <div class="card why-card" id="weakCard" data-evidence-ui>
           <div class="section-head">
             <h3><span class="step-num">3</span> 아직 흔들리는 것</h3>
             <span class="muted">왜 틀렸는지까지</span>
@@ -227,7 +227,7 @@
           <p class="why-metaphor" id="stageMetaphor"></p>
         </div>
 
-        <div class="card home-card">
+        <div class="card home-card" id="evidenceHome" data-evidence-ui>
           <div class="section-head">
             <h3><span class="step-num">4</span> 집에서 먼저 할 것</h3>
             <span class="muted">오늘부터 10분이면 돼요</span>
@@ -235,7 +235,7 @@
           <ol class="tip-list" id="homeTips"></ol>
         </div>
 
-        <div class="card practice-card">
+        <div class="card practice-card" id="evidencePractice" data-evidence-ui>
           <div class="section-head">
             <h3><span class="step-num">5</span> 5일 문제집에서 확인할 것</h3>
           </div>
@@ -243,7 +243,15 @@
           <p class="practice-hint" id="practiceHint">맞춤 문제집 추천을 받으면, 이 단계에 맞는 5일 문제집을 바로 시작할 수 있어요.</p>
         </div>
 
-        <div class="card">
+        <p class="card" id="tiedEvidence" data-evidence-ui hidden></p>
+        <div class="card" id="insufficientChoices" data-evidence-ui hidden>
+          <p>지금 답변만으로는 학습 단계, 강점·약점, 풀이 속도나 읽기 습관을 판단할 수 없어요. 다시 체크하거나, 맞춤 추천이 아닌 이 학년의 첫 단계 연습을 열어 보세요.</p>
+          <div class="panel-footer">
+            <button type="button" class="btn-primary" id="btnRetryEvidence">다시 체크하기</button>
+            <a class="btn-secondary" id="generalLevelPractice">학년별 첫 단계 연습</a>
+          </div>
+        </div>
+        <div class="card" id="recommendEvidence" data-evidence-ui>
           <div class="panel-footer">
             <button type="button" class="btn-primary btn-lg btn-block" id="btnToQuiz">맞춤 문제집 추천 받기 →</button>
           </div>
@@ -324,7 +332,7 @@
             <div class="pill-row final-meta" id="finalMetaBadge"></div>
             <h2 id="finalHeadline">민수 탐험가를 위한 맞춤 수학 처방</h2>
             <p class="lead" id="finalSummaryNote"></p>
-            <details id="reportShare">
+            <details id="reportShare" data-evidence-ui>
               <summary>결과 공유</summary>
               <p class="muted">이름 없이 공유해요. 링크를 받은 사람은 아래 내용을 볼 수 있어요.</p>
               <ul id="sharePreview"></ul>
@@ -341,7 +349,7 @@
           </div>
         </div>
 
-        <div class="track-cards" id="trackCards"></div>
+        <div class="track-cards" id="trackCards" data-evidence-ui></div>
 
         <div class="card start-card">
           <p class="start-desc" id="startDesc"></p>
@@ -349,7 +357,7 @@
           <span class="start-note">100문제 무료 · 하루 20문제씩 5일</span>
         </div>
 
-        <div class="card coaching-card">
+        <div class="card coaching-card" id="finalCoaching" data-evidence-ui>
           <h3>권장 학습 루틴 &amp; 코칭</h3>
           <div class="coaching-grid">
             <div class="coach-item">
@@ -395,6 +403,6 @@
   <script src="books.js?v=32"></script>
   <script src="rules.js?v=32"></script>
   <script src="gemlings.js?v=33"></script>
-  <script src="app-v34.js"></script>
+  <script src="app-v35.js"></script>
 </body>
 </html>
