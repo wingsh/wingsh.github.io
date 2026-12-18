@@ -65,6 +65,7 @@
   }
   .chip:active{transform:scale(.96)}
   .chip.on{background:var(--soft);border-color:#ffb4cd;color:#e8265f}
+  .chipnote{display:inline-flex;align-items:center;height:36px;font-size:12px;font-weight:700;color:#a89fbb;letter-spacing:-.2px}
   .qhint{margin:9px 2px 0;font-size:11.5px;font-weight:700;color:#a89fbb;letter-spacing:-.25px}
 
   .btn{
@@ -243,16 +244,15 @@
         <div class="qlabel">성씨 두 개 넣기 <span>안 맞는지 바로 확인</span></div>
         <div class="pair">
           <div class="field" id="fieldA">
-            <input id="a" type="text" inputmode="text" maxlength="8" list="seongList" placeholder="내 성씨" aria-label="내 성씨">
+            <input id="a" type="text" inputmode="text" maxlength="8" placeholder="내 성씨" aria-label="내 성씨">
           </div>
           <span class="x" aria-hidden="true">×</span>
           <div class="field" id="fieldB">
-            <input id="b" type="text" inputmode="text" maxlength="8" list="seongList" placeholder="상대 성씨" aria-label="상대 성씨">
+            <input id="b" type="text" inputmode="text" maxlength="8" placeholder="상대 성씨" aria-label="상대 성씨">
           </div>
         </div>
         <p class="qhint">추천 225개 · 목록에 없어도 한글 6자까지 입력</p>
-        <div class="chips" id="chips"></div>
-        <datalist id="seongList"></datalist>
+        <div class="chips" id="chips" aria-live="polite"></div>
         <button type="submit" class="btn primary" id="go">궁합 보기</button>
       </div>
     </form>
@@ -677,11 +677,65 @@
     drawChips();
   }
 
+  /* ---------- 성씨 검색: 입력칸이 비면 인기 칩 12개, 입력하면 실시간 추천 칩(글자·초성) ---------- */
+  var CHOSUNG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var SUGGEST_MAX = 10;
+  function chosungOf(s){
+    var out = '';
+    for (var i = 0; i < s.length; i++){
+      var c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHOSUNG.charAt(Math.floor((c - 0xAC00) / 588));
+      else out += s.charAt(i);
+    }
+    return out;
+  }
+  function isJamo(ch){ return !!ch && /[\u3131-\u318E\u1100-\u11FF]/.test(ch); }
+  function cleanQuery(v){
+    v = String(v || '').replace(/\s+/g, '');
+    v = v.replace(/씨+$/, '');
+    return v;
+  }
+  function suggestSeongs(raw){
+    var q = cleanQuery(raw);
+    if (!q) return CHIPS.slice();
+    var useCho = /[\u3131-\u314E]/.test(q);
+    var qpat = '';
+    if (useCho){
+      qpat = chosungOf(q).replace(/[\u314F-\u3163\u1161-\u1175]/g, '');
+      if (!qpat) return [];
+    }
+    var head = [], tail = [];
+    for (var i = 0; i < SEONGS.length; i++){
+      var s = SEONGS[i];
+      if (useCho){
+        var cs = chosungOf(s);
+        if (cs.indexOf(qpat) === 0) head.push(s);
+      } else {
+        var at = s.indexOf(q);
+        if (at === 0) head.push(s);
+        else if (at > 0) tail.push(s);
+      }
+      if (head.length >= SUGGEST_MAX) break;
+    }
+    return head.concat(tail).slice(0, SUGGEST_MAX);
+  }
+  function chipHtml(c, on){
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-s="' + c + '">' + c + '</button>';
+  }
   function drawChips(){
-    var cur = norm(activeField.value);
-    $('#chips').innerHTML = CHIPS.map(function(c){
-      return '<button type="button" class="chip' + (c === cur ? ' on' : '') + '" data-s="' + c + '">' + c + '</button>';
-    }).join('');
+    var raw = activeField ? activeField.value : '';
+    var q = cleanQuery(raw);
+    if (!q){
+      $('#chips').innerHTML = CHIPS.map(function(c){ return chipHtml(c, false); }).join('');
+      return;
+    }
+    var list = suggestSeongs(raw);
+    if (!list.length){
+      $('#chips').innerHTML = '<span class="chipnote">추천 목록에 없는 성씨예요 · 그대로 궁합 볼 수 있어</span>';
+      return;
+    }
+    var cur = norm(raw);
+    $('#chips').innerHTML = list.map(function(c){ return chipHtml(c, c === cur); }).join('');
   }
 
   function pairDisplay(a, b){
@@ -783,9 +837,19 @@
     el.addEventListener('focus', function(){ setActive(el); });
     el.addEventListener('click', function(){ setActive(el); });
     el.addEventListener('input', function(e){
-      if (e.isComposing) return;
-      var v = norm(el.value);
-      if (v !== el.value) el.value = v;
+      /* 한글 조합 중(조합 플래그 또는 끝 글자가 자모)에는 입력값을 건드리지 않고 칩만 갱신 */
+      var raw = el.value;
+      if (!(e.isComposing || isJamo(raw.slice(-1)))){
+        var v = norm(raw);
+        if (v !== raw) el.value = v;
+      }
+      if (activeField !== el) setActive(el); else drawChips();
+    });
+    el.addEventListener('compositionend', function(){
+      if (!isJamo(el.value.slice(-1))){
+        var v = norm(el.value);
+        if (v !== el.value) el.value = v;
+      }
       drawChips();
     });
     el.addEventListener('blur', function(){
@@ -800,12 +864,10 @@
     var val = btn.getAttribute('data-s');
     activeField.value = val;
     var other = activeField === elA ? elB : elA;
-    if (norm(other.value).length === 0){
-      setActive(other);
-    } else {
-      setActive(activeField);
-      drawChips();
-    }
+    if (norm(other.value).length === 0) activeField = other;
+    setActive(activeField);
+    try { activeField.focus({preventScroll: true}); }
+    catch (err) { try { activeField.focus(); } catch (err2) {} }
   });
 
   /* 목록 → 상세, 상세 하단 동선 */
@@ -1328,11 +1390,7 @@
     if (!applyHash()) resetToHome(true);
   });
 
-  function buildSeongList(){
-    $('#seongList').innerHTML = SEONGS.map(function(s){ return '<option value="' + s + '"></option>'; }).join('');
-  }
   buildRankList();
-  buildSeongList();
   setActive(elA);
   if (!applyHash() && location.hash) resetToHome(true);
 
@@ -1340,6 +1398,8 @@
   window.__compat = compat;
   window.__ranked = RANKED;
   window.__seongs = SEONGS;
+  window.__chips = CHIPS;
+  window.__suggest = suggestSeongs;
 })();
 </script>
 </body>
