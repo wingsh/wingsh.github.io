@@ -244,11 +244,11 @@
         <div class="qlabel">성씨 두 개 넣기 <span>안 맞는지 바로 확인</span></div>
         <div class="pair">
           <div class="field" id="fieldA">
-            <input id="a" type="text" inputmode="text" maxlength="8" placeholder="내 성씨" aria-label="내 성씨">
+            <input id="a" type="text" inputmode="text" maxlength="8" placeholder="내 성씨" aria-label="내 성씨" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           </div>
           <span class="x" aria-hidden="true">×</span>
           <div class="field" id="fieldB">
-            <input id="b" type="text" inputmode="text" maxlength="8" placeholder="상대 성씨" aria-label="상대 성씨">
+            <input id="b" type="text" inputmode="text" maxlength="8" placeholder="상대 성씨" aria-label="상대 성씨" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           </div>
         </div>
         <p class="qhint">추천 225개 · 목록에 없어도 한글 6자까지 입력</p>
@@ -725,17 +725,22 @@
   function drawChips(){
     var raw = activeField ? activeField.value : '';
     var q = cleanQuery(raw);
+    var html;
     if (!q){
-      $('#chips').innerHTML = CHIPS.map(function(c){ return chipHtml(c, false); }).join('');
-      return;
+      html = CHIPS.map(function(c){ return chipHtml(c, false); }).join('');
+    } else {
+      var list = suggestSeongs(raw);
+      if (!list.length){
+        html = '<span class="chipnote">추천 목록에 없는 성씨예요 · 그대로 궁합 볼 수 있어</span>';
+      } else {
+        var cur = norm(raw);
+        html = list.map(function(c){ return chipHtml(c, c === cur); }).join('');
+      }
     }
-    var list = suggestSeongs(raw);
-    if (!list.length){
-      $('#chips').innerHTML = '<span class="chipnote">추천 목록에 없는 성씨예요 · 그대로 궁합 볼 수 있어</span>';
-      return;
-    }
-    var cur = norm(raw);
-    $('#chips').innerHTML = list.map(function(c){ return chipHtml(c, c === cur); }).join('');
+    /* 같은 목록이면 DOM을 건드리지 않는다 — blur(한글 조합 종료) 중에 칩을 다시 그리면
+       탭 중이던 칩 버튼이 사라져 탭이 씹힌다 */
+    var box = $('#chips');
+    if (box.innerHTML !== html) box.innerHTML = html;
   }
 
   function pairDisplay(a, b){
@@ -834,8 +839,19 @@
   });
 
   [elA, elB].forEach(function(el){
+    var other = el === elA ? elB : elA;
     el.addEventListener('focus', function(){ setActive(el); });
     el.addEventListener('click', function(){ setActive(el); });
+    /* 안드로이드 한글 IME: 조합 중인 칸의 포커스를 옮기면 미완료 글자가 새 칸으로 새어 들어간다.
+       다른 칸을 직접 탭할 때, 먼저 그 칸을 blur()로 닫아 조합을 그 칸 안에서 끝낸다. */
+    el.addEventListener('compositionstart', function(){ el.__composing = true; });
+    function closeOtherComposition(){
+      if (document.activeElement !== other) return;
+      if (!(other.__composing || isJamo(other.value.slice(-1)))) return;
+      try { other.blur(); } catch (err) {}
+    }
+    el.addEventListener('pointerdown', closeOtherComposition);
+    el.addEventListener('touchstart', closeOtherComposition, {passive: true});
     el.addEventListener('input', function(e){
       /* 한글 조합 중(조합 플래그 또는 끝 글자가 자모)에는 입력값을 건드리지 않고 칩만 갱신 */
       var raw = el.value;
@@ -846,6 +862,7 @@
       if (activeField !== el) setActive(el); else drawChips();
     });
     el.addEventListener('compositionend', function(){
+      el.__composing = false;
       if (!isJamo(el.value.slice(-1))){
         var v = norm(el.value);
         if (v !== el.value) el.value = v;
@@ -853,6 +870,7 @@
       drawChips();
     });
     el.addEventListener('blur', function(){
+      el.__composing = false;
       var v = norm(el.value);
       if (v !== el.value) el.value = v;
     });
@@ -862,12 +880,16 @@
     var btn = e.target.closest('button[data-s]');
     if (!btn) return;
     var val = btn.getAttribute('data-s');
-    activeField.value = val;
-    var other = activeField === elA ? elB : elA;
-    if (norm(other.value).length === 0) activeField = other;
-    setActive(activeField);
-    try { activeField.focus({preventScroll: true}); }
-    catch (err) { try { activeField.focus(); } catch (err2) {} }
+    var prev = activeField || elA;
+    /* v4.6: 값을 넣기 전에 먼저 blur()로 현재 칸의 한글 조합을 끝낸다 (조합이 남은 채 값·포커스를 옮기면
+       안드로이드 IME가 그 글자를 반대 칸에 쏟아 '이' + '이' = '이이'가 된다) */
+    try { prev.blur(); } catch (err) {}
+    prev.__composing = false;
+    prev.value = val;
+    var other = prev === elA ? elB : elA;
+    /* 반대 칸이 비어 있으면 활성 표시(테두리·칩 타겟)만 옮긴다.
+       포커스는 주지 않는다 — 모바일에서 키보드가 튀어나오거나 IME 조합이 새 칸으로 넘어가는 것을 막는다. */
+    setActive(norm(other.value).length === 0 ? other : prev);
   });
 
   /* 목록 → 상세, 상세 하단 동선 */
