@@ -838,6 +838,21 @@
     run();
   });
 
+  /* v4.7 (Safari WebKit 하드웨어 키보드 한글 IME '이→이한' 전이 버그):
+     조합 중인 칸(other)에서 다른 칸(el)으로 클릭·터치·Tab으로 넘어갈 때, 브라우저가 조합을 끝내기 전에
+     새 칸으로 포커스를 옮기면 미완료 글자가 새 칸에 커밋된다.
+     ① preventDefault로 즉시 포커스 이동을 막고 ② other를 blur()로 닫아 조합을 완전히 끝낸 뒤
+     ③ 40ms 뒤에 el로 포커스를 넘긴다 (WebKit이 blur 후 조합 버퍼를 비울 시간). */
+  var switchTimer = null;
+  function focusAfterComposition(target){
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(function(){
+      switchTimer = null;
+      try { target.focus({preventScroll: true}); }
+      catch (e) { try { target.focus(); } catch (e2) {} }
+      setActive(target);
+    }, 40);
+  }
   [elA, elB].forEach(function(el){
     var other = el === elA ? elB : elA;
     el.addEventListener('focus', function(){ setActive(el); });
@@ -845,13 +860,30 @@
     /* 안드로이드 한글 IME: 조합 중인 칸의 포커스를 옮기면 미완료 글자가 새 칸으로 새어 들어간다.
        다른 칸을 직접 탭할 때, 먼저 그 칸을 blur()로 닫아 조합을 그 칸 안에서 끝낸다. */
     el.addEventListener('compositionstart', function(){ el.__composing = true; });
-    function closeOtherComposition(){
-      if (document.activeElement !== other) return;
-      if (!(other.__composing || isJamo(other.value.slice(-1)))) return;
+    function switchFromOther(e){
+      if (document.activeElement !== other){
+        /* pointerdown에서 이미 예약한 전환이 있으면 mousedown 기본 포커스 이동도 막는다 */
+        if (switchTimer && e && e.cancelable) e.preventDefault();
+        return;
+      }
+      if (e && e.cancelable) e.preventDefault();
       try { other.blur(); } catch (err) {}
+      other.__composing = false;
+      focusAfterComposition(el);
     }
-    el.addEventListener('pointerdown', closeOtherComposition);
-    el.addEventListener('touchstart', closeOtherComposition, {passive: true});
+    el.addEventListener('pointerdown', switchFromOther);
+    el.addEventListener('mousedown', switchFromOther);
+    el.addEventListener('touchstart', switchFromOther, {passive: false});
+    /* v4.7: 하드웨어 키보드 Tab — elA → elB(Shift 없음) / elB → elA(Shift+Tab) */
+    el.addEventListener('keydown', function(e){
+      if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+      var toOther = (el === elA && !e.shiftKey) || (el === elB && e.shiftKey);
+      if (!toOther) return;
+      e.preventDefault();
+      try { el.blur(); } catch (err) {}
+      el.__composing = false;
+      focusAfterComposition(other);
+    });
     el.addEventListener('input', function(e){
       /* 한글 조합 중(조합 플래그 또는 끝 글자가 자모)에는 입력값을 건드리지 않고 칩만 갱신 */
       var raw = el.value;
