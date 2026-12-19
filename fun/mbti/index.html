@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>안 맞는 MBTI 궁합 TOP 20 — 두 타입으로 보는 궁합</title>
+<meta name="description" content="안 맞아도 너무 안 맞는 MBTI 궁합 TOP 20. 두 타입만 고르면 궁합 점수, 부딪히는 이유, 보낼 한마디까지 바로 확인할 수 있어요.">
+<link rel="canonical" href="https://wingsh.github.io/fun/mbti/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="재미로 보는 궁합">
+<meta property="og:title" content="안 맞는 MBTI 궁합 TOP 20">
+<meta property="og:description" content="두 타입만 고르면 끝. 안 맞는 MBTI 궁합 TOP 20과 보낼 한마디를 확인해 보세요.">
+<meta property="og:url" content="https://wingsh.github.io/fun/mbti/">
+<meta property="og:image" content="https://wingsh.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="안 맞는 MBTI 궁합 TOP 20">
+<meta name="twitter:description" content="두 타입만 고르면 끝. 안 맞는 MBTI 궁합 TOP 20과 보낼 한마디를 확인해 보세요.">
+<meta name="twitter:image" content="https://wingsh.github.io/og.jpg">
+<script>
+  /* GA4 측정 ID를 넣으면 자동으로 이벤트가 수집됩니다 (예: 'G-ABC1234567') */
+  window.__GA_ID = 'G-XXXXXXXXXX';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  if (window.__GA_ID && window.__GA_ID !== 'G-XXXXXXXXXX') {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.__GA_ID);
+    document.head.appendChild(gs);
+    gtag('js', new Date());
+    gtag('config', window.__GA_ID);
+  }
+</script>
+<style>
+  :root{
+    --ink:#1c1626; --sub:#6f6680; --line:#efe9f6;
+    --acc:#8b5cf6; --acc2:#ff4f86; --soft:#f4f0ff;
+    --clash:#f0602a; --r:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#f4f0ff 0%,#fdf7fb 45%,#ffffff 100%);
+    min-height:100vh;padding:20px 14px 40px;
+    word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  .hubback{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px;padding:4px 2px;
+    font-size:12.5px;font-weight:800;color:#9a90ad;text-decoration:none;letter-spacing:-.2px}
+  .hubback::before{content:"";width:7px;height:7px;border-left:2px solid #b3a9c6;border-bottom:2px solid #b3a9c6;transform:rotate(45deg)}
+  header.top{text-align:center;padding:4px 0 16px}
+  header.top h1{margin:0 0 5px;font-size:32px;line-height:1.14;letter-spacing:-1.3px;font-weight:900}
+  header.top h1 b{color:var(--acc)}
+  header.top p{margin:0;font-size:15px;color:#4c445e;letter-spacing:-.4px;font-weight:800}
+
+  .lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
+  .lhead h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.6px;white-space:nowrap}
+  .pillbtn{
+    appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1.5px solid #d9c9fb;border-radius:999px;
+    height:33px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:900;
+    color:#6d47d9;letter-spacing:-.3px;cursor:pointer;white-space:nowrap;
+    box-shadow:0 3px 10px rgba(139,92,246,.12);transition:.15s;
+  }
+  .pillbtn:active{transform:scale(.97)}
+  .pillbtn::after{content:"";width:6px;height:6px;margin-top:-3px;
+    border-right:2px solid #6d47d9;border-bottom:2px solid #6d47d9;transform:rotate(45deg)}
+  .pillbtn[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:2px}
+
+  /* 타입 고르기 */
+  .qcard{background:rgba(255,255,255,.82);border:1.5px solid #ece3fb;border-radius:20px;
+    padding:13px 12px 12px;margin:0 0 12px;box-shadow:0 5px 16px rgba(28,22,38,.04);scroll-margin:14px}
+  .qlabel{margin:0 2px 9px;font-size:14px;font-weight:900;color:#3b3350;letter-spacing:-.3px;
+    display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .qlabel span{font-size:11.5px;font-weight:800;color:#a89fbb;letter-spacing:-.2px}
+  .picked{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:900;letter-spacing:-.3px;color:#4c445e}
+  .slot{display:inline-flex;align-items:center;justify-content:center;min-width:74px;height:34px;padding:0 10px;
+    border-radius:11px;background:#fff;border:1.5px dashed #d9c9fb;color:#a89fbb;font-size:14px;font-weight:900}
+  .slot.filled{border-style:solid;border-color:#8b5cf6;background:#f7f3ff;color:#4c2fa8}
+  .slot.now{border-color:#ff8fb3;background:#fff5f9;color:#d9487a}
+  .x{font-size:15px;font-weight:900;color:#c9c0d8}
+  .typegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .tchip{
+    appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+    height:40px;font:inherit;font-size:13.5px;font-weight:900;color:#514962;letter-spacing:-.2px;
+    cursor:pointer;transition:.12s;
+  }
+  .tchip:active{transform:scale(.96)}
+  .tchip.on{background:var(--soft);border-color:#a688f5;color:#4c2fa8}
+  .qhint{margin:9px 2px 0;font-size:11.5px;font-weight:700;color:#a89fbb;letter-spacing:-.25px}
+
+  /* TOP 20 목록 */
+  .ranklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .ranklist a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;
+    background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 11px;
+    box-shadow:0 3px 10px rgba(28,22,38,.045);transition:.12s}
+  .ranklist a:active{transform:scale(.99);background:#fbf8ff}
+  .rk{flex:0 0 auto;width:43px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:900;letter-spacing:-.5px;line-height:1;color:#6d47d9;background:var(--soft);border:1.5px solid #e0d5fd}
+  .ranklist li.top3 .rk{background:linear-gradient(135deg,#a688f5,#8b5cf6);border-color:#8b5cf6;color:#fff}
+  .rmain{min-width:0;flex:1}
+  .rpair{display:block;font-size:13px;font-weight:800;color:#8a819c;letter-spacing:-.2px}
+  .rtitle{display:block;font-size:16px;font-weight:900;color:#1c1626;letter-spacing:-.45px;line-height:1.28;margin-top:1px}
+  .rar{flex:0 0 auto;width:9px;height:9px;margin:0 5px 0 2px;border-right:2px solid #c9c0d8;border-top:2px solid #c9c0d8;transform:rotate(45deg)}
+
+  /* 상세 */
+  .topback{appearance:none;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:800;
+    color:#7a7190;letter-spacing:-.2px;padding:6px 2px;margin:0 0 8px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px}
+  .topback::before{content:"";width:8px;height:8px;border-left:2px solid #7a7190;border-bottom:2px solid #7a7190;
+    transform:rotate(45deg);display:inline-block}
+  .result{border-radius:var(--r);padding:2px;background:linear-gradient(150deg,#e3d8fd,#f6ecfa 50%,#ffd9e6);
+    box-shadow:0 16px 36px rgba(139,92,246,.16);animation:pop .2s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .result .in{background:#fff;border-radius:20px;padding:20px 18px 18px;text-align:center}
+  .rankbadge{display:inline-block;background:#1c1626;color:#fff;font-size:13.5px;font-weight:900;
+    letter-spacing:-.3px;line-height:1;padding:7px 12px 8px;border-radius:999px;margin:0 0 8px}
+  .kick{font-size:17px;font-weight:900;color:#3b3350;letter-spacing:-.3px}
+  .kick b{color:#1c1626}
+  .headline{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:7px 0 0}
+  .nick{margin:0;font-size:26px;line-height:1.25;font-weight:900;letter-spacing:-.9px}
+  .nick.rank{font-size:24px;line-height:1.24;letter-spacing:-.75px}
+  .badge{flex:0 0 auto;background:#f7f3ff;border:1.5px solid #ded1fb;color:#5c3fc0;font-size:13px;font-weight:900;
+    line-height:1;padding:5px 9px;border-radius:999px;letter-spacing:-.2px}
+  .items{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 0;text-align:left}
+  .item{background:#fbf8ff;border:1.5px solid #f2ecfa;border-radius:15px;padding:10px 12px 12px}
+  .ih{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .il{font-size:13.5px;font-weight:800;color:#6f6680;letter-spacing:-.3px;min-width:0}
+  .il i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#ef7f4e;margin-top:1px;letter-spacing:-.25px}
+  .iv{font-size:20px;font-weight:900;color:#221c2e;letter-spacing:-.7px;flex:0 0 auto}
+  .ib{margin-top:7px;height:7px;border-radius:999px;background:#efe9f6;overflow:hidden}
+  .ib i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9b4fb,#8b5cf6 60%,#ff4f86)}
+  .item.low{background:#fff6f0;border-color:#ffe0cc}
+  .item.low .il{color:#a8632f}
+  .item.low .iv{color:var(--clash)}
+  .item.low .ib{background:#ffe6d7}
+  .item.low .ib i{background:linear-gradient(90deg,#ffc08a,#ff8a3d 60%,#f4602c)}
+  .scene{margin:13px 0 0;text-align:left;border-radius:16px;padding:12px 14px 13px}
+  .scene.clash{background:#fff5ef;border:1.5px solid #ffd9c2}
+  .scene.good{background:#fff4f8;border:1.5px solid #ffe0eb}
+  .scene .st{margin:0 0 4px;font-size:12.5px;font-weight:900;letter-spacing:-.2px}
+  .scene.clash .st{color:#d35f21}
+  .scene.good .st{color:#d9487a}
+  .scene p{margin:0;font-size:16px;line-height:1.42;font-weight:800;color:#2f2840;letter-spacing:-.4px}
+  .quote{display:block;width:100%;margin:16px 0 0;text-align:left;font:inherit;background:#fff6f9;
+    border:1.5px dashed #ffc9da;border-radius:16px;padding:12px 14px;cursor:pointer;transition:.15s;appearance:none}
+  .quote:active{transform:scale(.99)}
+  .quote .q{display:block;font-size:12px;font-weight:900;color:#d9487a;letter-spacing:-.2px}
+  .quote p{margin:5px 0 0;font-size:16px;line-height:1.4;font-weight:900;color:#2a2238;letter-spacing:-.5px}
+  .quote .hint{display:block;margin-top:6px;font-size:11px;font-weight:700;color:#bd93a6}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 0}
+  .btn{appearance:none;border:0;border-radius:15px;font:inherit;font-weight:800;letter-spacing:-.4px;
+    cursor:pointer;transition:.15s;min-height:52px;line-height:1.2;padding:13px 10px;text-align:center}
+  .btn:active{transform:scale(.985)}
+  .btn.pink{color:#fff;font-size:15px;background:linear-gradient(135deg,#a688f5,#8b5cf6 60%,#6d47d9);
+    box-shadow:0 8px 18px rgba(139,92,246,.24)}
+  .btn.plain{background:#fff;color:#413a52;border:1.5px solid var(--line);font-size:14.5px}
+  .btn.sharecta{width:100%;height:48px;border:0;border-radius:14px;color:#fff;
+    background:linear-gradient(135deg,#8b5cf6,#ff4f86);font-size:15px;font-weight:900;letter-spacing:-.3px;
+    box-shadow:0 8px 20px rgba(139,92,246,.22)}
+  .sharewide{margin:16px 0 0}
+  .btn:focus-visible,.ranklist a:focus-visible,.topback:focus-visible,.tchip:focus-visible{outline:2px solid #a688f5;outline-offset:2px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:#1c1626;color:#fff;
+    font-size:13.5px;font-weight:700;letter-spacing:-.3px;padding:12px 18px;border-radius:999px;
+    transition:.22s;pointer-events:none;z-index:50;max-width:88vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .foot{margin:26px 0 0;text-align:center;font-size:12px;color:#a89fbb;letter-spacing:-.2px;font-weight:600}
+  @media (min-width:720px){
+    body{padding:44px 20px 60px}
+    .wrap{max-width:560px}
+    header.top h1{font-size:36px}
+    header.top p{font-size:16px}
+    .nick{font-size:30px}
+    .nick.rank{font-size:28px}
+    .tchip{height:42px;font-size:14.5px}
+    .rtitle{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="hubback" href="/fun/">재미로 보는 궁합</a>
+
+  <section id="homeView">
+    <header class="top">
+      <h1>안 맞는 <b>MBTI</b> 궁합</h1>
+      <p>타입 두 개만 고르면 끝</p>
+    </header>
+
+    <div class="lhead">
+      <h2>안 맞는 TOP 20</h2>
+      <button type="button" class="pillbtn" id="openInput" aria-expanded="false" aria-controls="inputWrap">내 타입으로 직접 보기</button>
+    </div>
+
+    <div class="qcard" id="inputWrap" hidden>
+      <div class="qlabel">타입 두 개 고르기 <span>누른 순서대로 나 · 상대</span></div>
+      <div class="picked" aria-live="polite">
+        <span class="slot now" id="slotA">내 타입</span>
+        <span class="x" aria-hidden="true">×</span>
+        <span class="slot" id="slotB">상대 타입</span>
+      </div>
+      <div class="typegrid" id="typeGrid" role="group" aria-label="MBTI 타입 16개"></div>
+      <p class="qhint">두 번째 타입을 고르면 바로 결과가 나와요</p>
+    </div>
+
+    <ol class="ranklist" id="rankList"></ol>
+  </section>
+
+  <section id="detailView" hidden>
+    <button type="button" class="topback" id="toListTop">1~20위 목록으로</button>
+
+    <section class="result" aria-live="polite">
+      <div class="in">
+        <span class="rankbadge" id="rankBadge" hidden></span>
+        <div class="kick" id="pair"></div>
+        <div class="headline">
+          <h2 class="nick" id="nick"></h2>
+          <span class="badge" id="scoreBadge">0점</span>
+        </div>
+
+        <div class="scene clash">
+          <h3 class="st">왜 부딪히는지</h3>
+          <p id="clashScene"></p>
+        </div>
+        <div class="scene good">
+          <h3 class="st">그래도 통하는 한 컷</h3>
+          <p id="goodScene"></p>
+        </div>
+
+        <button type="button" class="quote" id="sayingBox" aria-label="보낼 한마디와 링크 함께 복사">
+          <span class="q">보낼 한마디</span>
+          <p id="saying"></p>
+          <span class="hint">탭해서 한마디 + 링크 한 번에 복사</span>
+        </button>
+
+        <div class="items" id="items"></div>
+
+        <div class="sharewide">
+          <button type="button" class="btn sharecta" id="nativeShare">상대에게 바로 공유하기</button>
+        </div>
+
+        <div class="btns">
+          <button type="button" class="btn pink" id="toInput">내 타입으로 해보기</button>
+          <button type="button" class="btn plain" id="toList">TOP 20 전체 목록</button>
+          <button type="button" class="btn plain" id="share" aria-label="상대에게 보낼 링크 복사">링크 복사</button>
+          <button type="button" class="btn plain" id="toFun">성씨 궁합 보기</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <p class="foot">재미로 보는 궁합 · 결과는 재미용이에요</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  function trackEvent(name, params){
+    try {
+      if (typeof window.gtag === 'function' && window.__GA_ID && window.__GA_ID !== 'G-XXXXXXXXXX'){
+        window.gtag('event', name, params || {});
+      }
+    } catch (e) {}
+  }
+
+  var TYPES = ['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP',
+               'ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
+
+  /* ---------- 안 맞는 MBTI TOP 20 (첫 버전 문구 · 뮤즈 매운맛 문구로 교체 예정) ---------- */
+  var RANKED = [
+    {rank:1,  a:'ENFP', b:'ISTJ', score:19, title:'주말 계획표 vs 갑자기 떠나자',
+      clash:'토요일 계획표를 짜 놨는데 “지금 나가자”가 먼저 와요',
+      good:'그래도 계획이 깨져도 둘 다 웃고 있어요',
+      saying:'“우리 {점수}점이래. 계획은 반만 지키자.”'},
+    {rank:2,  a:'ESFP', b:'INTJ', score:21, title:'연락은 3일 뒤, 마음은 이미 정리',
+      clash:'답장은 3일 뒤에 오는데 할 말은 머릿속에서 이미 다 정리했어요',
+      good:'그래도 만나면 계획 없이 제일 재밌어요',
+      saying:'“우리 {점수}점이래. 답장은 하루 안에만.”'},
+    {rank:3,  a:'ENTP', b:'ISFJ', score:23, title:'장난 한 번에 설명 30분',
+      clash:'농담으로 던진 말을 진지하게 받아서 설명을 30분 해요',
+      good:'그래도 싸우다 웃기면 제일 먼저 풀어줘요',
+      saying:'“우리 {점수}점이래. 오늘은 장난 안 칠게.”'},
+    {rank:4,  a:'INFP', b:'ESTJ', score:24, title:'위로가 필요할 때 해결책부터',
+      clash:'“오늘 힘들어” 했더니 할 일 목록부터 정리해 줘요',
+      good:'그래도 결국 제일 든든한 사람이 돼요',
+      saying:'“우리 {점수}점이래. 오늘은 위로 먼저, 해결은 내일.”'},
+    {rank:5,  a:'ESTP', b:'INFJ', score:26, title:'“결론이 뭐야” vs “기분이 뭐야”',
+      clash:'결론을 묻는데 자꾸 마음 얘기로 돌아가요',
+      good:'그래도 위험한 선택 앞에선 서로를 말려줘요',
+      saying:'“우리 {점수}점이래. 결론은 저녁에, 기분은 지금.”'},
+    {rank:6,  a:'ENFJ', b:'ISTP', score:27, title:'챙겨주면 “안 그래도 돼”',
+      clash:'물 챙기고 약 챙기는데 “혼자 할 수 있어”가 돌아와요',
+      good:'그래도 힘들 때 조용히 옆에 있어 줘요',
+      saying:'“우리 {점수}점이래. 챙기는 건 그냥 받아줘.”'},
+    {rank:7,  a:'ISFP', b:'ENTJ', score:29, title:'결정이 느리다고 계속 재촉',
+      clash:'메뉴 고르는 5분을 못 기다려서 대신 시켜버려요',
+      good:'그래도 결정하고 나면 누구보다 잘 챙겨줘요',
+      saying:'“우리 {점수}점이래. 메뉴는 내 속도로 고를게.”'},
+    {rank:8,  a:'ESFJ', b:'INTP', score:31, title:'모임 끝나고 “왜 그랬어?” 복기',
+      clash:'혼자 있고 싶은 날에도 인사는 다 하고 와야 해요',
+      good:'그래도 어색한 자리에서 말 붙여주는 건 한 명뿐이에요',
+      saying:'“우리 {점수}점이래. 오늘 모임은 반만 가자.”'},
+    {rank:9,  a:'ENFJ', b:'ISTJ', score:32, title:'칭찬이 과해 보이는 사이',
+      clash:'잘한 일 하나에 칭찬 열 개가 붙어서 어색해져요',
+      good:'그래도 말로 안 하는 마음을 알아봐 줘요',
+      saying:'“우리 {점수}점이래. 칭찬은 하나만, 대신 진심으로.”'},
+    {rank:10, a:'INTJ', b:'ESFJ', score:34, title:'계획표에 사람 넣는 게 제일 어려움',
+      clash:'주말 계획을 세워놨는데 갑자기 약속이 들어와요',
+      good:'그래도 사람 챙기는 법을 서로 배워요',
+      saying:'“우리 {점수}점이래. 주말은 반은 비워두자.”'},
+    {rank:11, a:'ESTJ', b:'ISFP', score:35, title:'“왜 안 해?” vs “하려던 중이야”',
+      clash:'시키기 전에 하려던 일을 시켜서 하기 싫어져요',
+      good:'그래도 맡긴 일은 조용히 다 해놔요',
+      saying:'“우리 {점수}점이래. 오늘은 시키지 말고 기다려줘.”'},
+    {rank:12, a:'INFJ', b:'ESFP', score:37, title:'진지한 얘기에 “오늘 뭐 먹어?”',
+      clash:'밤에 진지한 얘기를 꺼냈더니 메뉴부터 물어봐요',
+      good:'그래도 기분이 가라앉으면 제일 먼저 알아채요',
+      saying:'“우리 {점수}점이래. 진지한 얘기는 밥 먹고 하자.”'},
+    {rank:13, a:'INTP', b:'ESFP', score:39, title:'설명은 30분, 결론은 “몰라”',
+      clash:'재밌는 얘기 하다가 갑자기 논문처럼 설명이 시작돼요',
+      good:'그래도 지루할 틈은 진짜 없어요',
+      saying:'“우리 {점수}점이래. 설명은 세 줄까지만.”'},
+    {rank:14, a:'ISFJ', b:'ENTJ', score:40, title:'배려는 조용히, 지시는 크게',
+      clash:'조용히 챙겨준 걸 모르고 “왜 말을 안 해”라고 해요',
+      good:'그래도 결정이 필요한 순간엔 제일 믿음직해요',
+      saying:'“우리 {점수}점이래. 챙긴 건 말해줄게, 대신 톤 낮춰줘.”'},
+    {rank:15, a:'ISTP', b:'ENFP', score:42, title:'떠나자는 말에 “왜?”부터',
+      clash:'“주말에 떠나자” 했더니 이유·경로·예산을 다 물어봐요',
+      good:'그래도 막상 떠나면 길은 절대 안 잃어요',
+      saying:'“우리 {점수}점이래. 이유는 가서 생각하자.”'},
+    {rank:16, a:'INTJ', b:'ENFJ', score:43, title:'결론부터 vs 사람부터',
+      clash:'문제 얘기에 해결책을 내놨는데 “내 말 좀 들어줘”가 와요',
+      good:'그래도 둘이면 일이 빨리 정리돼요',
+      saying:'“우리 {점수}점이래. 결론 전에 한 번만 들어줄게.”'},
+    {rank:17, a:'ISTP', b:'ESFJ', score:45, title:'연락은 짧게, 안부는 길게',
+      clash:'답장은 “ㅇㅇ”인데 안부는 다섯 줄이 와요',
+      good:'그래도 생일·약속은 절대 안 까먹어요',
+      saying:'“우리 {점수}점이래. 답장은 세 글자만 더.”'},
+    {rank:18, a:'INFP', b:'ENTP', score:46, title:'진지한 고민에 “그건 아니고”',
+      clash:'고민을 꺼냈더니 반박부터 시작해서 더 힘들어져요',
+      good:'그래도 생각지도 못한 답을 갖다줘요',
+      saying:'“우리 {점수}점이래. 오늘은 반박 금지.”'},
+    {rank:19, a:'ISFJ', b:'ENFP', score:47, title:'약속은 미리, 마음은 즉흥',
+      clash:'당일에 잡자는 말에 “어제는 왜 안 말했어”가 나와요',
+      good:'그래도 취향은 제일 잘 기억해요',
+      saying:'“우리 {점수}점이래. 약속은 하루 전에만 말하자.”'},
+    {rank:20, a:'ENTJ', b:'INFP', score:48, title:'효율 얘기에 마음이 상함',
+      clash:'“그건 시간 낭비야” 한마디에 하루가 조용해져요',
+      good:'그래도 결정을 미루는 날엔 대신 정해줘요',
+      saying:'“우리 {점수}점이래. 효율 얘기는 낮에만.”'}
+  ];
+
+  var BANDS = [
+    {min:90, nick:'말 안 해도 통하는 사이'},
+    {min:70, nick:'은근 잘 맞는 사이'},
+    {min:50, nick:'티격태격 단짝'},
+    {min:30, nick:'안 맞아도 너무 안 맞음'},
+    {min:0,  nick:'영원한 평행선'}
+  ];
+  var SAME_NICK = '같은 타입, 거울 같은 사이';
+
+  /* ---------- 일반 구간 문구 풀 (TOP 20 밖 조합) ---------- */
+  var GOOD_HI = [
+    '말 한마디에 표정까지 맞춰지는 사이예요',
+    '둘이 있으면 대화가 끊기질 않아요',
+    '계획이 안 맞아도 서로 맞춰가는 게 재밌어요',
+    '서로의 이상한 습관까지 귀엽게 봐줘요',
+    '싸워도 한 시간 안에 먼저 연락해요',
+    '취향은 달라도 취향 얘기로 밤을 새워요',
+    '서로의 말투가 점점 닮아가요',
+    '중요한 결정에서 둘 의견이 놀랍게 맞아요'
+  ];
+  var CLASH_HI = [
+    '가끔 한 명이 너무 조용해져서 괜히 불안해져요',
+    '둘 다 먼저 사과 안 하려고 버텨요',
+    '약속 시간에 한 명만 늘 일찍 와요',
+    '연락 텀이 다르면 서로 생각이 많아져요'
+  ];
+  var SAY_HI = [
+    '“우리 {점수}점이래. 이 정도면 자랑해도 되지?”',
+    '“{점수}점. 역시 말이 통하는 게 제일이야.”',
+    '“우리 {점수}점. 다음 주말도 같이 쓰자.”',
+    '“{점수}점이래. 오늘 밥은 내가 살게.”',
+    '“우리 {점수}점. 이 조합 오래 가자.”',
+    '“{점수}점이래. 캡처해서 박제하자.”'
+  ];
+  var GOOD_MID = [
+    '취향은 달라도 같이 있으면 편해요',
+    '한 명이 들뜨면 다른 명이 잡아줘요',
+    '싸워도 다음 날이면 먼저 연락해요',
+    '계획이 어긋나도 대안을 같이 찾아요',
+    '연락이 느려도 만나면 금세 풀려요',
+    '서로 모르는 건 솔직히 물어봐요',
+    '집에서 각자 할 거 하면서도 같이 있는 게 편해요'
+  ];
+  var CLASH_MID = [
+    '답장 속도가 달라서 하루에 한 번은 서운해져요',
+    '“알아서 해” 해놓고 결과에 서운해해요',
+    '기분 얘기와 결론 얘기가 자꾸 엇갈려요',
+    '약속 잡을 때 한 명만 계속 재촉해요'
+  ];
+  var SAY_MID = [
+    '“우리 {점수}점이래. 티격태격은 해도 밥은 같이 먹자.”',
+    '“{점수}점. 메뉴만 합의하면 반은 성공이래.”',
+    '“우리 {점수}점. 오늘은 내 말도 한 번만 들어줘.”',
+    '“{점수}점이래. 계획은 네가, 분위기는 내가.”',
+    '“우리 {점수}점. 답장은 하루 안에만.”',
+    '“{점수}점이래. 싸운 얘기는 낮에, 밤엔 자자.”'
+  ];
+  var GOOD_LO = [
+    '정반대라 같이 있으면 평소 안 하던 걸 하게 돼요',
+    '한 명은 계획, 한 명은 즉흥이라 하루가 두 배로 길어요',
+    '취향이 달라서 선물 고를 때마다 서프라이즈예요',
+    '싸우고 나면 서로 뭘 좋아하는지 하나씩 더 알아가요',
+    '조용한 날이 없어서 심심할 틈이 없어요',
+    '말투가 달라서 오해했다가 더 크게 웃어요'
+  ];
+  var CLASH_LO = [
+    '“그건 아니지”가 대화 시작부터 나와요',
+    '기분 얘기를 꺼내면 결론부터 정리해 줘요',
+    '약속 시간 하나 때문에 반나절이 조용해져요',
+    '답장이 늦어서 서로 생각이 많아져요'
+  ];
+  var SAY_LO = [
+    '“우리 {점수}점이래. 둘 다 반성하래. 너부터.”',
+    '“{점수}점이래. 결론 말고 내 말부터 들어줘.”',
+    '“우리 {점수}점. 답장 늦으면 미리 말해.”',
+    '“{점수}점이래. 오늘은 계획 말고 그냥 가자.”',
+    '“우리 {점수}점. 괜찮은 척 말고 그냥 말해줘.”'
+  ];
+  var GOOD_SAME = [
+    '같은 타입이라 설명을 안 해도 다 알아들어요',
+    '웃긴 포인트가 같아서 남들은 왜 웃는지 몰라요',
+    '서로 숨기는 방식까지 똑같아서 금세 들통나요',
+    '메뉴 고를 때 고민하는 시간까지 같아요'
+  ];
+  var CLASH_SAME = [
+    '둘 다 같은 방식으로 삐져서 풀리질 않아요',
+    '고집 부리는 타이밍까지 똑같아요',
+    '둘 다 상대가 먼저 사과하길 기다려요',
+    '계획 세우면 둘 다 자기 안이 맞다고 우겨요'
+  ];
+  var SAY_SAME = [
+    '“우리 둘 다 {A}, {점수}점이래. 거울 같은 사이래.”',
+    '“{A}×{A} {점수}점. 판박이라는데 동의해?”',
+    '“우리 {점수}점이래. 같은 타입 둘이면 이 정도는 기본이지.”'
+  ];
+
+  /* ---------- 결정론적 해시 (대칭: ENFP×ISTJ === ISTJ×ENFP) ---------- */
+  function fnv1a(str){
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function mix(h){
+    h = h >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 2246822507) >>> 0;
+    h ^= h >>> 13; h = Math.imul(h, 3266489909) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function pairKey(a, b){ return a <= b ? [a, b] : [b, a]; }
+  function pick(seed, key, n){ return mix(fnv1a(seed + '|' + key)) % n; }
+  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+  function near(score, salt){
+    var off = ((fnv1a(salt) % 13) - 6);
+    return clamp(score + off, 5, 100);
+  }
+  function fill(tpl, A, B, score){
+    return tpl.replace(/\{A\}/g, A).replace(/\{B\}/g, B).replace(/\{점수\}/g, String(score));
+  }
+
+  var RANK_MAP = {};
+  RANKED.forEach(function(e){ var k = pairKey(e.a, e.b); RANK_MAP[k[0] + '|' + k[1]] = e; });
+
+  function makeItems(score, key){
+    return [
+      {key:'talk',    label:'대화',     v:near(score, 'talk|'    + key), low:false},
+      {key:'flutter', label:'설렘',     v:near(score, 'flutter|' + key), low:false},
+      {key:'stub',    label:'고집 충돌', v:clamp(Math.round(92 - score * 0.55 + ((fnv1a('stub|' + key) % 15) - 7)), 22, 88), low:true},
+      {key:'last',    label:'오래감',   v:near(score, 'last|'    + key), low:false}
+    ];
+  }
+
+  function compat(a, b){
+    var pk = pairKey(a, b);
+    var key = pk[0] + '|' + pk[1];
+    var rk = RANK_MAP[key];
+
+    if (rk){
+      return {
+        score: rk.score, nick: rk.title, same:false, rank: rk.rank,
+        key:[rk.a, rk.b], items: makeItems(rk.score, key),
+        clash: fill(rk.clash, rk.a, rk.b, rk.score),
+        good: fill(rk.good, rk.a, rk.b, rk.score),
+        saying: fill(rk.saying, rk.a, rk.b, rk.score)
+      };
+    }
+
+    var A = pk[0], B = pk[1];
+    var h = fnv1a(key);
+    var score = 50 + (h % 51);               /* 50 ~ 100 — TOP 20(19~48)과 겹치지 않음 */
+    var items = makeItems(score, key);
+
+    if (A === B){
+      var g1 = GOOD_SAME[pick('good', key, GOOD_SAME.length)];
+      var c1 = CLASH_SAME[pick('clash', key, CLASH_SAME.length)];
+      var s1 = SAY_SAME[pick('say', key, SAY_SAME.length)];
+      return {
+        score:score, nick:SAME_NICK, same:true, rank:0, key:pk, items:items,
+        clash:fill(c1, A, B, score), good:fill(g1, A, B, score), saying:fill(s1, A, B, score)
+      };
+    }
+
+    var goodPool, clashPool, sayPool;
+    if (score >= 85){ goodPool = GOOD_HI; clashPool = CLASH_HI; sayPool = SAY_HI; }
+    else if (score >= 65){ goodPool = GOOD_MID; clashPool = CLASH_MID; sayPool = SAY_MID; }
+    else { goodPool = GOOD_LO; clashPool = CLASH_LO; sayPool = SAY_LO; }
+
+    var band = BANDS[0];
+    for (var i = 0; i < BANDS.length; i++){
+      if (score >= BANDS[i].min){ band = BANDS[i]; break; }
+    }
+    return {
+      score:score, nick:band.nick, same:false, rank:0, key:pk, items:items,
+      clash:fill(clashPool[pick('clash', key, clashPool.length)], A, B, score),
+      good:fill(goodPool[pick('good', key, goodPool.length)], A, B, score),
+      saying:fill(sayPool[pick('say', key, sayPool.length)], A, B, score)
+    };
+  }
+
+  /* ---------- 화면 ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+  function copyText(text, doneMsg){
+    function fallback(){
+      var el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'fixed';
+      el.style.top = '-100px';
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); toast(doneMsg); }
+      catch (e) { toast('길게 눌러서 복사해줘'); }
+      document.body.removeChild(el);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }).catch(fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- 타입 두 개 고르기 ---------- */
+  var picks = [];
+  var grid = $('#typeGrid'), slotA = $('#slotA'), slotB = $('#slotB');
+
+  function drawGrid(){
+    grid.innerHTML = TYPES.map(function(t){
+      var on = picks.indexOf(t) >= 0;
+      return '<button type="button" class="tchip' + (on ? ' on' : '') + '" data-t="' + t + '" aria-pressed="' + on + '">' + t + '</button>';
+    }).join('');
+    slotA.textContent = picks[0] || '내 타입';
+    slotB.textContent = picks[1] || '상대 타입';
+    slotA.classList.toggle('filled', !!picks[0]);
+    slotB.classList.toggle('filled', !!picks[1]);
+    slotA.classList.toggle('now', picks.length === 0);
+    slotB.classList.toggle('now', picks.length === 1);
+  }
+
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-t]');
+    if (!btn) return;
+    var t = btn.getAttribute('data-t');
+    var at = picks.indexOf(t);
+    if (at >= 0){
+      picks.splice(at, 1);          /* 같은 타입을 다시 누르면 선택 해제 */
+      drawGrid();
+      return;
+    }
+    if (picks.length >= 2) picks = [picks[1]];
+    picks.push(t);
+    drawGrid();
+    if (picks.length === 2){
+      var a = picks[0], b = picks[1];
+      trackEvent('mbti_pair_pick', {pair: pairKey(a, b).join('-')});
+      render(a, b);
+    }
+  });
+
+  function openInputView(scroll){
+    var w = $('#inputWrap');
+    if (!w) return;
+    w.hidden = false;
+    $('#openInput').setAttribute('aria-expanded', 'true');
+    if (!scroll) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var rw = w.getBoundingClientRect();
+    if (rw.top < 0 || rw.bottom > vh){
+      try { w.scrollIntoView({behavior: 'smooth', block: 'center'}); }
+      catch (e) { w.scrollIntoView(); }
+    }
+  }
+  function closeInputView(){
+    $('#inputWrap').hidden = true;
+    $('#openInput').setAttribute('aria-expanded', 'false');
+  }
+  $('#openInput').addEventListener('click', function(){
+    var w = $('#inputWrap');
+    if (w.hidden) openInputView(true);
+    else closeInputView();
+  });
+
+  /* ---------- 목록·상세 ---------- */
+  function buildRankList(){
+    $('#rankList').innerHTML = RANKED.map(function(e){
+      var href = '#m=' + encodeURIComponent(e.a + '-' + e.b);
+      return '<li' + (e.rank <= 3 ? ' class="top3"' : '') + '>' +
+        '<a href="' + href + '" data-a="' + e.a + '" data-b="' + e.b + '">' +
+        '<span class="rk">' + e.rank + '위</span>' +
+        '<span class="rmain"><span class="rpair">' + e.a + ' × ' + e.b + '</span>' +
+        '<span class="rtitle">' + e.title + '</span></span>' +
+        '<span class="rar" aria-hidden="true"></span></a></li>';
+    }).join('');
+  }
+
+  function showHomeView(){ $('#homeView').hidden = false; $('#detailView').hidden = true; }
+  function showDetailView(){ $('#homeView').hidden = true; $('#detailView').hidden = false; }
+
+  /* TOP 20 조합은 목록에 적힌 순서 그대로, 나머지는 가나다순 — 어느 순서로 골라도 같은 주소 */
+  function pairDisplay(a, b){
+    var pk = pairKey(a, b);
+    var rk = RANK_MAP[pk[0] + '|' + pk[1]];
+    return rk ? [rk.a, rk.b] : pk;
+  }
+  function shareUrl(a, b){
+    var d = pairDisplay(a, b);
+    return location.origin + location.pathname + '#m=' + encodeURIComponent(d[0] + '-' + d[1]);
+  }
+  function setHash(a, b){
+    try { history.replaceState(null, '', shareUrl(a, b)); } catch (e) {}
+  }
+  function clearHash(){
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+
+  var current = null;
+
+  function render(a, b){
+    var r = compat(a, b);
+    var k = r.key;
+    a = k[0]; b = k[1];
+    current = {a:a, b:b, r:r};
+
+    var rb = $('#rankBadge');
+    if (r.rank > 0){ rb.textContent = '안 맞는 궁합 ' + r.rank + '위'; rb.hidden = false; }
+    else { rb.textContent = ''; rb.hidden = true; }
+
+    $('#pair').innerHTML = '<b>' + a + '</b> × <b>' + b + '</b>';
+    var nk = $('#nick');
+    nk.textContent = r.nick;
+    nk.classList.toggle('rank', r.rank > 0);
+    $('#scoreBadge').textContent = r.score + '점';
+    $('#clashScene').textContent = r.clash;
+    $('#goodScene').textContent = r.good;
+    $('#items').innerHTML = r.items.map(function(it){
+      return '<div class="item' + (it.low ? ' low' : '') + '">' +
+             '<div class="ih"><span class="il">' + it.label + (it.low ? '<i>낮을수록 좋아요</i>' : '') + '</span>' +
+             '<b class="iv">' + it.v + '</b></div>' +
+             '<div class="ib"><i style="width:' + it.v + '%"></i></div></div>';
+    }).join('');
+    $('#saying').textContent = r.saying;
+
+    showDetailView();
+    setHash(a, b);
+    trackEvent('mbti_compat_view', {pair: a + '-' + b, score: r.score, is_ranked: r.rank > 0, rank: r.rank || 0});
+    window.scrollTo({top: 0, behavior: 'auto'});
+  }
+
+  function resetToHome(cleanHash){
+    picks = [];
+    drawGrid();
+    if (cleanHash) clearHash();
+    showHomeView();
+    window.scrollTo({top: 0, behavior: 'auto'});
+  }
+  function goToList(){
+    resetToHome(true);
+    var l = $('#rankList');
+    if (l && l.scrollIntoView) l.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  function goToInput(){
+    resetToHome(true);
+    openInputView(true);
+  }
+  $('#toListTop').addEventListener('click', goToList);
+  $('#toList').addEventListener('click', goToList);
+  $('#toInput').addEventListener('click', goToInput);
+  $('#toFun').addEventListener('click', function(){ location.href = '/fun/seong/'; });
+
+  function sharePayload(){
+    var a = current.a, b = current.b, r = current.r;
+    var url = shareUrl(a, b);
+    var head = r.rank > 0
+      ? ('[안 맞는 MBTI 궁합 ' + r.rank + '위] ' + a + ' × ' + b + ' (' + r.score + '점)')
+      : ('[MBTI 궁합 ' + r.score + '점] ' + a + ' × ' + b + ' · ' + r.nick);
+    return {
+      title: head,
+      text: head + '\n' + r.saying,
+      fullText: head + '\n' + r.saying + '\n' + url,
+      url: url
+    };
+  }
+  $('#share').addEventListener('click', function(){
+    if (!current) return;
+    trackEvent('mbti_share_click', {method: 'link_copy', pair: current.a + '-' + current.b});
+    copyText(shareUrl(current.a, current.b), '링크 복사됨 · 붙여넣어 보내줘');
+  });
+  $('#nativeShare').addEventListener('click', function(){
+    if (!current) return;
+    var p = sharePayload();
+    if (navigator.share){
+      navigator.share({title: p.title, text: p.text, url: p.url}).then(function(){
+        trackEvent('mbti_share_click', {method: 'web_share', pair: current.a + '-' + current.b});
+      }).catch(function(err){
+        if (err && err.name === 'AbortError') return;
+        trackEvent('mbti_share_click', {method: 'fallback_copy', pair: current.a + '-' + current.b});
+        copyText(p.fullText, '결과 + 링크 복사됨 · 붙여넣어 보내줘');
+      });
+    } else {
+      trackEvent('mbti_share_click', {method: 'fallback_copy', pair: current.a + '-' + current.b});
+      copyText(p.fullText, '결과 + 링크 복사됨 · 붙여넣어 보내줘');
+    }
+  });
+  function copySaying(){
+    if (!current) return;
+    trackEvent('mbti_copy_saying', {pair: current.a + '-' + current.b});
+    copyText(sharePayload().fullText, '한마디 + 링크 복사했어 · 바로 붙여넣어 봐');
+  }
+  $('#sayingBox').addEventListener('click', copySaying);
+  $('#sayingBox').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); copySaying(); }
+  });
+
+  /* ---------- 공유 링크 #m=ENFP-ISTJ ---------- */
+  function parseHash(){
+    var h = location.hash.replace(/^#/, '');
+    if (!h) return null;
+    var m = h.match(/^m=([^&]*)$/);
+    if (!m) return null;
+    var raw;
+    try { raw = decodeURIComponent(m[1]); } catch (e) { return null; }
+    var parts = raw.split('-');
+    if (parts.length !== 2) return null;
+    var re = /^[EI][NS][TF][JP]$/;
+    if (!re.test(parts[0]) || !re.test(parts[1])) return null;
+    return {a: parts[0], b: parts[1]};
+  }
+  function applyHash(){
+    var p = parseHash();
+    if (!p) return false;
+    picks = [p.a, p.b];
+    drawGrid();
+    render(p.a, p.b);
+    return true;
+  }
+  window.addEventListener('hashchange', function(){
+    var h = location.hash.replace(/^#/, '');
+    if (!h){ resetToHome(false); return; }
+    if (!applyHash()) resetToHome(true);
+  });
+
+  buildRankList();
+  drawGrid();
+  if (!applyHash() && location.hash) resetToHome(true);
+
+  /* 검수용 훅 (계측·저장 없음) */
+  window.__compat = compat;
+  window.__ranked = RANKED;
+  window.__types = TYPES;
+  window.__bands = BANDS;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow">
+<title>재미로 보는 궁합 — 성씨 궁합 · MBTI 궁합</title>
+<meta name="description" content="성씨 궁합과 MBTI 궁합을 한곳에서. 안 맞는 조합 TOP 20부터 내 조합 점수·한마디까지 바로 확인해 보세요.">
+<link rel="canonical" href="https://wingsh.github.io/fun/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="재미로 보는 궁합">
+<meta property="og:title" content="재미로 보는 궁합 — 성씨 궁합 · MBTI 궁합">
+<meta property="og:description" content="성씨로 보는 궁합, MBTI로 보는 궁합. 안 맞는 조합부터 바로 확인해 보세요.">
+<meta property="og:url" content="https://wingsh.github.io/fun/">
+<meta property="og:image" content="https://wingsh.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="재미로 보는 궁합 — 성씨 궁합 · MBTI 궁합">
+<meta name="twitter:description" content="성씨로 보는 궁합, MBTI로 보는 궁합. 안 맞는 조합부터 바로 확인해 보세요.">
+<meta name="twitter:image" content="https://wingsh.github.io/og.jpg">
+<script>
+  /* GA4 측정 ID를 넣으면 자동으로 이벤트가 수집됩니다 (예: 'G-ABC1234567') */
+  window.__GA_ID = 'G-XXXXXXXXXX';
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  if (window.__GA_ID && window.__GA_ID !== 'G-XXXXXXXXXX') {
+    var gs = document.createElement('script');
+    gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.__GA_ID);
+    document.head.appendChild(gs);
+    gtag('js', new Date());
+    gtag('config', window.__GA_ID);
+  }
+</script>
+<style>
+  :root{
+    --ink:#1c1626; --sub:#6f6680; --line:#efe9f6;
+    --acc:#ff4f86; --acc2:#8b5cf6; --soft:#fff0f5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#fff2f6 0%,#f7f3ff 45%,#ffffff 100%);
+    min-height:100vh;padding:22px 14px 40px;
+    word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  header.top{text-align:center;padding:10px 0 20px}
+  header.top h1{margin:0 0 7px;font-size:32px;line-height:1.14;letter-spacing:-1.3px;font-weight:900}
+  header.top h1 b{color:var(--acc)}
+  header.top p{margin:0;font-size:15px;color:#4c445e;letter-spacing:-.4px;font-weight:800}
+
+  .cards{display:grid;gap:12px}
+  .card{
+    display:block;text-decoration:none;color:inherit;
+    background:#fff;border:1.5px solid var(--line);border-radius:22px;
+    padding:18px 18px 16px;box-shadow:0 8px 22px rgba(28,22,38,.06);
+    transition:.15s;
+  }
+  .card:active{transform:scale(.99);background:#fffafd}
+  .card:focus-visible{outline:2px solid #ff8fb3;outline-offset:2px}
+  .card .tag{
+    display:inline-block;margin:0 0 7px;font-size:11.5px;font-weight:900;letter-spacing:-.2px;
+    color:#e8265f;background:var(--soft);border:1.5px solid #ffd3e2;border-radius:999px;padding:4px 9px;
+  }
+  .card.mbti .tag{color:#6d47d9;background:#f4f0ff;border-color:#e0d5fd}
+  .card h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.7px;line-height:1.2}
+  .card p{margin:6px 0 0;font-size:14.5px;line-height:1.45;font-weight:700;color:var(--sub);letter-spacing:-.3px}
+  .ex{
+    display:flex;align-items:center;gap:7px;
+    margin:13px 0 0;padding:11px 13px;border-radius:14px;
+    background:#fff7fa;border:1.5px solid #ffe2ec;
+  }
+  .card.mbti .ex{background:#f8f5ff;border-color:#e9e1fd}
+  .ex span{font-size:11.5px;font-weight:900;color:#b08aa0;letter-spacing:-.2px}
+  .card.mbti .ex span{color:#9b8dbd}
+  .ex b{flex:1;text-align:left;font-size:15px;font-weight:900;color:#2a2238;letter-spacing:-.4px}
+  .ex .sc{flex:0 0 auto;font-size:13px;font-weight:900;color:#e8265f}
+  .card.mbti .ex .sc{color:#6d47d9}
+  .go{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:13px 0 0;font-size:14px;font-weight:900;color:#e8265f;letter-spacing:-.3px;
+  }
+  .card.mbti .go{color:#6d47d9}
+  .go::after{
+    content:"";width:8px;height:8px;margin-top:-4px;
+    border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);
+  }
+  .foot{margin:26px 0 0;text-align:center;font-size:12px;color:#a89fbb;letter-spacing:-.2px;font-weight:600}
+  @media (min-width:720px){
+    body{padding:44px 20px 60px}
+    .wrap{max-width:560px}
+    header.top h1{font-size:36px}
+    header.top p{font-size:16px}
+    .card{padding:20px 20px 18px}
+    .card h2{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>재미로 <b>보는 궁합</b></h1>
+    <p>안 맞는 조합부터 보는 게 더 재밌어요</p>
+  </header>
+
+  <div class="cards">
+    <a class="card seong" href="/fun/seong/">
+      <span class="tag">성씨로 보기</span>
+      <h2>성씨 궁합</h2>
+      <p>내 성씨와 상대 성씨, 평행선 점수로 바로 확인</p>
+      <div class="ex"><span>예</span><b>강씨 × 조씨</b><span class="sc">19점</span></div>
+      <div class="go">성씨 궁합 보러 가기</div>
+    </a>
+
+    <a class="card mbti" href="/fun/mbti/">
+      <span class="tag">타입으로 보기</span>
+      <h2>MBTI 궁합</h2>
+      <p>두 타입만 고르면 결과와 보낼 한마디까지</p>
+      <div class="ex"><span>예</span><b>ENFP × ISTJ</b><span class="sc">19점</span></div>
+      <div class="go">MBTI 궁합 보러 가기</div>
+    </a>
+  </div>
+
+  <p class="foot">재미로 보는 궁합 · 결과는 재미용이에요</p>
+</div>
+</body>
+</html>
