@@ -43,6 +43,80 @@
     /* 링크를 버튼 모양으로 쓸 때 다른 버튼과 같게 밑줄을 없앤다 */
     a.btn-secondary { text-decoration: none; }
   </style>
+<style>
+.mc-review-perfect {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.mc-review-accordion {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+}
+
+.mc-review-accordion summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.mc-review-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mc-review-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.mc-review-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.mc-rev-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.mc-rev-badge.is-wrong { background: #fee2e2; color: #b91c1c; }
+.mc-rev-badge.is-skip { background: #fef3c7; color: #b45309; }
+
+.mc-rev-std { font-size: 12px; color: #64748b; }
+.mc-review-q { margin: 4px 0 6px; font-size: 14px; color: #0f172a; }
+.mc-review-ans { margin: 0 0 6px; font-size: 13px; color: #334155; }
+.mc-review-ans .is-picked { color: #dc2626; font-weight: 700; }
+.mc-review-ans .is-correct { color: #059669; font-weight: 700; }
+.mc-review-exp {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+  background: #f8fafc;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.mc-review-accordion > summary:focus:not(:focus-visible) { outline: none; }
+.mc-review-accordion > summary:focus-visible { outline: 2px solid #1e293b; outline-offset: 3px; }
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -243,6 +317,8 @@
           <p class="why-metaphor" id="stageMetaphor"></p>
         </div>
 
+        <section id="privateWrongReview" aria-label="틀린 문제 다시 보기"></section>
+
         <div class="card home-card" id="evidenceHome" data-evidence-ui>
           <div class="section-head">
             <h3><span class="step-num">4</span> 집에서 먼저 할 것</h3>
@@ -421,6 +497,6 @@
   <script src="books.js?v=32"></script>
   <script src="rules.js?v=32"></script>
   <script src="gemlings.js?v=33"></script>
-  <script src="app-v40.js"></script>
+  <script src="app-v41.js"></script>
 </body>
 </html>
