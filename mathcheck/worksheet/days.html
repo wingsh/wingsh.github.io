@@ -1227,7 +1227,7 @@
   }
   var gRaw = String(params.get('grade') || '1');
   var key = (/^k7$/i.test(gRaw) ? 'k7' : 'g' + clampNum(gRaw, 1, 6)) + '_b' + clampNum(params.get('band'), 1, 4);
-  var VERSION = '33';
+  var VERSION = '34';
   var MAX_TRIES = 3;
   var TIMEOUT_MS = 7000;   /* 응답이 아예 안 오면 이 시간에 실패로 본다 */
   var tries = 0;

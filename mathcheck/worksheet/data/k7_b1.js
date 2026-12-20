@@ -32,7 +32,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 블록이 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 5개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 참, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "6",
       "7",
@@ -47,7 +47,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "별 1개와 1개를 합하면 모두 몇 개일까요?",
-     "visual": "<svg viewBox=\"0 0 92 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 2개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"35.0,22.0 37.9,29.0 45.5,29.6 39.7,34.5 41.5,41.9 35.0,38.0 28.5,41.9 30.3,34.5 24.5,29.6 32.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"69.0,22.0 71.9,29.0 79.5,29.6 73.7,34.5 75.5,41.9 69.0,38.0 62.5,41.9 64.3,34.5 58.5,29.6 66.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 92 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 세기\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"35.0,22.0 37.9,29.0 45.5,29.6 39.7,34.5 41.5,41.9 35.0,38.0 28.5,41.9 30.3,34.5 24.5,29.6 32.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"69.0,22.0 71.9,29.0 79.5,29.6 73.7,34.5 75.5,41.9 69.0,38.0 62.5,41.9 64.3,34.5 58.5,29.6 66.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g></svg>",
      "choices": [
       "3",
       "2",
@@ -62,7 +62,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "별이 2개 있어요. 10개가 되려면 몇 개 더 필요할까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 2개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 빔, 4번 빔, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "10",
       "8",
@@ -77,7 +77,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "물고기는 모두 몇 마리일까요?",
-     "visual": "<svg viewBox=\"0 0 194 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 5개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"fish\"><ellipse cx=\"35.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"25.0,33.0 19.0,28.0 19.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"39.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"69.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"59.0,33.0 53.0,28.0 53.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"73.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"103.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"93.0,33.0 87.0,28.0 87.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"107.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"137.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"127.0,33.0 121.0,28.0 121.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"141.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"171.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"161.0,33.0 155.0,28.0 155.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"175.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 194 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림에 있는 것: 물고기, 물고기, 물고기, 물고기, 물고기.\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"fish\"><ellipse cx=\"35.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"25.0,33.0 19.0,28.0 19.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"39.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"69.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"59.0,33.0 53.0,28.0 53.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"73.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"103.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"93.0,33.0 87.0,28.0 87.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"107.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"137.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"127.0,33.0 121.0,28.0 121.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"141.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"fish\"><ellipse cx=\"171.0\" cy=\"33.0\" rx=\"10\" ry=\"6.2\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"161.0,33.0 155.0,28.0 155.0,38.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"175.5\" cy=\"31.5\" r=\"1.6\" fill=\"#2f3542\"/></g></svg>",
      "choices": [
       "6",
       "4",
@@ -92,7 +92,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 사과가 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 3개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 빔, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "2",
       "3",
@@ -220,14 +220,14 @@ window.PRACTICE_SETS['k7_b1'] = {
       "0"
      ],
      "answer": 2,
-     "exp": "동그라미을 하나씩 짚어 세면 1개예요."
+     "exp": "동그라미를 하나씩 짚어 세면 1개예요."
     },
     {
      "id": "k7_b1_k7b1d1q14",
      "area": "order",
      "areaLabel": "순서",
      "prompt": "‘도토리’는 앞에서 몇 번째일까요?",
-     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"dot\"><circle cx=\"31.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g><g data-k=\"block\"><rect x=\"68.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"114.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"balloon\"><ellipse cx=\"169.0\" cy=\"48\" rx=\"9.35\" ry=\"11\" fill=\"#ff9fc3\"/><path d=\"M169.0 59 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"dot\"><circle cx=\"31.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g><g data-k=\"block\"><rect x=\"68.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><ellipse cx=\"123.0\" cy=\"48.0\" rx=\"7.7\" ry=\"9.9\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"120.7\" cy=\"45.0\" rx=\"1.9\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"balloon\"><ellipse cx=\"169.0\" cy=\"48\" rx=\"9.35\" ry=\"11\" fill=\"#ff9fc3\"/><path d=\"M169.0 59 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
      "choices": [
       "둘째",
       "첫째",
@@ -242,7 +242,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "order",
      "areaLabel": "순서",
      "prompt": "맨 뒤에 있는 것은 무엇일까요?",
-     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"fish\"><ellipse cx=\"31.0\" cy=\"48\" rx=\"11\" ry=\"6.82\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"20.0,48 14.0,43 14.0,53\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"35.95\" cy=\"46.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"apple\"><circle cx=\"77.0\" cy=\"48\" r=\"11\" fill=\"#ff6b6b\"/><path d=\"M77.0 37 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"83.0\" cy=\"35\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 83.0 35)\"/></g><g data-k=\"egg\"><rect x=\"114.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"dot\"><circle cx=\"169.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"fish\"><ellipse cx=\"31.0\" cy=\"48\" rx=\"11\" ry=\"6.82\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"20.0,48 14.0,43 14.0,53\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"35.95\" cy=\"46.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"apple\"><circle cx=\"77.0\" cy=\"48\" r=\"11\" fill=\"#ff6b6b\"/><path d=\"M77.0 37 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"83.0\" cy=\"35\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 83.0 35)\"/></g><g data-k=\"egg\"><ellipse cx=\"123.0\" cy=\"48.0\" rx=\"7.7\" ry=\"9.9\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"120.7\" cy=\"45.0\" rx=\"1.9\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"dot\"><circle cx=\"169.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g></svg>",
      "choices": [
       "물고기",
       "달걀",
@@ -250,7 +250,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "사과"
      ],
      "answer": 2,
-     "exp": "맨 뒤은 줄의 끝 자리예요."
+     "exp": "맨 뒤는 줄의 끝 자리예요."
     },
     {
      "id": "k7_b1_k7b1d1q16",
@@ -317,7 +317,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "pattern",
      "areaLabel": "규칙 찾기",
      "prompt": "달걀 · 별이 되풀이돼요. 다음에 올 것은 무엇일까요?",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"egg\"><rect x=\"26.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"star\"><polygon points=\"74.0,17.0 77.7,25.9 87.3,26.7 80.0,32.9 82.2,42.3 74.0,37.3 65.8,42.3 68.0,32.9 60.7,26.7 70.3,25.9\" fill=\"#bfe3ff\" stroke=\"#2f3542\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"egg\"><rect x=\"106.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"egg\"><ellipse cx=\"34.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"32.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"star\"><polygon points=\"74.0,17.0 77.7,25.9 87.3,26.7 80.0,32.9 82.2,42.3 74.0,37.3 65.8,42.3 68.0,32.9 60.7,26.7 70.3,25.9\" fill=\"#bfe3ff\" stroke=\"#2f3542\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"egg\"><ellipse cx=\"114.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"112.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
      "choices": [
       "별",
       "달걀",
@@ -325,7 +325,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "사과"
      ],
      "answer": 0,
-     "exp": "달걀 · 별 순서가 되풀이돼서 다음은 별예요."
+     "exp": "달걀 · 별 순서가 되풀이돼서 다음은 별이에요."
     }
    ]
   },
@@ -360,7 +360,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "풍선이 2개 있어요. 10개가 되려면 몇 개 더 필요할까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 2개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 빔, 4번 빔, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "10",
       "9",
@@ -375,7 +375,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "젬링즈가 몇 마리인지 세어 보세요.",
-     "visual": "<svg viewBox=\"0 0 208 62\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 4개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/4-g03.png\" x=\"23.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/5-g04.png\" x=\"69.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/6-g05.png\" x=\"115.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/7-g06.png\" x=\"161.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 62\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림에 있는 것: 젬링즈, 젬링즈, 젬링즈, 젬링즈.\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/4-g03.png\" x=\"23.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/5-g04.png\" x=\"69.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/6-g05.png\" x=\"115.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/7-g06.png\" x=\"161.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
      "choices": [
       "4",
       "6",
@@ -390,7 +390,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 꽃이 몇 송이 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 3개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 빔, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "4",
       "3",
@@ -405,7 +405,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "별 1개와 2개를 합하면 모두 몇 개일까요?",
-     "visual": "<svg viewBox=\"0 0 126 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 3개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"35.0,22.0 37.9,29.0 45.5,29.6 39.7,34.5 41.5,41.9 35.0,38.0 28.5,41.9 30.3,34.5 24.5,29.6 32.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"69.0,22.0 71.9,29.0 79.5,29.6 73.7,34.5 75.5,41.9 69.0,38.0 62.5,41.9 64.3,34.5 58.5,29.6 66.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"103.0,22.0 105.9,29.0 113.5,29.6 107.7,34.5 109.5,41.9 103.0,38.0 96.5,41.9 98.3,34.5 92.5,29.6 100.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 126 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 세기\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"35.0,22.0 37.9,29.0 45.5,29.6 39.7,34.5 41.5,41.9 35.0,38.0 28.5,41.9 30.3,34.5 24.5,29.6 32.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"69.0,22.0 71.9,29.0 79.5,29.6 73.7,34.5 75.5,41.9 69.0,38.0 62.5,41.9 64.3,34.5 58.5,29.6 66.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"103.0,22.0 105.9,29.0 113.5,29.6 107.7,34.5 109.5,41.9 103.0,38.0 96.5,41.9 98.3,34.5 92.5,29.6 100.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g></svg>",
      "choices": [
       "5",
       "2",
@@ -420,7 +420,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "compare",
      "areaLabel": "많고 적음",
      "prompt": "별이 5개인 줄과 개수가 같은 줄은 어느 것일까요?",
-     "visual": "<svg viewBox=\"0 0 228 126\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"세 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"8\" width=\"216\" height=\"32\" rx=\"9\" fill=\"#f4f8ff\"/><text x=\"24\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">가</text><g data-k=\"star\"><polygon points=\"48.0,14.0 50.6,20.4 57.5,20.9 52.3,25.4 53.9,32.1 48.0,28.5 42.1,32.1 43.7,25.4 38.5,20.9 45.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"76.0,14.0 78.6,20.4 85.5,20.9 80.3,25.4 81.9,32.1 76.0,28.5 70.1,32.1 71.7,25.4 66.5,20.9 73.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"104.0,14.0 106.6,20.4 113.5,20.9 108.3,25.4 109.9,32.1 104.0,28.5 98.1,32.1 99.7,25.4 94.5,20.9 101.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"132.0,14.0 134.6,20.4 141.5,20.9 136.3,25.4 137.9,32.1 132.0,28.5 126.1,32.1 127.7,25.4 122.5,20.9 129.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"160.0,14.0 162.6,20.4 169.5,20.9 164.3,25.4 165.9,32.1 160.0,28.5 154.1,32.1 155.7,25.4 150.5,20.9 157.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><rect x=\"6\" y=\"46\" width=\"216\" height=\"32\" rx=\"9\" fill=\"#fff8ec\"/><text x=\"24\" y=\"68\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">다</text><g data-k=\"egg\"><rect x=\"40.8\" y=\"54.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"68.8\" y=\"54.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"96.8\" y=\"54.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"124.8\" y=\"54.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><rect x=\"6\" y=\"84\" width=\"216\" height=\"32\" rx=\"9\" fill=\"#f2fff6\"/><text x=\"24\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">나</text><g data-k=\"dot\"><circle cx=\"48\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"76\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"104\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"132\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"160\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"188\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 228 126\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"세 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"8\" width=\"216\" height=\"32\" rx=\"9\" fill=\"#f4f8ff\"/><text x=\"24\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">가</text><g data-k=\"star\"><polygon points=\"48.0,14.0 50.6,20.4 57.5,20.9 52.3,25.4 53.9,32.1 48.0,28.5 42.1,32.1 43.7,25.4 38.5,20.9 45.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"76.0,14.0 78.6,20.4 85.5,20.9 80.3,25.4 81.9,32.1 76.0,28.5 70.1,32.1 71.7,25.4 66.5,20.9 73.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"104.0,14.0 106.6,20.4 113.5,20.9 108.3,25.4 109.9,32.1 104.0,28.5 98.1,32.1 99.7,25.4 94.5,20.9 101.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"132.0,14.0 134.6,20.4 141.5,20.9 136.3,25.4 137.9,32.1 132.0,28.5 126.1,32.1 127.7,25.4 122.5,20.9 129.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"160.0,14.0 162.6,20.4 169.5,20.9 164.3,25.4 165.9,32.1 160.0,28.5 154.1,32.1 155.7,25.4 150.5,20.9 157.4,20.4\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><rect x=\"6\" y=\"46\" width=\"216\" height=\"32\" rx=\"9\" fill=\"#fff8ec\"/><text x=\"24\" y=\"68\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">다</text><g data-k=\"egg\"><ellipse cx=\"48.0\" cy=\"62.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"46.1\" cy=\"59.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"76.0\" cy=\"62.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"74.1\" cy=\"59.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"104.0\" cy=\"62.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"102.1\" cy=\"59.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"132.0\" cy=\"62.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"130.1\" cy=\"59.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><rect x=\"6\" y=\"84\" width=\"216\" height=\"32\" rx=\"9\" fill=\"#f2fff6\"/><text x=\"24\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">나</text><g data-k=\"dot\"><circle cx=\"48\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"76\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"104\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"132\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"160\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"dot\"><circle cx=\"188\" cy=\"100\" r=\"4.95\" fill=\"#9b7ede\"/></g></svg>",
      "choices": [
       "같은 줄이 없어요",
       "가",
@@ -435,7 +435,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "compare",
      "areaLabel": "많고 적음",
      "prompt": "달걀은 블록보다 몇 개 더 많을까요?",
-     "visual": "<svg viewBox=\"0 0 164 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"152\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"egg\"><rect x=\"18.0\" y=\"25.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"48.0\" y=\"25.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"78.0\" y=\"25.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"108.0\" y=\"25.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><rect x=\"6\" y=\"58\" width=\"152\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"block\"><rect x=\"18.0\" y=\"67.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"48.0\" y=\"67.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 164 96\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"두 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"16\" width=\"152\" height=\"34\" rx=\"10\" fill=\"#f4f8ff\"/><g data-k=\"egg\"><ellipse cx=\"26.0\" cy=\"33.0\" rx=\"7.0\" ry=\"9.0\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"23.9\" cy=\"30.3\" rx=\"1.8\" ry=\"2.0\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"56.0\" cy=\"33.0\" rx=\"7.0\" ry=\"9.0\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"53.9\" cy=\"30.3\" rx=\"1.8\" ry=\"2.0\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"86.0\" cy=\"33.0\" rx=\"7.0\" ry=\"9.0\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"83.9\" cy=\"30.3\" rx=\"1.8\" ry=\"2.0\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"116.0\" cy=\"33.0\" rx=\"7.0\" ry=\"9.0\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"113.9\" cy=\"30.3\" rx=\"1.8\" ry=\"2.0\" fill=\"#ffffff\" opacity=\"0.85\"/></g><rect x=\"6\" y=\"58\" width=\"152\" height=\"34\" rx=\"10\" fill=\"#fff8ec\"/><g data-k=\"block\"><rect x=\"18.0\" y=\"67.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"48.0\" y=\"67.0\" width=\"16.0\" height=\"16.0\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
      "choices": [
       "3",
       "1",
@@ -518,7 +518,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "2"
      ],
      "answer": 2,
-     "exp": "동그라미을 하나씩 짚어 세면 1개예요."
+     "exp": "동그라미를 하나씩 짚어 세면 1개예요."
     },
     {
      "id": "k7_b1_k7b1d2q13",
@@ -658,7 +658,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "블록이 8개 있어요. 10개가 되려면 몇 개 더 필요할까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 8개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 참, 6번 참, 7번 참, 8번 참, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "2",
       "4",
@@ -673,7 +673,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "사과는 모두 몇 개일까요?",
-     "visual": "<svg viewBox=\"0 0 92 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 2개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"apple\"><circle cx=\"35.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M35.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"41.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 41.0 21.0)\"/></g><g data-k=\"apple\"><circle cx=\"69.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M69.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"75.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 75.0 21.0)\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 92 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림에 있는 것: 사과, 사과.\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"apple\"><circle cx=\"35.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M35.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"41.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 41.0 21.0)\"/></g><g data-k=\"apple\"><circle cx=\"69.0\" cy=\"33.0\" r=\"10\" fill=\"#ff6b6b\"/><path d=\"M69.0 23.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"75.0\" cy=\"21.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 75.0 21.0)\"/></g></svg>",
      "choices": [
       "3",
       "1",
@@ -688,7 +688,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 꽃이 몇 송이 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 5개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 참, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "5",
       "6",
@@ -718,7 +718,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "풍선이 6개 있어요. 10개가 되려면 몇 개 더 필요할까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 6개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 참, 6번 참, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "4",
       "5",
@@ -771,7 +771,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "풍선"
      ],
      "answer": 3,
-     "exp": "젬링즈 3마리, 풍선 5개라서 풍선가 더 많아요."
+     "exp": "젬링즈 3마리, 풍선 5개라서 풍선이 더 많아요."
     },
     {
      "id": "k7_b1_k7b1d3q09",
@@ -816,7 +816,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "5"
      ],
      "answer": 2,
-     "exp": "동그라미을 하나씩 짚어 세면 4개예요."
+     "exp": "동그라미를 하나씩 짚어 세면 4개예요."
     },
     {
      "id": "k7_b1_k7b1d3q12",
@@ -883,7 +883,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "order",
      "areaLabel": "순서",
      "prompt": "‘도토리’는 앞에서 몇 번째일까요?",
-     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"egg\"><rect x=\"22.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"68.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"flower\"><circle cx=\"128.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"123.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"dot\"><circle cx=\"169.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"egg\"><ellipse cx=\"31.0\" cy=\"48.0\" rx=\"7.7\" ry=\"9.9\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"28.7\" cy=\"45.0\" rx=\"1.9\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"block\"><rect x=\"68.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"flower\"><circle cx=\"128.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"123.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"dot\"><circle cx=\"169.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g></svg>",
      "choices": [
       "셋째",
       "둘째",
@@ -898,7 +898,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "pattern",
      "areaLabel": "규칙 찾기",
      "prompt": "같은 모양이 몇 개씩 되풀이될까요?",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"fish\"><ellipse cx=\"34.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"25.0,31.0 19.0,26.0 19.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"38.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><rect x=\"66.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"fish\"><ellipse cx=\"114.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"105.0,31.0 99.0,26.0 99.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"118.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><rect x=\"146.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"fish\"><ellipse cx=\"34.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"25.0,31.0 19.0,26.0 19.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"38.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"72.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"fish\"><ellipse cx=\"114.0\" cy=\"31.0\" rx=\"9\" ry=\"5.58\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"105.0,31.0 99.0,26.0 99.0,36.0\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"118.05\" cy=\"29.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><ellipse cx=\"154.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"152.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g></svg>",
      "choices": [
       "3",
       "4",
@@ -913,7 +913,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "pattern",
      "areaLabel": "규칙 찾기",
      "prompt": "별 · 달걀이 되풀이돼요. 다음에 올 것은 무엇일까요?",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"34.0,17.0 37.7,25.9 47.3,26.7 40.0,32.9 42.2,42.3 34.0,37.3 25.8,42.3 28.0,32.9 20.7,26.7 30.3,25.9\" fill=\"#bfe3ff\" stroke=\"#2f3542\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"egg\"><rect x=\"66.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"star\"><polygon points=\"114.0,17.0 117.7,25.9 127.3,26.7 120.0,32.9 122.2,42.3 114.0,37.3 105.8,42.3 108.0,32.9 100.7,26.7 110.3,25.9\" fill=\"#bfe3ff\" stroke=\"#2f3542\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"34.0,17.0 37.7,25.9 47.3,26.7 40.0,32.9 42.2,42.3 34.0,37.3 25.8,42.3 28.0,32.9 20.7,26.7 30.3,25.9\" fill=\"#bfe3ff\" stroke=\"#2f3542\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"egg\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"72.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"star\"><polygon points=\"114.0,17.0 117.7,25.9 127.3,26.7 120.0,32.9 122.2,42.3 114.0,37.3 105.8,42.3 108.0,32.9 100.7,26.7 110.3,25.9\" fill=\"#bfe3ff\" stroke=\"#2f3542\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
      "choices": [
       "별",
       "풍선",
@@ -921,7 +921,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "달걀"
      ],
      "answer": 3,
-     "exp": "별 · 달걀 순서가 되풀이돼서 다음은 달걀예요."
+     "exp": "별 · 달걀 순서가 되풀이돼서 다음은 달걀이에요."
     },
     {
      "id": "k7_b1_k7b1d3q19",
@@ -936,7 +936,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "7"
      ],
      "answer": 0,
-     "exp": "1씩 커지는 규칙이라서 다음은 6예요."
+     "exp": "1씩 커지는 규칙이라서 다음은 6이에요."
     },
     {
      "id": "k7_b1_k7b1d3q20",
@@ -971,7 +971,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "젬링즈가 몇 마리인지 세어 보세요.",
-     "visual": "<svg viewBox=\"0 0 208 62\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 4개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/11-g10.png\" x=\"23.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/12-g11.png\" x=\"69.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/13-g12.png\" x=\"115.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/2-g01.png\" x=\"161.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 62\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림에 있는 것: 젬링즈, 젬링즈, 젬링즈, 젬링즈.\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/11-g10.png\" x=\"23.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/12-g11.png\" x=\"69.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/13-g12.png\" x=\"115.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/2-g01.png\" x=\"161.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
      "choices": [
       "5",
       "3",
@@ -986,7 +986,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 블록이 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 3개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 빔, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "5",
       "3",
@@ -1016,7 +1016,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "물고기가 2마리 있어요. 10마리가 되려면 몇 마리 더 필요할까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 2개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 빔, 4번 빔, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "9",
       "10",
@@ -1031,7 +1031,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "젬링즈는 모두 몇 마리일까요?",
-     "visual": "<svg viewBox=\"0 0 116 62\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 2개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/3-g02.png\" x=\"23.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/4-g03.png\" x=\"69.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 116 62\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림에 있는 것: 젬링즈, 젬링즈.\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"gem\"><image href=\"../assets/gemlings/3-g02.png\" x=\"23.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g><g data-k=\"gem\"><image href=\"../assets/gemlings/4-g03.png\" x=\"69.0\" y=\"21.0\" width=\"36.0\" height=\"36.0\" preserveAspectRatio=\"xMidYMid meet\"/></g></svg>",
      "choices": [
       "1",
       "2",
@@ -1069,14 +1069,14 @@ window.PRACTICE_SETS['k7_b1'] = {
       "풍선"
      ],
      "answer": 3,
-     "exp": "풍선 5개, 블록 1개라서 풍선가 더 많아요."
+     "exp": "풍선 5개, 블록 1개라서 풍선이 더 많아요."
     },
     {
      "id": "k7_b1_k7b1d4q08",
      "area": "compare",
      "areaLabel": "많고 적음",
      "prompt": "달걀이 3개인 줄과 개수가 같은 줄은 어느 것일까요?",
-     "visual": "<svg viewBox=\"0 0 172 126\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"세 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"8\" width=\"160\" height=\"32\" rx=\"9\" fill=\"#f4f8ff\"/><text x=\"24\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">가</text><g data-k=\"egg\"><rect x=\"40.8\" y=\"16.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"68.8\" y=\"16.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"egg\"><rect x=\"96.8\" y=\"16.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><rect x=\"6\" y=\"46\" width=\"160\" height=\"32\" rx=\"9\" fill=\"#fff8ec\"/><text x=\"24\" y=\"68\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">다</text><g data-k=\"balloon\"><ellipse cx=\"48\" cy=\"62\" rx=\"7.6499999999999995\" ry=\"9\" fill=\"#ff9fc3\"/><path d=\"M48 71 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"76\" cy=\"62\" rx=\"7.6499999999999995\" ry=\"9\" fill=\"#ff9fc3\"/><path d=\"M76 71 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><rect x=\"6\" y=\"84\" width=\"160\" height=\"32\" rx=\"9\" fill=\"#f2fff6\"/><text x=\"24\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">나</text><g data-k=\"block\"><rect x=\"40.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"68.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"96.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"124.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 172 126\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"세 줄 비교\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"6\" y=\"8\" width=\"160\" height=\"32\" rx=\"9\" fill=\"#f4f8ff\"/><text x=\"24\" y=\"30\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">가</text><g data-k=\"egg\"><ellipse cx=\"48.0\" cy=\"24.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"46.1\" cy=\"21.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"76.0\" cy=\"24.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"74.1\" cy=\"21.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"egg\"><ellipse cx=\"104.0\" cy=\"24.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"102.1\" cy=\"21.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><rect x=\"6\" y=\"46\" width=\"160\" height=\"32\" rx=\"9\" fill=\"#fff8ec\"/><text x=\"24\" y=\"68\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">다</text><g data-k=\"balloon\"><ellipse cx=\"48\" cy=\"62\" rx=\"7.6499999999999995\" ry=\"9\" fill=\"#ff9fc3\"/><path d=\"M48 71 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"76\" cy=\"62\" rx=\"7.6499999999999995\" ry=\"9\" fill=\"#ff9fc3\"/><path d=\"M76 71 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><rect x=\"6\" y=\"84\" width=\"160\" height=\"32\" rx=\"9\" fill=\"#f2fff6\"/><text x=\"24\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#8a94a6\">나</text><g data-k=\"block\"><rect x=\"40.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"68.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"96.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"block\"><rect x=\"124.8\" y=\"92.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
      "choices": [
       "가",
       "나",
@@ -1114,7 +1114,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "2"
      ],
      "answer": 2,
-     "exp": "동그라미을 하나씩 짚어 세면 1개예요."
+     "exp": "동그라미를 하나씩 짚어 세면 1개예요."
     },
     {
      "id": "k7_b1_k7b1d4q11",
@@ -1166,7 +1166,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "order",
      "areaLabel": "순서",
      "prompt": "빨간 표시가 된 것은 앞에서 몇 번째일까요?",
-     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"dot\"><circle cx=\"31.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g><g data-k=\"flower\"><circle cx=\"82.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"78.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"72.79311162925028\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"72.79311162925028\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"78.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"77.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><path d=\"M77.0 14 l-8 -8 h16 z\" fill=\"#ff6b6b\"/><circle cx=\"77.0\" cy=\"48\" r=\"20\" fill=\"none\" stroke=\"#ff6b6b\" stroke-width=\"2\"/><g data-k=\"fish\"><ellipse cx=\"123.0\" cy=\"48\" rx=\"11\" ry=\"6.82\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"112.0,48 106.0,43 106.0,53\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"127.95\" cy=\"46.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><rect x=\"160.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"dot\"><circle cx=\"31.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g><g data-k=\"flower\"><circle cx=\"82.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"78.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"72.79311162925028\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"72.79311162925028\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"78.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"77.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><path d=\"M77.0 14 l-8 -8 h16 z\" fill=\"#ff6b6b\"/><circle cx=\"77.0\" cy=\"48\" r=\"20\" fill=\"none\" stroke=\"#ff6b6b\" stroke-width=\"2\"/><g data-k=\"fish\"><ellipse cx=\"123.0\" cy=\"48\" rx=\"11\" ry=\"6.82\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"112.0,48 106.0,43 106.0,53\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"127.95\" cy=\"46.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><ellipse cx=\"169.0\" cy=\"48.0\" rx=\"7.7\" ry=\"9.9\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"166.7\" cy=\"45.0\" rx=\"1.9\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.85\"/></g></svg>",
      "choices": [
       "첫째",
       "둘째",
@@ -1210,8 +1210,8 @@ window.PRACTICE_SETS['k7_b1'] = {
      "id": "k7_b1_k7b1d4q17",
      "area": "pattern",
      "areaLabel": "규칙 찾기",
-     "prompt": "달걀 · 사과이 되풀이돼요. 다음에 올 것은 무엇일까요?",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"egg\"><rect x=\"26.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"apple\"><circle cx=\"74.0\" cy=\"31.0\" r=\"9\" fill=\"#ff6b6b\"/><path d=\"M74.0 22.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"80.0\" cy=\"20.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 80.0 20.0)\"/></g><g data-k=\"egg\"><rect x=\"106.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
+     "prompt": "달걀 · 사과가 되풀이돼요. 다음에 올 것은 무엇일까요?",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"egg\"><ellipse cx=\"34.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"32.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"apple\"><circle cx=\"74.0\" cy=\"31.0\" r=\"9\" fill=\"#ff6b6b\"/><path d=\"M74.0 22.0 q2 -5 6 -6\" stroke=\"#b07d4a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"80.0\" cy=\"20.0\" rx=\"4.5\" ry=\"2.6\" fill=\"#5bc48b\" transform=\"rotate(-25 80.0 20.0)\"/></g><g data-k=\"egg\"><ellipse cx=\"114.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"112.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><rect x=\"139.0\" y=\"16.0\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#fff\" stroke=\"#ffb03a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"154.0\" y=\"39.0\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#ffb03a\">?</text></svg>",
      "choices": [
       "달걀",
       "물고기",
@@ -1234,7 +1234,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "10"
      ],
      "answer": 2,
-     "exp": "1씩 커지는 규칙이라서 다음은 8예요."
+     "exp": "1씩 커지는 규칙이라서 다음은 8이에요."
     },
     {
      "id": "k7_b1_k7b1d4q19",
@@ -1256,7 +1256,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "pattern",
      "areaLabel": "규칙 찾기",
      "prompt": "같은 모양이 몇 개씩 되풀이될까요?",
-     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"dot\"><circle cx=\"34.0\" cy=\"31.0\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"egg\"><rect x=\"66.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"dot\"><circle cx=\"114.0\" cy=\"31.0\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"egg\"><rect x=\"146.8\" y=\"23.8\" width=\"14.4\" height=\"14.4\" rx=\"3\" fill=\"#3fbf7f\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 180 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"규칙 그림\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"dot\"><circle cx=\"34.0\" cy=\"31.0\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"egg\"><ellipse cx=\"74.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"72.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"dot\"><circle cx=\"114.0\" cy=\"31.0\" r=\"4.95\" fill=\"#9b7ede\"/></g><g data-k=\"egg\"><ellipse cx=\"154.0\" cy=\"31.0\" rx=\"6.3\" ry=\"8.1\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"152.1\" cy=\"28.6\" rx=\"1.6\" ry=\"1.8\" fill=\"#ffffff\" opacity=\"0.85\"/></g></svg>",
      "choices": [
       "4",
       "2",
@@ -1284,7 +1284,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 블록이 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 4개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "4",
       "5",
@@ -1299,7 +1299,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "별 2개와 2개를 합하면 모두 몇 개일까요?",
-     "visual": "<svg viewBox=\"0 0 160 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 4개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"35.0,22.0 37.9,29.0 45.5,29.6 39.7,34.5 41.5,41.9 35.0,38.0 28.5,41.9 30.3,34.5 24.5,29.6 32.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"69.0,22.0 71.9,29.0 79.5,29.6 73.7,34.5 75.5,41.9 69.0,38.0 62.5,41.9 64.3,34.5 58.5,29.6 66.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"103.0,22.0 105.9,29.0 113.5,29.6 107.7,34.5 109.5,41.9 103.0,38.0 96.5,41.9 98.3,34.5 92.5,29.6 100.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"137.0,22.0 139.9,29.0 147.5,29.6 141.7,34.5 143.5,41.9 137.0,38.0 130.5,41.9 132.3,34.5 126.5,29.6 134.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 160 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 세기\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"star\"><polygon points=\"35.0,22.0 37.9,29.0 45.5,29.6 39.7,34.5 41.5,41.9 35.0,38.0 28.5,41.9 30.3,34.5 24.5,29.6 32.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"69.0,22.0 71.9,29.0 79.5,29.6 73.7,34.5 75.5,41.9 69.0,38.0 62.5,41.9 64.3,34.5 58.5,29.6 66.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"103.0,22.0 105.9,29.0 113.5,29.6 107.7,34.5 109.5,41.9 103.0,38.0 96.5,41.9 98.3,34.5 92.5,29.6 100.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"star\"><polygon points=\"137.0,22.0 139.9,29.0 147.5,29.6 141.7,34.5 143.5,41.9 137.0,38.0 130.5,41.9 132.3,34.5 126.5,29.6 134.1,29.0\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g></svg>",
      "choices": [
       "6",
       "5",
@@ -1314,7 +1314,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "달걀이 6개 있어요. 10개가 되려면 몇 개 더 필요할까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 6개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 참, 6번 참, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"125.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"45.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "4",
       "5",
@@ -1329,7 +1329,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "풍선은 모두 몇 개일까요?",
-     "visual": "<svg viewBox=\"0 0 160 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림 4개\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"balloon\"><ellipse cx=\"35.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M35.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"69.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M69.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"103.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M103.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"137.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M137.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 160 50\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"그림에 있는 것: 풍선, 풍선, 풍선, 풍선.\" preserveAspectRatio=\"xMidYMid meet\"><g data-k=\"balloon\"><ellipse cx=\"35.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M35.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"69.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M69.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"103.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M103.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g><g data-k=\"balloon\"><ellipse cx=\"137.0\" cy=\"33.0\" rx=\"8.5\" ry=\"10\" fill=\"#ff9fc3\"/><path d=\"M137.0 43.0 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
      "choices": [
       "6",
       "4",
@@ -1337,14 +1337,14 @@ window.PRACTICE_SETS['k7_b1'] = {
       "5"
      ],
      "answer": 1,
-     "exp": "풍선를 하나씩 짚어 세면 4개예요."
+     "exp": "풍선을 하나씩 짚어 세면 4개예요."
     },
     {
      "id": "k7_b1_k7b1d5q05",
      "area": "count",
      "areaLabel": "수 세기",
      "prompt": "10칸 중에 풍선이 몇 개 있을까요?",
-     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자 4개\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 150 66\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"10칸 상자: 1번 참, 2번 참, 3번 참, 4번 참, 5번 빔, 6번 빔, 7번 빔, 8번 빔, 9번 빔, 10번 빔\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"6\" width=\"130\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#2f3542\" stroke-width=\"1.6\"/><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"6\" x2=\"60\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"6\" x2=\"86\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"6\" x2=\"112\" y2=\"58\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><line x1=\"8\" y1=\"32\" x2=\"138\" y2=\"32\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><g data-k=\"dot\"><circle cx=\"21.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"47.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"73.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g><g data-k=\"dot\"><circle cx=\"99.0\" cy=\"19.0\" r=\"8\" fill=\"#4a90e2\"/></g></svg>",
      "choices": [
       "4",
       "5",
@@ -1472,14 +1472,14 @@ window.PRACTICE_SETS['k7_b1'] = {
       "1"
      ],
      "answer": 0,
-     "exp": "동그라미을 하나씩 짚어 세면 2개예요."
+     "exp": "동그라미를 하나씩 짚어 세면 2개예요."
     },
     {
      "id": "k7_b1_k7b1d5q14",
      "area": "order",
      "areaLabel": "순서",
      "prompt": "‘별’은 앞에서 몇 번째일까요?",
-     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"flower\"><circle cx=\"36.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"32.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"26.793111629250273\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"26.793111629250273\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"32.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"31.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"star\"><polygon points=\"77.0,36.0 80.2,43.6 88.4,44.3 82.1,49.7 84.1,57.7 77.0,53.4 69.9,57.7 71.9,49.7 65.6,44.3 73.8,43.6\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"egg\"><rect x=\"114.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"dot\"><circle cx=\"169.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"flower\"><circle cx=\"36.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"32.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"26.793111629250273\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"26.793111629250273\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"32.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"31.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"star\"><polygon points=\"77.0,36.0 80.2,43.6 88.4,44.3 82.1,49.7 84.1,57.7 77.0,53.4 69.9,57.7 71.9,49.7 65.6,44.3 73.8,43.6\" fill=\"#ffd166\" stroke=\"#c88200\" stroke-width=\"2.0\" stroke-linejoin=\"round\"/></g><g data-k=\"egg\"><ellipse cx=\"123.0\" cy=\"48.0\" rx=\"7.7\" ry=\"9.9\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"120.7\" cy=\"45.0\" rx=\"1.9\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"dot\"><circle cx=\"169.0\" cy=\"48\" r=\"6.050000000000001\" fill=\"#9b7ede\"/></g></svg>",
      "choices": [
       "넷째",
       "첫째",
@@ -1494,7 +1494,7 @@ window.PRACTICE_SETS['k7_b1'] = {
      "area": "order",
      "areaLabel": "순서",
      "prompt": "맨 뒤에 있는 것은 무엇일까요?",
-     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"fish\"><ellipse cx=\"31.0\" cy=\"48\" rx=\"11\" ry=\"6.82\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"20.0,48 14.0,43 14.0,53\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"35.95\" cy=\"46.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><rect x=\"68.2\" y=\"39.2\" width=\"17.6\" height=\"17.6\" rx=\"3\" fill=\"#3fbf7f\"/></g><g data-k=\"flower\"><circle cx=\"128.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"123.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"balloon\"><ellipse cx=\"169.0\" cy=\"48\" rx=\"9.35\" ry=\"11\" fill=\"#ff9fc3\"/><path d=\"M169.0 59 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
+     "visual": "<svg viewBox=\"0 0 208 92\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"줄 서기\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"8\" y=\"68\" width=\"192\" height=\"10\" rx=\"5\" fill=\"#dfe4ec\"/><g data-k=\"fish\"><ellipse cx=\"31.0\" cy=\"48\" rx=\"11\" ry=\"6.82\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><polygon points=\"20.0,48 14.0,43 14.0,53\" fill=\"#bfe3ff\" stroke=\"#4a90e2\" stroke-width=\"1.4\"/><circle cx=\"35.95\" cy=\"46.5\" r=\"1.6\" fill=\"#2f3542\"/></g><g data-k=\"egg\"><ellipse cx=\"77.0\" cy=\"48.0\" rx=\"7.7\" ry=\"9.9\" fill=\"#fff3d6\" stroke=\"#c89d54\" stroke-width=\"1.5\"/><ellipse cx=\"74.7\" cy=\"45.0\" rx=\"1.9\" ry=\"2.2\" fill=\"#ffffff\" opacity=\"0.85\"/></g><g data-k=\"flower\"><circle cx=\"128.2\" cy=\"48.0\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"52.9454938847348\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"51.056483311920864\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"118.79311162925028\" cy=\"44.94351668807914\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"124.60688837074973\" cy=\"43.0545061152652\" r=\"6.6\" fill=\"#9b7ede\"/><circle cx=\"123.0\" cy=\"48\" r=\"3.4\" fill=\"#ffd166\"/></g><g data-k=\"balloon\"><ellipse cx=\"169.0\" cy=\"48\" rx=\"9.35\" ry=\"11\" fill=\"#ff9fc3\"/><path d=\"M169.0 59 q0 7 -3 12\" stroke=\"#8a94a6\" stroke-width=\"1.6\" fill=\"none\"/></g></svg>",
      "choices": [
       "물고기",
       "풍선",
@@ -1502,7 +1502,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "달걀"
      ],
      "answer": 1,
-     "exp": "맨 뒤은 줄의 끝 자리예요."
+     "exp": "맨 뒤는 줄의 끝 자리예요."
     },
     {
      "id": "k7_b1_k7b1d5q16",
@@ -1532,7 +1532,7 @@ window.PRACTICE_SETS['k7_b1'] = {
       "9"
      ],
      "answer": 0,
-     "exp": "1씩 커지는 규칙이라서 다음은 7예요."
+     "exp": "1씩 커지는 규칙이라서 다음은 7이에요."
     },
     {
      "id": "k7_b1_k7b1d5q18",

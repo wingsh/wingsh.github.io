@@ -360,9 +360,16 @@ def build_set(key, grade, band, data):
             if len(set(choices_raw)) != len(choices_raw):
                 errors.append(f"{qid}: 보기 중복 {choices_raw}")
 
-            order = list(range(4))
-            random.Random(int(md5(qid.encode()).hexdigest()[:12], 16)).shuffle(order)
-            choices = [choices_raw[i] for i in order]
+            # A reviewed import may pin the already tested option order.
+            if "choiceOrder" in it:
+                choices = it["choiceOrder"]
+                if not isinstance(choices, list) or not all(isinstance(c, str) for c in choices) or sorted(choices) != sorted(choices_raw):
+                    errors.append(f"{qid}: choiceOrder does not match correct and distractors")
+                    choices = choices_raw
+            else:
+                order = list(range(4))
+                random.Random(int(md5(qid.encode()).hexdigest()[:12], 16)).shuffle(order)
+                choices = [choices_raw[i] for i in order]
             answer = choices.index(correct)
             if not (0 <= answer < 4):
                 errors.append(f"{qid}: 정답 인덱스 무효")
