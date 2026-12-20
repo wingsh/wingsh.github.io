@@ -1,0 +1,3 @@
+/funhub / 301
+/funhub/ / 301
+/funhub/* /:splat 301
