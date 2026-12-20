@@ -1,0 +1,88 @@
+FUN Hub tarot artwork
+
+Illustrations: Pamela Colman Smith (1878–1951).
+Rider–Waite–Smith tarot, original Roses & Lilies edition, Rider Company, 1909.
+Wikimedia Commons marks each of the individual source files below as Public domain.
+No modern recoloring or book photographs were used. Artwork was resized proportionally, padded where needed and packed as a WebP sprite. Minor Arcana are interleaved by rank (Wands, Cups, Swords, Pentacles).
+
+Collection: https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies)
+
+Card ID, name and source file page
+01 바보 (THE FOOL)  https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg
+02 마법사 (The Magician)  https://commons.wikimedia.org/wiki/File:RWS1909_-_01_Magician.jpeg
+03 고위여사제 (High Priestess)  https://commons.wikimedia.org/wiki/File:RWS1909_-_02_High_Priestess.jpeg
+04 여황제 (The Empress)  https://commons.wikimedia.org/wiki/File:RWS1909_-_03_Empress.jpeg
+05 황제 (The Emperor)  https://commons.wikimedia.org/wiki/File:RWS1909_-_04_Emperor.jpeg
+06 고위사제 (The hierophant)  https://commons.wikimedia.org/wiki/File:RWS1909_-_05_Hierophant.jpeg
+07 연인 (The Lovers)  https://commons.wikimedia.org/wiki/File:RWS1909_-_06_Lovers.jpeg
+08 전차 (The Chariot)  https://commons.wikimedia.org/wiki/File:RWS1909_-_07_Chariot.jpeg
+09 힘 (Strength)  https://commons.wikimedia.org/wiki/File:RWS1909_-_08_Strength.jpeg
+10 은둔자 (The Hermit)  https://commons.wikimedia.org/wiki/File:RWS1909_-_09_Hermit.jpeg
+11 운명의 수레바퀴 (Wheel of Fortune)  https://commons.wikimedia.org/wiki/File:RWS1909_-_10_Wheel_of_Fortune.jpeg
+12 정의 (Justice)  https://commons.wikimedia.org/wiki/File:RWS1909_-_11_Justice.jpeg
+13 거꾸로 매달린 사람 (The Hanged Man)  https://commons.wikimedia.org/wiki/File:RWS1909_-_12_Hanged_Man.jpeg
+14 죽음 (Death)  https://commons.wikimedia.org/wiki/File:RWS1909_-_13_Death.jpeg
+15 절제 (Temperance)  https://commons.wikimedia.org/wiki/File:RWS1909_-_14_Temperance.jpeg
+16 악마 (The Devil)  https://commons.wikimedia.org/wiki/File:RWS1909_-_15_Devil.jpeg
+17 탑 (The Tower)  https://commons.wikimedia.org/wiki/File:RWS1909_-_16_Tower.jpeg
+18 별 (The Star)  https://commons.wikimedia.org/wiki/File:RWS1909_-_17_Star.jpeg
+19 달 (The moon)  https://commons.wikimedia.org/wiki/File:RWS1909_-_18_Moon.jpeg
+20 태양 (The sun)  https://commons.wikimedia.org/wiki/File:RWS1909_-_19_Sun.jpeg
+21 심판 (Judgement)  https://commons.wikimedia.org/wiki/File:RWS1909_-_20_Judgement.jpeg
+22 세계 (The world)  https://commons.wikimedia.org/wiki/File:RWS1909_-_21_World.jpeg
+23 완드 1 (Ace of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_01.jpeg
+24 컵 1 (Ace of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_01.jpeg
+25 소드 1 (Ace of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_01.jpeg
+26 펜타클 1 (Ace of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_01.jpeg
+27 완드 2 (2 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_02.jpeg
+28 컵 2 (2 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_02.jpeg
+29 소드 2 (2 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_02.jpeg
+30 펜타클 2 (2 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_02.jpeg
+31 완드 3 (3 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_03.jpeg
+32 컵 3 (3 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_03.jpeg
+33 소드 3 (3 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_03.jpeg
+34 펜타클 3 (3 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_03.jpeg
+35 완드 4 (4 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_04.jpeg
+36 컵 4 (4 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_04.jpeg
+37 소드 4 (4 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_04.jpeg
+38 펜타클 4 (4 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_04.jpeg
+39 완드 5 (5 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_05.jpeg
+40 컵 5 (5 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_05.jpeg
+41 소드 5 (5 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_05.jpeg
+42 펜타클 5 (5 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_05.jpeg
+43 완드 6 (6 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_06.jpeg
+44 컵 6 (6 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_06.jpeg
+45 소드 6 (6 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_06.jpeg
+46 펜타클 6 (6 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_06.jpeg
+47 완드 7 (7 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_07.jpeg
+48 컵 7 (7 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_07.jpeg
+49 소드 7 (7 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_07.jpeg
+50 펜타클 7 (7 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_07.jpeg
+51 완드 8 (8 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_08.jpeg
+52 컵 8 (8 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_08.jpeg
+53 소드 8 (8 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_08.jpeg
+54 펜타클 8 (8 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_08.jpeg
+55 완드 9 (9 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_09.jpeg
+56 컵 9 (9 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_09.jpeg
+57 소드 9 (9 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_09.jpeg
+58 펜타클 9 (9 of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_09.jpeg
+59 완드 10 (10 of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_10.jpeg
+60 컵 10 (10 of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_10.jpeg
+61 소드 10 (10 of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_10.jpeg
+62 펜타클 10 (10 of pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_10.jpeg
+63 완드 시종 (Page of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_11.jpeg
+64 컵 시종 (Page of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_11.jpeg
+65 소드 시종 (Page of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_11.jpeg
+66 펜타클 시종 (Page of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_11.jpeg
+67 완드 기사 (Knight of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_12.jpeg
+68 컵 기사 (Knight of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_12.jpeg
+69 소드 기사 (Knight of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_12.jpeg
+70 펜타클 기사 (Knight of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_12.jpeg
+71 완드 여왕 (Queen of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_13.jpeg
+72 컵 여왕 (Queen of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_13.jpeg
+73 소드 여왕 (Queen of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_13.jpeg
+74 펜타클 여왕 (Queen of Pentacles)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_13.jpeg
+75 완드 왕 (King of Wands)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Wands_14.jpeg
+76 컵 왕 (King of Cups)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Cups_14.jpeg
+77 소드 왕 (King of Swords)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Swords_14.jpeg
+78 펜타클 왕 (King of Pentacle)  https://commons.wikimedia.org/wiki/File:RWS1909_-_Pentacles_14.jpeg
