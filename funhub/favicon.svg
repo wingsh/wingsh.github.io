@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#4f46e5"/><path fill="#fbbf24" d="M35 9 17 34h13l-2 21 20-28H35z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="펀투데이">
+  <defs>
+    <linearGradient id="ftBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ftBg)"/>
+  <g transform="rotate(-8 32 32)">
+    <rect x="8" y="18" width="48" height="28" rx="9" fill="#FFFFFF"/>
+    <text x="32" y="38.2" text-anchor="middle" font-family="Arial Black, Pretendard, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16.5" font-weight="900" letter-spacing="-0.4" fill="#0F172A">FUN</text>
+  </g>
+  <circle cx="50.5" cy="14.8" r="5.2" fill="#FDE047"/>
+</svg>
