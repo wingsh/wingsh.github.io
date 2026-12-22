@@ -10,6 +10,12 @@
     r.value = "";
     i.value = "";
 Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(t){t.addEventListener("click",function(){var e=o(n.value);if(!e)return f("입국일을 먼저 골라주세요."),void a("entryTrigger").focus();r.value=c(s(e,parseInt(t.getAttribute("data-days"),10)-1)),G()})}),Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(t){t.addEventListener("click",function(){l=t.getAttribute("data-comp"),Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(e){e.setAttribute("aria-pressed",e===t?"true":"false")}),G()})}),Array.prototype.forEach.call(document.querySelectorAll(".ctab.soon"),function(t){t.addEventListener("click",function(){var e=t.getAttribute("data-soon"),a=e.charCodeAt(e.length-1);f(e+(a>=44032&&a<=55203&&(a-44032)%28!=0?"은":"는")+" 준비 중이에요. 지금은 필리핀부터 완성했어요.")})});var q={cheap:{0:"이 운임은 위탁이 없어요. 부칠 짐이 있으면 따로 사야 해요.",15:"특가로 사도 15kg이 들어 있어요."},regular:{0:"이 운임은 위탁이 없어요. 부칠 짐이 있으면 따로 사야 해요.",15:"이 운임부터 15kg을 무료로 부칠 수 있어요.",20:"이 운임은 20kg까지 무료로 부칠 수 있어요."}};function Y(t){Array.prototype.forEach.call(document.querySelectorAll(".bag-toggle button"),function(e){e.setAttribute("aria-pressed",e.getAttribute("data-bag-mode")===t?"true":"false")}),Array.prototype.forEach.call(document.querySelectorAll(".bag-card"),function(e){var a=parseInt(e.getAttribute("cheap"===t?"data-cheap":"data-regular"),10),n=e.querySelector(".bag-big .kg"),r=e.querySelector(".bag-state");n.textContent=a,n.classList.toggle("zero",0===a);Array.prototype.forEach.call(e.querySelectorAll(".bag-fares .row"),function(e){var a=e.getAttribute("data-fare"),n="all"===a||a===t;e.classList.toggle("is-active",n),n&&e.querySelector(".fname").textContent});var i=q[t][String(a)]||"";e.querySelector('[data-fare="all"]')&&(i="어떤 운임으로 사도 15kg이 들어 있어요."),r.textContent=i,r.className="bag-state "+(0===a?"warn":"ok")})}Array.prototype.forEach.call(document.querySelectorAll(".bag-toggle button"),function(t){t.addEventListener("click",function(){Y(t.getAttribute("data-bag-mode"))})}),Y("cheap");var H={passport:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17h7"/></svg>',family:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',qr:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>',pen:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',stamp:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21h12M5 17h14M12 3a2.5 2.5 0 0 1 2.5 2.5c0 2-1 3-1 4.5h-3c0-1.5-1-2.5-1-4.5A2.5 2.5 0 0 1 12 3z"/><path d="M8.5 10h7l1 7h-9z"/></svg>',ticket:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>'};
+    var J = {
+      today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+      entry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>',
+      over: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+      exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/><path d="M10 19v-5h4v5"/></svg>'
+    };
     var officialKids = "https://www.philippinetourism.co.kr/travel/kids";
     var officialWeg = "https://immigration.gov.ph/services/waiver-for-exclusion-ground/";
     var embassyWeg = "https://www.mofa.go.kr/ph-ko/brd/m_3640/view.do?seq=1346259";
@@ -112,13 +118,13 @@ Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(t){t.
       dday.hidden = countdown < 0;
       if (countdown >= 0) dday.textContent = countdown ? "입국까지 D-" + countdown : "오늘이 입국일!";
 
-      var journey = [{ icon: "📍", label: "오늘", date: L, cls: "" }, { icon: "🛬", label: "입국", date: entry, cls: "" }];
-      if (days > e) journey.push({ icon: "🛂", label: "30일째(참고)", date: last, cls: " is-over" });
-      journey.push({ icon: "🏠", label: "출국", date: exit, cls: " is-home" });
+      var journey = [{ ico: "today", label: "오늘", date: L, cls: "" }, { ico: "entry", label: "입국", date: entry, cls: "" }];
+      if (days > e) journey.push({ ico: "over", label: "30일째(참고)", date: last, cls: " is-over" });
+      journey.push({ ico: "exit", label: "출국", date: exit, cls: " is-home" });
       journey.sort(function (first, second) { return first.date - second.date; });
       a("journeyTrack").innerHTML = journey.map(function (item, index) {
         return (index ? '<div class="jlink" aria-hidden="true"></div>' : "") + '<div class="jnode' + item.cls
-          + '"><span class="jico" aria-hidden="true">' + item.icon + '</span><span class="jlabel">' + item.label
+          + '"><span class="jico" aria-hidden="true">' + J[item.ico] + '</span><span class="jlabel">' + item.label
           + '</span><span class="jdate">' + (item.date.getMonth() + 1) + "/" + item.date.getDate() + '</span></div>';
       }).join("");
 
@@ -137,10 +143,10 @@ Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(t){t.
         { date: entry, label: "D-Day", title: "필리핀 입국", desc: "여권, eTravel QR과 출국 항공권을 준비하고 실제 체류 허가 기한을 확인하세요." },
         { date: exit, label: "출국", title: "출국 일정", desc: "확인한 체류 허가 기한 내에 출국하도록 일정을 맞추세요." }
       ];
-      if (days > e) agenda.push({ date: last, label: "30일째 참고", title: "체류 허가 기한 확인", desc: "이 날짜는 계산 참고값이에요. 연장이 필요하다면 실제 허가 기한 전에 이민국에 문의하세요." });
+      if (days > e) agenda.push({ date: last, label: "30일째 참고", title: "체류 허가 기한 확인", desc: "이 날짜는 계산 참고값이에요. 연장이 필요하다면 실제 허가 기한 전에 이민국에 문의하세요.", over: true });
       agenda.sort(function (first, second) { return first.date - second.date; });
       a("steps").innerHTML = agenda.map(function (item) {
-        return '<li><div class="when"><div class="d">' + v(item.date) + '</div><div class="dd">' + item.label + '</div></div><div class="what"><div class="t">'
+        return '<li' + (item.over ? ' class="is-over"' : '') + '><div class="when"><div class="d">' + v(item.date) + '</div><div class="dd">' + item.label + '</div></div><div class="what"><div class="t">'
           + item.title + '</div><div class="p">' + item.desc + (item.link ? " " + linkMarkup(item.link) : "") + '</div></div></li>';
       }).join("");
     }
