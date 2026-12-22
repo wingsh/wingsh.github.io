@@ -187,13 +187,13 @@
       .bar-fill small { font-weight: 500; color: var(--mut); margin-left: 6px; font-size: 12px; }
       .break-even { font-size: 14px; margin: 10px 0 0; }
       .osaka-booking {
-        margin-top: 12px; padding: 12px; border: 2px solid var(--ink); border-radius: 14px; background: #fff;
+        margin-top: 12px; padding: 12px; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff;
       }
       .osaka-booking p { margin: 0 0 8px; font-size: 13px; color: var(--mut); }
       .osaka-booking p:first-child { color: var(--ink); font-weight: 700; }
       .osaka-booking a {
         display: flex; align-items: center; justify-content: center; padding: 8px 10px; min-height: 44px;
-        border: 2px solid var(--ink); border-radius: 10px; background: var(--mint); color: var(--ink);
+        border: 1.5px solid var(--ink); border-radius: 10px; background: var(--mint); color: var(--ink);
         text-align: center; font-weight: 800;
       }
       .osaka-booking a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -242,30 +242,42 @@
       .nc-card {
         --nc-bg: var(--bg);
         --nc-card: var(--card);
-        --nc-neko-box: #FFF1D6;
+        --nc-neko-box: #FFF8EC;
         --nc-ink: var(--ink);
         --nc-mut: var(--mut);
         --nc-gold: var(--gold);
         --nc-pink: var(--pink);
-        --nc-mint: var(--mint);
-        --nc-mint-deep: #2B7A4B;
+        --nc-mint: #E8F5EC;
+        --nc-mint-deep: #256B3F;
+        --nc-mint-bar: #7DBE8B;
+        --nc-lav: #EFEAF7;
+        --nc-lav-bar: #B9ABD0;
         --nc-red: var(--red);
         --nc-red-deep: var(--red-deep);
         box-sizing: border-box;
         width: 100%;
         max-width: 440px;
         padding: 0;
-        background: var(--nc-card);
-        border: 3px solid var(--nc-ink);
-        border-radius: 26px;
-        box-shadow: 0 6px 0 rgba(59, 47, 74, 0.1);
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
         overflow: visible;
         color: var(--nc-ink);
         font-family: inherit;
       }
+      .nc-ticket {
+        box-sizing: border-box;
+        width: 100%;
+        background: var(--nc-card);
+        border: 2.5px solid var(--nc-ink);
+        border-radius: 26px;
+        box-shadow: 0 6px 0 rgba(59, 47, 74, 0.1);
+        overflow: visible;
+      }
       .nc-card *, .nc-card *::before, .nc-card *::after { box-sizing: border-box; }
 
-      .nc-top { padding: 20px 20px 16px; }
+      .nc-top { padding: 24px 20px 16px; }
       .nc-bot { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
 
       /* 헤더 + 스탬프 */
@@ -280,10 +292,10 @@
         white-space: nowrap;
         border: 2px solid var(--nc-ink);
       }
-      .nc-stamp.is-pass { background: #FFF1EE; color: var(--nc-red-deep); border-color: var(--nc-red); }
-      .nc-stamp.is-ic { background: #EEF6FF; color: #2C5282; border-color: #63B3ED; }
-      .nc-stamp.is-idle { background: #fff; color: var(--nc-ink); border-color: var(--nc-ink); }
-      .nc-stamp.is-pending { background: #FFF8EC; color: var(--nc-ink); border-color: var(--nc-ink); }
+      .nc-stamp.is-pass { background: #E8F5EC; color: var(--nc-mint-deep); border-color: var(--nc-mint-deep); }
+      .nc-stamp.is-ic { background: var(--nc-lav); color: var(--nc-ink); border-color: var(--nc-ink); }
+      .nc-stamp.is-idle { background: #F3F1F4; color: #5C5366; border-color: #9C92A8; }
+      .nc-stamp.is-pending { background: #FFF8EC; color: var(--nc-mut); border-color: #C7B9A6; }
 
       /* 캐릭터 + 엔화 히어로 */
       .nc-hero-row { display: flex; align-items: center; gap: 14px; }
@@ -295,8 +307,8 @@
         padding: 6px;
         border-radius: 20px;
         background: var(--nc-neko-box);
-        border: 2px solid var(--nc-ink);
-        box-shadow: 0 3px 0 rgba(59, 47, 74, 0.12);
+        border: 1.5px solid var(--nc-ink);
+        box-shadow: none;
         overflow: hidden;
         cursor: pointer;
       }
@@ -305,11 +317,12 @@
       .nc-kicker { font-size: 12px; font-weight: 800; color: var(--nc-mut); margin-bottom: 4px; }
       .nc-amount-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
       .nc-hero {
-        font-size: clamp(38px, 10vw, 46px);
+        font-size: clamp(34px, 11vw, 48px);
         font-weight: 900;
         line-height: 1;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.03em;
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
       }
       .nc-hero.is-pass { color: var(--nc-mint-deep); }
       .nc-hero.is-ic, .nc-hero.is-idle, .nc-hero.is-pending { color: var(--nc-ink); }
@@ -331,9 +344,10 @@
         white-space: normal;
         overflow-wrap: anywhere;
       }
-      .nc-chip.is-pass { background: var(--nc-mint); }
-      .nc-chip.is-ic { background: var(--nc-pink); }
-      .nc-chip.is-idle, .nc-chip.is-pending { background: #fff; }
+      .nc-chip.is-pass { background: #E8F5EC; color: var(--nc-mint-deep); border-color: var(--nc-mint-deep); }
+      .nc-chip.is-ic { background: var(--nc-lav); color: var(--nc-ink); border-color: var(--nc-ink); }
+      .nc-chip.is-idle { background: #F3F1F4; color: #5C5366; border-color: #9C92A8; }
+      .nc-chip.is-pending { background: #FFF8EC; color: var(--nc-mut); border-color: #C7B9A6; }
 
       /* 티켓 절취선 — 페이지 점 배경을 그대로 비춰 노치가 단색으로 티 나지 않게 */
       .nc-perf-wrap { padding: 0 20px; }
@@ -346,7 +360,7 @@
         height: 22px;
         border-radius: 50%;
         background: var(--nc-bg) radial-gradient(#EBDCC2 1.6px, transparent 2px) 0 0 / 26px 26px fixed;
-        border: 3px solid var(--nc-ink);
+        border: 2.5px solid var(--nc-ink);
       }
       .nc-perf::before { left: -34px; clip-path: inset(0 0 0 50%); }
       .nc-perf::after { right: -34px; clip-path: inset(0 50% 0 0); }
@@ -379,14 +393,15 @@
         border-radius: 999px;
         transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .nc-bar-fill.is-pass { background: var(--nc-mint); }
-      .nc-bar-fill.is-card { background: var(--nc-pink); }
+      .nc-bar-fill.is-pass { background: var(--nc-mint-bar); }
+      .nc-bar-fill.is-card { background: var(--nc-lav-bar); }
 
       /* 한 줄 네코 팁 */
       .nc-tip-box {
         background: var(--nc-neko-box);
-        border: 2px solid var(--nc-ink);
-        border-radius: 16px;
+        border: 1px solid rgba(59, 47, 74, 0.22);
+        border-left: 3px solid var(--nc-mint-deep);
+        border-radius: 14px;
         padding: 10px 14px;
         display: flex;
         align-items: center;
@@ -409,7 +424,7 @@
       .nc-btn {
         height: 48px;
         border-radius: 16px;
-        border: 2px solid var(--nc-ink);
+        border: 1.5px solid var(--nc-ink);
         font-size: 14.5px;
         font-weight: 900;
         cursor: pointer;
@@ -422,11 +437,17 @@
       .nc-btn-secondary:hover { background: var(--nc-bg); }
       .nc-card .share-msg { display: block; }
 
-      /* 계산 근거 아코디언 */
-      details.nc-acc { margin-top: 0; padding-top: 4px; border-top: 1px dashed rgba(59, 47, 74, 0.25); }
+      /* 계산 근거 아코디언 — 티켓 밖 바로 아래 별도 바 */
+      details.nc-acc {
+        margin-top: 12px;
+        padding: 0 14px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1.5px solid rgba(59, 47, 74, 0.18);
+        border-radius: 16px;
+      }
       .nc-acc-btn {
         width: 100%;
-        padding: 8px 0 0;
+        padding: 0;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -443,7 +464,8 @@
       .nc-acc-icon { transition: transform 150ms ease; }
       details.nc-acc[open] .nc-acc-icon { transform: rotate(180deg); }
       .nc-acc-body {
-        margin-top: 8px;
+        margin-top: 0;
+        margin-bottom: 12px;
         padding: 12px;
         border-radius: 12px;
         background: rgba(255, 255, 255, 0.72);
@@ -453,6 +475,8 @@
         color: var(--nc-mut);
       }
       .nc-acc-body .status-msg { color: var(--nc-ink); }
+      .nc-card .nc-acc-body a { color: var(--nc-ink); text-decoration: underline; }
+      .nc-card .need-pick { color: var(--nc-ink); }
       .nc-acc-body .plan .n, .nc-acc-body .plan .amt { color: var(--nc-ink); }
       .nc-acc-body .plans-title { margin-top: 12px; color: var(--nc-ink); }
       .nc-acc-body .tip .h { color: var(--nc-ink); }
@@ -736,6 +760,7 @@
         <!-- 결과 -->
         <section class="card nc-card" id="resultCard" aria-label="계산 결과">
           <p class="sr-only" role="status" aria-live="polite" id="liveLine"></p>
+          <div class="nc-ticket">
           <div class="nc-top">
             <div class="nc-head">
               <span class="nc-cond" id="condNote">도쿄 · 3일 · 하루 4회 기준</span>
@@ -801,40 +826,41 @@
               <button type="button" class="nc-btn nc-btn-secondary" id="copyBtn">결과 복사</button>
             </div>
             <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
-
-            <aside class="osaka-booking" id="osakaBooking" aria-label="오사카 주유패스 제휴 링크" hidden>
-              <p>제휴 링크 · 이 링크로 구매하면 수수료를 받을 수 있어요.</p>
-              <p id="osakaBookingHelp"></p>
-              <a id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"
-                aria-describedby="osakaBookingHelp"></a>
-            </aside>
-
-            <details class="fold nc-acc" id="calcFold">
-              <summary class="nc-acc-btn">
-                <span>계산 근거 · 사기 전 확인할 것</span>
-                <span class="nc-acc-icon" aria-hidden="true">▾</span>
-              </summary>
-              <div class="fold-body nc-acc-body" id="nc-acc-body">
-                <div class="sum-body">
-                  <p class="status-msg" id="statusMsg"></p>
-                  <p class="break-even" id="breakEven"></p>
-                  <p class="air-note" id="airNote"></p>
-                </div>
-                <div class="plans">
-                  <div class="plans-title">이렇게 계산했어요</div>
-                  <div id="planList"></div>
-                </div>
-                <div class="tip pre" id="preBox">
-                  <div class="h">사기 전 확인할 것</div>
-                  <ul id="preList"></ul>
-                </div>
-                <div class="tip" id="nekoBox">
-                  <div class="h">네코 한마디</div>
-                  <ul id="tipList"></ul>
-                </div>
-              </div>
-            </details>
           </div>
+          </div>
+
+          <aside class="osaka-booking" id="osakaBooking" aria-label="오사카 주유패스 제휴 링크" hidden>
+            <p>제휴 링크 · 이 링크로 구매하면 수수료를 받을 수 있어요.</p>
+            <p id="osakaBookingHelp"></p>
+            <a id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"
+              aria-describedby="osakaBookingHelp"></a>
+          </aside>
+
+          <details class="fold nc-acc" id="calcFold">
+            <summary class="nc-acc-btn">
+              <span>계산 근거 · 사기 전 확인할 것</span>
+              <span class="nc-acc-icon" aria-hidden="true">▾</span>
+            </summary>
+            <div class="fold-body nc-acc-body" id="nc-acc-body">
+              <div class="sum-body">
+                <p class="status-msg" id="statusMsg"></p>
+                <p class="break-even" id="breakEven"></p>
+                <p class="air-note" id="airNote"></p>
+              </div>
+              <div class="plans">
+                <div class="plans-title">이렇게 계산했어요</div>
+                <div id="planList"></div>
+              </div>
+              <div class="tip pre" id="preBox">
+                <div class="h">사기 전 확인할 것</div>
+                <ul id="preList"></ul>
+              </div>
+              <div class="tip" id="nekoBox">
+                <div class="h">네코 한마디</div>
+                <ul id="tipList"></ul>
+              </div>
+            </div>
+          </details>
         </section>
       </div>
 
@@ -1648,7 +1674,7 @@
           chip.textContent = waiting ? v.pill
             : v.cls === "ok" ? "✓ " + r.bestPass.name + " 추천"
             : v.cls === "warn" ? "✓ " + cardName + " 교통카드 추천"
-            : v.pill;
+            : r.delta === 0 ? "동일 금액" : "차액 " + yen(Math.abs(r.delta));
           $("nc-tip").textContent = $("breakEven").textContent;
 
           $("planList").innerHTML = r.pending ? "" : r.plans.map(function (p) {
@@ -1661,7 +1687,14 @@
           }).join("");
 
           $("preList").innerHTML = PRE[state.city].map(function (x) { return "<li>" + x + "</li>"; }).join("");
-          $("liveLine").textContent = CITY_NAME[state.city] + " " + (r.pending || sm.textContent) + ". " + $("breakEven").textContent;
+          var liveParts = [];
+          [CITY_NAME[state.city] + " " + (r.pending || sm.textContent), $("breakEven").textContent].forEach(function (t) {
+            t = (t || "").trim();
+            if (!t) return;
+            if (liveParts.some(function (p) { return p.indexOf(t) !== -1; })) return;
+            liveParts.push(/[.!?]$/.test(t) ? t : t + ".");
+          });
+          $("liveLine").textContent = liveParts.join(" ");
           $("tipList").innerHTML = tipsFor(r).map(function (x) { return "<li>" + x + "</li>"; }).join("");
 
           var route = airInfo(state);
