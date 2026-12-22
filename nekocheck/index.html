@@ -237,6 +237,246 @@
       .tip .h { font-weight: 900; margin-bottom: 6px; }
       .tip ul { margin: 0; padding-left: 18px; font-size: 14px; }
 
+      /* 네코체크 개선 결과 카드 (티켓 스타일) */
+      body { background-attachment: fixed; }
+      .nc-card {
+        --nc-bg: var(--bg);
+        --nc-card: var(--card);
+        --nc-neko-box: #FFF1D6;
+        --nc-ink: var(--ink);
+        --nc-mut: var(--mut);
+        --nc-gold: var(--gold);
+        --nc-pink: var(--pink);
+        --nc-mint: var(--mint);
+        --nc-mint-deep: #2B7A4B;
+        --nc-red: var(--red);
+        --nc-red-deep: var(--red-deep);
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 440px;
+        padding: 0;
+        background: var(--nc-card);
+        border: 3px solid var(--nc-ink);
+        border-radius: 26px;
+        box-shadow: 0 6px 0 rgba(59, 47, 74, 0.1);
+        overflow: visible;
+        color: var(--nc-ink);
+        font-family: inherit;
+      }
+      .nc-card *, .nc-card *::before, .nc-card *::after { box-sizing: border-box; }
+
+      .nc-top { padding: 20px 20px 16px; }
+      .nc-bot { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+      /* 헤더 + 스탬프 */
+      .nc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+      .nc-cond { font-size: 12.5px; font-weight: 800; color: var(--nc-mut); }
+      .nc-stamp {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 900;
+        transform: rotate(-6deg);
+        white-space: nowrap;
+        border: 2px solid var(--nc-ink);
+      }
+      .nc-stamp.is-pass { background: #FFF1EE; color: var(--nc-red-deep); border-color: var(--nc-red); }
+      .nc-stamp.is-ic { background: #EEF6FF; color: #2C5282; border-color: #63B3ED; }
+      .nc-stamp.is-idle { background: #fff; color: var(--nc-ink); border-color: var(--nc-ink); }
+      .nc-stamp.is-pending { background: #FFF8EC; color: var(--nc-ink); border-color: var(--nc-ink); }
+
+      /* 캐릭터 + 엔화 히어로 */
+      .nc-hero-row { display: flex; align-items: center; gap: 14px; }
+      .nc-cat-box {
+        position: relative;
+        flex-shrink: 0;
+        width: 96px;
+        height: 96px;
+        padding: 6px;
+        border-radius: 20px;
+        background: var(--nc-neko-box);
+        border: 2px solid var(--nc-ink);
+        box-shadow: 0 3px 0 rgba(59, 47, 74, 0.12);
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .nc-cat-box svg { display: block; width: 100%; height: 100%; transform-origin: 50% 82%; }
+      .nc-hero-copy { min-width: 0; flex: 1; }
+      .nc-kicker { font-size: 12px; font-weight: 800; color: var(--nc-mut); margin-bottom: 4px; }
+      .nc-amount-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .nc-hero {
+        font-size: clamp(38px, 10vw, 46px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+      .nc-hero.is-pass { color: var(--nc-mint-deep); }
+      .nc-hero.is-ic, .nc-hero.is-idle, .nc-hero.is-pending { color: var(--nc-ink); }
+      .nc-sub { font-size: 15px; font-weight: 700; color: var(--nc-mut); font-variant-numeric: tabular-nums; }
+
+      /* 독립 전체 너비 칩 */
+      .nc-chip-row { margin-top: 12px; }
+      .nc-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 100%;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--nc-ink);
+        border: 1.5px solid var(--nc-ink);
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .nc-chip.is-pass { background: var(--nc-mint); }
+      .nc-chip.is-ic { background: var(--nc-pink); }
+      .nc-chip.is-idle, .nc-chip.is-pending { background: #fff; }
+
+      /* 티켓 절취선 — 페이지 점 배경을 그대로 비춰 노치가 단색으로 티 나지 않게 */
+      .nc-perf-wrap { padding: 0 20px; }
+      .nc-perf { position: relative; border-top: 2px dashed rgba(59, 47, 74, 0.22); }
+      .nc-perf::before, .nc-perf::after {
+        content: "";
+        position: absolute;
+        top: -11px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--nc-bg) radial-gradient(#EBDCC2 1.6px, transparent 2px) 0 0 / 26px 26px fixed;
+        border: 3px solid var(--nc-ink);
+      }
+      .nc-perf::before { left: -34px; clip-path: inset(0 0 0 50%); }
+      .nc-perf::after { right: -34px; clip-path: inset(0 50% 0 0); }
+
+      /* 막대 비교 (라벨 외부 배치) */
+      .nc-bars {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1.5px solid rgba(59, 47, 74, 0.2);
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nc-bar-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; margin-bottom: 5px; }
+      .nc-bar-label { font-weight: 700; color: var(--nc-mut); min-width: 0; }
+      .nc-bar-label.is-strong { font-weight: 800; color: var(--nc-ink); }
+      .nc-bar-value { font-weight: 800; color: var(--nc-mut); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .nc-bar-value.is-pass { font-weight: 900; color: var(--nc-mint-deep); }
+      .nc-bar-value.is-ic { font-weight: 900; color: var(--nc-ink); }
+      .nc-bar-track {
+        height: 14px;
+        border-radius: 999px;
+        background: #EFEAF7;
+        border: 1.5px solid rgba(59, 47, 74, 0.25);
+        overflow: hidden;
+      }
+      .nc-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .nc-bar-fill.is-pass { background: var(--nc-mint); }
+      .nc-bar-fill.is-card { background: var(--nc-pink); }
+
+      /* 한 줄 네코 팁 */
+      .nc-tip-box {
+        background: var(--nc-neko-box);
+        border: 2px solid var(--nc-ink);
+        border-radius: 16px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nc-tip-badge {
+        flex-shrink: 0;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--nc-gold);
+        border: 1px solid var(--nc-ink);
+        font-size: 11.5px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .nc-tip-text { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; min-width: 0; }
+
+      /* 액션 버튼 */
+      .nc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .nc-btn {
+        height: 48px;
+        border-radius: 16px;
+        border: 2px solid var(--nc-ink);
+        font-size: 14.5px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: transform 120ms ease, filter 150ms ease;
+      }
+      .nc-btn:active { transform: scale(0.98); }
+      .nc-btn-primary { background: var(--nc-red-deep); color: #fff; }
+      .nc-btn-primary:hover { filter: brightness(1.06); }
+      .nc-btn-secondary { background: #fff; color: var(--nc-ink); font-weight: 800; }
+      .nc-btn-secondary:hover { background: var(--nc-bg); }
+      .nc-card .share-msg { display: block; }
+
+      /* 계산 근거 아코디언 */
+      details.nc-acc { margin-top: 0; padding-top: 4px; border-top: 1px dashed rgba(59, 47, 74, 0.25); }
+      .nc-acc-btn {
+        width: 100%;
+        padding: 8px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--nc-mut);
+        cursor: pointer;
+        min-height: 44px;
+        list-style: none;
+      }
+      .nc-acc-btn::-webkit-details-marker { display: none; }
+      .nc-acc-btn::marker { content: ""; }
+      .nc-acc-icon { transition: transform 150ms ease; }
+      details.nc-acc[open] .nc-acc-icon { transform: rotate(180deg); }
+      .nc-acc-body {
+        margin-top: 8px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(59, 47, 74, 0.15);
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--nc-mut);
+      }
+      .nc-acc-body .status-msg { color: var(--nc-ink); }
+      .nc-acc-body .plan .n, .nc-acc-body .plan .amt { color: var(--nc-ink); }
+      .nc-acc-body .plans-title { margin-top: 12px; color: var(--nc-ink); }
+      .nc-acc-body .tip .h { color: var(--nc-ink); }
+      .nc-acc-body .tip ul { font-size: 13px; color: var(--nc-mut); }
+
+      /* 모션 (숫자 지연 없음) */
+      @keyframes ncCheer {
+        0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+        45% { transform: translateY(-2.5px) rotate(2.5deg) scale(1.03); }
+        75% { transform: translateY(0.5px) rotate(-1.2deg) scale(0.99); }
+      }
+      @keyframes ncTapBounce {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        30% { transform: scale(1.08) translateY(-4px) rotate(5deg); }
+        65% { transform: scale(0.96) translateY(1px) rotate(-3deg); }
+      }
+      .nc-cat-box.is-pass svg { animation: ncCheer 1.9s ease-in-out infinite; }
+      .nc-cat-box.is-ic svg, .nc-cat-box.is-idle svg, .nc-cat-box.is-pending svg { transform: rotate(-2deg) scale(0.99); }
+      .nc-cat-box.is-tap svg { animation: ncTapBounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .nc-cat-box svg, .nc-bar-fill { animation: none !important; transition: none !important; transform: none !important; }
+      }
+
       /* 아래 섹션 */
       .block { padding: 0 0 34px; }
       .block .sub { color: var(--mut); margin: 4px 0 14px; font-weight: 500; }
@@ -494,79 +734,106 @@
         </section>
 
         <!-- 결과 -->
-        <section class="card" id="resultCard" aria-label="계산 결과">
+        <section class="card nc-card" id="resultCard" aria-label="계산 결과">
           <p class="sr-only" role="status" aria-live="polite" id="liveLine"></p>
-          <div class="tk-top">
-          <div class="result-top">
-            <h2>결과</h2>
-            <span class="status ok" id="statusPill">패스가 이득이에요</span>
-          </div>
-          <p class="hint" id="condNote"></p>
-
-          <div class="bignum">
-            <div class="lab" id="bigLabel">패스로 아끼는 돈</div>
-            <div class="row">
-              <span class="n" id="bigNum">₩0</span>
-              <span class="u" id="bigYen">약 ¥0</span>
+          <div class="nc-top">
+            <div class="nc-head">
+              <span class="nc-cond" id="condNote">도쿄 · 3일 · 하루 4회 기준</span>
+              <span class="nc-stamp is-pass" id="statusPill">패스가 이득이에요</span>
             </div>
-          </div>
 
-          <div class="res-chips" id="resChips"></div>
-          <div class="empty-guide" id="emptyGuide" hidden>
-            <svg viewBox="22 8 96 96" aria-hidden="true"><use href="#neko-warn"/></svg>
-            <p id="emptyMsg">갈 곳을 골라주면<br />바로 계산해 줄게요!</p>
-          </div>
-          </div>
-          <div class="perf" aria-hidden="true"></div>
-          <div class="tk-bot">
-          <div class="bar-row">
-            <span class="k">패스 조합</span>
-            <div class="bar-track"><div class="bar-fill pass" id="barPass"><span id="factPass">–</span></div></div>
-          </div>
-          <div class="bar-row">
-            <span class="k">교통카드</span>
-            <div class="bar-track"><div class="bar-fill card" id="barCard"><span id="factCard">–</span></div></div>
-          </div>
-          <p class="break-even" id="breakEven"></p>
-          <aside class="osaka-booking" id="osakaBooking" aria-label="오사카 주유패스 제휴 링크" hidden>
-            <p>제휴 링크 · 이 링크로 구매하면 수수료를 받을 수 있어요.</p>
-            <p id="osakaBookingHelp"></p>
-            <a id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"
-              aria-describedby="osakaBookingHelp"></a>
-          </aside>
-          <div class="neko-box">
-            <svg viewBox="22 8 96 96" aria-hidden="true"><use id="nekoFace" href="#neko-ok"/></svg>
-            <div>
-              <div class="h">네코 한마디</div>
-              <ul id="tipList"></ul>
-            </div>
-          </div>
+            <div class="nc-hero-row">
+              <button id="nc-cat-btn" type="button" class="nc-cat-box is-pass" aria-label="네코 고양이 클릭해서 반응 보기">
+                <svg viewBox="22 8 96 96" aria-hidden="true"><use id="nekoFace" href="#neko-ok"/></svg>
+              </button>
 
-          <div class="share">
-            <button type="button" class="primary" id="shareBtn">공유하기</button>
-            <button type="button" id="copyBtn">결과 복사</button>
-            <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
-          </div>
-
-          <details class="fold" id="calcFold">
-            <summary>계산 근거 · 사기 전 확인할 것</summary>
-            <div class="fold-body">
-              <div class="sum-body">
-                <p class="status-msg" id="statusMsg"></p>
-                <p class="air-note" id="airNote"></p>
+              <div class="nc-hero-copy">
+                <div class="nc-kicker" id="bigLabel">패스로 아끼는 돈</div>
+                <div class="nc-amount-row">
+                  <span class="nc-hero is-pass" id="bigNum">¥508</span>
+                  <span class="nc-sub" id="bigYen">약 ₩4,170</span>
+                </div>
               </div>
-          <div class="plans">
-            <div class="plans-title">이렇게 계산했어요</div>
-            <div id="planList"></div>
-          </div>
-
-          <div class="tip pre" id="preBox">
-            <div class="h">사기 전 확인할 것</div>
-            <ul id="preList"></ul>
-          </div>
-
             </div>
-          </details>
+
+            <div class="nc-chip-row" id="resChips">
+              <span class="nc-chip is-pass" id="nc-chip">✓ Tokyo Subway Ticket 추천</span>
+            </div>
+            <div class="empty-guide" id="emptyGuide" hidden>
+              <p id="emptyMsg">갈 곳을 골라주면<br />바로 계산해 줄게요!</p>
+            </div>
+          </div>
+
+          <div class="nc-perf-wrap" aria-hidden="true">
+            <div class="nc-perf"></div>
+          </div>
+
+          <div class="nc-bot">
+            <div class="nc-bars" id="ncBars">
+              <div class="nc-bar-item">
+                <div class="nc-bar-meta">
+                  <span class="nc-bar-label is-strong" id="nc-lbl-pass">Tokyo Subway Ticket</span>
+                  <span class="nc-bar-value is-pass" id="factPass">¥6,500</span>
+                </div>
+                <div class="nc-bar-track">
+                  <div class="nc-bar-fill is-pass" id="barPass" style="width: 92%;"></div>
+                </div>
+              </div>
+
+              <div class="nc-bar-item">
+                <div class="nc-bar-meta">
+                  <span class="nc-bar-label" id="nc-lbl-card">교통카드 (스이카·PASMO)</span>
+                  <span class="nc-bar-value" id="factCard">¥7,008</span>
+                </div>
+                <div class="nc-bar-track">
+                  <div class="nc-bar-fill is-card" id="barCard" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nc-tip-box">
+              <span class="nc-tip-badge">네코 팁</span>
+              <p class="nc-tip-text" id="nc-tip"></p>
+            </div>
+
+            <div class="nc-actions">
+              <button type="button" class="nc-btn nc-btn-primary" id="shareBtn">공유하기</button>
+              <button type="button" class="nc-btn nc-btn-secondary" id="copyBtn">결과 복사</button>
+            </div>
+            <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
+
+            <aside class="osaka-booking" id="osakaBooking" aria-label="오사카 주유패스 제휴 링크" hidden>
+              <p>제휴 링크 · 이 링크로 구매하면 수수료를 받을 수 있어요.</p>
+              <p id="osakaBookingHelp"></p>
+              <a id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"
+                aria-describedby="osakaBookingHelp"></a>
+            </aside>
+
+            <details class="fold nc-acc" id="calcFold">
+              <summary class="nc-acc-btn">
+                <span>계산 근거 · 사기 전 확인할 것</span>
+                <span class="nc-acc-icon" aria-hidden="true">▾</span>
+              </summary>
+              <div class="fold-body nc-acc-body" id="nc-acc-body">
+                <div class="sum-body">
+                  <p class="status-msg" id="statusMsg"></p>
+                  <p class="break-even" id="breakEven"></p>
+                  <p class="air-note" id="airNote"></p>
+                </div>
+                <div class="plans">
+                  <div class="plans-title">이렇게 계산했어요</div>
+                  <div id="planList"></div>
+                </div>
+                <div class="tip pre" id="preBox">
+                  <div class="h">사기 전 확인할 것</div>
+                  <ul id="preList"></ul>
+                </div>
+                <div class="tip" id="nekoBox">
+                  <div class="h">네코 한마디</div>
+                  <ul id="tipList"></ul>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
       </div>
@@ -1310,6 +1577,9 @@
             + "’을 선택하세요. 이타미공항판은 다른 상품이에요. 실제 판매가는 계산기와 다를 수 있어요.";
         }
 
+        function cardShortName(r) {
+          return r.baseline.name.replace(/\s*교통카드만$/, "");
+        }
         var _synced = false;
         function paint() {
           syncSchedule();
@@ -1317,8 +1587,9 @@
           var v = verdict(r);
           renderOsakaBooking(r, state.city, OSAKA_BOOKING_URL);
           var waiting = !!r.pending || (state.city === "osaka" && r.attrCount === 0);
+          var tone = waiting ? "is-pending" : (v.cls === "ok" ? "is-pass" : v.cls === "warn" ? "is-ic" : "is-idle");
 
-          $("statusPill").className = "status " + v.cls;
+          $("statusPill").className = "nc-stamp " + tone;
           $("statusPill").textContent = v.pill;
           $("bigLabel").textContent = v.label;
           $("condNote").textContent = CITY_NAME[state.city] + " · " + state.days + "일 · 하루 " + state.rides + "회 기준";
@@ -1326,9 +1597,11 @@
             $("bigNum").textContent = "–";
             $("bigYen").textContent = r.pending ? "추가 선택 필요" : "관광지를 고르면 계산해요";
           } else {
-            $("bigNum").textContent = won(Math.abs(r.delta));
-            $("bigYen").textContent = "약 " + yen(Math.abs(r.delta));
+            $("bigNum").textContent = yen(Math.abs(r.delta));
+            $("bigYen").textContent = "약 " + won(Math.abs(r.delta));
           }
+          $("bigNum").className = "nc-hero " + tone;
+
           $("statusMsg").innerHTML = v.msg;
           $("breakEven").innerHTML = waiting
             ? "" : breakEven();
@@ -1347,32 +1620,36 @@
             : v.bubble;
           $("bubble").textContent = v.bubble;
 
-          $("factPass").innerHTML = yen(r.bestPass.total) + "<small>" + barName(r.bestPass.name) + (r.bestPass.entry ? " + 입장료" : "") + "</small>";
-          $("factCard").innerHTML = yen(r.baseline.total) + "<small>" + (state.city === "osaka" ? "카드 + 입장료" : "교통카드") + "</small>";
+          var cardName = cardShortName(r);
+          $("nc-lbl-pass").textContent = barName(r.bestPass.name) + (r.bestPass.entry ? " + 입장료" : "");
+          $("nc-lbl-card").textContent = "교통카드 (" + cardName + ")" + (r.baseline.entry ? " + 입장료" : "");
+          $("factPass").textContent = yen(r.bestPass.total);
+          $("factCard").textContent = yen(r.baseline.total);
+          $("factPass").className = "nc-bar-value " + (!waiting && v.cls === "ok" ? "is-pass" : "");
+          $("factCard").className = "nc-bar-value " + (!waiting && v.cls === "warn" ? "is-ic" : "");
           var barMax = Math.max(r.bestPass.total, r.baseline.total, 1);
-          $("barPass").style.width = Math.max(24, Math.round(r.bestPass.total / barMax * 100)) + "%";
-          $("barCard").style.width = Math.max(24, Math.round(r.baseline.total / barMax * 100)) + "%";
-          $("nekoFace").setAttribute("href", v.cls === "warn" ? "#neko-warn" : "#neko-ok");
+          $("barPass").style.width = Math.max(10, Math.round(r.bestPass.total / barMax * 100)) + "%";
+          $("barCard").style.width = Math.max(10, Math.round(r.baseline.total / barMax * 100)) + "%";
+          $("nekoFace").setAttribute("href", !waiting && v.cls === "ok" ? "#neko-ok" : "#neko-warn");
+          $("nc-cat-btn").className = "nc-cat-box " + tone;
           var needPick = waiting;
           $("emptyGuide").hidden = !needPick;
           $("emptyMsg").textContent = r.pending || "갈 곳을 고르면 바로 계산해 줄게요!";
           $("resChips").hidden = needPick;
-          all(".bar-row").forEach(function (el) { el.hidden = needPick; });
+          $("ncBars").hidden = needPick;
           if (needPick) $("moreDetails").open = true;
 
           $("airNote").textContent = state.airport
             ? airInfo(state).excluded ? airInfo(state).note : airInfo(state).label + " " + yen(r.air) + " 포함 · " + airInfo(state).note + (crossRegion(state) ? " 선택한 공항과 도시가 다른 권역이에요. 도시까지 가는 교통(국내선·신칸센 등)은 별도예요." : "")
             : "공항↔시내 이동은 빼고 시내 교통만 비교했어요.";
 
-          $("bigNum").className = "n " + v.cls;
-          var CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-          var c1 = v.cls === "ok" ? '<span class="chip ok">' + CK + r.bestPass.name + ' 추천</span>'
-            : v.cls === "warn" ? '<span class="chip warn">교통카드로 다니는 게 나아요</span>'
-            : '<span class="chip">' + v.pill + '</span>';
-          var be = $("breakEven").textContent;
-          var mm = be.match(/하루\s*(\d+)회 이상/);
-          var c2 = (state.city === "osaka" && r.attrCount === 0) ? '<span class="chip pick">갈 곳을 고르면 계산해요 · 지금은 교통만 비교</span>' : "";
-          $("resChips").innerHTML = c1 + c2;
+          var chip = $("nc-chip");
+          chip.className = "nc-chip " + tone;
+          chip.textContent = waiting ? v.pill
+            : v.cls === "ok" ? "✓ " + r.bestPass.name + " 추천"
+            : v.cls === "warn" ? "✓ " + cardName + " 교통카드 추천"
+            : v.pill;
+          $("nc-tip").textContent = $("breakEven").textContent;
 
           $("planList").innerHTML = r.pending ? "" : r.plans.map(function (p) {
             var isBest = (!waiting && Math.abs(r.delta) > 100 && p === r.best);
@@ -1391,6 +1668,22 @@
           $("airHint").textContent = !state.airport ? "공항 이동비 미포함" : route.excluded ? route.note : route.label + " " + yen(route.round) + "으로 계산해요.";
           if (_synced) syncUrl(); _synced = true;
         }
+
+        /* 고양이 클릭 탄성 반응 + 계산 근거 아코디언 */
+        var _catBtn = $("nc-cat-btn");
+        if (_catBtn) _catBtn.addEventListener("click", function () {
+          var btn = this;
+          btn.classList.remove("is-tap");
+          void btn.offsetWidth;
+          btn.classList.add("is-tap");
+          clearTimeout(_catBtn._tapTm);
+          _catBtn._tapTm = setTimeout(function () { btn.classList.remove("is-tap"); }, 440);
+        });
+        var _accFold = $("calcFold");
+        if (_accFold) _accFold.addEventListener("toggle", function () {
+          var sum = _accFold.querySelector && _accFold.querySelector("summary");
+          if (sum) sum.setAttribute("aria-expanded", _accFold.open ? "true" : "false");
+        });
 
         var fareCity = state.city;
 
