@@ -252,6 +252,8 @@
         --nc-mint-bar: #7DBE8B;
         --nc-lav: #EFEAF7;
         --nc-lav-bar: #B9ABD0;
+        --nc-ic-bar: #6E56A6;
+        --nc-bar-mute: #D2CDD9;
         --nc-red: var(--red);
         --nc-red-deep: var(--red-deep);
         box-sizing: border-box;
@@ -391,10 +393,17 @@
       .nc-bar-fill {
         height: 100%;
         border-radius: 999px;
+        background: var(--nc-bar-mute);
         transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .nc-bar-fill.is-pass { background: var(--nc-mint-bar); }
-      .nc-bar-fill.is-card { background: var(--nc-lav-bar); }
+      /* 승자(상태)별 막대 색: 이긴 쪽만 진하게, 진 쪽은 뮤트 그레이로 눌러준다 */
+      .nc-bars.is-ok .nc-bar-fill.is-pass { background: var(--nc-mint-bar); }
+      .nc-bars.is-ok .nc-bar-fill.is-card { background: var(--nc-bar-mute); }
+      .nc-bars.is-warn .nc-bar-fill.is-card { background: var(--nc-ic-bar); }
+      .nc-bars.is-warn .nc-bar-fill.is-pass { background: var(--nc-bar-mute); }
+      .nc-bars.is-idle .nc-bar-fill.is-pass,
+      .nc-bars.is-idle .nc-bar-fill.is-card { background: var(--nc-bar-mute); }
+      .nc-bars.is-pending .nc-bar-fill { background: var(--nc-bar-mute); }
 
       /* 한 줄 네코 팁 */
       .nc-tip-box {
@@ -1662,6 +1671,7 @@
           $("emptyGuide").hidden = !needPick;
           $("emptyMsg").textContent = r.pending || "갈 곳을 고르면 바로 계산해 줄게요!";
           $("resChips").hidden = needPick;
+          $("ncBars").className = "nc-bars " + (waiting ? "is-pending" : v.cls === "ok" ? "is-ok" : v.cls === "warn" ? "is-warn" : "is-idle");
           $("ncBars").hidden = needPick;
           if (needPick) $("moreDetails").open = true;
 
