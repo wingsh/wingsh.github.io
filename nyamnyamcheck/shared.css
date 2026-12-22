@@ -103,7 +103,8 @@ img { display: block; max-width: 100%; }
   font: inherit; font-size: var(--fs-2); color: var(--ink);
 }
 .search input::placeholder { color: var(--muted); }
-.search-clear { border: 0; background: transparent; color: var(--muted); font-size: var(--fs-2); padding: 4px; }
+.search-clear { border: 0; background: transparent; color: var(--muted); font-size: var(--fs-2); padding: 4px; display: inline-flex; align-items: center; justify-content: center; }
+.xi { width: 16px; height: 16px; display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .top-actions { display: flex; gap: 8px; flex: none; }
 .icon-btn {
   flex: none; height: 44px; padding: 0 14px; border: 3px solid var(--outline); border-radius: var(--r-pill);
@@ -275,6 +276,7 @@ img { display: block; max-width: 100%; }
 .map-pin.course { background: var(--yellow); }
 .map-pin.course span { color: var(--ink); }
 .leaflet-container { font: inherit; }
+.leaflet-tile-pane { filter: saturate(0.45) brightness(1.04) contrast(0.92); }
 
 /* ---------- Detail sheet ---------- */
 .detail {
@@ -324,9 +326,15 @@ img { display: block; max-width: 100%; }
 }
 .btn-primary { background: var(--accent); border-color: var(--outline); color: var(--on-accent); }
 .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--outline); color: var(--on-accent); }
-/* Brand colors are scoped to these two map buttons only */
-.btn-naver { background: #03c75a; border-color: var(--outline); color: #ffffff; }
-.btn-kakao { background: #1a73e8; border-color: var(--outline); color: #ffffff; }
+/* Map buttons share one quiet outline style (no brand colors). */
+.detail-actions .btn,
+.detail-actions .btn-naver,
+.detail-actions .btn-kakao {
+  background: #ffffff; border: 1.5px solid #2F3B34; color: #2F3B34;
+}
+.detail-actions .btn:hover,
+.detail-actions .btn-naver:hover,
+.detail-actions .btn-kakao:hover { background: var(--bg); }
 .detail-credit { margin-top: 16px; font-size: var(--fs-1); color: var(--muted); }
 .detail-credit a { color: var(--muted); }
 .detail-source { margin-top: 8px; font-size: var(--fs-2); color: var(--muted); }

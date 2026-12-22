@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="성시경, 최자, 풍자, BTS, 아이유 등 유명인이 진짜 찾는 단골 맛집을 지도에서 찾아보세요.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- Bump shared.css and ASSET_VERSION when CSS/data change. -->
-<link rel="stylesheet" href="./shared.css?v=29">
+<link rel="stylesheet" href="./shared.css?v=30">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=11">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -59,7 +59,7 @@
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0E7A5F" stroke="#2F3B34" stroke-width="3.5"/><path d="M13 38 C13 25 21 19 32 19 C43 19 51 25 51 38 C51 47 43 52 32 52 C21 52 13 47 13 38Z" fill="#fff" stroke="#2F3B34" stroke-width="3" stroke-linejoin="round"/><path d="M24 21 Q28 13 32 19 Q36 13 40 21" fill="none" stroke="#2F3B34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="35" r="2.8" fill="#2F3B34"/><circle cx="39" cy="35" r="2.8" fill="#2F3B34"/><path d="M27 41 Q32 50 37 41Z" fill="#FF8FA3" stroke="#2F3B34" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="brand-text"><span class="brand-first">냠</span>냠체크</span></a>
     <label class="search">
       <input id="q" type="search" autocomplete="off" placeholder="인물, 식당, 메뉴 검색" aria-label="인물, 식당, 메뉴 검색">
-      <button class="search-clear" id="q-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      <button class="search-clear" id="q-clear" type="button" aria-label="검색어 지우기" hidden><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </label>
     <div class="top-actions">
       <button class="icon-btn icon-btn-locate" id="btn-locate" type="button" aria-label="내 위치" title="내 위치" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><line x1="12" y1="2" x2="12" y2="5.5"/><line x1="12" y1="18.5" x2="12" y2="22"/><line x1="2" y1="12" x2="5.5" y2="12"/><line x1="18.5" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
@@ -350,6 +350,7 @@ function applySheetCollapsed() {
 function toggleSheet() { sheetCollapsed = !sheetCollapsed; applySheetCollapsed(); }
 
 const $ = (s) => document.querySelector(s);
+const XI_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -584,7 +585,7 @@ function renderPins() {
     });
     const mk = window.L.marker([lat, lng], { icon }).addTo(map);
     mk._trueLatLng = window.L.latLng(lat, lng);
-    mk.on("click", () => openDetail(p.id, true));
+    mk.on("click", () => { openDetail(p.id, true); document.querySelector('#list .card[data-id="' + p.id + '"]').scrollIntoView({ behavior: "smooth", block: "center" }); });
     markers.push(mk);
     bounds.push([lat, lng]);
   });
@@ -661,7 +662,7 @@ function openDetail(id, pan) {
   const gmapUrl = p.gmap || ("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + " " + (p.region || "")));
   const el = $("#detail");
   el.innerHTML =
-    '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">✕</button>' +
+    '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">' + XI_SVG + '</button>' +
     (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '">' : "") +
     '<div class="detail-body">' +
     "<h2>" + esc(L(p, "name")) + "</h2>" +

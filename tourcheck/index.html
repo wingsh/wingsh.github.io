@@ -177,7 +177,7 @@ box-shadow: var(--sh-sm); transition: background .12s ease, transform .12s ease,
 .sb-sub { font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stay-btn.is-set .sb-main { color: var(--ink); }
 .stay-x {
-flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 11px; line-height: 1;
+flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 11px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
 width: 30px; min-height: 30px; align-self: center; color: var(--muted); background: #fff;
 border: 2px solid rgba(59, 47, 74, .4); border-radius: 999px;
 }
@@ -346,7 +346,7 @@ border: 2px dashed rgba(59, 47, 74, .45); border-radius: 999px; padding: 5px 9px
 }
 .swap svg { width: 11px; height: 11px; }
 .slot:hover .swap, .slot.is-active .swap { color: var(--ink); border-color: var(--ink); background: #fff; }
-/* 칸 삭제 — 마우스 올리면 보이는 ✕ (터치에서는 후보 패널 하단 버튼) */
+/* 칸 삭제 — 마우스 올리면 보이는 X (터치에서는 후보 패널 하단 버튼) */
 .slot-del {
 position: absolute; top: 8px; right: 8px; z-index: 3;
 width: 26px; height: 26px; min-height: 26px; border-radius: 999px;
@@ -616,10 +616,11 @@ opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s 
 
 /* ── 시간 수정 팝오버 ────────────────────── */
 .tpop {
-position: fixed; z-index: 100; width: 244px; background: #fff;
-border: 2px solid var(--ink); border-radius: 18px; padding: 12px 13px 9px;
-box-shadow:none;
+display: block; position: static; width: 100%; max-width: 100%; margin: 6px 0 6px; background: #fff;
+border: 2px solid var(--ink); border-radius: 14px; padding: 10px 11px 8px;
+box-shadow:none; cursor: default;
 }
+.xi, .slot-del svg { width: 16px; height: 16px; display: block; flex: none; }
 .tpop[hidden] { display: none; }
 .tpop .tp-head { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
 .tpop .tp-head b { font-family: "Jua", sans-serif; font-size: 15px; font-weight: 400; }
@@ -660,7 +661,7 @@ box-shadow:none;
 .rm-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
 .rm-head h2 { margin: 3px 0 0; font-size: 24px; }
 .rm-close {
-margin-left: auto; flex: none; appearance: none; cursor: pointer; font: inherit;
+margin-left: auto; flex: none; appearance: none; cursor: pointer; font: inherit; display: inline-flex; align-items: center; justify-content: center;
 background: #fff; border: 2px solid var(--ink); color: var(--ink);
 border-radius: 999px; width: 36px; height: 36px; min-height: 36px; font-size: 13px; line-height: 1; box-shadow: var(--sh-sm);
 }
@@ -734,7 +735,7 @@ body.sv-open .toast.show { transform: translate(-50%, 0); }
 .sv-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
 .sv-head h2 { margin: 3px 0 0; font-size: 23px; line-height: 1.2; }
 .sv-close {
-margin-left: auto; flex: none; appearance: none; cursor: pointer; font: inherit;
+margin-left: auto; flex: none; appearance: none; cursor: pointer; font: inherit; display: inline-flex; align-items: center; justify-content: center;
 background: #fff; border: 2px solid var(--ink); color: var(--ink);
 border-radius: 999px; width: 34px; height: 34px; min-height: 34px; font-size: 12px; line-height: 1; box-shadow: var(--sh-sm);
 }
@@ -753,7 +754,7 @@ font-size: 13px; font-weight: 700; color: var(--ink); min-height: 34px; padding:
 .sv-search input:focus { outline: none; }
 .sv-search input::placeholder { color: var(--muted); font-weight: 600; }
 .sv-sclear {
-flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 10px; line-height: 1;
+flex: none; appearance: none; cursor: pointer; font: inherit; font-size: 10px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
 width: 24px; height: 24px; min-height: 24px; border-radius: 999px; color: var(--muted);
 background: #fff; border: 1.5px solid rgba(59, 47, 74, .35);
 }
@@ -1009,6 +1010,7 @@ footer .credit { display: none; }
 .panel-close, .sv-close { min-width: 44px; min-height: 44px; }
 .slot .swap { position: absolute; right: 10px; bottom: 10px; }
 .slot .sl-body { padding-right: 62px; }
+.slot .tpop { width: auto; max-width: none; margin-right: -62px; }
 }
 @media print {
 .info-toggle, .s-duration, .s-closure { display: none !important; }
@@ -1125,7 +1127,7 @@ crossorigin="anonymous"></script>
 <span class="sb-sub" id="stayBtnSub">동네나 호텔을 골라 동선에 반영해요</span>
 </span>
 </button>
-<button type="button" class="stay-x" id="stayClear" aria-label="숙소 지정 초기화" title="숙소 초기화" hidden>✕</button>
+<button type="button" class="stay-x" id="stayClear" aria-label="숙소 지정 초기화" title="숙소 초기화" hidden><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <div class="stay-affiliate" id="stayAffiliate" hidden>
 <a href="https://www.trip.com/t/ZVOZE68rZX2" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="stayAffiliateDisclosure">오사카 숙소 가격 보기 · 트립닷컴 <span aria-hidden="true">↗</span></a>
@@ -1152,7 +1154,7 @@ crossorigin="anonymous"></script>
 </button>
 <button type="button" class="act" id="routeBtn" aria-haspopup="dialog" aria-controls="routeModal">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="5.5" r="2.2"/><circle cx="18.5" cy="18.5" r="2.2"/><path d="M7.7 5.5h7.1a3.2 3.2 0 0 1 0 6.4h-4.9a3.2 3.2 0 0 0 0 6.4h6.4"/></svg>
-동선 보기
+동선 · 길찾기
 </button>
 <button type="button" class="act" id="printBtn">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 16.5h10V21H7z"/></svg>
@@ -1172,7 +1174,7 @@ crossorigin="anonymous"></script>
 <div class="panel-head">
 <div class="ph-top">
 <span class="ph-when" id="panelWhen">후보 고르기</span>
-<button type="button" class="panel-close" id="panelClose" aria-label="닫기">✕</button>
+<button type="button" class="panel-close" id="panelClose" aria-label="닫기"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <h2 class="panel-title" id="panelTitle">일정에서 한 칸을 고르세요</h2>
 </div>
@@ -1195,7 +1197,7 @@ crossorigin="anonymous"></script>
 <span class="rm-kicker">동선 한눈에 보기</span>
 <h2 id="rmTitle">일정 동선</h2>
 </div>
-<button type="button" class="rm-close" id="routeClose" aria-label="닫기">✕</button>
+<button type="button" class="rm-close" id="routeClose" aria-label="닫기"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <div class="rm-body" id="rmBody"></div>
 <div class="rm-foot">
@@ -1213,12 +1215,12 @@ crossorigin="anonymous"></script>
 <span class="sv-kicker">숙소 고르기</span>
 <h2 id="svTitle">어디에 묵을까요?</h2>
 </div>
-<button type="button" class="sv-close" id="stayClose" aria-label="닫기">✕</button>
+<button type="button" class="sv-close" id="stayClose" aria-label="닫기"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <div class="sv-search">
 <span class="sv-sic" aria-hidden="true"></span>
 <input type="text" id="staySearch" placeholder="호텔·에어비앤비·역 이름으로 찾기" autocomplete="off" enterkeyhint="search" aria-label="숙소 이름 검색">
-<button type="button" class="sv-sclear" id="staySearchClear" aria-label="검색어 지우기" hidden>✕</button>
+<button type="button" class="sv-sclear" id="staySearchClear" aria-label="검색어 지우기" hidden><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <div class="sv-searchout" id="staySearchOut" hidden></div>
 <div class="sv-modes" id="stayModes" role="group" aria-label="숙소 고르는 방식">
@@ -1918,7 +1920,8 @@ pen: isvg('<path d="M4.2 19.8h3.9L19.4 8.5a2.1 2.1 0 0 0-2.9-2.9L5.2 16.6z"/><pa
 pin: isvg('<path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.1"/>'),
 trash: isvg('<path d="M4.6 6.8h14.8"/><path d="M9.6 6.8V4.6h4.8v2.2"/><path d="M6.7 6.8l.9 12.6h8.8l.9-12.6"/><path d="M10.4 10.4v5.6M13.6 10.4v5.6"/>'),
 bed: isvg('<path d="M2.8 18.8V7.4"/><path d="M2.8 13.6h18.4v5.2"/><path d="M21.2 18.8v-5.6a2.6 2.6 0 0 0-2.6-2.6h-7.2v3"/><path d="M5.4 11.4h3.4"/>'),
-search: isvg('<circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4 20 20"/>')
+search: isvg('<circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4 20 20"/>'),
+x: isvg('<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>')
 };
 
 /* lodge: 숙소 {a: 권역, h: 호텔 인덱스|null, n: 직접 입력 이름|null} · perNight: 박별 숙소 · nights: 박별 숙소 목록 */
@@ -2932,7 +2935,7 @@ var tile = p
 : '<span class="tile t-' + S + (invite ? " t-invite" : "") + '" aria-hidden="true">' + (invite ? ICON.plus : ICON[S]) + "</span>";
 var swap = p ? '<span class="swap" aria-hidden="true">' + ICON.swap + "바꾸기</span>" : "";
 var del = slotCount(di) > MIN_SLOTS ? '<button type="button" class="slot-del" tabindex="-1" data-del-slot="1"' +
-' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">✕</button>' : "";
+' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">' + ICON.x + '</button>' : "";
 var check = p
 ? '<button type="button" class="done-check" role="checkbox" aria-checked="' + !!done + '" data-done="1"' +
 ' data-day="' + di + '" data-slot="' + si + '" aria-label="' + esc(p.n) + (done ? " 완료 취소" : " 완료로 체크") + '">' +
@@ -3053,6 +3056,8 @@ mapLinks +
 });
 host.innerHTML = html;
 renderDayTabs();
+if (!timePopEl || timePopEl.hidden || tpop.src !== "slot") return;
+placeTimePop();
 }
 /* ── 후보 계산 ───────────────────────── */
 /* 오전 칸 후보를 넓힐 때만 쓴다: 오후 전용이어도 아침에 가도 무리 없는 종류(영업시간이 따로 없는 거리·공원·사찰 등).
@@ -3173,6 +3178,8 @@ $("freeBtn").hidden = !cur;
 $("freeBtn").textContent = "이 시간대는 자유시간으로 비우기";
 $("delBtn").hidden = slotCount(di) <= MIN_SLOTS;
 $("delBtn").innerHTML = ICON.trash + "<span>이 칸 삭제</span>";
+if (!timePopEl || timePopEl.hidden || tpop.src !== "panel") return;
+placeTimePop();
 }
 function render() {
 if (!isCustom() && isEmptyPlan()) state.plan = presetPlan();
@@ -3480,7 +3487,23 @@ return lines.join("\n");
 }
 
 /* ── 시간 수정 ───────────────────────── */
-var tpop = { di: null, si: null, orig: null };
+var tpop = { di: null, si: null, orig: null, src: "slot" };
+var timePopEl = $("timePop");
+/* 시간 선택기는 팝오버 대신 카드/패널의 시간 줄 바로 아래에 인라인으로 펼친다 */
+function placeTimePop() {
+if (!timePopEl || timePopEl.hidden || tpop.di === null || tpop.si === null) return;
+var host = null;
+if (tpop.src === "panel") {
+var pw = $("panelWhen");
+var top = pw && pw.closest(".ph-top");
+if (top && top.parentNode) { top.parentNode.insertBefore(timePopEl, top.nextSibling); host = top.parentNode; }
+} else {
+var card = document.querySelector('.slot[data-day="' + tpop.di + '"][data-slot="' + tpop.si + '"]');
+var sTop = card && card.querySelector(".s-top");
+if (sTop && sTop.parentNode) { sTop.parentNode.insertBefore(timePopEl, sTop.nextSibling); host = sTop.parentNode; }
+}
+if (!host) document.body.appendChild(timePopEl);
+}
 function timeButtonHTML(di, si) {
 var w = slotWhen(di, si);
 return '<button type="button" class="ph-time" data-time-open="panel" data-day="' + di + '" data-slot="' + si +
@@ -3513,20 +3536,13 @@ $("tpFoot").innerHTML =
 }
 function openTimePop(anchor, di, si) {
 if (di === null || si === null || !state.times[di]) return;
+if (!timePopEl) timePopEl = $("timePop");
+if (!timePopEl) return;
 tpop.di = di; tpop.si = si; tpop.orig = state.times[di][si];
-var el = $("timePop");
-el.hidden = false;
-el.style.visibility = "hidden";
-el.style.left = "0px"; el.style.top = "0px";
+tpop.src = anchor && anchor.getAttribute("data-time-open") === "panel" ? "panel" : "slot";
+timePopEl.hidden = false;
+placeTimePop();
 fillTimePop();
-var w = el.offsetWidth, h = el.offsetHeight;
-var r = anchor.getBoundingClientRect();
-var left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
-var top = r.bottom + 8;
-if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
-el.style.left = Math.round(left) + "px";
-el.style.top = Math.round(top) + "px";
-el.style.visibility = "";
 if (!isMobile()) { try { $("timeInput").focus({ preventScroll: true }); } catch (e) { $("timeInput").focus(); } }
 }
 function setSlotTime(di, si, val) {
@@ -3535,6 +3551,7 @@ if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(val)) return;
 if (state.times[di][si] === val) { fillTimePop(); return; }
 state.times[di][si] = val;
 var pos = sortDay(di, si);
+var typing = document.activeElement && document.activeElement.id === "timeInput";
 tpop.si = pos;
 if (state.sel && state.sel.d === di) state.sel.s = pos;
 saveState();
@@ -3543,6 +3560,7 @@ renderPanel();
 syncURL();
 if (routeOpen) renderRoute();
 fillTimePop();
+if (typing && !isMobile()) { try { $("timeInput").focus({ preventScroll: true }); } catch (e) {} }
 }
 /* 그날 안에서 시간순으로 다시 세우고, 바꾸던 칸의 새 자리(인덱스)를 돌려준다 */
 function sortDay(di, at) {
@@ -3555,15 +3573,16 @@ for (var i = 0; i < order.length; i++) { times[i] = nt[i]; ids[i] = nid[i]; }
 return order.indexOf(at);
 }
 function closeTimePop(quiet) {
-var el = $("timePop");
-if (el.hidden) return;
+if (!timePopEl) timePopEl = $("timePop");
+if (!timePopEl || timePopEl.hidden) return;
 clearTimeout(timeEditTimer);
-el.hidden = true;
+timePopEl.hidden = true;
+if (timePopEl.parentNode !== document.body) document.body.appendChild(timePopEl);
 var di = tpop.di, si = tpop.si;
 if (!quiet && di !== null && si !== null && tpop.orig && state.times[di][si] !== tpop.orig) {
 toast("Day " + (di + 1) + " · " + slotWhen(di, si) + "로 맞췄어요");
 }
-tpop.di = null; tpop.si = null; tpop.orig = null;
+tpop.di = null; tpop.si = null; tpop.orig = null; tpop.src = "slot";
 }
 
 /* ── 토스트 ─────────────────────────── */
@@ -3794,7 +3813,7 @@ if (e.target.closest("[data-tdef]")) { setSlotTime(tpop.di, tpop.si, DEF_TIMES[t
 if (e.target.closest("[data-tclose]")) closeTimePop(false);
 });
 document.addEventListener("click", function (e) {
-if ($("timePop").hidden) return;
+if (!timePopEl || timePopEl.hidden) return;
 if (e.target.closest("#timePop") || e.target.closest("[data-time-open]")) return;
 closeTimePop(false);
 });
@@ -3843,7 +3862,7 @@ $("routeModal").addEventListener("click", function (e) { if (e.target === $("rou
 $("routePrintBtn").addEventListener("click", function () { window.print(); });
 document.addEventListener("keydown", function (e) {
 if (e.key !== "Escape") return;
-if (!$("timePop").hidden) closeTimePop(false);
+if (timePopEl && !timePopEl.hidden) closeTimePop(false);
 else if (routeOpen) closeRoute();
 else if (stayOpen) closeStay(true);
 else if ($("panel").classList.contains("open")) closeSheet();
