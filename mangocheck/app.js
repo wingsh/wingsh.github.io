@@ -67,11 +67,21 @@ Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(t){t.
       };
     }
 
+    var mascot = a("mangoMascot");
+    var mascotNormal = mascot && mascot.getAttribute("src");
+    var mascotWarning = "./mango-warn.webp";
+    function showMascot(overstay) {
+      if (!mascot) return;
+      var nextSource = overstay ? mascotWarning : mascotNormal;
+      if (mascot.getAttribute("src") !== nextSource) mascot.setAttribute("src", nextSource);
+    }
+
     function G() {
       x(); C();
       var entry = o(n.value), exit = o(r.value), birthday = o(i.value);
       var stays = a("stayNum"), pill = a("statusPill"), msg = a("statusMsg"), bubble = a("bubble");
       if (!entry || !exit || exit < entry) {
+        showMascot(false);
         stays.textContent = "–";
         pill.className = "status idle";
         pill.textContent = entry && exit ? "출국일이 입국일보다 빨라요" : "날짜를 골라주세요";
@@ -90,6 +100,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(t){t.
 
       // This is an estimate that counts the local arrival date as day 1, not a stamp deadline.
       var days = u(entry, exit) + 1, last = s(entry, e - 1);
+      showMascot(days > e);
       var remaining = e - days, excess = days - e;
       var dMinusThree = s(entry, -t.arrivalFormLeadDays);
       var age = birthday ? h(birthday, entry) : null;
