@@ -98,7 +98,7 @@ test('only a valid trip gets a result; 1, 30 and 31 calendar days and reverse da
   assert.equal(app.input('stayNum').textContent, 1);
   app.change('exit','2027-02-03');
   assert.equal(app.input('stayNum').textContent, 30);
-  assert.match(app.input('statusPill').textContent, /마지막 날/);
+  assert.match(app.input('statusPill').textContent, /입국일부터 세어 30일째예요/);
   assert.match(app.input('statusMsg').textContent, /실제 체류 기한/);
   app.change('exit','2027-02-04');
   assert.equal(app.input('stayNum').textContent, 31);
