@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=31">
+<link rel="stylesheet" href="../shared.css?v=32">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -82,12 +82,13 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../vendor/leaflet.markercluster.js"></script>
 <script src="../search.js"></script>
 <script>
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "26"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "27"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "/nyamnyamcheck/";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -161,7 +162,7 @@ let visibleCount = PAGE_SIZE;
 let userLoc = null;         /* {lat, lng} */
 let sortByDistance = false;
 let visited = new Set();
-let map = null, markers = [], routeLine = null;
+let map = null, markers = [], routeLine = null, clusterGroup = null;
 let activePlaceId = null;
 let selectedPlaceId = null;
 let lastScrollTop = 0;
@@ -193,9 +194,9 @@ const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 /* EN fallback: show Korean text when the English field is empty */
-const L = (obj, key) => (LANG === "en" ? (obj[key + "_en"] || obj[key] || "") : (obj[key] || ""));
-const personName = (p) => L(p, "name");
-const personRole = (p) => L(p, "role");
+const T = (obj, key) => (LANG === "en" ? (obj[key + "_en"] || obj[key] || "") : (obj[key] || ""));
+const personName = (p) => T(p, "name");
+const personRole = (p) => T(p, "role");
 /* Non-empty text (guards against "" / whitespace-only fields) */
 const has = (v) => v != null && String(v).trim() !== "";
 /* Card/detail person line: omit the person part entirely when unknown
@@ -267,6 +268,9 @@ function initMap() {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
     }).addTo(map);
     map.setView([36.5, 127.9], 7); /* Korea-wide default until pins are placed */
+    /* Nationwide all-view only: numbered clusters below zoom 14; filters and
+       zoom 14+ fall back to the regular numbered pins. */
+    clusterGroup = typeof window.L.markerClusterGroup === "function" ? window.L.markerClusterGroup({ disableClusteringAtZoom: 14, zoomToBoundsOnClick: true, spiderfyOnMaxZoom: true, showCoverageOnHover: false }) : null;
     map.on("zoomend", declutterPins);
     map.on("moveend", declutterPins); /* re-run once the view settles after fitBounds */
     return true;
@@ -437,12 +441,12 @@ function renderList() {
       const d = placeDist(p);
       return '<li><button type="button" class="card" data-id="' + esc(p.id) + '"' +
         ' aria-current="' + (p.id === selectedPlaceId) + '">' +
-        '<span class="card-thumb"><img src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '" loading="lazy">' +
+        '<span class="card-thumb"><img src="' + esc(ASSET + p.photo) + '" alt="' + esc(T(p, "photoAlt") || p.name) + '" loading="lazy">' +
         '<span class="pin-num">' + (i + 1) + "</span></span>" +
         '<span class="card-body">' +
-        '<span class="card-name">' + esc(L(p, "name")) + "</span>" +
+        '<span class="card-name">' + esc(T(p, "name")) + "</span>" +
         '<span class="card-meta">' + esc(cardMeta(p, person)) + "</span>" +
-        (has(L(p, "menu")) ? '<span class="card-menu">' + esc(L(p, "menu")) + "</span>" : "") +
+        (has(T(p, "menu")) ? '<span class="card-menu">' + esc(T(p, "menu")) + "</span>" : "") +
         (person ? '<span class="card-tag">' + esc(STR.tagRegular) + "</span>" : "") +
         (d != null ? '<span class="card-dist">' + fmtDist(d) + "</span>"
           : (userLoc ? '<span class="card-meta">' + esc(STR.noLocationYet) + "</span>" : "")) +
@@ -457,13 +461,17 @@ function renderList() {
   syncResetBtn();
 }
 
-function renderPins() {
+function renderPins(autoFit) {
   if (!map) return;
+  if (clusterGroup) clusterGroup.clearLayers();
   markers.forEach((m) => m.remove());
   markers = [];
   if (routeLine) { routeLine.remove(); routeLine = null; }
   const list = filteredPlaces().slice(0, visibleCount);
   const bounds = [];
+  const grouped = clusterGroup && filterStar == null && !filterRegion && !filterCourse && !query;
+  if (grouped) clusterGroup.addTo(map); else if (clusterGroup) clusterGroup.removeFrom(map);
+  const groupedLayers = [];
   list.forEach((p, i) => {
     if (p.lat == null || p.lng == null) return;
     /* Pins are placed at TRUE coords; screen-space de-cluttering happens in
@@ -476,12 +484,14 @@ function renderPins() {
             (filterCourse ? " course" : "") + '"><span>' + (i + 1) + "</span></div>",
       iconSize: [28, 28], iconAnchor: [14, 28]
     });
-    const mk = window.L.marker([lat, lng], { icon }).addTo(map);
+    const mk = window.L.marker([lat, lng], { icon });
     mk._trueLatLng = window.L.latLng(lat, lng); /* declutterPins() recomputes from this */
     mk.on("click", () => { openDetail(p.id, true); restorePlaceId = p.id; document.querySelector('#list .card[data-id="' + p.id + '"]').scrollIntoView({ behavior: "smooth", block: "center" }); });
     markers.push(mk);
+    if (grouped) groupedLayers.push(mk); else mk.addTo(map);
     bounds.push([lat, lng]);
   });
+  if (grouped) clusterGroup.addLayers(groupedLayers);
   if (filterCourse) {
     const pts = courseStops(filterCourse)
       .filter((p) => p.lat != null && p.lng != null)
@@ -491,10 +501,12 @@ function renderPins() {
     }
   }
   if (bounds.length) {
-    if (filterStar == null && !filterRegion && !filterCourse && !query) {
-      map.setView([36.2, 127.9], 9); /* Korea fills the frame on first load */
-    } else {
-      map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+    if (autoFit) {
+      if (filterStar == null && !filterRegion && !filterCourse && !query) {
+        map.setView([36.2, 127.9], 9); /* Korea fills the frame on first load */
+      } else {
+        map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+      }
     }
     /* fitBounds() animates: getZoom() is stale until the view settles, so
        declutter again once the move ends, and once more on a timer in case
@@ -515,6 +527,11 @@ const PIN_MIN_GAP_PX = 34;
 function declutterPins() {
   if (!map || !markers.length) return;
   const zoom = map.getZoom();
+  /* Clustered view: keep true coordinates so cluster geometry stays right. */
+  if (clusterGroup && map.hasLayer(clusterGroup) && zoom < 14) {
+    markers.forEach((mk) => { const t = mk._trueLatLng, c = mk.getLatLng(); if (t && (c.lat !== t.lat || c.lng !== t.lng)) mk.setLatLng(t); });
+    return;
+  }
   const placedPts = [];
   const offsets = [
     [0, 0], [34, 0], [-34, 0], [0, 34], [0, -34],
@@ -542,7 +559,7 @@ function renderAll() {
   renderRegionFilter();
   renderCourseFilter();
   renderList();
-  renderPins();
+  renderPins(true);
 }
 /* The reset button is shown only while some filter is active (person,
    region, course, search or distance sort), so a 0-result combination
@@ -570,9 +587,9 @@ function openDetail(id, pan, pushUrl = true) {
   const el = $("#detail");
   el.innerHTML =
     '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">' + XI_SVG + '</button>' +
-    (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '">' : "") +
+    (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(T(p, "photoAlt") || p.name) + '">' : "") +
     '<div class="detail-body">' +
-    "<h2>" + esc(L(p, "name")) + "</h2>" +
+    "<h2>" + esc(T(p, "name")) + "</h2>" +
     '<div class="detail-sub">' + esc(detailSub(p, person)) + "</div>" +
     '<div class="detail-actions">' +
       (p.naver ? '<a class="btn btn-naver" href="' + esc(p.naver) + '" target="_blank" rel="noopener">' + esc(STR.naverMap) + "</a>" : "") +
@@ -587,11 +604,11 @@ function openDetail(id, pan, pushUrl = true) {
     "</div>" +
     (p.lat != null && p.geo_precise === false ? '<div class="approx-note">' + esc(STR.approxLocation) + "</div>" : "") +
     (d != null ? '<div class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + fmtDist(d) + "</dd></div>" : "") +
-    (has(L(p, "menu")) ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(L(p, "menu")) + "</dd></dl>" : "") +
-    (has(L(p, "price")) ? '<dl class="detail-row"><dt>' + esc(STR.price) + "</dt><dd>" + esc(L(p, "price")) + "</dd></dl>" : "") +
-    (has(L(p, "loc")) ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(L(p, "loc")) + "</dd></dl>"
+    (has(T(p, "menu")) ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(T(p, "menu")) + "</dd></dl>" : "") +
+    (has(T(p, "price")) ? '<dl class="detail-row"><dt>' + esc(STR.price) + "</dt><dd>" + esc(T(p, "price")) + "</dd></dl>" : "") +
+    (has(T(p, "loc")) ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(T(p, "loc")) + "</dd></dl>"
       : (p.lat == null ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(STR.noLocationYet) + "</dd></dl>" : "")) +
-    (has(L(p, "memo")) ? '<p class="detail-memo">' + esc(L(p, "memo")) + "</p>" : "") +
+    (has(T(p, "memo")) ? '<p class="detail-memo">' + esc(T(p, "memo")) + "</p>" : "") +
     (vid ? '<div class="detail-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid +
       '" title="' + esc(STR.watchVideo) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "") +
     (p.source && p.source.url ? '<div class="detail-source">' + esc(STR.source) + ': <a href="' + esc(p.source.url) +
@@ -757,11 +774,11 @@ $("#q").addEventListener("input", (e) => {
   query = e.target.value.trim();
   $("#q-clear").hidden = !query;
   visibleCount = PAGE_SIZE;
-  resetDetail(); renderList(); renderPins();
+  resetDetail(); renderList(); renderPins(true);
 });
 $("#q-clear").addEventListener("click", () => {
   $("#q").value = ""; query = ""; $("#q-clear").hidden = true;
-  visibleCount = PAGE_SIZE; resetDetail(); renderList(); renderPins();
+  visibleCount = PAGE_SIZE; resetDetail(); renderList(); renderPins(true);
 });
 $("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
 /* Chips drag-to-scroll: the chip row hides its scrollbar, so mouse users had

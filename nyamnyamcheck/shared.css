@@ -278,6 +278,21 @@ img { display: block; max-width: 100%; }
 .leaflet-container { font: inherit; }
 .leaflet-tile-pane { filter: saturate(0.45) brightness(1.04) contrast(0.92); }
 
+/* ---------- Nationwide marker clusters (all view, zoom < 14) ---------- */
+.marker-cluster { background: rgba(14, 122, 95, .2); border-radius: 50%; }
+.marker-cluster div {
+  width: 34px; height: 34px; margin: 3px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--accent);
+  border: 3px solid #fff; box-shadow: 0 0 0 2px var(--outline);
+  color: var(--on-accent); font-family: inherit; font-size: var(--fs-1); font-weight: 800; line-height: 1;
+}
+.marker-cluster span { line-height: 1; }
+.leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow {
+  transition: transform .3s ease-out, opacity .3s ease-in;
+}
+.leaflet-cluster-spider-leg { transition: stroke-dashoffset .3s ease-out, stroke-opacity .3s ease-in; }
+
 /* ---------- Detail panel: takes over the list slot so the map stays clear ---------- */
 .detail {
   position: absolute; z-index: 40; left: 0; right: 0; bottom: 0;
