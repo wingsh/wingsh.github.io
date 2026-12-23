@@ -57,13 +57,17 @@
     .card p{margin:0;font-size:15.5px;font-weight:500}
     .card .sub{color:var(--mut);font-size:14.5px;margin-bottom:13px}
     .go{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:8px 20px;font-weight:900;font-size:15px}
-    .fun-banner{display:flex;align-items:center;gap:10px;min-height:56px;margin-top:26px;padding:10px 16px;border:1px solid #DCCAF1;border-radius:14px;background:#F3EBFF;color:#452C66;text-decoration:none;font-size:14px}
-    .fun-banner:hover{background:#EBDEFC}
-    .fun-banner svg{flex:none}
-    .fun-banner b{font-weight:900}
-    .fun-banner small{font-size:inherit;color:#604783}
-    .fun-banner-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
-    .fun-banner-arrow{margin-left:auto}
+    .fun-banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:184px;margin-top:26px;padding:20px clamp(18px,4.4vw,48px);border:3px solid #21183D;border-radius:26px;background:#30234F;color:#FFF8EC;text-decoration:none}
+    .fun-banner:hover{background:#3B2A60}
+    .fun-banner-copy{display:block;min-width:0}
+    .fun-banner b{display:block;font-size:clamp(24px,4vw,36px);font-weight:900;line-height:1.2;letter-spacing:-.04em}
+    .fun-banner small{display:block;margin-top:5px;color:#F1E8FF;font-size:clamp(12px,2vw,16px);font-weight:700}
+    .fun-banner-cta{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:5px 12px;border-radius:999px;background:#FFD66F;color:#231838;font-size:13px;font-weight:900;white-space:nowrap}
+    .fun-banner-art{display:block;width:100%;max-width:390px;height:auto;justify-self:end;pointer-events:none}
+    @media(max-width:540px){
+      .fun-banner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;min-height:132px;padding:13px 10px 13px 16px;border-radius:22px}
+      .fun-banner-cta{margin-top:9px;padding:4px 9px;font-size:12px}
+    }
     footer{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:34px;font-size:13.5px;color:var(--mut)}
     footer a{color:var(--ink);font-weight:700}
     :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -129,9 +133,33 @@
     </main>
     <div class="trust trust-below"><span>모든 계산은 브라우저 안에서 끝나요</span><span>개인정보를 수집하지 않아요</span></div>
     <a class="fun-banner" href="https://funtoday.pages.dev/">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2c0 5-2 7-7 7 5 0 7 2 7 7 0-5 2-7 7-7-5 0-7-2-7-7Z"/><path d="M18 12c0 3-1 4-4 4 3 0 4 1 4 4 0-3 1-4 4-4-3 0-4-1-4-4Z"/></svg>
-      <span class="fun-banner-row"><b>펀투데이</b><small>재미로 보는 궁합·타로</small></span>
-      <svg class="fun-banner-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      <span class="fun-banner-copy">
+        <b>펀투데이</b>
+        <small>재미로 보는 궁합·타로</small>
+        <span class="fun-banner-cta">놀러가기 <span aria-hidden="true">→</span></span>
+      </span>
+      <svg class="fun-banner-art" width="360" height="154" viewBox="0 0 360 154" aria-hidden="true" focusable="false">
+        <ellipse cx="182" cy="78" rx="136" ry="59" fill="#49356E"/>
+        <path d="M27 102c56 24 206 28 304-6M52 53c47-25 192-30 267-7" fill="none" stroke="#8468AC" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1 7"/>
+        <g stroke="#21183D" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-19 162 76)">
+            <rect x="126" y="21" width="75" height="111" rx="11" fill="#8470C7"/>
+            <rect x="133" y="28" width="61" height="97" rx="6" fill="none" stroke="#EAD9FF" stroke-width="1.8"/>
+            <path d="M165 43c-7 5-9 16-4 23 4 5 10 7 16 6-4 6-13 9-21 5-9-4-12-14-8-23 3-6 9-10 17-11Z" fill="#FFD66F" stroke-width="2.5"/>
+            <path d="M147 100h13m-8 6h7" stroke="#EAD9FF" stroke-width="1.8"/>
+          </g>
+          <g transform="rotate(14 215 74)">
+            <rect x="177" y="17" width="76" height="114" rx="11" fill="#FFECD2"/>
+            <rect x="184" y="24" width="62" height="100" rx="6" fill="#FFDA79" stroke="#8D5268" stroke-width="1.6"/>
+            <circle cx="215" cy="74" r="17" fill="#FF9FAF" stroke-width="2.5"/>
+            <path d="M215 46v6m0 44v6m-28-28h6m44 0h6m-48-20 4 4m32 32 4 4m0-40-4 4m-32 32-4 4M207 75q3-4 6 0m4 0q3-4 6 0m-12 5q4 5 8 0" fill="none" stroke-width="2.3"/>
+          </g>
+          <path d="M285 121c-8-7-35-21-34-34 0-11 14-16 22-10 4 2 7 7 9 11 2-4 7-8 12-9 11-3 20 6 17 16-4 12-19 21-26 26Z" fill="#FF9FAF"/>
+          <path d="M258 88c2-4 5-5 9-5" fill="none" stroke="#FFE4E9" stroke-width="2.4"/>
+          <path d="M92 39q3 11 15 14-12 3-15 14-3-11-14-14 11-3 14-14Zm229 12q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9ZM109 100q2 6 8 8-6 2-8 8-2-6-8-8 6-2 8-8Z" fill="#FFD66F" stroke="none"/>
+          <circle cx="68" cy="82" r="3" fill="#FF9FAF" stroke="none"/><circle cx="286" cy="40" r="3" fill="#EAD9FF" stroke="none"/><circle cx="326" cy="107" r="2.5" fill="#EAD9FF" stroke="none"/>
+        </g>
+      </svg>
     </a>
     <footer>
       <span>문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a></span>
