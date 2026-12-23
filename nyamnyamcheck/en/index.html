@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
      GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=30">
+<link rel="stylesheet" href="../shared.css?v=31">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -87,7 +87,7 @@
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "25"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "26"; /* keep in sync with the ?v= in the shared.css link above */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "/nyamnyamcheck/";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -163,6 +163,10 @@ let sortByDistance = false;
 let visited = new Set();
 let map = null, markers = [], routeLine = null;
 let activePlaceId = null;
+let selectedPlaceId = null;
+let lastScrollTop = 0;
+let restorePlaceId = null;
+let detailPushed = false;
 
 try { visited = new Set(JSON.parse(localStorage.getItem("nyamnyam-visited-v1") || "[]")); }
 catch (e) { visited = new Set(); }
@@ -298,6 +302,13 @@ function filteredPlaces() {
 }
 
 /* ===== Rendering: chips / filters ===== */
+function resetDetail() {
+  if (typeof activePlaceId === "undefined" || !activePlaceId) return;
+  lastScrollTop = 0; restorePlaceId = null;
+  hideDetail();
+  if (detailPushed) { detailPushed = false; history.back(); }
+  else syncUrl();
+}
 /* BIGBANG is not a people entry: a virtual chip matching places whose en_star
    names BIGBANG (2 places). Avatar is a freely licensed group photo (CC BY 3.0,
    KBS VIEW via Wikimedia Commons); the URL is absolute, so avatarSrc() uses it
@@ -325,6 +336,7 @@ function renderChips() {
   nav.querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
     /* Tapping the active chip again deselects it and shows all places. */
     const id = btn.dataset.star || null;
+    resetDetail();
     filterStar = (id && id === filterStar) ? null : id;
     filterCourse = null; $("#course").value = "";
     visibleCount = PAGE_SIZE;
@@ -424,7 +436,7 @@ function renderList() {
       const person = peopleById[p.person];
       const d = placeDist(p);
       return '<li><button type="button" class="card" data-id="' + esc(p.id) + '"' +
-        ' aria-current="' + (p.id === activePlaceId) + '">' +
+        ' aria-current="' + (p.id === selectedPlaceId) + '">' +
         '<span class="card-thumb"><img src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '" loading="lazy">' +
         '<span class="pin-num">' + (i + 1) + "</span></span>" +
         '<span class="card-body">' +
@@ -460,13 +472,13 @@ function renderPins() {
     const lat = p.lat, lng = p.lng;
     const icon = window.L.divIcon({
       className: "",
-      html: '<div class="map-pin' + (p.id === activePlaceId ? " active" : "") +
+      html: '<div class="map-pin' + (p.id === selectedPlaceId ? " active" : "") +
             (filterCourse ? " course" : "") + '"><span>' + (i + 1) + "</span></div>",
       iconSize: [28, 28], iconAnchor: [14, 28]
     });
     const mk = window.L.marker([lat, lng], { icon }).addTo(map);
     mk._trueLatLng = window.L.latLng(lat, lng); /* declutterPins() recomputes from this */
-    mk.on("click", () => { openDetail(p.id, true); document.querySelector('#list .card[data-id="' + p.id + '"]').scrollIntoView({ behavior: "smooth", block: "center" }); });
+    mk.on("click", () => { openDetail(p.id, true); restorePlaceId = p.id; document.querySelector('#list .card[data-id="' + p.id + '"]').scrollIntoView({ behavior: "smooth", block: "center" }); });
     markers.push(mk);
     bounds.push([lat, lng]);
   });
@@ -542,10 +554,12 @@ function syncResetBtn() {
 
 
 /* ===== Detail sheet ===== */
-function openDetail(id, pan) {
+function openDetail(id, pan, pushUrl = true) {
   const p = DATA.places.find((x) => x.id === id);
   if (!p) return;
-  activePlaceId = id;
+  const wasOpen = !!activePlaceId;
+  if (!wasOpen) { lastScrollTop = $("#list").scrollTop; restorePlaceId = null; }
+  activePlaceId = id; selectedPlaceId = id;
   const person = peopleById[p.person];
   const vid = youtubeId(p.source && p.source.url);
   const d = placeDist(p);
@@ -633,14 +647,25 @@ function openDetail(id, pan) {
     }
     map.setView(centerLatLng, Z, { animate: true });
   }
-  syncUrl();
+  syncUrl(!wasOpen && pushUrl);
 }
-function closeDetail() {
+function hideDetail() {
   activePlaceId = null;
   $("#detail").hidden = true;
   $("#app").classList.remove("has-detail");
   renderList(); renderPins();
-  syncUrl();
+  const ul = $("#list");
+  if (restorePlaceId) {
+    const card = ul.querySelector('.card[data-id="' + restorePlaceId + '"]');
+    if (card) card.scrollIntoView({ block: "center" });
+    restorePlaceId = null;
+  } else ul.scrollTop = lastScrollTop;
+}
+function closeDetail() {
+  if (!activePlaceId) return;
+  hideDetail();
+  if (detailPushed) { detailPushed = false; history.back(); }
+  else syncUrl();
 }
 
 
@@ -650,15 +675,22 @@ function syncLangLink() {
   const a = document.querySelector(".lang-switch");
   if (a) a.href = (LANG === "en" ? "../" : "en/") + location.search;
 }
-function syncUrl() {
+function syncUrl(push) {
   const params = new URLSearchParams();
   if (activePlaceId) params.set("place", activePlaceId);
   else if (filterStar) params.set("star", filterStar);
   const qs = params.toString();
   const url = location.pathname + (qs ? "?" + qs : "");
-  history.replaceState(null, "", url);
+  if (push && activePlaceId) { detailPushed = true; history.pushState({ place: activePlaceId }, "", url); }
+  else history.replaceState(null, "", url);
   syncLangLink();
 }
+window.addEventListener("popstate", () => {
+  const place = new URLSearchParams(location.search).get("place");
+  if (!place) { if (activePlaceId) { detailPushed = false; hideDetail(); } }
+  else if (place !== activePlaceId) { detailPushed = false; openDetail(place, true, false); }
+  syncLangLink();
+});
 function applyDeepLink() {
   syncLangLink();
   const params = new URLSearchParams(location.search);
@@ -671,7 +703,7 @@ function applyDeepLink() {
        the pin (phone only; card taps happen after the map settles). Wait for
        the move to end, with a timeout fallback if no moveend fires. */
     let opened = false;
-    const open = () => { if (!opened) { opened = true; openDetail(place, true); } };
+    const open = () => { if (!opened) { opened = true; openDetail(place, true, false); } };
     if (map) { map.once("moveend", open); setTimeout(open, 600); }
     else open();
   }
@@ -704,7 +736,7 @@ function locate() {
       btn.classList.remove("locating");
       btn.setAttribute("aria-pressed", "true");
       $("#sort-distance").hidden = false;
-      renderAll();
+      resetDetail(); renderAll();
       if (map) map.setView([userLoc.lat, userLoc.lng], 13, { animate: true });
     },
     () => { btn.classList.remove("locating"); toast(STR.locateDenied); },
@@ -725,11 +757,11 @@ $("#q").addEventListener("input", (e) => {
   query = e.target.value.trim();
   $("#q-clear").hidden = !query;
   visibleCount = PAGE_SIZE;
-  renderList(); renderPins();
+  resetDetail(); renderList(); renderPins();
 });
 $("#q-clear").addEventListener("click", () => {
   $("#q").value = ""; query = ""; $("#q-clear").hidden = true;
-  visibleCount = PAGE_SIZE; renderList(); renderPins();
+  visibleCount = PAGE_SIZE; resetDetail(); renderList(); renderPins();
 });
 $("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
 /* Chips drag-to-scroll: the chip row hides its scrollbar, so mouse users had
@@ -757,6 +789,7 @@ $("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
 
 window.addEventListener("resize", syncChipsFade);
 $("#region").addEventListener("change", (e) => {
+  resetDetail();
   filterRegion = e.target.value;
   /* A region pick exits course mode, mirroring how a course pick clears the
      region: otherwise the course stays on and the region looks dead. */
@@ -765,6 +798,7 @@ $("#region").addEventListener("change", (e) => {
   renderAll();
 });
 $("#course").addEventListener("change", (e) => {
+  resetDetail();
   filterCourse = e.target.value || null;
   if (filterCourse) { filterStar = null; filterRegion = ""; $("#region").value = ""; }
   visibleCount = PAGE_SIZE;
@@ -776,11 +810,13 @@ $("#course").addEventListener("change", (e) => {
   }
 });
 $("#sort-distance").addEventListener("click", (e) => {
+  resetDetail();
   sortByDistance = !sortByDistance;
   e.currentTarget.setAttribute("aria-pressed", String(sortByDistance));
   renderList(); renderPins();
 });
 $("#btn-reset").addEventListener("click", () => {
+  resetDetail();
   filterStar = null; filterRegion = ""; filterCourse = null;
   query = ""; sortByDistance = false;
   $("#q").value = ""; $("#q-clear").hidden = true;

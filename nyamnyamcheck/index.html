@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="성시경, 최자, 풍자, BTS, 아이유 등 유명인이 진짜 찾는 단골 맛집을 지도에서 찾아보세요.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- Bump shared.css and ASSET_VERSION when CSS/data change. -->
-<link rel="stylesheet" href="./shared.css?v=30">
+<link rel="stylesheet" href="./shared.css?v=31">
 <link rel="icon" type="image/svg+xml" href="./icon.svg?v=11">
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -266,60 +266,57 @@ const DATA_URL = "data.json?v=" + ASSET_VERSION;
 const ASSET = "/nyamnyamcheck/";
 const CREDITS_URL = "credits.html";
 const PAGE_SIZE = Infinity;
-
 const STR = {
-  searchPh: "인물, 식당, 메뉴 검색",
-  allPeople: "전체",
-  allRegions: "전체 지역",
-  allCourses: "코스 선택",
-  courseSuffix: " 코스",
-  distanceSort: "거리순",
-  resetFilters: "필터 초기화",
-  locate: "내 위치",
-  random: "오늘 뭐 먹지?",
-  locating: "위치 확인 중…",
-  locateDenied: "위치 권한이 없어 거리 표시를 켤 수 없어요.",
-  locateUnavailable: "이 기기에서 위치를 가져올 수 없어요.",
-  noLocationYet: "위치 확인 중",
-  approxLocation: "지도 핀은 대략적인 위치예요.",
-  more: "더보기",
-  collapseList: "목록 접기 ▾",
-  expandList: "목록 펼치기 ▴",
-  countUnit: "곳",
-  empty: "조건에 맞는 맛집이 없어요.",
-  tagRegular: "유명인 단골",
-  loadError: "필터·지도 사용 불가",
-  mapFallback: "지도를 불러올 수 없어 목록만 표시합니다.",
-  randomEmpty: "뽑을 곳이 없어요. 필터를 바꿔 보세요.",
-  copied: "복사했어요.",
-  copyFail: "복사에 실패했어요.",
-  shareCopied: "이 맛집 링크를 복사했어요.",
-  menu: "대표 메뉴",
-  price: "가격",
-  location: "위치",
-  source: "출처",
-  watchVideo: "영상 바로보기",
-  photoCredit: "사진",
-  allCredits: "전체 사진 출처 보기",
-  visit: "방문했어요",
-  visited: "방문 완료",
-  progress: "방문",
-  naverMap: "네이버 지도",
-  kakaoMap: "카카오맵",
-  directions: "Google 지도",
-  copyInfo: "이름·주소 복사",
-  share: "공유하기",
-  close: "닫기",
-  courseOnly: "코스에는 지도 위치가 아직 없는 곳이 있어요. 목록 순서대로 안내합니다."
+searchPh: "인물, 식당, 메뉴 검색",
+allPeople: "전체",
+allRegions: "전체 지역",
+allCourses: "코스 선택",
+courseSuffix: " 코스",
+distanceSort: "거리순",
+resetFilters: "필터 초기화",
+locate: "내 위치",
+random: "오늘 뭐 먹지?",
+locating: "위치 확인 중…",
+locateDenied: "위치 권한이 없어 거리 표시를 켤 수 없어요.",
+locateUnavailable: "이 기기에서 위치를 가져올 수 없어요.",
+noLocationYet: "위치 확인 중",
+approxLocation: "지도 핀은 대략적인 위치예요.",
+more: "더보기",
+collapseList: "목록 접기 ▾",
+expandList: "목록 펼치기 ▴",
+countUnit: "곳",
+empty: "조건에 맞는 맛집이 없어요.",
+tagRegular: "유명인 단골",
+loadError: "필터·지도 사용 불가",
+mapFallback: "지도를 불러올 수 없어 목록만 표시합니다.",
+randomEmpty: "뽑을 곳이 없어요. 필터를 바꿔 보세요.",
+copied: "복사했어요.",
+copyFail: "복사에 실패했어요.",
+shareCopied: "이 맛집 링크를 복사했어요.",
+menu: "대표 메뉴",
+price: "가격",
+location: "위치",
+source: "출처",
+watchVideo: "영상 바로보기",
+photoCredit: "사진",
+allCredits: "전체 사진 출처 보기",
+visit: "방문했어요",
+visited: "방문 완료",
+progress: "방문",
+naverMap: "네이버 지도",
+kakaoMap: "카카오맵",
+directions: "Google 지도",
+copyInfo: "이름·주소 복사",
+share: "공유하기",
+close: "닫기",
+courseOnly: "코스에는 지도 위치가 아직 없는 곳이 있어요. 목록 순서대로 안내합니다."
 };
-
 const COURSES = [
-  { id: "bts-trainee", name: { ko: "BTS 연습생 시절 코스", en: "BTS Trainee Days Course" },
-    stops: ["yujeong", "yeongcheon", "gilmok", "hamgyeong"] },
-  { id: "pungja-seoul", name: { ko: "풍자 또간집 서울 코스", en: "Pungja Seoul Course" },
-    stops: ["obok", "seomjip", "gawon", "geumseonggwan"] }
+{ id: "bts-trainee", name: { ko: "BTS 연습생 시절 코스", en: "BTS Trainee Days Course" },
+  stops: ["yujeong", "yeongcheon", "gilmok", "hamgyeong"] },
+{ id: "pungja-seoul", name: { ko: "풍자 또간집 서울 코스", en: "Pungja Seoul Course" },
+  stops: ["obok", "seomjip", "gawon", "geumseonggwan"] }
 ];
-
 let DATA = { people: [], places: [] };
 let peopleById = {};
 let dataReady = false;
@@ -333,558 +330,560 @@ let sortByDistance = false;
 let visited = new Set();
 let map = null, markers = [], routeLine = null;
 let activePlaceId = null;
-
+let selectedPlaceId = null;
+let lastScrollTop = 0;
+let restorePlaceId = null;
+let detailPushed = false;
 try { visited = new Set(JSON.parse(localStorage.getItem("nyamnyam-visited-v1") || "[]")); }
 catch (e) { visited = new Set(); }
-/* Persist list collapse without resizing Leaflet. */
 let sheetCollapsed = false;
 try { sheetCollapsed = localStorage.getItem("nyamnyam-sheet-collapsed-v1") === "1"; } catch (e) {}
 function applySheetCollapsed() {
-  $("#sheet").classList.toggle("collapsed", sheetCollapsed);
-  const btn = $("#sheet-toggle");
-  btn.textContent = sheetCollapsed ? STR.expandList : STR.collapseList;
-  btn.setAttribute("aria-expanded", String(!sheetCollapsed));
-  $("#sheet-handle").setAttribute("aria-label", sheetCollapsed ? STR.expandList : STR.collapseList);
-  try { localStorage.setItem("nyamnyam-sheet-collapsed-v1", sheetCollapsed ? "1" : "0"); } catch (e) {}
+$("#sheet").classList.toggle("collapsed", sheetCollapsed);
+const btn = $("#sheet-toggle");
+btn.textContent = sheetCollapsed ? STR.expandList : STR.collapseList;
+btn.setAttribute("aria-expanded", String(!sheetCollapsed));
+$("#sheet-handle").setAttribute("aria-label", sheetCollapsed ? STR.expandList : STR.collapseList);
+try { localStorage.setItem("nyamnyam-sheet-collapsed-v1", sheetCollapsed ? "1" : "0"); } catch (e) {}
 }
 function toggleSheet() { sheetCollapsed = !sheetCollapsed; applySheetCollapsed(); }
-
 const $ = (s) => document.querySelector(s);
 const XI_SVG = '<svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const esc = (s) => String(s == null ? "" : s)
-  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const L = (obj, key) => obj[key] || obj[key + "_en"] || "";
 const personName = (p) => L(p, "name");
 const personRole = (p) => L(p, "role");
 const has = (v) => v != null && String(v).trim() !== "";
-/* Show a person only when data identifies one. */
 function cardMeta(p, person) {
-  const credit = nyamSearch.credit(p, person, query);
-  return [person && personName(person), credit, p.region].filter(Boolean).join(" · ");
+const credit = nyamSearch.credit(p, person, query);
+return [person && personName(person), credit, p.region].filter(Boolean).join(" · ");
 }
 function detailSub(p, person) {
-  const parts = [];
-  if (person) {
-    const role = personRole(person);
-    parts.push(personName(person) + (role ? " · " + role : ""));
-  }
-  parts.push(p.region);
-  return parts.join(" · ");
+const parts = [];
+if (person) {
+  const role = personRole(person);
+  parts.push(personName(person) + (role ? " · " + role : ""));
 }
-
+parts.push(p.region);
+return parts.join(" · ");
+}
 function toast(msg) {
-  const el = $("#toast");
-  el.textContent = msg;
-  el.hidden = false;
-  clearTimeout(el._t);
-  el._t = setTimeout(() => { el.hidden = true; }, 2600);
+const el = $("#toast");
+el.textContent = msg;
+el.hidden = false;
+clearTimeout(el._t);
+el._t = setTimeout(() => { el.hidden = true; }, 2600);
 }
-
 function haversineKm(aLat, aLng, bLat, bLng) {
-  const R = 6371, rad = Math.PI / 180;
-  const dLat = (bLat - aLat) * rad, dLng = (bLng - aLng) * rad;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+const R = 6371, rad = Math.PI / 180;
+const dLat = (bLat - aLat) * rad, dLng = (bLng - aLng) * rad;
+const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+return 2 * R * Math.asin(Math.sqrt(h));
 }
 function fmtDist(km) {
-  if (km == null) return null;
-  return km < 1 ? Math.round(km * 1000) + "m" : km.toFixed(1) + "km";
+if (km == null) return null;
+return km < 1 ? Math.round(km * 1000) + "m" : km.toFixed(1) + "km";
 }
 function placeDist(p) {
-  if (!userLoc || p.lat == null || p.lng == null) return null;
-  return haversineKm(userLoc.lat, userLoc.lng, p.lat, p.lng);
+if (!userLoc || p.lat == null || p.lng == null) return null;
+return haversineKm(userLoc.lat, userLoc.lng, p.lat, p.lng);
 }
 function youtubeId(url) {
-  if (!url) return null;
-  let m = url.match(/[?&]v=([\w-]{11})/) || url.match(/youtu\.be\/([\w-]{11})/) ||
-          url.match(/\/shorts\/([\w-]{11})/);
-  return m ? m[1] : null;
+if (!url) return null;
+let m = url.match(/[?&]v=([\w-]{11})/) || url.match(/youtu\.be\/([\w-]{11})/) ||
+        url.match(/\/shorts\/([\w-]{11})/);
+return m ? m[1] : null;
 }
-
 async function loadData() {
-  const res = await fetch(DATA_URL, { cache: "no-cache" });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  DATA = await res.json();
-  DATA.people = DATA.people || [];
-  DATA.places = DATA.places || [];
-  peopleById = Object.fromEntries(DATA.people.map((p) => [p.id, p]));
+const res = await fetch(DATA_URL, { cache: "no-cache" });
+if (!res.ok) throw new Error("HTTP " + res.status);
+DATA = await res.json();
+DATA.people = DATA.people || [];
+DATA.places = DATA.places || [];
+peopleById = Object.fromEntries(DATA.people.map((p) => [p.id, p]));
 }
-
 function initMap() {
-  if (typeof window.L === "undefined") return false;
-  try {
-    map = window.L.map("map", { zoomControl: false, attributionControl: true, minZoom: 7 });
-    window.L.control.zoom({ position: "bottomright" }).addTo(map);
-    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-    }).addTo(map);
-    map.setView([36.5, 127.9], 7);
-    map.on("zoomend", declutterPins);
-    map.on("moveend", declutterPins);
-    return true;
-  } catch (e) { return false; }
+if (typeof window.L === "undefined") return false;
+try {
+  map = window.L.map("map", { zoomControl: false, attributionControl: true, minZoom: 7 });
+  window.L.control.zoom({ position: "bottomright" }).addTo(map);
+  window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  }).addTo(map);
+  map.setView([36.5, 127.9], 7);
+  map.on("zoomend", declutterPins);
+  map.on("moveend", declutterPins);
+  return true;
+} catch (e) { return false; }
 }
-
 function courseStops(courseId) {
-  const c = COURSES.find((x) => x.id === courseId);
-  if (!c) return null;
-  const byId = Object.fromEntries(DATA.places.map((p) => [p.id, p]));
-  return c.stops.map((id) => byId[id]).filter(Boolean);
+const c = COURSES.find((x) => x.id === courseId);
+if (!c) return null;
+const byId = Object.fromEntries(DATA.places.map((p) => [p.id, p]));
+return c.stops.map((id) => byId[id]).filter(Boolean);
 }
 function filteredPlaces() {
-  let list = DATA.places.slice();
-  if (filterCourse) {
-    const stops = courseStops(filterCourse);
-    const order = new Map(stops.map((p, i) => [p.id, i]));
-    list = list.filter((p) => order.has(p.id)).sort((a, b) => order.get(a.id) - order.get(b.id));
-  } else {
-    if (filterStar === "bigbang") list = list.filter((p) => (p.en_star || "").includes("BIGBANG"));
-    else if (filterStar) list = list.filter((p) => p.person === filterStar);
-    if (filterRegion) list = list.filter((p) => p.region === filterRegion);
-  }
-  if (query) list = list.filter((p) => nyamSearch.matches(p, peopleById[p.person], query));
-  if (sortByDistance && userLoc) {
-    const withD = [], withoutD = [];
-    list.forEach((p) => (placeDist(p) == null ? withoutD : withD).push(p));
-    withD.sort((a, b) => placeDist(a) - placeDist(b));
-    list = withD.concat(withoutD);
-  }
-  return list;
+let list = DATA.places.slice();
+if (filterCourse) {
+  const stops = courseStops(filterCourse);
+  const order = new Map(stops.map((p, i) => [p.id, i]));
+  list = list.filter((p) => order.has(p.id)).sort((a, b) => order.get(a.id) - order.get(b.id));
+} else {
+  if (filterStar === "bigbang") list = list.filter((p) => (p.en_star || "").includes("BIGBANG"));
+  else if (filterStar) list = list.filter((p) => p.person === filterStar);
+  if (filterRegion) list = list.filter((p) => p.region === filterRegion);
 }
-
-/* Virtual chip: match en_star; external photo must not use the local prefix. */
+if (query) list = list.filter((p) => nyamSearch.matches(p, peopleById[p.person], query));
+if (sortByDistance && userLoc) {
+  const withD = [], withoutD = [];
+  list.forEach((p) => (placeDist(p) == null ? withoutD : withD).push(p));
+  withD.sort((a, b) => placeDist(a) - placeDist(b));
+  list = withD.concat(withoutD);
+}
+return list;
+}
+function resetDetail() {
+if (typeof activePlaceId === "undefined" || !activePlaceId) return;
+lastScrollTop = 0; restorePlaceId = null;
+hideDetail();
+if (detailPushed) { detailPushed = false; history.back(); }
+else syncUrl();
+}
 const BIGBANG_AVATAR = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Big_Bang_2016_%27MADE%27_Press_Conference_%28cropped%29.png/250px-Big_Bang_2016_%27MADE%27_Press_Conference_%28cropped%29.png";
 const VIRTUAL_CHIPS = [{ id: "bigbang", label: "BIGBANG", initials: "BB", after: "blackpink", avatar: BIGBANG_AVATAR,
-  credit: "KBS VIEW · CC BY 3.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Big_Bang_2016_%27MADE%27_Press_Conference_%28cropped%29.png", licUrl: "https://creativecommons.org/licenses/by/3.0" }];
+credit: "KBS VIEW · CC BY 3.0", creditUrl: "https://commons.wikimedia.org/wiki/File:Big_Bang_2016_%27MADE%27_Press_Conference_%28cropped%29.png", licUrl: "https://creativecommons.org/licenses/by/3.0" }];
 function avatarSrc(a) { return a && (a.indexOf("http") === 0 || a.indexOf("data:") === 0) ? a : ASSET + a; }
 function renderChips() {
-  const nav = $("#chips");
-  const chips = [{ id: null, label: STR.allPeople, avatar: null, initials: null }]
-    .concat(DATA.people.map((p) => ({ id: p.id, label: personName(p), avatar: p.avatar, initials: p.initials || null })));
-  VIRTUAL_CHIPS.forEach((v) => {
-    const i = chips.findIndex((c) => c.id === v.after);
-    chips.splice(i >= 0 ? i + 1 : chips.length, 0, v);
-  });
-  nav.innerHTML = chips.map((c) =>
-    '<button type="button" class="chip' + (c.id === null ? " chip-all" : "") + '"' +
-    ' data-star="' + (c.id || "") + '" aria-pressed="' + (filterStar === c.id) + '">' +
-    (c.avatar ? '<img src="' + esc(avatarSrc(c.avatar)) + '" alt="" loading="lazy">' :
-      (c.initials ? '<span class="chip-initial" aria-hidden="true">' + esc(c.initials) + "</span>" : "")) +
-    esc(c.label) + "</button>").join("");
-  nav.querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
-    const id = btn.dataset.star || null;
-    filterStar = (id && id === filterStar) ? null : id;
-    filterCourse = null; $("#course").value = "";
-    visibleCount = PAGE_SIZE;
-    syncUrl(); renderAll();
-  }));
-  syncChipsFade();
-}
-function syncChipsFade() {
-  const nav = $("#chips");
-  nav.classList.toggle("at-end", nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
-  nav.classList.toggle("scrolled", nav.scrollLeft > 4);
-}
-function renderRegionFilter() {
-  const regions = [...new Set(DATA.places.map((p) => p.region).filter(Boolean))].sort();
-  /* Group by city, filter by the full region. */
-  const groups = [];
-  regions.forEach((r) => {
-    const city = r.split(" ")[0];
-    const last = groups[groups.length - 1];
-    if (!last || last.city !== city) groups.push({ city, items: [r] });
-    else last.items.push(r);
-  });
-  let html = '<option value="">' + esc(STR.allRegions) + "</option>";
-  groups.forEach((g) => {
-    html += '<optgroup label="' + esc(g.city) + '">';
-    g.items.forEach((r) => {
-      html += '<option value="' + esc(r) + '"' + (filterRegion === r ? " selected" : "") + ">" +
-        esc(r) + "</option>";
-    });
-    html += "</optgroup>";
-  });
-  $("#region").innerHTML = html;
-}
-function renderCourseFilter() {
-  const sel = $("#course");
-  sel.innerHTML = '<option value="">' + esc(STR.allCourses) + "</option>" +
-    COURSES.filter((c) => courseStops(c.id).length >= 2).map((c) =>
-      '<option value="' + c.id + '"' + (filterCourse === c.id ? " selected" : "") + ">" +
-      esc(c.name.ko) + "</option>").join("");
-}
-
-function renderList(reuseStatic = false) {
-  if (!dataReady) return; // Keep the HTML list if the fetch is pending or fails.
-  const list = filteredPlaces();
-  const shown = list.slice(0, visibleCount);
-  const ul = $("#list");
-  $("#loading").hidden = true;
-  $("#count").innerHTML = "<strong>" + list.length + "</strong> " + esc(STR.countUnit);
-  const prog = $("#course-progress");
-  if (filterCourse) {
-    const stops = courseStops(filterCourse);
-    const done = stops.filter((p) => visited.has(p.id)).length;
-    prog.hidden = false;
-    prog.textContent = STR.progress + " " + done + "/" + stops.length;
-  } else { prog.hidden = true; }
-  if (!shown.length) {
-    ul.innerHTML = '<li class="empty">' + $(".map-mascot svg").outerHTML + esc(STR.empty) + "</li>";
-  } else {
-    const cards = shown.map((p, i) => {
-      const person = peopleById[p.person];
-      const d = placeDist(p);
-      return '<li><button class="card" data-id="' + esc(p.id) + '"' +
-        (p.id === activePlaceId ? ' aria-current="true"' : '') + '>' +
-        (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '') +
-        '<i>' + (i + 1) + "</i>" +
-        '<span>' +
-        '<b>' + esc(L(p, "name")) + "</b>" +
-        '<small>' + esc(cardMeta(p, person)) + "</small>" +
-        (has(L(p, "menu")) ? '<em>' + esc(L(p, "menu")) + "</em>" : "") +
-        (person ? '<mark>' + esc(STR.tagRegular) + "</mark>" : "") +
-        (d != null ? '<span class="card-dist">' + fmtDist(d) + "</span>"
-          : (userLoc ? '<small>' + esc(STR.noLocationYet) + "</small>" : "")) +
-        (filterCourse && visited.has(p.id) ? '<span class="card-visited">✓ ' + esc(STR.visited) + "</span>" : "") +
-        "</span></button></li>";
-    }).join("");
-    if (reuseStatic) {
-      // Compare to the fetched data. Reuse identical rows; update stale HTML atomically.
-      const expected = document.createElement("template");
-      expected.innerHTML = cards;
-      const rows = [...expected.content.children];
-      if (rows.length !== ul.children.length || rows.some((row, i) => !row.firstChild.isEqualNode(ul.children[i].firstChild))) {
-        ul.replaceChildren(expected.content);
-      }
-    } else { ul.innerHTML = cards; }
-  }
-  const more = $("#more");
-  more.hidden = list.length <= visibleCount;
-  more.textContent = STR.more + " (" + Math.min(visibleCount, list.length) + "/" + list.length + ")";
-  syncResetBtn();
-}
-
-function renderPins() {
-  if (!map || !dataReady) return;
-  markers.forEach((m) => m.remove());
-  markers = [];
-  if (routeLine) { routeLine.remove(); routeLine = null; }
-  const list = filteredPlaces().slice(0, visibleCount);
-  const bounds = [];
-  list.forEach((p, i) => {
-    if (p.lat == null || p.lng == null) return;
-    /* Keep true coordinates for routing and declutter only the display pins. */
-    const lat = p.lat, lng = p.lng;
-    const icon = window.L.divIcon({
-      className: "",
-      html: '<div class="map-pin' + (p.id === activePlaceId ? " active" : "") +
-            (filterCourse ? " course" : "") + '"><span>' + (i + 1) + "</span></div>",
-      iconSize: [28, 28], iconAnchor: [14, 28]
-    });
-    const mk = window.L.marker([lat, lng], { icon }).addTo(map);
-    mk._trueLatLng = window.L.latLng(lat, lng);
-    mk.on("click", () => { openDetail(p.id, true); document.querySelector('#list .card[data-id="' + p.id + '"]').scrollIntoView({ behavior: "smooth", block: "center" }); });
-    markers.push(mk);
-    bounds.push([lat, lng]);
-  });
-  if (filterCourse) {
-    const pts = courseStops(filterCourse)
-      .filter((p) => p.lat != null && p.lng != null)
-      .map((p) => [p.lat, p.lng]);
-    if (pts.length >= 2) {
-      routeLine = window.L.polyline(pts, { color: "#0e7a5f", weight: 4, opacity: 0.9 }).addTo(map);
-    }
-  }
-  if (bounds.length) {
-    if (filterStar == null && !filterRegion && !filterCourse && !query) {
-      map.setView([36.2, 127.9], 9);
-    } else {
-      map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
-    }
-    /* Fit animates; declutter on moveend and once after settling. */
-    map.once("moveend", declutterPins);
-    setTimeout(declutterPins, 350);
-  }
-  declutterPins();
-}
-
-/* Spread nearby pins from their true coordinates at each zoom; never accumulate offsets. */
-const PIN_MIN_GAP_PX = 34;
-function declutterPins() {
-  if (!map || !markers.length) return;
-  const zoom = map.getZoom();
-  const placedPts = [];
-  const offsets = [
-    [0, 0], [34, 0], [-34, 0], [0, 34], [0, -34],
-    [34, 34], [-34, -34], [34, -34], [-34, 34],
-    [68, 0], [0, 68], [-68, 0], [0, -68]
-  ];
-  markers.forEach((mk) => {
-    const base = mk._trueLatLng;
-    if (!base) return;
-    const origin = map.project(base, zoom);
-    let pt = origin;
-    for (let i = 0; i < offsets.length; i++) {
-      const cand = { x: origin.x + offsets[i][0], y: origin.y + offsets[i][1] };
-      const clash = placedPts.some((q) =>
-        Math.abs(q.x - cand.x) < PIN_MIN_GAP_PX && Math.abs(q.y - cand.y) < PIN_MIN_GAP_PX);
-      if (!clash) { pt = cand; break; }
-    }
-    placedPts.push(pt);
-    mk.setLatLng(map.unproject(pt, zoom));
-  });
-}
-
-function renderAll(reuseStatic = false) {
-  renderChips();
-  renderRegionFilter();
-  renderCourseFilter();
-  renderList(reuseStatic);
-  renderPins();
-}
-function syncResetBtn() {
-  const dirty = filterStar != null || filterRegion !== "" || filterCourse != null || query !== "" || sortByDistance;
-  $("#btn-reset").hidden = !dirty;
-}
-
-function openDetail(id, pan) {
-  if (!dataReady) return;
-  const p = DATA.places.find((x) => x.id === id);
-  if (!p) return;
-  activePlaceId = id;
-  const person = peopleById[p.person];
-  const vid = youtubeId(p.source && p.source.url);
-  const d = placeDist(p);
-  const inCourse = filterCourse && courseStops(filterCourse).some((s) => s.id === id);
-  /* Use the data URL when present, otherwise search by name and region. */
-  const gmapUrl = p.gmap || ("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + " " + (p.region || "")));
-  const el = $("#detail");
-  el.innerHTML =
-    '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">' + XI_SVG + '</button>' +
-    (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '">' : "") +
-    '<div class="detail-body">' +
-    "<h2>" + esc(L(p, "name")) + "</h2>" +
-    '<div class="detail-sub">' + esc(detailSub(p, person)) + "</div>" +
-    '<div class="detail-actions">' +
-      (p.naver ? '<a class="btn btn-naver" href="' + esc(p.naver) + '" target="_blank" rel="noopener">' + esc(STR.naverMap) + "</a>" : "") +
-      (p.kakao ? '<a class="btn btn-kakao" href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + esc(STR.kakaoMap) + "</a>" : "") +
-      '<a class="btn" href="' + esc(gmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.directions) + "</a>" +
-    "</div>" +
-    '<div class="detail-tools">' +
-      '<button type="button" class="btn" id="btn-copy">' + esc(STR.copyInfo) + "</button>" +
-      '<button type="button" class="btn" id="btn-share">' + esc(STR.share) + "</button>" +
-      (inCourse ? '<button type="button" class="btn btn-primary" id="btn-visit" aria-pressed="' + visited.has(id) + '">' +
-        (visited.has(id) ? "✓ " + esc(STR.visited) : esc(STR.visit)) + "</button>" : "") +
-    "</div>" +
-    (p.lat != null && p.geo_precise === false ? '<div class="approx-note">' + esc(STR.approxLocation) + "</div>" : "") +
-    (d != null ? '<div class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + fmtDist(d) + "</dd></div>" : "") +
-    (has(L(p, "menu")) ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(L(p, "menu")) + "</dd></dl>" : "") +
-    (has(L(p, "price")) ? '<dl class="detail-row"><dt>' + esc(STR.price) + "</dt><dd>" + esc(L(p, "price")) + "</dd></dl>" : "") +
-    (has(L(p, "loc")) ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(L(p, "loc")) + "</dd></dl>"
-      : (p.lat == null ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(STR.noLocationYet) + "</dd></dl>" : "")) +
-    (has(L(p, "memo")) ? '<p class="detail-memo">' + esc(L(p, "memo")) + "</p>" : "") +
-    (vid ? '<div class="detail-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid +
-      '" title="' + esc(STR.watchVideo) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "") +
-    (p.source && p.source.url ? '<div class="detail-source">' + esc(STR.source) + ': <a href="' + esc(p.source.url) +
-      '" target="_blank" rel="noopener">' + esc(p.source.name || p.source.url) + "</a></div>" : "") +
-    (p.photoCredit ? '<div class="detail-credit">' + esc(STR.photoCredit) + ": " +
-      (p.photoCredit.filePage ? '<a href="' + esc(p.photoCredit.filePage) + '" target="_blank" rel="noopener">' + esc(p.photoCredit.author || "") + "</a>"
-        : esc(p.photoCredit.author || "")) +
-      (p.photoCredit.license ? " · " + (p.photoCredit.licenseUrl ? '<a href="' + esc(p.photoCredit.licenseUrl) + '" target="_blank" rel="noopener">' + esc(p.photoCredit.license) + "</a>" : esc(p.photoCredit.license)) : "") +
-      ' · <a href="' + esc(CREDITS_URL) + '">' + esc(STR.allCredits) + "</a></div>" : "") +
-    "</div>";
-  el.hidden = false;
-  $("#app").classList.add("has-detail");
-  $("#detail-close").addEventListener("click", closeDetail);
-  $("#btn-copy").addEventListener("click", () => copyText(p.name + (p.loc ? " — " + p.loc : " — " + (p.region || "")), STR.copied));
-  $("#btn-share").addEventListener("click", () => {
-    const url = location.origin + location.pathname + "?place=" + encodeURIComponent(p.id);
-    copyText(url, STR.shareCopied);
-  });
-  const bv = $("#btn-visit");
-  if (bv) bv.addEventListener("click", () => {
-    if (visited.has(id)) visited.delete(id); else visited.add(id);
-    try { localStorage.setItem("nyamnyam-visited-v1", JSON.stringify([...visited])); } catch (e) {}
-    openDetail(id, false);
-    renderList();
-  });
-  renderList();
-  renderPins();
-  if (pan && map && p.lat != null && p.lng != null) {
-    /* Pan once, targeting the visible strip so the detail sheet does not cover the pin. */
-    const Z = Math.max(map.getZoom(), 14);
-    const size = map.getSize();
-    const centerPt = size.divideBy(2);
-    const d = $("#detail").getBoundingClientRect();
-    let target = null;
-    if (centerPt.x >= d.left && centerPt.x <= d.right && centerPt.y >= d.top && centerPt.y <= d.bottom) {
-      if (window.innerWidth < 900) {
-        /* Strip above the sheet is clear now (top overlays hidden), so aim
-           for its vertical centre instead of just above the sheet. */
-        target = window.L.point(centerPt.x, d.top / 2);
-      } else {
-        target = window.L.point(d.right + (size.x - d.right) / 2, centerPt.y);
-      }
-    }
-    let centerLatLng = [p.lat, p.lng];
-    if (target) {
-      const projC = map.project([p.lat, p.lng], Z).add(centerPt).subtract(target);
-      centerLatLng = map.unproject(projC, Z);
-    }
-    map.setView(centerLatLng, Z, { animate: true });
-  }
-  syncUrl();
-}
-function closeDetail() {
-  activePlaceId = null;
-  $("#detail").hidden = true;
-  $("#app").classList.remove("has-detail");
-  renderList(); renderPins();
-  syncUrl();
-}
-
-function syncLangLink() {
-  const a = document.querySelector(".lang-switch");
-  if (a) a.href = "en/" + location.search;
-}
-function syncUrl() {
-  const params = new URLSearchParams();
-  if (activePlaceId) params.set("place", activePlaceId);
-  else if (filterStar) params.set("star", filterStar);
-  const qs = params.toString();
-  const url = location.pathname + (qs ? "?" + qs : "");
-  history.replaceState(null, "", url);
-  syncLangLink();
-}
-function applyDeepLink() {
-  syncLangLink();
-  const params = new URLSearchParams(location.search);
-  const star = params.get("star");
-  const place = params.get("place");
-  if (star && (peopleById[star] || star === "bigbang")) { filterStar = star; renderAll(); }
-  if (place) {
-    /* Open after fitBounds settles, with a timeout for the no-move case. */
-    let opened = false;
-    const open = () => { if (!opened) { opened = true; openDetail(place, true); } };
-    if (map) { map.once("moveend", open); setTimeout(open, 600); }
-    else open();
-  }
-}
-
-async function copyText(text, okMsg) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast(okMsg);
-  } catch (e) {
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); ta.remove();
-      toast(okMsg);
-    } catch (e2) { toast(STR.copyFail); }
-  }
-}
-
-function locate() {
-  if (!("geolocation" in navigator)) { toast(STR.locateUnavailable); return; }
-  const btn = $("#btn-locate");
-  btn.classList.add("locating");
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      btn.classList.remove("locating");
-      btn.setAttribute("aria-pressed", "true");
-      $("#sort-distance").hidden = false;
-      renderAll();
-      if (map) map.setView([userLoc.lat, userLoc.lng], 13, { animate: true });
-    },
-    () => { btn.classList.remove("locating"); toast(STR.locateDenied); },
-    { timeout: 10000, maximumAge: 300000 }
-  );
-}
-
-function randomPick() {
-  const list = filteredPlaces();
-  if (!list.length) { toast(STR.randomEmpty); return; }
-  const pick = list[Math.floor(Math.random() * list.length)];
-  openDetail(pick.id, true);
-}
-
-$("#list").addEventListener("click", (e) => {
-  const card = e.target.closest(".card");
-  if (card) openDetail(card.dataset.id, true);
+const nav = $("#chips");
+const chips = [{ id: null, label: STR.allPeople, avatar: null, initials: null }]
+  .concat(DATA.people.map((p) => ({ id: p.id, label: personName(p), avatar: p.avatar, initials: p.initials || null })));
+VIRTUAL_CHIPS.forEach((v) => {
+  const i = chips.findIndex((c) => c.id === v.after);
+  chips.splice(i >= 0 ? i + 1 : chips.length, 0, v);
 });
-$("#q").addEventListener("input", (e) => {
-  query = e.target.value.trim();
-  $("#q-clear").hidden = !query;
-  visibleCount = PAGE_SIZE;
-  renderList(); renderPins();
-});
-$("#q-clear").addEventListener("click", () => {
-  $("#q").value = ""; query = ""; $("#q-clear").hidden = true;
-  visibleCount = PAGE_SIZE; renderList(); renderPins();
-});
-$("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
-/* Drag scrolls without selecting a chip. Don't capture: that would steal clicks. */
-(function () {
-  const nav = $("#chips");
-  let down = false, startX = 0, startScroll = 0, moved = false;
-  nav.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "touch") return;
-    down = true; moved = false; startX = e.clientX; startScroll = nav.scrollLeft;
-  });
-  nav.addEventListener("pointermove", (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 6) moved = true;
-    nav.scrollLeft = startScroll - dx;
-  });
-  const up = () => { down = false; };
-  nav.addEventListener("pointerup", up);
-  nav.addEventListener("pointercancel", up);
-  window.addEventListener("pointerup", up);
-  nav.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-})();
-
-window.addEventListener("resize", syncChipsFade);
-$("#region").addEventListener("change", (e) => {
-  filterRegion = e.target.value;
-  /* Region and course modes are mutually exclusive. */
+nav.innerHTML = chips.map((c) =>
+  '<button type="button" class="chip' + (c.id === null ? " chip-all" : "") + '"' +
+  ' data-star="' + (c.id || "") + '" aria-pressed="' + (filterStar === c.id) + '">' +
+  (c.avatar ? '<img src="' + esc(avatarSrc(c.avatar)) + '" alt="" loading="lazy">' :
+    (c.initials ? '<span class="chip-initial" aria-hidden="true">' + esc(c.initials) + "</span>" : "")) +
+  esc(c.label) + "</button>").join("");
+nav.querySelectorAll(".chip").forEach((btn) => btn.addEventListener("click", () => {
+  const id = btn.dataset.star || null;
+  resetDetail();
+  filterStar = (id && id === filterStar) ? null : id;
   filterCourse = null; $("#course").value = "";
   visibleCount = PAGE_SIZE;
-  renderAll();
+  syncUrl(); renderAll();
+}));
+syncChipsFade();
+}
+function syncChipsFade() {
+const nav = $("#chips");
+nav.classList.toggle("at-end", nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4);
+nav.classList.toggle("scrolled", nav.scrollLeft > 4);
+}
+function renderRegionFilter() {
+const regions = [...new Set(DATA.places.map((p) => p.region).filter(Boolean))].sort();
+const groups = [];
+regions.forEach((r) => {
+  const city = r.split(" ")[0];
+  const last = groups[groups.length - 1];
+  if (!last || last.city !== city) groups.push({ city, items: [r] });
+  else last.items.push(r);
+});
+let html = '<option value="">' + esc(STR.allRegions) + "</option>";
+groups.forEach((g) => {
+  html += '<optgroup label="' + esc(g.city) + '">';
+  g.items.forEach((r) => {
+    html += '<option value="' + esc(r) + '"' + (filterRegion === r ? " selected" : "") + ">" +
+      esc(r) + "</option>";
+  });
+  html += "</optgroup>";
+});
+$("#region").innerHTML = html;
+}
+function renderCourseFilter() {
+const sel = $("#course");
+sel.innerHTML = '<option value="">' + esc(STR.allCourses) + "</option>" +
+  COURSES.filter((c) => courseStops(c.id).length >= 2).map((c) =>
+    '<option value="' + c.id + '"' + (filterCourse === c.id ? " selected" : "") + ">" +
+    esc(c.name.ko) + "</option>").join("");
+}
+function renderList(reuseStatic = false) {
+if (!dataReady) return; // Keep the HTML list if the fetch is pending or fails.
+const list = filteredPlaces();
+const shown = list.slice(0, visibleCount);
+const ul = $("#list");
+$("#loading").hidden = true;
+$("#count").innerHTML = "<strong>" + list.length + "</strong> " + esc(STR.countUnit);
+const prog = $("#course-progress");
+if (filterCourse) {
+  const stops = courseStops(filterCourse);
+  const done = stops.filter((p) => visited.has(p.id)).length;
+  prog.hidden = false;
+  prog.textContent = STR.progress + " " + done + "/" + stops.length;
+} else { prog.hidden = true; }
+if (!shown.length) {
+  ul.innerHTML = '<li class="empty">' + $(".map-mascot svg").outerHTML + esc(STR.empty) + "</li>";
+} else {
+  const cards = shown.map((p, i) => {
+    const person = peopleById[p.person];
+    const d = placeDist(p);
+    return '<li><button class="card" data-id="' + esc(p.id) + '"' +
+      (p.id === selectedPlaceId ? ' aria-current="true"' : '') + '>' +
+      (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy">' : '') +
+      '<i>' + (i + 1) + "</i>" +
+      '<span>' +
+      '<b>' + esc(L(p, "name")) + "</b>" +
+      '<small>' + esc(cardMeta(p, person)) + "</small>" +
+      (has(L(p, "menu")) ? '<em>' + esc(L(p, "menu")) + "</em>" : "") +
+      (person ? '<mark>' + esc(STR.tagRegular) + "</mark>" : "") +
+      (d != null ? '<span class="card-dist">' + fmtDist(d) + "</span>"
+        : (userLoc ? '<small>' + esc(STR.noLocationYet) + "</small>" : "")) +
+      (filterCourse && visited.has(p.id) ? '<span class="card-visited">✓ ' + esc(STR.visited) + "</span>" : "") +
+      "</span></button></li>";
+  }).join("");
+  if (reuseStatic) {
+    const expected = document.createElement("template");
+    expected.innerHTML = cards;
+    const rows = [...expected.content.children];
+    if (rows.length !== ul.children.length || rows.some((row, i) => !row.firstChild.isEqualNode(ul.children[i].firstChild))) {
+      ul.replaceChildren(expected.content);
+    }
+  } else { ul.innerHTML = cards; }
+}
+const more = $("#more");
+more.hidden = list.length <= visibleCount;
+more.textContent = STR.more + " (" + Math.min(visibleCount, list.length) + "/" + list.length + ")";
+syncResetBtn();
+}
+function renderPins() {
+if (!map || !dataReady) return;
+markers.forEach((m) => m.remove());
+markers = [];
+if (routeLine) { routeLine.remove(); routeLine = null; }
+const list = filteredPlaces().slice(0, visibleCount);
+const bounds = [];
+list.forEach((p, i) => {
+  if (p.lat == null || p.lng == null) return;
+  const lat = p.lat, lng = p.lng;
+  const icon = window.L.divIcon({
+    className: "",
+    html: '<div class="map-pin' + (p.id === selectedPlaceId ? " active" : "") +
+          (filterCourse ? " course" : "") + '"><span>' + (i + 1) + "</span></div>",
+    iconSize: [28, 28], iconAnchor: [14, 28]
+  });
+  const mk = window.L.marker([lat, lng], { icon }).addTo(map);
+  mk._trueLatLng = window.L.latLng(lat, lng);
+  mk.on("click", () => { openDetail(p.id, true); restorePlaceId = p.id; document.querySelector('#list .card[data-id="' + p.id + '"]').scrollIntoView({ behavior: "smooth", block: "center" }); });
+  markers.push(mk);
+  bounds.push([lat, lng]);
+});
+if (filterCourse) {
+  const pts = courseStops(filterCourse)
+    .filter((p) => p.lat != null && p.lng != null)
+    .map((p) => [p.lat, p.lng]);
+  if (pts.length >= 2) {
+    routeLine = window.L.polyline(pts, { color: "#0e7a5f", weight: 4, opacity: 0.9 }).addTo(map);
+  }
+}
+if (bounds.length) {
+  if (filterStar == null && !filterRegion && !filterCourse && !query) {
+    map.setView([36.2, 127.9], 9);
+  } else {
+    map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+  }
+  map.once("moveend", declutterPins);
+  setTimeout(declutterPins, 350);
+}
+declutterPins();
+}
+const PIN_MIN_GAP_PX = 34;
+function declutterPins() {
+if (!map || !markers.length) return;
+const zoom = map.getZoom();
+const placedPts = [];
+const offsets = [
+  [0, 0], [34, 0], [-34, 0], [0, 34], [0, -34],
+  [34, 34], [-34, -34], [34, -34], [-34, 34],
+  [68, 0], [0, 68], [-68, 0], [0, -68]
+];
+markers.forEach((mk) => {
+  const base = mk._trueLatLng;
+  if (!base) return;
+  const origin = map.project(base, zoom);
+  let pt = origin;
+  for (let i = 0; i < offsets.length; i++) {
+    const cand = { x: origin.x + offsets[i][0], y: origin.y + offsets[i][1] };
+    const clash = placedPts.some((q) =>
+      Math.abs(q.x - cand.x) < PIN_MIN_GAP_PX && Math.abs(q.y - cand.y) < PIN_MIN_GAP_PX);
+    if (!clash) { pt = cand; break; }
+  }
+  placedPts.push(pt);
+  mk.setLatLng(map.unproject(pt, zoom));
+});
+}
+function renderAll(reuseStatic = false) {
+renderChips();
+renderRegionFilter();
+renderCourseFilter();
+renderList(reuseStatic);
+renderPins();
+}
+function syncResetBtn() {
+const dirty = filterStar != null || filterRegion !== "" || filterCourse != null || query !== "" || sortByDistance;
+$("#btn-reset").hidden = !dirty;
+}
+function openDetail(id, pan, pushUrl = true) {
+if (!dataReady) return;
+const p = DATA.places.find((x) => x.id === id);
+if (!p) return;
+const wasOpen = !!activePlaceId;
+if (!wasOpen) { lastScrollTop = $("#list").scrollTop; restorePlaceId = null; }
+activePlaceId = id; selectedPlaceId = id;
+const person = peopleById[p.person];
+const vid = youtubeId(p.source && p.source.url);
+const d = placeDist(p);
+const inCourse = filterCourse && courseStops(filterCourse).some((s) => s.id === id);
+const gmapUrl = p.gmap || ("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + " " + (p.region || "")));
+const el = $("#detail");
+el.innerHTML =
+  '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">' + XI_SVG + '</button>' +
+  (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(L(p, "photoAlt") || p.name) + '">' : "") +
+  '<div class="detail-body">' +
+  "<h2>" + esc(L(p, "name")) + "</h2>" +
+  '<div class="detail-sub">' + esc(detailSub(p, person)) + "</div>" +
+  '<div class="detail-actions">' +
+    (p.naver ? '<a class="btn btn-naver" href="' + esc(p.naver) + '" target="_blank" rel="noopener">' + esc(STR.naverMap) + "</a>" : "") +
+    (p.kakao ? '<a class="btn btn-kakao" href="' + esc(p.kakao) + '" target="_blank" rel="noopener">' + esc(STR.kakaoMap) + "</a>" : "") +
+    '<a class="btn" href="' + esc(gmapUrl) + '" target="_blank" rel="noopener">' + esc(STR.directions) + "</a>" +
+  "</div>" +
+  '<div class="detail-tools">' +
+    '<button type="button" class="btn" id="btn-copy">' + esc(STR.copyInfo) + "</button>" +
+    '<button type="button" class="btn" id="btn-share">' + esc(STR.share) + "</button>" +
+    (inCourse ? '<button type="button" class="btn btn-primary" id="btn-visit" aria-pressed="' + visited.has(id) + '">' +
+      (visited.has(id) ? "✓ " + esc(STR.visited) : esc(STR.visit)) + "</button>" : "") +
+  "</div>" +
+  (p.lat != null && p.geo_precise === false ? '<div class="approx-note">' + esc(STR.approxLocation) + "</div>" : "") +
+  (d != null ? '<div class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + fmtDist(d) + "</dd></div>" : "") +
+  (has(L(p, "menu")) ? '<dl class="detail-row"><dt>' + esc(STR.menu) + "</dt><dd>" + esc(L(p, "menu")) + "</dd></dl>" : "") +
+  (has(L(p, "price")) ? '<dl class="detail-row"><dt>' + esc(STR.price) + "</dt><dd>" + esc(L(p, "price")) + "</dd></dl>" : "") +
+  (has(L(p, "loc")) ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(L(p, "loc")) + "</dd></dl>"
+    : (p.lat == null ? '<dl class="detail-row"><dt>' + esc(STR.location) + "</dt><dd>" + esc(STR.noLocationYet) + "</dd></dl>" : "")) +
+  (has(L(p, "memo")) ? '<p class="detail-memo">' + esc(L(p, "memo")) + "</p>" : "") +
+  (vid ? '<div class="detail-video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid +
+    '" title="' + esc(STR.watchVideo) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : "") +
+  (p.source && p.source.url ? '<div class="detail-source">' + esc(STR.source) + ': <a href="' + esc(p.source.url) +
+    '" target="_blank" rel="noopener">' + esc(p.source.name || p.source.url) + "</a></div>" : "") +
+  (p.photoCredit ? '<div class="detail-credit">' + esc(STR.photoCredit) + ": " +
+    (p.photoCredit.filePage ? '<a href="' + esc(p.photoCredit.filePage) + '" target="_blank" rel="noopener">' + esc(p.photoCredit.author || "") + "</a>"
+      : esc(p.photoCredit.author || "")) +
+    (p.photoCredit.license ? " · " + (p.photoCredit.licenseUrl ? '<a href="' + esc(p.photoCredit.licenseUrl) + '" target="_blank" rel="noopener">' + esc(p.photoCredit.license) + "</a>" : esc(p.photoCredit.license)) : "") +
+    ' · <a href="' + esc(CREDITS_URL) + '">' + esc(STR.allCredits) + "</a></div>" : "") +
+  "</div>";
+el.hidden = false;
+$("#app").classList.add("has-detail");
+$("#detail-close").addEventListener("click", closeDetail);
+$("#btn-copy").addEventListener("click", () => copyText(p.name + (p.loc ? " — " + p.loc : " — " + (p.region || "")), STR.copied));
+$("#btn-share").addEventListener("click", () => {
+  const url = location.origin + location.pathname + "?place=" + encodeURIComponent(p.id);
+  copyText(url, STR.shareCopied);
+});
+const bv = $("#btn-visit");
+if (bv) bv.addEventListener("click", () => {
+  if (visited.has(id)) visited.delete(id); else visited.add(id);
+  try { localStorage.setItem("nyamnyam-visited-v1", JSON.stringify([...visited])); } catch (e) {}
+  openDetail(id, false);
+  renderList();
+});
+renderList();
+renderPins();
+if (pan && map && p.lat != null && p.lng != null) {
+  const Z = Math.max(map.getZoom(), 14);
+  const size = map.getSize();
+  const centerPt = size.divideBy(2);
+  const d = $("#detail").getBoundingClientRect();
+  let target = null;
+  if (centerPt.x >= d.left && centerPt.x <= d.right && centerPt.y >= d.top && centerPt.y <= d.bottom) {
+    if (window.innerWidth < 900) {
+      target = window.L.point(centerPt.x, d.top / 2);
+    } else {
+      target = window.L.point(d.right + (size.x - d.right) / 2, centerPt.y);
+    }
+  }
+  let centerLatLng = [p.lat, p.lng];
+  if (target) {
+    const projC = map.project([p.lat, p.lng], Z).add(centerPt).subtract(target);
+    centerLatLng = map.unproject(projC, Z);
+  }
+  map.setView(centerLatLng, Z, { animate: true });
+}
+syncUrl(!wasOpen && pushUrl);
+}
+function hideDetail() {
+activePlaceId = null;
+$("#detail").hidden = true;
+$("#app").classList.remove("has-detail");
+renderList(); renderPins();
+const ul = $("#list");
+if (restorePlaceId) {
+  const card = ul.querySelector('.card[data-id="' + restorePlaceId + '"]');
+  if (card) card.scrollIntoView({ block: "center" });
+  restorePlaceId = null;
+} else ul.scrollTop = lastScrollTop;
+}
+function closeDetail() {
+if (!activePlaceId) return;
+hideDetail();
+if (detailPushed) { detailPushed = false; history.back(); }
+else syncUrl();
+}
+function syncLangLink() {
+const a = document.querySelector(".lang-switch");
+if (a) a.href = "en/" + location.search;
+}
+function syncUrl(push) {
+const params = new URLSearchParams();
+if (activePlaceId) params.set("place", activePlaceId);
+else if (filterStar) params.set("star", filterStar);
+const qs = params.toString();
+const url = location.pathname + (qs ? "?" + qs : "");
+if (push && activePlaceId) { detailPushed = true; history.pushState({ place: activePlaceId }, "", url); }
+else history.replaceState(null, "", url);
+syncLangLink();
+}
+window.addEventListener("popstate", () => {
+const place = new URLSearchParams(location.search).get("place");
+if (!place) { if (activePlaceId) { detailPushed = false; hideDetail(); } }
+else if (place !== activePlaceId) { detailPushed = false; openDetail(place, true, false); }
+syncLangLink();
+});
+function applyDeepLink() {
+syncLangLink();
+const params = new URLSearchParams(location.search);
+const star = params.get("star");
+const place = params.get("place");
+if (star && (peopleById[star] || star === "bigbang")) { filterStar = star; renderAll(); }
+if (place) {
+  let opened = false;
+  const open = () => { if (!opened) { opened = true; openDetail(place, true, false); } };
+  if (map) { map.once("moveend", open); setTimeout(open, 600); }
+  else open();
+}
+}
+async function copyText(text, okMsg) {
+try {
+  await navigator.clipboard.writeText(text);
+  toast(okMsg);
+} catch (e) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    toast(okMsg);
+  } catch (e2) { toast(STR.copyFail); }
+}
+}
+function locate() {
+if (!("geolocation" in navigator)) { toast(STR.locateUnavailable); return; }
+const btn = $("#btn-locate");
+btn.classList.add("locating");
+navigator.geolocation.getCurrentPosition(
+  (pos) => {
+    userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    btn.classList.remove("locating");
+    btn.setAttribute("aria-pressed", "true");
+    $("#sort-distance").hidden = false;
+    resetDetail(); renderAll();
+    if (map) map.setView([userLoc.lat, userLoc.lng], 13, { animate: true });
+  },
+  () => { btn.classList.remove("locating"); toast(STR.locateDenied); },
+  { timeout: 10000, maximumAge: 300000 }
+);
+}
+function randomPick() {
+const list = filteredPlaces();
+if (!list.length) { toast(STR.randomEmpty); return; }
+const pick = list[Math.floor(Math.random() * list.length)];
+openDetail(pick.id, true);
+}
+$("#list").addEventListener("click", (e) => {
+const card = e.target.closest(".card");
+if (card) openDetail(card.dataset.id, true);
+});
+$("#q").addEventListener("input", (e) => {
+query = e.target.value.trim();
+$("#q-clear").hidden = !query;
+visibleCount = PAGE_SIZE;
+resetDetail(); renderList(); renderPins();
+});
+$("#q-clear").addEventListener("click", () => {
+$("#q").value = ""; query = ""; $("#q-clear").hidden = true;
+visibleCount = PAGE_SIZE; resetDetail(); renderList(); renderPins();
+});
+$("#chips").addEventListener("scroll", syncChipsFade, { passive: true });
+(function () {
+const nav = $("#chips");
+let down = false, startX = 0, startScroll = 0, moved = false;
+nav.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "touch") return;
+  down = true; moved = false; startX = e.clientX; startScroll = nav.scrollLeft;
+});
+nav.addEventListener("pointermove", (e) => {
+  if (!down) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 6) moved = true;
+  nav.scrollLeft = startScroll - dx;
+});
+const up = () => { down = false; };
+nav.addEventListener("pointerup", up);
+nav.addEventListener("pointercancel", up);
+window.addEventListener("pointerup", up);
+nav.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
+window.addEventListener("resize", syncChipsFade);
+$("#region").addEventListener("change", (e) => {
+resetDetail();
+filterRegion = e.target.value;
+filterCourse = null; $("#course").value = "";
+visibleCount = PAGE_SIZE;
+renderAll();
 });
 $("#course").addEventListener("change", (e) => {
-  filterCourse = e.target.value || null;
-  if (filterCourse) { filterStar = null; filterRegion = ""; $("#region").value = ""; }
-  visibleCount = PAGE_SIZE;
-  renderAll();
-  if (filterCourse) {
-    const stops = courseStops(filterCourse);
-    const withGeo = stops.filter((p) => p.lat != null && p.lng != null).length;
-    if (withGeo < stops.length) toast(STR.courseOnly);
-  }
+resetDetail();
+filterCourse = e.target.value || null;
+if (filterCourse) { filterStar = null; filterRegion = ""; $("#region").value = ""; }
+visibleCount = PAGE_SIZE;
+renderAll();
+if (filterCourse) {
+  const stops = courseStops(filterCourse);
+  const withGeo = stops.filter((p) => p.lat != null && p.lng != null).length;
+  if (withGeo < stops.length) toast(STR.courseOnly);
+}
 });
 $("#sort-distance").addEventListener("click", (e) => {
-  sortByDistance = !sortByDistance;
-  e.currentTarget.setAttribute("aria-pressed", String(sortByDistance));
-  renderList(); renderPins();
+resetDetail();
+sortByDistance = !sortByDistance;
+e.currentTarget.setAttribute("aria-pressed", String(sortByDistance));
+renderList(); renderPins();
 });
 $("#btn-reset").addEventListener("click", () => {
-  filterStar = null; filterRegion = ""; filterCourse = null;
-  query = ""; sortByDistance = false;
-  $("#q").value = ""; $("#q-clear").hidden = true;
-  $("#region").value = ""; $("#course").value = "";
-  $("#sort-distance").setAttribute("aria-pressed", "false");
-  visibleCount = PAGE_SIZE;
-  renderAll(); syncUrl();
+resetDetail();
+filterStar = null; filterRegion = ""; filterCourse = null;
+query = ""; sortByDistance = false;
+$("#q").value = ""; $("#q-clear").hidden = true;
+$("#region").value = ""; $("#course").value = "";
+$("#sort-distance").setAttribute("aria-pressed", "false");
+visibleCount = PAGE_SIZE;
+renderAll(); syncUrl();
 });
 $("#more").addEventListener("click", () => {
-  visibleCount += PAGE_SIZE;
-  renderList(); renderPins();
+visibleCount += PAGE_SIZE;
+renderList(); renderPins();
 });
 $("#btn-locate").addEventListener("click", locate);
 $("#btn-random").addEventListener("click", randomPick);
@@ -895,29 +894,27 @@ $("#sheet-toggle").addEventListener("click", toggleSheet);
 const _sheetHandle = $("#sheet-handle");
 _sheetHandle.addEventListener("click", toggleSheet);
 _sheetHandle.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSheet(); }
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSheet(); }
 });
 applySheetCollapsed();
-
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
-
 (async function boot() {
-  const mapOK = initMap();
-  if (!mapOK) {
-    $("#map").hidden = true;
-    const fb = $("#map-fallback");
-    fb.hidden = false;
-    fb.textContent = STR.mapFallback;
-  }
-  try {
-    await loadData();
-    dataReady = true;
-    renderAll(!query && !filterStar && !filterRegion && !filterCourse && !userLoc);
-    applyDeepLink();
-  } catch (e) {
-    $("#loading").textContent = STR.loadError;
-    $("#loading").hidden = false;
-  }
+const mapOK = initMap();
+if (!mapOK) {
+  $("#map").hidden = true;
+  const fb = $("#map-fallback");
+  fb.hidden = false;
+  fb.textContent = STR.mapFallback;
+}
+try {
+  await loadData();
+  dataReady = true;
+  renderAll(!query && !filterStar && !filterRegion && !filterCourse && !userLoc);
+  applyDeepLink();
+} catch (e) {
+  $("#loading").textContent = STR.loadError;
+  $("#loading").hidden = false;
+}
 })();
 </script>
 </body>

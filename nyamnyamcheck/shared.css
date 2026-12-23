@@ -278,13 +278,15 @@ img { display: block; max-width: 100%; }
 .leaflet-container { font: inherit; }
 .leaflet-tile-pane { filter: saturate(0.45) brightness(1.04) contrast(0.92); }
 
-/* ---------- Detail sheet ---------- */
+/* ---------- Detail panel: takes over the list slot so the map stays clear ---------- */
 .detail {
   position: absolute; z-index: 40; left: 0; right: 0; bottom: 0;
-  max-height: 82dvh; overflow-y: auto;
+  height: 55vh; height: 55dvh; min-height: 200px; overflow-y: auto;
   background: var(--bg); border-top: 3px solid var(--outline);
   border-radius: var(--r-lg) var(--r-lg) 0 0;
 }
+/* Keep the sheet mounted (visibility, not display) so the list scrollTop survives. */
+#app.has-detail .sheet { visibility: hidden; }
 .detail-close {
   position: sticky; top: 12px; z-index: 2;
   display: flex; align-items: center; justify-content: center;
@@ -398,8 +400,8 @@ img { display: block; max-width: 100%; }
   .list { top: 40px; }
   .loading { top: 40px; }
   .detail {
-    top: 12px; bottom: 12px; left: calc(var(--panel-w) + 28px); right: auto;
-    width: 440px; max-height: none;
+    top: calc(var(--topbar-h) + 138px); bottom: 16px; left: 12px; right: auto;
+    width: var(--panel-w); height: auto; min-height: 0;
     border: 3px solid var(--outline); border-radius: var(--r-lg);
   }
   .detail-photo { border-radius: var(--r-lg) var(--r-lg) 0 0; }
