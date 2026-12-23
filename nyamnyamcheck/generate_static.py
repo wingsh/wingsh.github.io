@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the Korean page's list, count and JSON-LD after editing data.json.
+"""Regenerate both pages' JSON-LD and the Korean page's list and count.
 
 Run `python3 nyamnyamcheck/generate_static.py` from the repository root or pass
 `--check` to check for stale blocks. No build or dependencies are required.
@@ -38,17 +38,22 @@ def replace_block(page, key, content):
     return before + start + content + end + after
 
 
-def generate(page, data):
+def generate(page, data, lang='ko'):
+    english = lang == 'en'
+
+    def localized(obj, key):
+        return (obj.get(key + '_en') or obj.get(key) or '') if english else label(obj, key)
+
     people = {p['id']: p for p in data['people']}
     seen = set()
     cards, items = [], []
     for i, p in enumerate(data['places'], 1):
-        pid, region = p['id'], p['region']
+        pid, region = p['id'], localized(p, 'region')
         if not pid or pid in seen:
             raise ValueError(f'Missing or duplicate place ID: {pid!r}')
         seen.add(pid)
-        name, menu = label(p, 'name'), label(p, 'menu')
-        person = label(people[p['person']], 'name') if p.get('person') else ''
+        name, menu = localized(p, 'name'), localized(p, 'menu')
+        person = localized(people[p['person']], 'name') if p.get('person') else ''
         meta = f'{person} · {region}' if person else region
         image = f'<img src={attr(p["photo"])} alt="" loading=lazy>' if p.get('photo') else ''
         dish = f'<em>{text(menu)}</em>' if menu.strip() else ''
@@ -60,12 +65,15 @@ def generate(page, data):
             f'<small>{text(meta)}</small>{dish}{tag}</span></button>'
         )
         item = {'@type': 'Restaurant', 'name': name, 'address': region}
-        if menu.strip():
-            item['hasMenu'] = menu
-        # An en_star label is a related name, not evidence for the regular tag.
+        # Dish names are text, not the URL or Menu object that hasMenu expects.
         related = person or p.get('en_star')
+        details = []
+        if menu.strip():
+            details.append(menu.strip())
         if related:
-            item['description'] = '관련 인물: ' + related
+            details.append(('Related: ' if english else '관련 인물: ') + related)
+        if details:
+            item['description'] = ' · '.join(details)
         items.append(item)
 
     # Schema.org permits Thing entries for an ItemList that doesn't assert a ranking.
@@ -73,6 +81,8 @@ def generate(page, data):
                      'numberOfItems': len(items), 'itemListElement': items},
                     ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     page = replace_block(page, 'STATIC-JSONLD', '\n<script type="application/ld+json">' + ld + '</script>\n')
+    if english:
+        return page
     page = replace_block(page, 'STATIC-COUNT', f'<strong>{len(cards)}</strong> 곳')
     # HTML permits </li> to be omitted before another <li>; close the last
     # item explicitly so the end marker stays outside it.
@@ -83,17 +93,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    path = ROOT / 'index.html'
-    before = path.read_bytes()
     data = json.loads((ROOT / 'data.json').read_text(encoding='utf-8'))
-    result = generate(before.decode('utf-8'), data).encode('utf-8')
-    if len(result) > LIMIT:
-        raise SystemExit(f'{len(result):,} bytes exceeds the {LIMIT:,}-byte limit; index.html not changed.')
-    if args.check and before != result:
-        raise SystemExit('index.html is out of date; rerun without --check.')
-    if not args.check and result != before:
-        path.write_bytes(result)
-    print(f'{len(data["places"])} places, {len(result):,} bytes')
+    outputs = []
+    for name, lang in [('index.html', 'ko'), ('en/index.html', 'en')]:
+        path = ROOT / name
+        before = path.read_bytes()
+        result = generate(before.decode('utf-8'), data, lang).encode('utf-8')
+        if len(result) > LIMIT:
+            raise SystemExit(f'{name}: {len(result):,} bytes exceeds the {LIMIT:,}-byte limit; no files changed.')
+        if args.check and before != result:
+            raise SystemExit(f'{name} is out of date; rerun without --check.')
+        outputs.append((path, before, result))
+    for path, before, result in outputs:
+        if not args.check and result != before:
+            path.write_bytes(result)
+        print(f'{path.relative_to(ROOT)}: {len(data["places"])} places, {len(result):,} bytes')
 
 
 if __name__ == '__main__':
