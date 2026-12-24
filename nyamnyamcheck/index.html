@@ -602,7 +602,7 @@ if (filterCourse) {
 if (bounds.length) {
   if (autoFit) {
     if (filterStar == null && !filterRegion && !filterCourse && !query) {
-      map.setView([36.2, 127.9], 9);
+      map.setView(innerWidth < 900 ? [37.1, 127.6] : [36.7, 127.6], 8);
     } else {
       map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
     }
