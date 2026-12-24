@@ -358,6 +358,19 @@ opacity: 0; pointer-events: none; transition: opacity .12s ease, background .12s
 .slot:hover .slot-del, .slot:focus-visible .slot-del, .slot.is-active .slot-del { opacity: 1; pointer-events: auto; }
 .slot-del:hover { background: var(--pink); }
 @media (hover: none) { .slot-del { display: none; } }
+/* 순서 위로/아래로 이동 — 1px 테두리 톤 유지 */
+.slot-move { flex: none; align-self: center; display: flex; flex-direction: column; gap: 4px; }
+.slot-move button {
+appearance: none; padding: 0; margin: 0; position: relative; display: grid; place-items: center;
+width: 28px; height: 26px; min-height: 26px; border-radius: 9px;
+border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer;
+line-height: 1;
+}
+.slot-move button svg { width: 14px; height: 14px; display: block; }
+.slot-move button:hover:not(:disabled) { background: var(--sun); }
+.slot-move button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.slot-move button:disabled { opacity: .28; cursor: default; }
+.slot:hover .slot-del, .slot:focus-visible .slot-del, .slot.is-active .slot-del { right: 46px; }
 
 /* 슬롯 사이 이동 */
 .hop { position: relative; margin: 6px 0 6px 36px; padding: 2px 0 2px 14px; border-left: 1px dotted rgba(59, 47, 74, .45); font-size: 11.5px; font-weight: 700; color: var(--muted); }
@@ -953,7 +966,7 @@ html, body { background: #fff !important; }
 body { font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .wrap { max-width: none; padding: 0; }
 .topbar, .app-head, .day-tabs, .col-left, aside.col-right, .panel, .backdrop, .toast, .rm-veil, .sv-veil, .tpop,
-.day-fill, .day-foot, .slot-del, .swap, .done-check, .done-stamp,
+.day-fill, .day-foot, .slot-del, .slot-move, .swap, .done-check, .done-stamp,
 .pass-card, .block, .shop-block, footer .policy-link { display: none !important; }
 .app { display: block; }
 .col-main { min-width: 0; }
@@ -1008,9 +1021,13 @@ footer .credit { display: none; }
 .day-tabs::-webkit-scrollbar { display: block; height: 5px; }
 .day-tabs::-webkit-scrollbar-thumb { background: var(--ink-2); border-radius: 5px; }
 .panel-close, .sv-close { min-width: 44px; min-height: 44px; }
-.slot .swap { position: absolute; right: 10px; bottom: 10px; }
-.slot .sl-body { padding-right: 62px; }
-.slot .tpop { width: auto; max-width: none; margin-right: -62px; }
+.slot .swap { display: none; }
+.slot .slot-move { position: absolute; right: 8px; bottom: 8px; gap: 8px; }
+.slot .slot-move button { width: 34px; height: 32px; min-height: 32px; }
+.slot .slot-move button::before { content: ""; position: absolute; inset: -5px; }
+.slot .slot-move button svg { width: 16px; height: 16px; }
+.slot .sl-body { padding-right: 50px; }
+.slot .tpop { width: auto; max-width: none; margin-right: -50px; }
 }
 @media print {
 .info-toggle, .s-duration, .s-closure { display: none !important; }
@@ -1914,6 +1931,8 @@ walk: isvg('<circle cx="13.2" cy="4.4" r="1.7"/><path d="M12.6 8.2 10 12.3l2.4 1
 train: isvg('<rect x="5" y="3.6" width="14" height="12.8" rx="3"/><path d="M5 10.4h14M9.6 20l1.5-3.4M14.4 20l-1.5-3.4"/><circle cx="9" cy="13.6" r=".9"/><circle cx="15" cy="13.6" r=".9"/>'),
 free: isvg('<path d="M5 12h14"/>'),
 plus: isvg('<path d="M12 5.5v13M5.5 12h13"/>'),
+up: isvg('<path d="M6 14.5 12 8.5l6 6"/>'),
+down: isvg('<path d="M6 9.5 12 15.5l6-6"/>'),
 fill: isvg('<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9z"/>'),
 swap: isvg('<path d="M20 11a8 8 0 0 0-13.7-5.7L4 7.5"/><path d="M4 3.6v3.9h3.9"/><path d="M4 13a8 8 0 0 0 13.7 5.7L20 16.5"/><path d="M20 20.4v-3.9h-3.9"/>'),
 clock: isvg('<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>'),
@@ -2937,6 +2956,11 @@ var tile = p
 ? '<span class="tile t-' + S + '" aria-hidden="true">' + (p.ph ? '<img src="photos/' + p.ph + '.jpg" alt="" width="76" height="76" loading="lazy" decoding="async">' : '<span class="tile-cat">' + esc(p.k) + '</span>') + '</span>'
 : '<span class="tile t-' + S + (invite ? " t-invite" : "") + '" aria-hidden="true">' + (invite ? ICON.plus : ICON[S]) + "</span>";
 var swap = p ? '<span class="swap" aria-hidden="true">' + ICON.swap + "바꾸기</span>" : "";
+var move = '<span class="slot-move">' +
+'<button type="button" data-move="up" data-day="' + di + '" data-slot="' + si + '"' + (si <= 0 ? " disabled" : "") +
+' aria-label="위로 이동" title="위로 이동">' + ICON.up + "</button>" +
+'<button type="button" data-move="down" data-day="' + di + '" data-slot="' + si + '"' + (si >= slotCount(di) - 1 ? " disabled" : "") +
+' aria-label="아래로 이동" title="아래로 이동">' + ICON.down + "</button></span>";
 var del = slotCount(di) > MIN_SLOTS ? '<button type="button" class="slot-del" tabindex="-1" data-del-slot="1"' +
 ' data-day="' + di + '" data-slot="' + si + '" aria-label="Day ' + (di + 1) + " " + esc(slotWhen(di, si)) + ' 칸 삭제" title="이 칸 삭제">' + ICON.x + '</button>' : "";
 var check = p
@@ -2951,7 +2975,7 @@ var stamp = done
 return '<div role="button" tabindex="0" class="' + cls + '" data-day="' + di + '" data-slot="' + si + '" aria-label="' + label + '">' +
 del + check + tile + stamp +
 '<span class="sl-body">' + body + "</span>" +
-swap +
+swap + move +
 "</div>";
 }
 /* 앞뒤 슬롯 사이 이동 */
@@ -3311,6 +3335,31 @@ saveState();
 syncURL();
 updateSideCopy();
 toast("Day " + (di + 1) + " " + slotWhen(di, pos) + " 칸을 넣었어요 — 갈 곳을 골라 보세요");
+}
+/* 순서 이동 (↑/↓) — 시간대(t)는 그 자리에 두고 장소·메모·카테고리 내용만 맞바꾼다.
+   그래서 시간이 뒤집히지 않고, 이후 시간 변경(sortDay)과도 충돌하지 않는다. */
+function moveSlot(di, si, dir) {
+if (!state.plan[di] || !state.times[di]) return;
+var to = si + (dir === "up" ? -1 : 1);
+if (to < 0 || to >= slotCount(di)) return;
+var ids = state.plan[di];
+var aId = ids[si], bId = ids[to];
+ids[si] = bId; ids[to] = aId;
+/* 완료 체크도 장소를 따라 옮긴다 */
+var aDone = !!(aId && doneMap[doneKey(di, si, aId)]);
+var bDone = !!(bId && doneMap[doneKey(di, to, bId)]);
+if (aId) delete doneMap[doneKey(di, si, aId)];
+if (bId) delete doneMap[doneKey(di, to, bId)];
+if (aDone) doneMap[doneKey(di, to, aId)] = true;
+if (bDone) doneMap[doneKey(di, si, bId)] = true;
+saveDone();
+if (tpop.di === di) closeTimePop(true);
+state.sel = { d: di, s: to };
+state.area = defaultArea(di, to);
+if (isMobile()) closeSheet();
+render();
+var moved = place(aId);
+toast("Day " + (di + 1) + " " + slotWhen(di, to) + (dir === "up" ? " 위로" : " 아래로") + " 옮겼어요" + (moved ? " — " + moved.n : ""));
 }
 function deleteSlot(di, si) {
 if (!state.plan[di] || si === null || si >= slotCount(di)) return;
@@ -3735,6 +3784,12 @@ this.setAttribute("aria-expanded", col ? "false" : "true");
 });
 
 $("days").addEventListener("click", function (e) {
+var mv = e.target.closest("[data-move]");
+if (mv) {
+e.preventDefault(); e.stopPropagation();
+if (!mv.disabled) moveSlot(parseInt(mv.getAttribute("data-day"), 10), parseInt(mv.getAttribute("data-slot"), 10), mv.getAttribute("data-move"));
+return;
+}
 var info = e.target.closest("[data-info-day]");
 if (info) {
 e.preventDefault(); e.stopPropagation();
