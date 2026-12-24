@@ -5,35 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="한입 큐레이터가 고른 상품을 모아봤어요.">
-<meta name="theme-color" content="#fff9f6">
+<meta name="theme-color" content="#fdd853">
 <title>한입 큐레이터 | 영상 속 상품</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ffe9e5'/%3E%3Cpath fill='%239c2940' d='M16 11c5-5 14 1 8 8-3 4-6 8-8 8s-5-4-8-8c-6-7 3-13 8-8Z'/%3E%3Cpath fill='none' stroke='%233f6951' stroke-linecap='round' stroke-width='2' d='M16 11V6m0 5-5-3m5 3 5-3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fff2b7'/%3E%3Cpath fill='%239c2940' d='M16 11c5-5 14 1 8 8-3 4-6 8-8 8s-5-4-8-8c-6-7 3-13 8-8Z'/%3E%3Cpath fill='none' stroke='%233f6951' stroke-linecap='round' stroke-width='2' d='M16 11V6m0 5-5-3m5 3 5-3'/%3E%3C/svg%3E">
 <style>
-  :root{color-scheme:light;--canvas:#fff9f6;--ink:#2f2125;--muted:#685657;--berry:#9c2940;--berry-dark:#7d2034;--line:#eddbd6}
+  :root{color-scheme:light;--canvas:#f8f5ec;--ink:#2c1d17;--muted:#645447;--brown:#513519;--yellow:#fdd853;--line:#e8dac0;--card:#fffdfa}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
-  .wrap{width:min(100%,530px);margin-inline:auto;padding:clamp(28px,9vw,64px) clamp(16px,5vw,28px) 40px}
-  .intro{margin:0 0 18px}
-  .brand{display:flex;align-items:center;gap:11px}
-  .mark{background:#ffe9e5;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
-  .mark svg{display:block;width:28px;height:28px}
+  body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.45}
   h1,h2,p{margin:0}
-  h1{font-size:26px;line-height:1.2;letter-spacing:-.045em}
-  .disclosure{color:var(--muted);font-size:13px;line-height:1.55;margin-top:14px;word-break:keep-all;overflow-wrap:anywhere}
-  .product{padding:clamp(16px,5vw,24px);border:1px solid var(--line);border-radius:18px;background:#fff}
-  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px;font-weight:600}
-  .latest{background:#ffe9e5;color:var(--berry-dark);border-radius:999px;padding:3px 9px;font-size:12px}
-  h2{margin-top:8px;font-size:clamp(21px,5vw,25px);line-height:1.3;letter-spacing:-.04em;word-break:keep-all}
-  .option{font-size:14px;color:var(--muted);margin-top:3px}
-  .pricing{display:flex;align-items:baseline;gap:4px 9px;flex-wrap:wrap;margin:13px 0 17px}
-  .price{font-size:20px;font-weight:750;letter-spacing:-.03em;color:var(--berry-dark);white-space:nowrap}
-  .date{font-size:12px;color:var(--muted)}
-  .button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:10px 14px;border-radius:10px;background:var(--berry);color:#fff;text-decoration:none;font-size:15px;font-weight:700;word-break:keep-all}
-  .button:hover{background:var(--berry-dark)}
-  .button svg,.web svg{width:18px;height:18px;flex:none}
-  .web{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:3px;color:var(--berry-dark);font-size:13px;text-underline-offset:3px}
-  a:focus-visible{outline:3px solid var(--berry-dark);outline-offset:3px}
-  .product+.product{margin-top:12px}
+  .wrap{width:min(100%,818px);margin-inline:auto;padding:22px 16px 50px}
+  .intro{margin-bottom:17px}
+  .brand{display:flex;align-items:center;gap:12px;position:relative;isolation:isolate;overflow:hidden;min-height:107px;padding:16px;border:1px solid #ebba34;border-radius:20px;background:var(--yellow)}
+  .brand::after{content:"";position:absolute;z-index:-1;right:-18px;top:-31px;width:126px;height:126px;border:1px solid #d7a536;border-radius:50%;box-shadow:0 0 0 12px #f8df885c,0 0 0 13px #d7a53675,0 0 0 24px #f8df8845,0 0 0 25px #d7a53659;pointer-events:none}
+  .mark{background:#fff2b7;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+  .mark svg{display:block;width:28px;height:28px}
+  .kicker{font-size:11px;font-weight:750;letter-spacing:.19em;line-height:1.1;color:var(--brown);margin-bottom:2px}
+  h1{font-size:clamp(24px,7.2vw,28px);line-height:1.15;letter-spacing:-.05em}
+  .disclosure{margin:9px 2px 0;color:var(--muted);font-size:12px;line-height:1.58;word-break:keep-all;overflow-wrap:anywhere}
+  main{display:grid;gap:14px}
+  .product{display:grid;grid-template-columns:minmax(0,.71fr) minmax(0,1fr);column-gap:11px;padding:12px;border:1px solid var(--line);border-radius:19px;background:var(--card)}
+  .photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);border-radius:12px;background:var(--canvas)}
+  .details{min-width:0;align-self:center}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;color:var(--muted);font-size:12px;font-weight:640;line-height:1.48}
+  .latest{background:#fff0b4;color:var(--brown);border-radius:999px;padding:1px 6px;font-size:11px}
+  h2{margin-top:3px;font-size:clamp(17px,5.13vw,20px);line-height:1.23;letter-spacing:-.05em;word-break:keep-all;overflow-wrap:anywhere}
+  .option{font-size:12px;color:var(--muted);margin-top:4px}
+  .pricing{display:flex;flex-direction:column;margin-top:6px}
+  .price{font-size:21px; font-weight:770;letter-spacing:-.035em;line-height:1.2;color:var(--brown);white-space:nowrap}
+  .date{margin-top:1px;font-size:11px;color:var(--muted)}
+  .button,.web{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;word-break:keep-all}
+  .button{min-height:47px;padding:8px 10px;margin-top:11px;border-radius:11px;background:var(--yellow);color:#302000;font-size:14px;font-weight:750}
+  .button:hover{background:#f5c735}
+  .button svg{width:17px;height:17px;flex:none}
+  .web{min-height:44px;margin-top:1px;color:var(--brown);font-size:12px;font-weight:700;text-underline-offset:3px}
+  .web:hover{text-decoration:underline}
+  a:focus-visible{outline:3px solid #805715;outline-offset:2px}
+  @media(min-width:660px){
+    .wrap{padding-top:54px}
+    .intro{margin-bottom:27px}
+    .brand{padding:24px 25px;min-height:115px;gap:14px}
+    .brand::after{right:29px;top:-45px;width:179px;height:179px}
+    h1{font-size:42px}
+    main{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+    .product{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding:14px;border-radius:22px}
+    .details{align-self:start;padding:11px 3px 2px}
+    h2{font-size:26px;line-height:1.25}
+    .option{font-size:13px;margin-top:5px}
+    .pricing{flex-direction:row;align-items:baseline;gap:3px 8px;flex-wrap:wrap;margin-top:7px}
+    .price{font-size:25px}
+    .date{font-size:12px}
+    .button{min-height:45px;margin-top:14px}
+    .web{margin-top:3px}
+  }
 </style>
 </head>
 <body>
@@ -41,17 +64,20 @@
   <header class="intro">
     <div class="brand">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path fill="#9c2940" d="M16 11c5-5 14 1 8 8-3 4-6 8-8 8s-5-4-8-8c-6-7 3-13 8-8Z"/><path stroke="#fff9f6" stroke-linecap="round" stroke-width="1.5" d="m11.5 15 .5 1m8-1-.5 1m-3.5 3v1"/><path stroke="#3f6951" stroke-linecap="round" stroke-width="2" d="M16 11V6m0 5-5-3m5 3 5-3"/></svg></span>
-      <h1>한입 큐레이터</h1>
+      <div><p class="kicker">영상 속 상품</p><h1>한입 큐레이터</h1></div>
     </div>
     <p class="disclosure">이 포스팅은 선물하기 큐레이터 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
   </header>
   <main aria-label="추천 상품">
     <!-- 최신 영상 상품을 맨 위에 추가하고, 이전 상품에서는 최신 영상 배지를 제거합니다. -->
     <article class="product">
-      <p class="meta"><span class="latest">최신 영상</span><span>온브릭스</span></p>
-      <h2>제주 레드향 세트 4kg</h2>
-      <p class="option">12~16입 · 특품</p>
-      <p class="pricing"><span class="price">46,900원</span><span class="date"><time datetime="2026-12-24">12.24</time> 확인가 · 가격 변동 가능</span></p>
+      <img class="photo" src="redhyang.webp" width="760" height="760" alt="상자에 담긴 제주 레드향">
+      <div class="details">
+        <p class="meta"><span class="latest">최신 영상</span><span>온브릭스</span></p>
+        <h2>제주 레드향 세트 4kg</h2>
+        <p class="option">12~16입 · 특품</p>
+        <p class="pricing"><span class="price">46,900원</span><span class="date"><time datetime="2026-12-24">12.24</time> 확인가 · 가격 변동 가능</span></p>
+      </div>
       <a class="button" href="https://gift-link.kakao.com/c/XAytAeKU" rel="sponsored nofollow" aria-label="제주 레드향 세트, 카카오톡에서 상품 보기">
         <span>카카오톡에서 상품 보기</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
@@ -59,10 +85,13 @@
       <a class="web" href="https://gift.kakao.com/product/10871987?input_channel_id=19896" rel="sponsored nofollow" aria-label="제주 레드향 세트, 앱 없이 상품 보기">앱 없이 상품 보기</a>
     </article>
     <article class="product">
-      <p class="meta"><span>온브릭스</span></p>
-      <h2>설향딸기 750g</h2>
-      <p class="option">24~30과 · 특품</p>
-      <p class="pricing"><span class="price">23,900원</span><span class="date"><time datetime="2026-12-24">12.24</time> 확인가 · 가격 변동 가능</span></p>
+      <img class="photo" src="seolhyang.webp" width="760" height="760" alt="선물 상자와 팩에 담긴 설향딸기">
+      <div class="details">
+        <p class="meta"><span>온브릭스</span></p>
+        <h2>설향딸기 750g</h2>
+        <p class="option">24~30과 · 특품</p>
+        <p class="pricing"><span class="price">23,900원</span><span class="date"><time datetime="2026-12-24">12.24</time> 확인가 · 가격 변동 가능</span></p>
+      </div>
       <a class="button" href="https://gift-link.kakao.com/c/4Vy9lvf5" rel="sponsored nofollow" aria-label="설향딸기, 카카오톡에서 상품 보기">
         <span>카카오톡에서 상품 보기</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
