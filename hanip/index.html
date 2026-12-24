@@ -28,6 +28,9 @@
   .details{min-width:0;align-self:center}
   .meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;color:var(--muted);font-size:12px;font-weight:640;line-height:1.48}
   .latest{background:#fff0b4;color:var(--brown);border-radius:999px;padding:1px 6px;font-size:11px}
+  .toss-disclosure{grid-column:1/-1;margin:10px 0 0}
+  .deal{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin-top:4px;font-size:12px;color:var(--muted)}
+  .deal strong{color:var(--brown)}
   h2{margin-top:3px;font-size:clamp(17px,5.13vw,20px);line-height:1.23;letter-spacing:-.05em;word-break:keep-all;overflow-wrap:anywhere}
   .option{font-size:12px;color:var(--muted);margin-top:4px}
   .pricing{display:flex;flex-direction:column;margin-top:6px}
@@ -71,9 +74,25 @@
   <main aria-label="추천 상품">
     <!-- 최신 영상 상품을 맨 위에 추가하고, 이전 상품에서는 최신 영상 배지를 제거합니다. -->
     <article class="product">
+      <img class="photo" src="urimil-jjinppang.jpg" width="600" height="600" alt="우리밀 우리쌀 찐빵 포장과 팥소가 든 찐빵">
+      <div class="details">
+        <p class="meta"><span class="latest">최신 영상</span><span>오아시스</span></p>
+        <h2>우리밀 우리쌀 찐빵</h2>
+        <p class="option">50g · 10입 × 2개</p>
+        <p class="option">평점 4.9 · 리뷰 6,462개</p>
+        <p class="pricing"><span class="price">14,500원</span><span class="date"><time datetime="2026-12-24">12.24</time> 확인가 · 가격 변동 가능</span></p>
+        <p class="deal"><span>정가 <del>19,200원</del></span><strong>24% 할인</strong><span>30일 내 최저가 · 무료배송</span></p>
+      </div>
+      <p class="disclosure toss-disclosure">이 포스팅은 토스쇼핑 쉐어링크 활동의 일환으로, 주문 발생 시 일정액의 수수료를 제공받습니다.</p>
+      <a class="button" href="https://toss.shopping/_m/fTGQK0hv" rel="sponsored nofollow" aria-label="우리밀 우리쌀 찐빵, 토스에서 상품 보기">
+        <span>토스에서 상품 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </article>
+    <article class="product">
       <img class="photo" src="dubai-mochi.webp" width="760" height="760" alt="쿠캣 초콜릿 코팅 모찌와 피스타치오 카다이프 속">
       <div class="details">
-        <p class="meta"><span class="latest">최신 영상</span><span>쿠캣</span></p>
+        <p class="meta"><span>쿠캣</span></p>
         <h2>딥초코 두바이쫀득모찌</h2>
         <p class="option">60g × 6개입 · 초코쉘 코팅</p>
         <p class="pricing"><span class="price">23,200원</span><span class="date"><time datetime="2026-12-24">12.24</time> 확인가 · 가격 변동 가능</span></p>
