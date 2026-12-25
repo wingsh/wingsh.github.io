@@ -47,7 +47,7 @@ def generate(page, data, lang='ko'):
     people = {p['id']: p for p in data['people']}
     seen = set()
     cards, items = [], []
-    for i, p in enumerate(data['places'], 1):
+    for p in data['places']:
         pid, region = p['id'], localized(p, 'region')
         if not pid or pid in seen:
             raise ValueError(f'Missing or duplicate place ID: {pid!r}')
@@ -57,12 +57,15 @@ def generate(page, data, lang='ko'):
         meta = f'{person} · {region}' if person else region
         image = f'<img src={attr(p["photo"])} alt="" loading=lazy>' if p.get('photo') else ''
         dish = f'<em>{text(menu)}</em>' if menu.strip() else ''
-        tag = '<mark>유명인 단골</mark>' if person else ''
+        # The "유명인 단골" badge and list numbers are added by the client
+        # script (renderList) from data.json; the pre-rendered snapshot lists
+        # every place with its photo, name, person/region and menu to stay
+        # under the byte limit.
         cards.append(
             f'<li><button class=card data-id={attr(pid)}>'
-            f'{image}<i>{i}</i>'
+            f'{image}'
             f'<span><b>{text(name)}</b>'
-            f'<small>{text(meta)}</small>{dish}{tag}</span></button>'
+            f'<small>{text(meta)}</small>{dish}</span></button>'
         )
         item = {'@type': 'Restaurant', 'name': name, 'address': region}
         # Dish names are text, not the URL or Menu object that hasMenu expects.
