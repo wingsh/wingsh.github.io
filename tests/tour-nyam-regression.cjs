@@ -175,3 +175,47 @@ for (const lang of ['ko', 'en']) {
     assert.deepEqual(Array.from(p.filteredPlaces(), x => x.id), p.COURSES[0].stops);
   });
 }
+
+test('Tour: separate overlapping mobile markers without moving the route coordinates or desktop markers', () => {
+  const mobile = { matches: true };
+  const point = (x, y) => ({ x, y, add: q => point(x + q.x, y + q.y) });
+  const coord = (lat, lng) => ({ lat, lng, equals: q => lat === q.lat && lng === q.lng });
+  const anchors = [coord(100, 100), coord(101, 109), coord(250, 160)];
+  const pins = anchors.map(latLng => {
+    let current = latLng;
+    return { latLng, mk: { getLatLng: () => current, setLatLng: next => { current = next; } } };
+  });
+  const map = { getContainer: () => ({ clientWidth: 300 }), latLngToLayerPoint: c => point(c.lat, c.lng), layerPointToLatLng: p => coord(p.x, p.y) };
+  const page = { mm: { map, pins }, L: { point: ([x, y]) => point(x, y) }, isMobile: () => mobile.matches };
+  vm.runInNewContext(section(tour, 'function mmSpacePins()', 'function mmFit('), page);
+  page.mmSpacePins();
+  assert.equal(pins[0].mk.getLatLng(), anchors[0]);
+  assert.ok(Math.abs(pins[1].mk.getLatLng().lat - anchors[0].lat) >= 34);
+  assert.equal(pins[1].latLng, anchors[1]);
+  assert.equal(pins[2].mk.getLatLng(), anchors[2]);
+  mobile.matches = false;
+  page.mmSpacePins();
+  assert.deepEqual(pins.map(p => p.mk.getLatLng()), anchors);
+});
+
+test('Nyam: mobile search fits between wrapped filters and either sheet position', () => {
+  let topOfSheet = 382;
+  const styles = {};
+  const nodes = {
+    '.filters': { getBoundingClientRect: () => ({ bottom: 314 }) },
+    '#sheet': { getBoundingClientRect: () => ({ top: topOfSheet }), style: { setProperty: (k, v) => { styles[k] = v; } } }
+  };
+  const page = { document: { querySelector: key => nodes[key] } };
+  vm.runInNewContext(read('nyamnyamcheck/map-viewport.js'), page);
+  const point = [[35.9, 126.7]];
+  let options;
+  const map = { getContainer: () => ({ getBoundingClientRect: () => ({ top: 0, bottom: 667 }) }), fitBounds: (bounds, opts) => { assert.equal(bounds, point); options = opts; } };
+  page.fitNyamSearchPins(map, point);
+  assert.equal(styles['--search-map-min-height'], '382px');
+  assert.equal(options.paddingTopLeft[1], 350);
+  assert.equal(options.paddingBottomRight[1], 293);
+  assert.equal(options.animate, false);
+  topOfSheet = 591;
+  page.fitNyamSearchPins(map, point);
+  assert.equal(options.paddingBottomRight[1], 84);
+});
