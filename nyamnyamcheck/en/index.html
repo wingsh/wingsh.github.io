@@ -23,9 +23,8 @@
 <meta name="twitter:image" content="https://wingsh.github.io/nyamnyamcheck/og.jpg?v=20261209b">
 <meta name="twitter:description" content="Find the restaurants Sung Si-kyung, Choi Ja, Pungja, BTS, IU and more actually go to — on a map.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<!-- ASSET_VERSION: bump ?v=N here AND in ASSET_VERSION below on every CSS/data change.
-     GitHub Pages caches aggressively; without the query, returning visitors keep stale CSS. -->
-<link rel="stylesheet" href="../shared.css?v=32">
+<!-- Bump shared.css when CSS changes. -->
+<link rel="stylesheet" href="../shared.css?v=33">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -88,11 +87,12 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../vendor/leaflet.markercluster.js"></script>
 <script src="../search.js"></script>
+<script src="../map-viewport.js"></script>
 <script>
 "use strict";
 /* ===== Page config (EN page differs only here + I18N block) ===== */
 const LANG = "en";
-const ASSET_VERSION = "27"; /* keep in sync with the ?v= in the shared.css link above */
+const ASSET_VERSION = "27"; /* data.json cache key, independent of shared.css */
 const DATA_URL = "../data.json?v=" + ASSET_VERSION;
 const ASSET = "/nyamnyamcheck/";            /* prefix for photo/avatar paths relative to this page */
 const CREDITS_URL = "../credits.html";
@@ -188,7 +188,14 @@ function applySheetCollapsed() {
   $("#sheet-handle").setAttribute("aria-label", sheetCollapsed ? STR.expandList : STR.collapseList);
   try { localStorage.setItem("nyamnyam-sheet-collapsed-v1", sheetCollapsed ? "1" : "0"); } catch (e) {}
 }
-function toggleSheet() { sheetCollapsed = !sheetCollapsed; applySheetCollapsed(); }
+function toggleSheet() {
+  sheetCollapsed = !sheetCollapsed;
+  applySheetCollapsed();
+  if (isMobileSearch()) renderPins(true);
+}
+function isMobileSearch() {
+  return !!query && window.matchMedia("(max-width: 899px)").matches && !activePlaceId;
+}
 
 
 /* ===== Helpers ===== */
@@ -277,6 +284,7 @@ function initMap() {
     clusterGroup = typeof window.L.markerClusterGroup === "function" ? window.L.markerClusterGroup({ disableClusteringAtZoom: 14, zoomToBoundsOnClick: true, spiderfyOnMaxZoom: true, showCoverageOnHover: false }) : null;
     map.on("zoomend", declutterPins);
     map.on("moveend", declutterPins); /* re-run once the view settles after fitBounds */
+    map.on("resize", () => { if (isMobileSearch()) renderPins(true); });
     return true;
   } catch (e) { return false; }
 }
@@ -504,12 +512,14 @@ function renderPins(autoFit) {
       routeLine = window.L.polyline(pts, { color: "#0e7a5f", weight: 4, opacity: 0.9 }).addTo(map);
     }
   }
+  $("#sheet").classList.toggle("show-search-map", !!query && bounds.length > 0);
   if (bounds.length) {
     if (autoFit) {
       if (filterStar == null && !filterRegion && !filterCourse && !query) {
-        map.setView(innerWidth < 900 ? [37.1, 127.6] : [36.7, 127.6], 8); /* country-wide; Seoul bundle clear of the panel and filters */
+        map.setView(innerWidth < 900 ? [37.1, 127.6] : [36.7, 127.6], 8, { animate: innerWidth < 900 ? false : undefined }); /* country-wide; Seoul bundle clear of the panel and filters */
       } else {
-        map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+        if (isMobileSearch()) fitNyamSearchPins(map, bounds);
+        else map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
       }
     }
     /* fitBounds() animates: getZoom() is stale until the view settles, so
@@ -674,7 +684,7 @@ function hideDetail() {
   activePlaceId = null;
   $("#detail").hidden = true;
   $("#app").classList.remove("has-detail");
-  renderList(); renderPins();
+  renderList(); renderPins(isMobileSearch());
   const ul = $("#list");
   if (restorePlaceId) {
     const card = ul.querySelector('.card[data-id="' + restorePlaceId + '"]');
