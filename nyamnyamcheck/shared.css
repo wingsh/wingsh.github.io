@@ -474,6 +474,7 @@ img { display: block; max-width: 100%; }
   .sheet-toggle { min-height: 44px; }
   .sheet-head { height: 52px; padding-top: 4px; align-items: center; }
   .list, .loading { top: 68px; }
+  .sheet.show-search-map:not(.collapsed) { height: min(55%, calc(100% - var(--search-map-min-height, 0px))); }
   .sheet.collapsed { height: 76px; }
 }
 
