@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Find the restaurants Sung Si-kyung, Choi Ja, Pungja, BTS, IU and more actually go to — on a map.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- Bump shared.css when CSS changes. -->
-<link rel="stylesheet" href="../shared.css?v=33">
+<link rel="stylesheet" href="../shared.css?v=34">
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -600,6 +600,7 @@ function openDetail(id, pan, pushUrl = true) {
   const gmapUrl = p.gmap || ("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.name + " " + (p.region || "")));
   const el = $("#detail");
   el.innerHTML =
+    '<a class="lang-switch detail-lang" href="../?place=' + encodeURIComponent(id) + '">KO</a>' +
     '<button type="button" class="detail-close" id="detail-close" aria-label="' + esc(STR.close) + '">' + XI_SVG + '</button>' +
     (p.photo ? '<img class="detail-photo" src="' + esc(ASSET + p.photo) + '" alt="' + esc(T(p, "photoAlt") || p.name) + '">' : "") +
     '<div class="detail-body">' +
@@ -703,8 +704,7 @@ function closeDetail() {
 /* ===== Share / deep-link URL ===== */
 function syncLangLink() {
   /* Keep the selected place when switching language */
-  const a = document.querySelector(".lang-switch");
-  if (a) a.href = (LANG === "en" ? "../" : "en/") + location.search;
+  document.querySelectorAll(".lang-switch").forEach((a) => { a.href = (LANG === "en" ? "../" : "en/") + location.search; });
 }
 function syncUrl(push) {
   const params = new URLSearchParams();
