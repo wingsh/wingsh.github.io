@@ -3574,7 +3574,7 @@ var DAY_COLORS = [
 { pin: "#C9B6F2", line: "#5B3F8E" }
 ];
 var TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-var mm = { map: null, layer: null, sig: null, pins: [], failed: false };
+var mm = { map: null, layer: null, sig: null, pins: [], failed: false, needsFit: false };
 var rmMapObj = null;
 var mmLastDay = 0;
 var mmLastCity = null;
@@ -3603,6 +3603,7 @@ try {
 mm.map = L.map(host, { zoomControl: false, scrollWheelZoom: false, attributionControl: false, minZoom: 4, maxZoom: 18 });
 L.tileLayer(TILE_URL, { maxZoom: 19 }).addTo(mm.map);
 mm.layer = L.layerGroup().addTo(mm.map);
+mm.map.on("zoomend resize", mmSpacePins);
 } catch (e) { mm.failed = true; mm.map = null; }
 }
 function mmPinIcon(num, bg, active, label) {
@@ -3611,6 +3612,40 @@ className: "mm-pin-wrap",
 html: '<div class="mm-pin' + (active ? " is-active" : "") + '" style="--pc:' + bg + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' + num + "</div>",
 iconSize: [26, 26], iconAnchor: [13, 13]
 });
+}
+function mmSpacePins() {
+var map = mm.map;
+if (!map || !map.getContainer().clientWidth) return;
+var mobile = isMobile(), used = [], gap = 34;
+mm.pins.forEach(function (item) {
+var latLng = item.latLng;
+if (mobile) {
+// Move only overlapping marker icons; the route keeps the true coordinates.
+var origin = map.latLngToLayerPoint(latLng), target = origin;
+function overlaps(point) {
+return used.some(function (q) { return Math.abs(point.x - q.x) < gap && Math.abs(point.y - q.y) < gap; });
+}
+for (var ring = 1; overlaps(target); ring++) {
+var step = ring * gap;
+var offsets = [[step, 0], [-step, 0], [0, -step], [0, step], [step, -step], [-step, -step], [step, step], [-step, step]];
+for (var i = 0; i < offsets.length; i++) {
+target = origin.add(L.point(offsets[i]));
+if (!overlaps(target)) break;
+}
+}
+used.push(target);
+if (target !== origin) latLng = map.layerPointToLatLng(target);
+}
+if (!item.mk.getLatLng().equals(latLng)) item.mk.setLatLng(latLng);
+});
+}
+function mmFit(pts) {
+if (!mm.map.getContainer().clientWidth) { mm.needsFit = true; return; }
+mm.needsFit = false;
+mm.map.invalidateSize();
+if (pts.length === 1) mm.map.setView(pts[0], 15, { animate: false });
+else if (pts.length > 1) mm.map.fitBounds(pts, { padding: [26, 26], maxZoom: 16, animate: false });
+mmSpacePins();
 }
 function mmPolyline(pts, line) {
 return L.polyline(pts, { color: line, weight: 3.5, opacity: .85, dashArray: "1 8", lineCap: "round" });
@@ -3650,12 +3685,10 @@ var label = (i + 1) + ". " + s.p.n + " · " + slotWhen(di, s.si);
 var mk = L.marker([s.p.lat, s.p.lng], { icon: mmPinIcon(i + 1, col.pin, s.si === active, label), keyboard: false });
 mk.on("click", function () { mmPinClick(di, s.si); });
 mk.addTo(mm.layer);
-mm.pins.push({ mk: mk, si: s.si });
+mm.pins.push({ mk: mk, si: s.si, latLng: mk.getLatLng() });
 });
 if (pts.length >= 2) mmPolyline(pts, col.line).addTo(mm.layer);
-if (pts.length === 1) mm.map.setView(pts[0], 15, { animate: false });
-else if (pts.length > 1) mm.map.fitBounds(pts, { padding: [26, 26], maxZoom: 16, animate: false });
-mm.map.invalidateSize();
+mmFit(pts);
 } else {
 mm.pins.forEach(function (item) {
 var el = item.mk.getElement();
@@ -4136,7 +4169,10 @@ $("mmToggle").addEventListener("click", function () {
 var col = $("mmCard").classList.toggle("is-collapsed");
 this.textContent = col ? "펼치기" : "접기";
 this.setAttribute("aria-expanded", col ? "false" : "true");
-if (!col && mm.map) setTimeout(function () { mm.map.invalidateSize(); }, 30);
+if (!col && mm.map) setTimeout(function () {
+if (mm.needsFit) mmFit(mm.pins.map(function (item) { return item.latLng; }));
+else { mm.map.invalidateSize(); mmSpacePins(); }
+}, 30);
 });
 $("routeModal").addEventListener("click", function (e) { if (e.target === $("routeModal")) closeRoute(); });
 $("routePrintBtn").addEventListener("click", function () { window.print(); });
