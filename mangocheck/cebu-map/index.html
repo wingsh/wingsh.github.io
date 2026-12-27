@@ -196,7 +196,7 @@
         <!-- Bulk Actions Bar -->
         <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-gray-100 shadow-sm text-xs">
           <div class="text-gray-600 font-medium">
-            <span id="totalSpotsHint">총 39곳 등록됨</span>
+            <span id="totalSpotsHint">스팟 목록 불러오는 중…</span>
             <button id="showAllDistBtn" type="button" class="ml-1.5 text-amber-700 font-bold underline hover:text-amber-800">전체 거리 보기</button>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -464,27 +464,32 @@
     let spacedPins = [];
     function spacePins() {
       if (!spacedPins.length || !map.getContainer().clientWidth) return;
-      const gap = 30, pad = 15;
+      // Selected pins scale to 1.18 (26px -> ~31px), so a 30px step left their
+      // corners touching. 34 keeps a visible gap at every state.
+      const gap = 34, pad = 17;
       const size = map.getSize();
       const used = [];
-      const inside = p => p.x >= pad && p.y >= pad && p.x <= size.x - pad && p.y <= size.y - pad;
+      // A candidate must keep the whole pin visible (a selected pin is ~31px).
+      const fits = p => p.x >= pad && p.y >= pad && p.x <= size.x - pad && p.y <= size.y - pad;
+      // Pins already off the map stay put, but pins at the border still get spread:
+      // skipping them left stacked icons sitting on top of each other at the edge.
+      const onScreen = p => p.x >= 0 && p.y >= 0 && p.x <= size.x && p.y <= size.y;
       if (originMarker) {
         const o = map.latLngToLayerPoint(originMarker.getLatLng());
-        if (inside(o)) used.push(o);
+        if (onScreen(o)) used.push(o);
       }
       const overlaps = p => used.some(q => Math.abs(p.x - q.x) < gap && Math.abs(p.y - q.y) < gap);
       spacedPins.forEach(item => {
         const origin = map.latLngToLayerPoint(L.latLng(item.lat, item.lng));
         let target = origin;
-        // Only nudge icons that are on screen; off-screen spots stay put.
-        if (inside(origin) && overlaps(origin)) {
+        if (onScreen(origin) && overlaps(origin)) {
           const offsets = (step) => [[step, 0], [-step, 0], [0, -step], [0, step], [step, -step], [-step, -step], [step, step], [-step, step]];
           for (let ring = 1; ring <= 8; ring++) {
             const step = ring * gap;
             let found = null;
             for (const [dx, dy] of offsets(step)) {
               const cand = origin.add(L.point(dx, dy));
-              if (inside(cand) && !overlaps(cand)) { found = cand; break; }
+              if (fits(cand) && !overlaps(cand)) { found = cand; break; }
             }
             if (found) { target = found; break; }
           }
@@ -499,7 +504,7 @@
     // pane keeps a wider size than the card and edge pins get clipped.
     function fitMap(bounds) {
       if (!map.getContainer().clientWidth) return;
-      if (radiusCircle) {
+      if (radiusCircle && map.hasLayer(radiusCircle)) {
         map.fitBounds(radiusCircle.getBounds(), { padding: [20, 20], maxZoom: 16 });
       } else if (bounds && bounds.length > 1) {
         map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 });
@@ -516,8 +521,10 @@
     window.addEventListener('orientationchange', () => setTimeout(syncMapSize, 200));
 
     function renderMap(filtered) {
-      if (originMarker) map.removeLayer(originMarker);
-      if (radiusCircle) map.removeLayer(radiusCircle);
+      // Null the handles after removal: a detached Circle throws on getBounds(),
+      // which broke every switch to '전체 거리' (list and counts stayed stale).
+      if (originMarker) { map.removeLayer(originMarker); originMarker = null; }
+      if (radiusCircle) { map.removeLayer(radiusCircle); radiusCircle = null; }
       spotMarkersLayer.clearLayers();
       spacedPins = [];
 
@@ -572,7 +579,12 @@
       const distLabel = state.maxDist === 'all' ? '전체 거리' : `반경 ${formatDist(state.maxDist)}`;
       document.getElementById('mapStatusText').textContent = `${state.origin.name} · ${distLabel}`;
       document.getElementById('resultCountBadge').textContent = `${filtered.length}곳`;
-      document.getElementById('totalSpotsHint').textContent = `총 ${SPOTS.length}곳 등록됨 (현재 ${filtered.length}곳 표시)`;
+      // Counts come from the loaded data only: the static markup must never carry a
+      // number, or a page read without JS shows a stale total (44 vs 39).
+      document.getElementById('totalSpotsHint').textContent =
+        filtered.length === SPOTS.length
+          ? `총 ${SPOTS.length}곳 등록 · 전체 표시`
+          : `총 ${SPOTS.length}곳 등록 · 지금 ${filtered.length}곳 표시`;
     }
 
     function renderSpotList(filtered) {
