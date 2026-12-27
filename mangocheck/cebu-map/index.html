@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>망고체크 · 세부 내 근처 안심 스팟 &amp; 구글지도 내보내기</title>
+  <meta name="description" content="세부에서 내 주변 맛집·마트·한인마트·액티비티를 거리순으로 찾고, 고른 곳을 구글지도 KML·CSV로 바로 내보내는 망고체크 지도." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://wingsh.github.io/mangocheck/cebu-map/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="망고체크" />
+  <meta property="og:title" content="망고체크 세부 스팟 파인더 · 내 주변 맛집·마트·액티비티" />
+  <meta property="og:description" content="내 주변부터 찾고, 고른 곳은 구글 지도에 바로 저장해요. KML·CSV 내보내기 지원." />
+  <meta property="og:url" content="https://wingsh.github.io/mangocheck/cebu-map/" />
+  <meta property="og:image" content="https://wingsh.github.io/mangocheck/og.jpg" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: #FFFDF7;
+      color: #1F2937;
+    }
+    .mango-gradient {
+      background: linear-gradient(135deg, #FFB800 0%, #FF8A00 100%);
+    }
+    .leaflet-container {
+      font-family: inherit;
+      z-index: 10;
+    }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      border: 2.5px solid #ffffff;
+      transition: transform 0.15s ease;
+    }
+    .custom-pin.selected {
+      transform: scale(1.18);
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-amber-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="../" title="망고체크 홈으로" class="inline-flex items-center justify-center w-9 h-9 rounded-xl mango-gradient text-white text-lg font-extrabold shrink-0 shadow-sm hover:opacity-95 transition">
+          🥭
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-gray-900 truncate">망고체크 세부 스팟 파인더</h1>
+          <p class="text-xs text-gray-500 truncate"><a href="../" class="text-amber-700 font-bold hover:underline">← 망고체크 홈</a> · 액티비티 · 데이트립 · 몰 · 맛집 · 배달 · 마트</p>
+        </div>
+      </div>
+      <button id="openExportBtnTop" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl mango-gradient text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 active:scale-95 transition shrink-0">
+        <i data-lucide="map-pinned" class="w-4 h-4"></i>
+        <span>구글지도 내보내기</span>
+        <span id="selectedBadgeTop" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-white/25 text-white text-xs font-extrabold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-4 space-y-4">
+    <!-- Origin & Controls Card -->
+    <section class="bg-white rounded-2xl border border-amber-100 shadow-sm p-4 space-y-3.5">
+      <!-- Origin Row -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+            <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-600"></i>
+            기준 위치
+          </span>
+          <select id="originSelect" class="text-xs sm:text-sm font-semibold text-gray-800 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-400">
+            <option value="alicia">앨리시아 아파트텔 (바닐라드 숙소)</option>
+            <option value="itpark">세부 IT Park (수그보 메르카도 인근)</option>
+            <option value="ayala">아얄라센터 세부</option>
+          </select>
+          <button id="gpsBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-amber-50 hover:border-amber-300 px-2.5 py-1.5 rounded-lg transition">
+            <i data-lucide="crosshair" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span>내 GPS 위치</span>
+          </button>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="text" placeholder="장소, 메뉴, 트리쉐이드, 블루워터 검색..." class="w-full pl-9 pr-3 py-1.5 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white" />
+        </div>
+      </div>
+
+      <!-- Distance Filter Chips -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="text-xs font-bold text-gray-500 shrink-0 mr-1">거리</span>
+          <div id="distanceFilters" class="flex items-center gap-1.5">
+            <button type="button" data-dist="300" class="dist-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">300m</button>
+            <button type="button" data-dist="500" class="dist-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">500m</button>
+            <button type="button" data-dist="1000" class="dist-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">1km</button>
+            <button type="button" data-dist="3000" class="dist-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">3km</button>
+            <button type="button" data-dist="all" class="dist-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">전체</button>
+          </div>
+        </div>
+        <span class="text-[11px] font-medium text-gray-400">환율 기준: 1 PHP ≈ 20.8원 (2026.12)</span>
+      </div>
+
+      <!-- One-click Theme Course Presets -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-gray-100">
+        <span class="text-xs font-bold text-amber-800 shrink-0 mr-1">✨ 원클릭 코스</span>
+        <div id="presetButtons" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-preset="walk5" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition shrink-0">🚶 도보 5분 생활권</button>
+          <button type="button" data-preset="rainy" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100 transition shrink-0">☔ 비 오는 날 실내</button>
+          <button type="button" data-preset="departure" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition shrink-0">🧳 귀국날 마지막 코스</button>
+          <button type="button" data-preset="value-act" class="preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100 transition shrink-0">💸 학원가 대비 가성비 액티비티</button>
+        </div>
+      </div>
+
+      <!-- Category & Safe Korean Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100">
+        <div id="categoryFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-cat="전체" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">전체</button>
+          <button type="button" data-cat="액티비티" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">🎢 액티비티</button>
+          <button type="button" data-cat="데이트립" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">🏖️ 데이트립</button>
+          <button type="button" data-cat="맛집" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">🍽️ 맛집</button>
+          <button type="button" data-cat="배달맛집" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">🛵 배달맛집</button>
+          <button type="button" data-cat="마사지" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">💆 마사지</button>
+          <button type="button" data-cat="카페" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">☕ 카페</button>
+          <button type="button" data-cat="쇼핑몰" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">🏬 쇼핑몰</button>
+          <button type="button" data-cat="마트" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">🛒 마트</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <label id="koreanMartFilterWrap" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border border-blue-200 bg-blue-50 text-blue-800 cursor-pointer hover:bg-blue-100 transition select-none">
+            <input id="koreanMartCheckbox" type="checkbox" class="w-3.5 h-3.5 accent-blue-600 rounded cursor-pointer" />
+            <span>🇰🇷 한인마트만 보기</span>
+          </label>
+          <button id="koreanOpToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">
+            <span>🇰🇷 한인운영만</span>
+          </button>
+          <button id="indoorToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">
+            <span>☔ 실내</span>
+          </button>
+          <button id="nightToggleBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">
+            <span>🌙 야간</span>
+          </button>
+          <button id="safeToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0">
+            <span>🛡️ 평점·안심 추천만</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map + List Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Map Column -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-2.5">
+        <div class="bg-white rounded-2xl border border-amber-100 shadow-sm overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-amber-50/70 border-b border-amber-100 flex items-center justify-between text-xs">
+            <span class="font-bold text-amber-900 flex items-center gap-1.5 min-w-0 truncate">
+              <i data-lucide="map" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+              <span id="mapStatusText" class="truncate">앨리시아 아파트텔 · 반경 3km</span>
+            </span>
+            <span id="resultCountBadge" class="font-bold text-amber-700 bg-white px-2 py-0.5 rounded-full border border-amber-200 shrink-0">0곳</span>
+          </div>
+          <div id="map" class="w-full" style="height: 380px;"></div>
+          <div class="px-3.5 py-2 bg-gray-50 border-t border-gray-100 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11px] text-gray-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#F43F5E"></span>액티비티</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#0EA5E9"></span>데이트립</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#F97316"></span>맛집</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#EF4444"></span>배달</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#10B981"></span>마사지</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#D97706"></span>카페</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#6366F1"></span>쇼핑몰</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#475569"></span>마트</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#2563EB"></span>마트(한인)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spot List Column -->
+      <div class="lg:col-span-7 space-y-3">
+        <!-- Bulk Actions Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-gray-100 shadow-sm text-xs">
+          <div class="text-gray-600 font-medium">
+            <span id="totalSpotsHint">총 39곳 등록됨</span>
+            <button id="showAllDistBtn" type="button" class="ml-1.5 text-amber-700 font-bold underline hover:text-amber-800">전체 거리 보기</button>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="selectAllFilteredBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold hover:bg-amber-100 transition">필터 전체담기</button>
+            <button id="clearSelectionBtn" type="button" class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-600 font-semibold hover:bg-gray-200 transition">초기화</button>
+          </div>
+        </div>
+
+        <!-- Cards Container -->
+        <div id="spotList" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div id="bottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-amber-200 shadow-lg transition-transform">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-sm shrink-0" id="selectedCountBottom">0</div>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-bold text-gray-900 truncate" id="bottomBarTitle">장소를 선택해 내 구글지도를 만들어보세요</p>
+          <p class="text-[11px] text-gray-500 truncate">KML 일괄 가져오기(가격·장단점 포함) · CSV · 다중 경로 링크</p>
+        </div>
+      </div>
+      <button id="openExportBtnBottom" type="button" class="px-4 py-2.5 rounded-xl mango-gradient text-white text-xs sm:text-sm font-bold shadow-sm hover:opacity-95 active:scale-95 transition shrink-0">
+        구글지도 Import →
+      </button>
+    </div>
+  </div>
+
+  <!-- Google Maps Export / Import Modal -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-gray-900">구글지도(Google Maps) 가져오기</h2>
+          <p class="text-xs text-gray-500 mt-0.5">선택한 <span id="modalSelectedCount" class="font-bold text-amber-700">0</span>곳을 내 지도에 바로 등록하세요.</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Empty Warning -->
+        <div id="modalEmptyNotice" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          아직 선택한 장소가 없습니다. 목록에서 원하는 장소의 <strong>+ 담기</strong> 버튼을 눌러 먼저 선택해 주세요!
+        </div>
+
+        <!-- Export Buttons -->
+        <div id="modalActions" class="space-y-3">
+          <div class="p-3.5 rounded-xl border-2 border-amber-300 bg-amber-50/50 space-y-2.5">
+            <div>
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-white px-2 py-0.5 rounded-full mb-1">추천 · 일괄 등록</span>
+              <h3 class="font-bold text-gray-900 text-sm">1. KML 파일로 Google My Maps에 한 번에 Import</h3>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              평점·가격·학원가 비교·장단점·운영시간 메모까지 함께 들어갑니다. <strong>Google My Maps</strong>에 업로드하면 스마트폰 구글지도 앱의 <strong>[저장됨 → 지도]</strong>에 모든 핀이 한꺼번에 뜹니다.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="downloadKmlBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl mango-gradient text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                KML 파일 다운로드 (.kml)
+              </button>
+              <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-50 transition">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Google My Maps 열기
+              </a>
+            </div>
+            <ol class="text-[11px] text-gray-600 bg-white/80 rounded-lg p-2.5 space-y-1 border border-amber-100 list-decimal list-inside">
+              <li>위 버튼으로 <strong>.kml 파일 다운로드</strong> 후 Google My Maps 접속</li>
+              <li><strong>[새 지도 만들기] → [가져오기]</strong> 클릭 후 방금 받은 KML 업로드</li>
+              <li>구글지도 앱 <strong>[저장됨 → 하단 '지도']</strong>에서 핀 확인!</li>
+            </ol>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="downloadCsvBtn" type="button" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-bold hover:bg-gray-800 transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              CSV 파일 다운로드 (.csv)
+            </button>
+            <button id="openRouteBtn" type="button" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">
+              <i data-lucide="route" class="w-4 h-4"></i>
+              구글지도 다중 경로 열기
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+            <h3 class="text-xs font-bold text-gray-700">선택한 장소 목록 (개별 구글지도 바로가기)</h3>
+            <button id="copyListBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              💬 카톡 공유용 복사
+            </button>
+          </div>
+          <div id="selectedSpotSummary" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-semibold shadow-xl"></div>
+
+  <script>
+    let ORIGINS = {};
+    let CATEGORY_COLORS = {};
+    let PRESETS = {};
+    let SPOTS = [];
+
+    // App State
+    let state = {
+      originKey: 'alicia',
+      origin: { name: '앨리시아 아파트텔 (바닐라드)', lat: 10.3416023, lng: 123.9116621 },
+      maxDist: 3000, // 300, 500, 1000, 3000, 'all'
+      category: '전체',
+      onlyKoreanOperated: false,
+      onlySafeVerified: false,
+      onlyIndoor: false,
+      onlyNight: false,
+      onlyKoreanMart: false,
+      search: '',
+      selectedIds: new Set(['healing-soo', 'cheongdam', 'tree-shade', 'bluewater-maribago', 'assi-mart'])
+    };
+
+    try {
+      const saved = localStorage.getItem('mangocheck_cebu_selected_v2');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) state.selectedIds = new Set(parsed);
+      }
+    } catch (e) {}
+
+    function persistSelection() {
+      try {
+        localStorage.setItem('mangocheck_cebu_selected_v2', JSON.stringify([...state.selectedIds]));
+      } catch (e) {}
+    }
+
+    // Haversine distance in meters
+    function calcDistanceM(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function formatDist(m) {
+      return m < 1000 ? `${m}m` : `${(m / 1000).toFixed(1)}km`;
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Leaflet Map Init
+    const map = L.map('map', { zoomControl: true }).setView([state.origin.lat, state.origin.lng], 14);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18,
+      attribution: 'Tiles &copy; Esri'
+    }).addTo(map);
+
+    let originMarker = null;
+    let radiusCircle = null;
+    let spotMarkersLayer = L.layerGroup().addTo(map);
+
+    function getFilteredSpots() {
+      const q = state.search.trim().toLowerCase();
+      return SPOTS.map(s => ({
+        ...s,
+        distM: calcDistanceM(state.origin.lat, state.origin.lng, s.lat, s.lng)
+      }))
+        .filter(s => {
+          if (state.maxDist !== 'all' && s.distM > state.maxDist) return false;
+          if (state.category !== '전체' && s.category !== state.category) return false;
+          if (state.onlyKoreanOperated && !s.koreanOperated) return false;
+          if (state.onlySafeVerified && !s.safeVerified) return false;
+          if (state.onlyIndoor && !(s.tags || []).includes('indoor')) return false;
+          if (state.onlyNight && !(s.tags || []).includes('night')) return false;
+          if (state.category === '마트' && state.onlyKoreanMart && !s.isKoreanMart) return false;
+          if (q) {
+            const hay = `${s.name} ${s.category} ${s.badge} ${s.note} ${s.address} ${s.price} ${s.academyPrice || ''} ${s.pros || ''} ${s.cons || ''} ${(s.warnings || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => a.distM - b.distM);
+    }
+
+    function renderFilterStyles() {
+      document.querySelectorAll('.dist-btn').forEach(btn => {
+        const val = btn.dataset.dist === 'all' ? 'all' : Number(btn.dataset.dist);
+        const active = state.maxDist === val;
+        btn.className = `dist-btn px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+          active
+            ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+            : 'bg-white text-gray-600 border-gray-200 hover:border-amber-300 hover:bg-amber-50'
+        }`;
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = state.category === btn.dataset.cat;
+        btn.className = `cat-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 ${
+          active
+            ? 'bg-gray-900 text-white border-gray-900 shadow-sm'
+            : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
+        }`;
+      });
+
+      const kmWrap = document.getElementById('koreanMartFilterWrap');
+      const kmCheck = document.getElementById('koreanMartCheckbox');
+      if (state.category === '마트') {
+        kmWrap.classList.remove('hidden');
+        kmCheck.checked = state.onlyKoreanMart;
+      } else {
+        kmWrap.classList.add('hidden');
+      }
+
+      const koreanOpCats = new Set(['전체', '마사지', '맛집', '배달맛집', '마트', '액티비티']);
+      const kOpBtn = document.getElementById('koreanOpToggleBtn');
+      if (koreanOpCats.has(state.category)) {
+        kOpBtn.classList.remove('hidden');
+        kOpBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 ${
+          state.onlyKoreanOperated
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100'
+        }`;
+      } else {
+        kOpBtn.className = 'hidden';
+      }
+
+      const indoorBtn = document.getElementById('indoorToggleBtn');
+      indoorBtn.className = `inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 ${
+        state.onlyIndoor
+          ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+          : 'bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100'
+      }`;
+
+      const nightBtn = document.getElementById('nightToggleBtn');
+      nightBtn.className = `inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 ${
+        state.onlyNight
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+          : 'bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100'
+      }`;
+
+      const safeBtn = document.getElementById('safeToggleBtn');
+      safeBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 ${
+        state.onlySafeVerified
+          ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+      }`;
+    }
+
+    function renderMap(filtered) {
+      if (originMarker) map.removeLayer(originMarker);
+      if (radiusCircle) map.removeLayer(radiusCircle);
+      spotMarkersLayer.clearLayers();
+
+      const originIcon = L.divIcon({
+        className: '',
+        html: `<div style="width:28px;height:28px;background:#111827;color:#FFB800;" class="custom-pin text-xs">★</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      originMarker = L.marker([state.origin.lat, state.origin.lng], { icon: originIcon, zIndexOffset: 500 })
+        .addTo(map)
+        .bindPopup(`<strong>기준 위치</strong><br>${state.origin.name}`);
+
+      if (state.maxDist !== 'all') {
+        radiusCircle = L.circle([state.origin.lat, state.origin.lng], {
+          radius: state.maxDist,
+          color: '#F59E0B',
+          weight: 2,
+          dashArray: '6 6',
+          fillColor: '#FDE68A',
+          fillOpacity: 0.14
+        }).addTo(map);
+      }
+
+      const bounds = [[state.origin.lat, state.origin.lng]];
+      filtered.forEach((s, idx) => {
+        const isSel = state.selectedIds.has(s.id);
+        const color = s.isKoreanMart ? '#2563EB' : (CATEGORY_COLORS[s.category] || '#F59E0B');
+        const pin = L.divIcon({
+          className: '',
+          html: `<div style="width:26px;height:26px;background:${color};color:#fff;" class="custom-pin text-[11px] ${isSel ? 'selected' : ''}">${isSel ? '✓' : idx + 1}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Cebu')}`;
+        const m = L.marker([s.lat, s.lng], { icon: pin }).addTo(spotMarkersLayer);
+        m.bindPopup(`
+          <div style="min-width:190px;font-size:12px;">
+            <div style="font-weight:700;color:#111827;margin-bottom:2px;">${s.name}</div>
+            <div style="color:#6B7280;margin-bottom:4px;">${s.category} · ${formatDist(s.distM)} · ${s.rating}</div>
+            <div style="margin-bottom:4px;color:#374151;">💰 ${s.price}</div>
+            ${s.academyPrice ? `<div style="margin-bottom:4px;color:#BE123C;font-weight:600;">🏫 ${s.academyPrice}</div>` : ''}
+            <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" style="color:#D97706;font-weight:700;text-decoration:underline;">구글지도에서 보기 →</a>
+          </div>
+        `);
+        bounds.push([s.lat, s.lng]);
+      });
+
+      if (radiusCircle) {
+        map.fitBounds(radiusCircle.getBounds(), { padding: [20, 20], maxZoom: 16 });
+      } else if (bounds.length > 1) {
+        map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 });
+      } else {
+        map.setView([state.origin.lat, state.origin.lng], 14);
+      }
+
+      const distLabel = state.maxDist === 'all' ? '전체 거리' : `반경 ${formatDist(state.maxDist)}`;
+      document.getElementById('mapStatusText').textContent = `${state.origin.name} · ${distLabel}`;
+      document.getElementById('resultCountBadge').textContent = `${filtered.length}곳`;
+      document.getElementById('totalSpotsHint').textContent = `총 ${SPOTS.length}곳 등록됨 (현재 ${filtered.length}곳 표시)`;
+    }
+
+    function renderSpotList(filtered) {
+      const container = document.getElementById('spotList');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-amber-300 p-8 text-center space-y-2">
+            <p class="text-sm font-bold text-gray-800">선택한 반경/조건에 맞는 장소가 없어요</p>
+            <p class="text-xs text-gray-500">막탄 데이트립·액티비티 등은 반경 3km 밖일 수 있습니다. <strong>전체 거리 보기</strong>를 눌러보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((s, idx) => {
+          const isSel = state.selectedIds.has(s.id);
+          const color = s.isKoreanMart ? '#2563EB' : (CATEGORY_COLORS[s.category] || '#F59E0B');
+          const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.address)}`;
+          return `
+            <article class="bg-white rounded-2xl border ${
+              isSel ? 'border-amber-400 ring-2 ring-amber-200/70' : 'border-gray-100 hover:border-amber-200'
+            } shadow-sm p-3.5 transition">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-extrabold text-white shrink-0" style="background:${color}">${idx + 1}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-gray-100 text-gray-700">${s.category}</span>
+                    ${s.isKoreanMart ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">🇰🇷 한인마트</span>` : ''}
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800">${formatDist(s.distM)}</span>
+                    ${
+                      s.koreanOperated && !s.isKoreanMart
+                        ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">🇰🇷 한인운영</span>`
+                        : ''
+                    }
+                    ${
+                      s.safeVerified
+                        ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">🛡️ 안심 추천</span>`
+                        : ''
+                    }
+                    ${(s.warnings || []).map(w => `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200">⚠️ ${w}</span>`).join('')}
+                    ${(s.tags || []).includes('night') ? `<span class="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700">🌙 야간</span>` : ''}
+                    <span class="text-[11px] font-semibold text-gray-500">${s.rating}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-gray-900 leading-snug">${s.name}</h3>
+                  <p class="text-xs text-gray-600 leading-relaxed">${s.note}</p>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-700 pt-0.5 font-medium">
+                    <span>💰 ${s.price}</span>
+                    ${s.academyPrice ? `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">🏫 ${s.academyPrice}</span>` : ''}
+                    <span class="text-gray-500 font-normal">🕒 ${s.hours}</span>
+                  </div>
+                  ${(s.pros || s.cons) ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1 text-[11px]">
+                      ${s.pros ? `<div class="px-2 py-1 rounded-lg bg-emerald-50/70 text-emerald-900 border border-emerald-100"><strong>👍 장점:</strong> ${s.pros}</div>` : ''}
+                      ${s.cons ? `<div class="px-2 py-1 rounded-lg bg-amber-50/70 text-amber-900 border border-amber-100"><strong>⚠️ 단점:</strong> ${s.cons}</div>` : ''}
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="flex flex-col items-end gap-2 shrink-0">
+                  <button type="button" data-toggle-id="${s.id}" class="toggle-select-btn inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold transition ${
+                    isSel
+                      ? 'bg-amber-500 text-white shadow-sm hover:bg-amber-600'
+                      : 'bg-gray-100 text-gray-700 hover:bg-amber-100 hover:text-amber-900'
+                  }">
+                    <span>${isSel ? '✓ 담김' : '+ 담기'}</span>
+                  </button>
+                  <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-gray-400 hover:text-amber-600 underline">
+                    지도보기
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function updateSelectionCounts() {
+      const count = state.selectedIds.size;
+      document.getElementById('selectedBadgeTop').textContent = count;
+      document.getElementById('selectedCountBottom').textContent = count;
+      document.getElementById('modalSelectedCount').textContent = count;
+      document.getElementById('bottomBarTitle').textContent =
+        count > 0
+          ? `선택한 ${count}곳을 구글지도로 내보낼 준비가 됐어요`
+          : '장소를 선택해 내 구글지도를 만들어보세요';
+    }
+
+    function renderAll() {
+      const filtered = getFilteredSpots();
+      renderFilterStyles();
+      renderMap(filtered);
+      renderSpotList(filtered);
+      updateSelectionCounts();
+    }
+
+    // Modal & Export Logic
+    function getSelectedSpots() {
+      return SPOTS.filter(s => state.selectedIds.has(s.id)).map(s => ({
+        ...s,
+        distM: calcDistanceM(state.origin.lat, state.origin.lng, s.lat, s.lng)
+      })).sort((a, b) => a.distM - b.distM);
+    }
+
+    function openExportModal() {
+      const selected = getSelectedSpots();
+      document.getElementById('modalSelectedCount').textContent = selected.length;
+      const emptyNotice = document.getElementById('modalEmptyNotice');
+      const actions = document.getElementById('modalActions');
+      if (selected.length === 0) {
+        emptyNotice.classList.remove('hidden');
+        actions.classList.add('hidden');
+      } else {
+        emptyNotice.classList.add('hidden');
+        actions.classList.remove('hidden');
+        const listEl = document.getElementById('selectedSpotSummary');
+        listEl.innerHTML = selected
+          .map(s => {
+            const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' ' + s.address)}`;
+            return `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-gray-50 border border-gray-100 text-xs">
+                <div class="min-w-0">
+                  <div class="font-bold text-gray-800 truncate">${s.name}</div>
+                  <div class="text-[11px] text-gray-500">${s.category} · ${formatDist(s.distM)} · ${s.rating}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-amber-700 font-bold hover:underline">구글지도</a>
+                  <button type="button" data-remove-id="${s.id}" class="remove-modal-btn text-gray-400 hover:text-rose-600 font-bold px-1">✕</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+      const modal = document.getElementById('exportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExportModal() {
+      const modal = document.getElementById('exportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadKML() {
+      const selected = getSelectedSpots();
+      if (!selected.length) return;
+      const placemarks = selected
+        .map(s => {
+          const lines = [
+            `[${s.isKoreanMart ? '마트(한인마트)' : s.category}${s.koreanOperated ? ' · 한인운영' : ''}${s.safeVerified ? ' · 안심 추천' : ''}] ${s.rating}`,
+            `가격: ${s.price}`,
+            s.academyPrice ? `학원가 비교: ${s.academyPrice}` : null,
+            `시간: ${s.hours}`,
+            (s.warnings && s.warnings.length) ? `주의: ${s.warnings.join(', ')}` : null,
+            s.pros ? `장점: ${s.pros}` : null,
+            s.cons ? `단점: ${s.cons}` : null,
+            `메모: ${s.note}`,
+            `주소: ${s.address}`
+          ].filter(Boolean);
+          return `    <Placemark>
+      <name>${escapeXml(s.name)}</name>
+      <description>${escapeXml(lines.join('\n'))}</description>
+      <Point>
+        <coordinates>${s.lng},${s.lat},0</coordinates>
+      </Point>
+    </Placemark>`;
+        })
+        .join('\n');
+
+      const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>망고체크 세부 선택 스팟 (${selected.length}곳)</name>
+    <description>기준 위치: ${escapeXml(state.origin.name)}</description>
+${placemarks}
+  </Document>
+</kml>`;
+      triggerDownload('mangocheck_cebu_spots.kml', kml, 'application/vnd.google-earth.kml+xml;charset=utf-8');
+      showToast('KML 파일 다운로드 완료! Google My Maps에서 가져오기를 눌러주세요.');
+    }
+
+    function downloadCSV() {
+      const selected = getSelectedSpots();
+      if (!selected.length) return;
+      const header = ['Name', 'Category', 'KoreanOperated', 'SafeVerified', 'Rating', 'Latitude', 'Longitude', 'Address', 'Price', 'AcademyPrice', 'Hours', 'Pros', 'Cons', 'Note'];
+      const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = selected.map(s =>
+        [s.name, s.category, s.koreanOperated ? 'Y' : 'N', s.safeVerified ? 'Y' : 'N', s.rating, s.lat, s.lng, s.address, s.price, s.academyPrice || '', s.hours, s.pros || '', s.cons || '', s.note]
+          .map(esc)
+          .join(',')
+      );
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      triggerDownload('mangocheck_cebu_spots.csv', csv, 'text/csv;charset=utf-8');
+      showToast('CSV 파일 다운로드 완료!');
+    }
+
+    function openMultiRoute() {
+      const selected = getSelectedSpots().slice(0, 10);
+      if (!selected.length) return;
+      const originStr = `${state.origin.lat},${state.origin.lng}`;
+      const dest = selected[selected.length - 1];
+      const destStr = `${dest.lat},${dest.lng}`;
+      const waypoints = selected
+        .slice(0, -1)
+        .map(s => `${s.lat},${s.lng}`)
+        .join('|');
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originStr)}&destination=${encodeURIComponent(destStr)}&travelmode=driving`;
+      if (waypoints) url += `&waypoints=${encodeURIComponent(waypoints)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast(`구글지도에 ${selected.length}곳 경로를 열었습니다.`);
+    }
+
+    function copySelectedText() {
+      const selected = getSelectedSpots();
+      if (!selected.length) return;
+      const warnTag = s => (s.warnings && s.warnings.length) ? `\n   ⚠️ 체크: ${s.warnings.join(', ')}` : '';
+      const text =
+        `🥭 [우리 가족 세부 코스 · ${selected.length}곳]\n` +
+        `📍 기준: ${state.origin.name}\n` +
+        `━━━━━━━━━━━━━━\n` +
+        selected
+          .map(
+            (s, i) =>
+              `${i + 1}. ${s.name} (${s.isKoreanMart ? '한인마트' : s.category} · ${formatDist(s.distM)})\n   💰 ${s.price}${s.academyPrice ? ` / 학원가 ${s.academyPrice}` : ''}${warnTag(s)}\n   🗺️ https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name + ' Cebu')}`
+          )
+          .join('\n\n') +
+        `\n━━━━━━━━━━━━━━\n💡 팁: KML 파일을 Google My Maps에 올리면 구글지도 앱에 핀이 한 번에 떠요!`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast('선택한 장소 목록을 클립보드에 복사했어요!'),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('선택한 장소 목록을 클립보드에 복사했어요!');
+      } catch (e) {
+        showToast('복사에 실패했습니다. KML/CSV 다운로드를 이용해 주세요.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event Listeners
+    document.getElementById('originSelect').addEventListener('change', e => {
+      const key = e.target.value;
+      if (ORIGINS[key]) {
+        state.originKey = key;
+        state.origin = { ...ORIGINS[key] };
+        renderAll();
+      }
+    });
+
+    document.getElementById('gpsBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showToast('이 브라우저에서는 위치 조회를 지원하지 않아 숙소 기준으로 유지합니다.');
+        return;
+      }
+      showToast('현재 위치를 확인하는 중...');
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          state.originKey = 'gps';
+          state.origin = { name: '내 현재 GPS 위치', lat: pos.coords.latitude, lng: pos.coords.longitude };
+          renderAll();
+          showToast('현재 위치 기준으로 거리를 다시 계산했습니다!');
+        },
+        () => {
+          showToast('위치 권한이 차단되어 앨리시아 아파트텔 기준으로 표시합니다.');
+        },
+        { timeout: 6000 }
+      );
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('distanceFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.dist-btn');
+      if (!btn) return;
+      state.maxDist = btn.dataset.dist === 'all' ? 'all' : Number(btn.dataset.dist);
+      renderAll();
+    });
+
+    document.getElementById('showAllDistBtn').addEventListener('click', () => {
+      state.maxDist = 'all';
+      renderAll();
+      showToast('전체 거리 기준으로 모든 스팟을 표시합니다.');
+    });
+
+    document.getElementById('categoryFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      if (state.category !== '마트') state.onlyKoreanMart = false;
+      if (!new Set(['전체', '마사지', '맛집', '배달맛집', '마트', '액티비티']).has(state.category)) {
+        state.onlyKoreanOperated = false;
+      }
+      // Auto-expand distance to 'all' when selecting categories whose spots are mostly outside 3km
+      if ((state.category === '데이트립' || state.category === '액티비티') && state.maxDist !== 'all' && state.maxDist <= 3000) {
+        state.maxDist = 'all';
+        showToast(`${state.category} 스팟을 모두 볼 수 있도록 전체 거리로 전환했어요.`);
+      }
+      renderAll();
+    });
+
+    document.getElementById('koreanMartCheckbox').addEventListener('change', e => {
+      state.onlyKoreanMart = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById('koreanOpToggleBtn').addEventListener('click', () => {
+      state.onlyKoreanOperated = !state.onlyKoreanOperated;
+      renderAll();
+    });
+
+    document.getElementById('presetButtons').addEventListener('click', e => {
+      const btn = e.target.closest('.preset-btn');
+      if (!btn) return;
+      const preset = PRESETS[btn.dataset.preset];
+      if (!preset) return;
+      state.selectedIds = new Set(preset.ids);
+      state.category = '전체';
+      state.maxDist = preset.maxDist;
+      state.onlyKoreanMart = false;
+      state.onlyKoreanOperated = false;
+      state.onlySafeVerified = false;
+      state.onlyIndoor = false;
+      state.onlyNight = false;
+      persistSelection();
+      renderAll();
+      showToast(`✨ '${preset.label}' ${preset.ids.length}곳을 담았습니다!`);
+    });
+
+    document.getElementById('indoorToggleBtn').addEventListener('click', () => {
+      state.onlyIndoor = !state.onlyIndoor;
+      renderAll();
+    });
+
+    document.getElementById('nightToggleBtn').addEventListener('click', () => {
+      state.onlyNight = !state.onlyNight;
+      renderAll();
+    });
+
+    document.getElementById('safeToggleBtn').addEventListener('click', () => {
+      state.onlySafeVerified = !state.onlySafeVerified;
+      renderAll();
+    });
+
+    document.getElementById('spotList').addEventListener('click', e => {
+      const btn = e.target.closest('.toggle-select-btn');
+      if (!btn) return;
+      const id = btn.dataset.toggleId;
+      if (state.selectedIds.has(id)) {
+        state.selectedIds.delete(id);
+      } else {
+        state.selectedIds.add(id);
+      }
+      persistSelection();
+      renderAll();
+    });
+
+    document.getElementById('selectAllFilteredBtn').addEventListener('click', () => {
+      const filtered = getFilteredSpots();
+      filtered.forEach(s => state.selectedIds.add(s.id));
+      persistSelection();
+      renderAll();
+      showToast(`현재 필터 결과 ${filtered.length}곳을 모두 담았습니다.`);
+    });
+
+    document.getElementById('clearSelectionBtn').addEventListener('click', () => {
+      state.selectedIds.clear();
+      persistSelection();
+      renderAll();
+      showToast('선택 목록을 초기화했습니다.');
+    });
+
+    document.getElementById('openExportBtnTop').addEventListener('click', openExportModal);
+    document.getElementById('openExportBtnBottom').addEventListener('click', openExportModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeExportModal);
+    document.getElementById('exportModal').addEventListener('click', e => {
+      if (e.target.id === 'exportModal') closeExportModal();
+    });
+
+    document.getElementById('selectedSpotSummary').addEventListener('click', e => {
+      const btn = e.target.closest('.remove-modal-btn');
+      if (!btn) return;
+      state.selectedIds.delete(btn.dataset.removeId);
+      persistSelection();
+      renderAll();
+      openExportModal();
+    });
+
+    document.getElementById('downloadKmlBtn').addEventListener('click', downloadKML);
+    document.getElementById('downloadCsvBtn').addEventListener('click', downloadCSV);
+    document.getElementById('openRouteBtn').addEventListener('click', openMultiRoute);
+    document.getElementById('copyListBtn').addEventListener('click', copySelectedText);
+
+    // Init (GitHub Pages JSON + HTML structure)
+    async function initApp() {
+      if (window.lucide) lucide.createIcons();
+      try {
+        const res = await fetch('./data/spots.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        ORIGINS = data.origins || {};
+        CATEGORY_COLORS = data.categoryColors || {};
+        PRESETS = data.presets || {};
+        SPOTS = data.spots || [];
+        if (ORIGINS[state.originKey]) {
+          state.origin = { ...ORIGINS[state.originKey] };
+        }
+        renderAll();
+      } catch (err) {
+        console.error('spots.json load error:', err);
+        document.getElementById('spotList').innerHTML = `
+          <div class="bg-white rounded-2xl border border-rose-200 p-6 text-center space-y-2">
+            <p class="text-sm font-bold text-rose-700">장소 데이터(data/spots.json)를 불러오지 못했어요.</p>
+            <p class="text-xs text-gray-500">GitHub Pages 경로(<code>cebu-map/data/spots.json</code>)에 파일이 올라가 있는지 확인해 주세요.</p>
+          </div>
+        `;
+      }
+    }
+    initApp();
+  </script>
+</body>
+</html>
