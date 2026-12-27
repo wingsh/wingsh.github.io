@@ -48,6 +48,12 @@
       border-color: #111827;
       box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.3);
     }
+    /* Chips keep one line and scroll sideways instead of squeezing: the
+       distance row's '전체' used to wrap to two characters on narrow phones. */
+    .dist-btn, .cat-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
