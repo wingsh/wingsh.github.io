@@ -1,0 +1,1017 @@
+{
+  "updatedAt": "2026-12-27",
+  "exchangeRate": {
+    "phpToKrw": 20.8092
+  },
+  "origins": {
+    "alicia": {
+      "name": "앨리시아 아파트텔 (바닐라드)",
+      "lat": 10.3416023,
+      "lng": 123.9116621
+    },
+    "itpark": {
+      "name": "세부 IT Park",
+      "lat": 10.3293875,
+      "lng": 123.9069196
+    },
+    "ayala": {
+      "name": "아얄라센터 세부",
+      "lat": 10.3173629,
+      "lng": 123.9052392
+    }
+  },
+  "categoryColors": {
+    "액티비티": "#F43F5E",
+    "데이트립": "#0EA5E9",
+    "맛집": "#F97316",
+    "배달맛집": "#EF4444",
+    "마사지": "#10B981",
+    "카페": "#D97706",
+    "쇼핑몰": "#6366F1",
+    "마트": "#475569"
+  },
+  "presets": {
+    "walk5": {
+      "label": "도보 5분 생활권",
+      "maxDist": 500,
+      "ids": [
+        "healing-soo",
+        "cheongdam",
+        "dimsum-break-btc",
+        "btc-mall",
+        "gaisano-country",
+        "pearl-korean-mart"
+      ]
+    },
+    "rainy": {
+      "label": "비 오는 날 실내 코스",
+      "maxDist": "all",
+      "ids": [
+        "sm-seaside",
+        "cebu-ocean-park",
+        "sm-jmall",
+        "jmall-fantasy",
+        "jtl-massage",
+        "ayala-center"
+      ]
+    },
+    "departure": {
+      "label": "귀국날 마지막 코스",
+      "maxDist": "all",
+      "ids": [
+        "ayala-center",
+        "house-of-lechon-main",
+        "tree-shade",
+        "assi-mart"
+      ]
+    },
+    "value-act": {
+      "label": "학원가 대비 가성비 액티비티",
+      "maxDist": "all",
+      "ids": [
+        "waterworld-cebu",
+        "kartzone",
+        "westown-lagoon",
+        "tops-lookout",
+        "cebu-ocean-park"
+      ]
+    }
+  },
+  "spots": [
+    {
+      "id": "healing-soo",
+      "name": "Cebu Healing Soo Spa (힐링 수 스파)",
+      "category": "마사지",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "구글 4.9★ · 숙소 바로 앞",
+      "lat": 10.3409196,
+      "lng": 123.9127582,
+      "address": "Banilad Town Center, Gov. M. Cuenco Ave, Cebu City",
+      "rating": "4.9★ (964)",
+      "hours": "매일 11:00–23:00",
+      "price": "현장 문의",
+      "pros": "숙소 도보 2분, 최상위 평점·청결",
+      "cons": "인기 시간대 사전 예약 권장",
+      "tags": [
+        "indoor",
+        "night"
+      ],
+      "warnings": [
+        "예약 권장"
+      ],
+      "note": "앨리시아 아파트텔 바로 앞 바닐라드 타운센터 내 위치. 가족 단위 안심 방문 가능."
+    },
+    {
+      "id": "healing-ma",
+      "name": "힐링 M&A 스파 (Healing M & A Spa)",
+      "category": "마사지",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "구글 4.8★ · 500m 이내",
+      "lat": 10.3448357,
+      "lng": 123.9089572,
+      "address": "G/F Paseo Saturnino, Banilad, Cebu City",
+      "rating": "4.8★ (248)",
+      "hours": "월~토 09:30–23:00 / 일 10:00–23:00",
+      "price": "스웨디시 · 아로마 (현장 문의)",
+      "pros": "조용한 고급 주거지 상권, 높은 평점",
+      "cons": "저녁 피크타임 대기 발생 가능",
+      "tags": [
+        "indoor",
+        "night"
+      ],
+      "warnings": [],
+      "note": "숙소 500m 이내 스트리트스케이프 권역의 고평점 마사지 샵."
+    },
+    {
+      "id": "tree-shade",
+      "name": "트리쉐이드 스파 (Tree Shade Spa)",
+      "category": "마사지",
+      "koreanOperated": true,
+      "safeVerified": true,
+      "badge": "한인운영 · 24시간 · 짐보관",
+      "lat": 10.3279744,
+      "lng": 123.9035456,
+      "address": "Salinas Dr, Lahug, Cebu City (IT Park 인근)",
+      "rating": "한인 인기 24시",
+      "hours": "24시간 연중무휴",
+      "price": "기본 60분 ₱600~700 (약 12,500~14,600원)",
+      "pros": "한국인 운영 소통 편함, 짐보관·야간 휴식",
+      "cons": "카드 결제 시 수수료 10% 추가",
+      "tags": [
+        "indoor",
+        "night"
+      ],
+      "warnings": [
+        "카드 +10%"
+      ],
+      "note": "귀국 전 마사지+휴식 코스로 가장 많이 찾는 세부 대표 한인 스파."
+    },
+    {
+      "id": "jtl-massage",
+      "name": "JTL 마사지 & 스파 (SM J몰 토요코인 7층)",
+      "category": "마사지",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "일본계 호텔 내 · 4.5★",
+      "lat": 10.3355486,
+      "lng": 123.9338912,
+      "address": "7F Toyoko Inn, SM City J Mall, A.S. Fortuna St, Mandaue",
+      "rating": "4.5★ (68)",
+      "hours": "매일 10:00–02:00",
+      "price": "약 ₱500대 (약 10,400원~)",
+      "pros": "호텔 내부로 안전·위생 우수, 실력 균일",
+      "cons": "시내 중심가 대비 다소 이동 필요",
+      "tags": [
+        "indoor",
+        "night"
+      ],
+      "warnings": [],
+      "note": "SM J몰 쇼핑·식사 후 함께 묶어 방문하기 좋은 깔끔한 가성비 스파."
+    },
+    {
+      "id": "drip-and-draft",
+      "name": "드립 앤 드래프트 (Drip & Draft)",
+      "category": "카페",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "쾌적한 브런치 카페",
+      "lat": 10.3448835,
+      "lng": 123.9092703,
+      "address": "Streetscape Mall, Paseo Saturnino, Banilad, Cebu City",
+      "rating": "4.4★ (234)",
+      "hours": "07:00–24:00 (금·토 ~02:00)",
+      "price": "커피 · 브런치",
+      "pros": "마리아 루이사 입구라 쾌적·치안 우수",
+      "cons": "일반 로컬 카페 대비 가격대 있음",
+      "tags": [
+        "indoor",
+        "night"
+      ],
+      "warnings": [],
+      "note": "스트리트스케이프 몰 내 인기 브런치 카페. 낮에는 커피, 밤에는 수제맥주도 가능."
+    },
+    {
+      "id": "cheongdam",
+      "name": "청담 (CHEONGDAM 한식당)",
+      "category": "맛집",
+      "koreanOperated": true,
+      "safeVerified": true,
+      "badge": "한인운영 · 도보 2분",
+      "lat": 10.3409196,
+      "lng": 123.9127582,
+      "address": "Banilad Town Center, Gov. M. Cuenco Ave, Cebu City",
+      "rating": "4.6★ (258)",
+      "hours": "매일 11:30–22:00",
+      "price": "한식 정식 · 구이",
+      "pros": "숙소 바로 앞, 정통 한식 퀄리티",
+      "cons": "현지식 대비 단가 높음",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "아이와 한식이 그리울 때 멀리 나가지 않고 안심 방문 가능."
+    },
+    {
+      "id": "dimsum-break-btc",
+      "name": "딤섬 브레이크 (Dimsum Break · BTC)",
+      "category": "맛집",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "가성비 현지 체인",
+      "lat": 10.3409196,
+      "lng": 123.9127582,
+      "address": "G/F North Arcade, Banilad Town Centre, Cebu City",
+      "rating": "4.2★",
+      "hours": "10:00–20:00",
+      "price": "가성비 딤섬 · 스팀라이스",
+      "pros": "저렴한 가격, 아이도 잘 먹는 메뉴",
+      "cons": "점심시간 붐빌 수 있음",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "부담 없는 가격에 딤섬과 덮밥을 즐길 수 있는 세부 대표 캐주얼 체인."
+    },
+    {
+      "id": "house-of-lechon-banilad",
+      "name": "하우스 오브 레촌 (바닐라드점)",
+      "category": "맛집",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "1km 이내 레촌",
+      "lat": 10.3332792,
+      "lng": 123.910667,
+      "address": "Dona Carmen Bldg, Gov. M. Cuenco Ave, Cebu City",
+      "rating": "4.0★ (78)",
+      "hours": "매일 10:00–19:00",
+      "price": "인당 ₱400~600 (약 8,300~12,500원)",
+      "pros": "숙소 근처에서 간편히 레촌 식사",
+      "cons": "본점(19시 마감보다 늦음) 대비 규모 작음",
+      "tags": [],
+      "warnings": [],
+      "note": "멀리 가지 않고 바닐라드 대로변에서 바삭한 레촌을 즐길 수 있는 지점."
+    },
+    {
+      "id": "house-of-lechon-main",
+      "name": "하우스 오브 레촌 본점 (Acacia St)",
+      "category": "맛집",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "미쉐린 가이드 · 4.6★",
+      "lat": 10.3177386,
+      "lng": 123.9017215,
+      "address": "Acacia St, Cebu City",
+      "rating": "4.6★ (10,410)",
+      "hours": "매일 10:00–21:00",
+      "price": "인당 ₱400~600 (약 8,300~12,500원)",
+      "pros": "미쉐린 등재 대표 맛집, 쾌적한 실내",
+      "cons": "인기 부위(스파이시 등) 저녁 전 품절 가능",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "바삭한 껍질 레촌과 할로할로 조합 추천. 점심~이른 저녁 방문이 가장 좋음."
+    },
+    {
+      "id": "sugbo-mercado",
+      "name": "수그보 메르카도 (Sugbo Mercado · IT Park)",
+      "category": "맛집",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "세부 대표 야시장",
+      "lat": 10.3322208,
+      "lng": 123.9056224,
+      "address": "Cebu IT Park, Jose Maria del Mar Ave, Cebu City",
+      "rating": "4.4★ (7,315)",
+      "hours": "매일 16:00–24:00",
+      "price": "메뉴당 약 ₱200 (약 4,200원)",
+      "pros": "치안 좋은 IT Park 야시장, 다양한 먹거리",
+      "cons": "야외라 덥고 비 올 때 자리 부족",
+      "tags": [
+        "night"
+      ],
+      "warnings": [],
+      "note": "망고주스·꼬치·현지식을 한자리에서(망고주스는 덜 달게 요청 추천)."
+    },
+    {
+      "id": "gerrys-itpark",
+      "name": "게리스 그릴 · 아얄라 센트럴블록",
+      "category": "맛집",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "구글 4.8★ · 리뷰 1.2만+",
+      "lat": 10.3293875,
+      "lng": 123.9069196,
+      "address": "2F Ayala Malls Central Bloc, Cebu IT Park",
+      "rating": "4.8★ (12,109)",
+      "hours": "10:00–21:00 (금~일 ~22:00)",
+      "price": "필리핀 요리 체인",
+      "pros": "한국인 가족 입맛 최적화, 실내 쾌적",
+      "cons": "주말 저녁 웨이팅 발생",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "오징어 구이·시시그·갈릭라이스가 대표 인기 메뉴."
+    },
+    {
+      "id": "pungryujeong-banilad",
+      "name": "풍류정 바닐라드 (Pungryujeong)",
+      "category": "배달맛집",
+      "koreanOperated": true,
+      "safeVerified": false,
+      "badge": "GrabFood 인기 · 숙소 500m",
+      "lat": 10.3448835,
+      "lng": 123.9092703,
+      "address": "Paseo Saturnino, Banilad, Cebu City",
+      "rating": "한식 배달 인기",
+      "hours": "배달앱 운영시간 확인",
+      "price": "치킨 · 김치볶음밥 · 떡볶이",
+      "pros": "숙소 초근접, 빠른 배달·아이 입맛 호불호 없음",
+      "cons": "배달 피크타임(저녁) 지연 가능",
+      "tags": [],
+      "warnings": [],
+      "note": "허니치킨·김치볶음밥·떡볶이 등 가족 간식/야식으로 인기 있는 바닐라드 한식당."
+    },
+    {
+      "id": "dain-korean",
+      "name": "다인 한식당 (Da-In Korean Restaurant)",
+      "category": "배달맛집",
+      "koreanOperated": true,
+      "safeVerified": true,
+      "badge": "구글 4.7★ · 배달/방문",
+      "lat": 10.3292559,
+      "lng": 123.9012,
+      "address": "42 Salinas Dr, Lahug, Cebu City",
+      "rating": "4.7★ (811)",
+      "hours": "12:00–21:00",
+      "price": "한식 식사류 · 찌개",
+      "pros": "높은 평점과 안정적인 한식 맛",
+      "cons": "마감(21시)이 야식으론 다소 이름",
+      "tags": [],
+      "warnings": [],
+      "note": "살리나스 드라이브 위치. 깔끔한 한식 배달/포장 원할 때 추천."
+    },
+    {
+      "id": "somac-korean",
+      "name": "소맥 한식당 (Somac Korean)",
+      "category": "배달맛집",
+      "koreanOperated": true,
+      "safeVerified": false,
+      "badge": "새벽 4시까지 야식 배달",
+      "lat": 10.3246918,
+      "lng": 123.9080588,
+      "address": "Pope John Paul II Ave, Cebu City",
+      "rating": "4.4★ (931)",
+      "hours": "09:00–04:00",
+      "price": "분식 · 탕 · 고기 · 안주",
+      "pros": "늦은 밤/새벽까지 배달 가능",
+      "cons": "심야엔 배달비 변동 가능",
+      "tags": [
+        "night"
+      ],
+      "warnings": [],
+      "note": "늦은 저녁 아이 재운 뒤 야식이나 이른 아침 한식 주문에 유용."
+    },
+    {
+      "id": "masarap-kimbop",
+      "name": "마사랍 김밥 (Masarap Kimbop)",
+      "category": "배달맛집",
+      "koreanOperated": true,
+      "safeVerified": false,
+      "badge": "김밥 · 분식 · 도보권",
+      "lat": 10.3394189,
+      "lng": 123.910812,
+      "address": "Gaisano Country Mall, Banilad Rd, Cebu City",
+      "rating": "한식 분식 인기",
+      "hours": "몰 운영시간",
+      "price": "김밥 · 떡볶이 등 분식류",
+      "pros": "숙소 인근이라 빠른 포장·배달 가능",
+      "cons": "메뉴가 분식 위주로 단순함",
+      "tags": [],
+      "warnings": [],
+      "note": "가이사노 컨트리몰 내 위치. 간편하게 김밥 포장하거나 액티비티 도시락용으로 좋음."
+    },
+    {
+      "id": "chosun-chicken",
+      "name": "조선 치킨 (Chosun Chicken)",
+      "category": "배달맛집",
+      "koreanOperated": true,
+      "safeVerified": false,
+      "badge": "한국식 치킨 배달",
+      "lat": 10.339,
+      "lng": 123.9112,
+      "address": "Banilad Rd, Cebu City",
+      "rating": "한인 치킨 인기",
+      "hours": "배달앱 운영시간 확인",
+      "price": "후라이드 · 양념 · 간장치킨",
+      "pros": "바닐라드 권역 빠른 배달, 익숙한 치킨 맛",
+      "cons": "정확한 영업·품절은 그랩푸드 확인 필요",
+      "tags": [],
+      "warnings": [],
+      "note": "숙소에서 한국식 치킨이 생각날 때 그랩푸드/푸드판다로 간편 주문."
+    },
+    {
+      "id": "waterworld-cebu",
+      "name": "워터월드 세부 (WaterWorld Cebu)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "대형 워터파크 · 학원가 대비 78%↓",
+      "lat": 10.3302073,
+      "lng": 123.9632321,
+      "address": "8XJ7+37Q, Unnamed Road, Mandaue, Cebu",
+      "rating": "3.9★ (945)",
+      "hours": "금~일 등 지정일 운영 (방문 전 확인 필수)",
+      "price": "온라인 약 ₱400 (약 8,300원)",
+      "academyPrice": "학원가 ₱1,800 (약 37,500원)",
+      "pros": "대형 슬라이드 10종·파도풀·유수풀·키즈존 완비",
+      "cons": "평일 휴장 잦음, 2025~26년 최신 정보 적음, 면·청바지 금지",
+      "tags": [],
+      "warnings": [
+        "지정일 운영"
+      ],
+      "note": "온라인 예매 시 직접 방문이 압도적으로 저렴. 출발 전 당일 오픈 여부 확인 필수."
+    },
+    {
+      "id": "mactan-hopping",
+      "name": "막탄 호핑투어 (조인/단독)",
+      "category": "액티비티",
+      "koreanOperated": true,
+      "safeVerified": false,
+      "badge": "세부 대표 바다 체험",
+      "lat": 10.2875282,
+      "lng": 124.0003102,
+      "address": "Maribago / Mactan Island Port, Lapu-Lapu City",
+      "rating": "4.4~5.0★",
+      "hours": "오전 출발 (반일~종일)",
+      "price": "조인 ₱1,500~2,500 (약 31,200~52,000원)",
+      "academyPrice": "학원가 ₱3,800 / 만 9세↓ ₱3,000 (보호자 유일 동반)",
+      "pros": "산호초·열대어 스노클링 등 세부 대표 바다 경험",
+      "cons": "방카 배 소음·파도(멀미약 권장), 간조 시 수심 얕음",
+      "tags": [],
+      "warnings": [
+        "멀미약 권장"
+      ],
+      "note": "아이·부모 함께라면 한인업체 단독/조인 비교 추천. 학원 프로그램 중 유일하게 보호자 동반 가능."
+    },
+    {
+      "id": "cebu-fun-park",
+      "name": "세부 펀파크 (Cebu Fun Park · SRP)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "야간 놀이공원 · 평점 주의",
+      "lat": 10.2818731,
+      "lng": 123.879802,
+      "address": "SRP / near SM Seaside, Cebu City",
+      "rating": "3.4★ (154)",
+      "hours": "15:00–22:00",
+      "price": "평일 ₱450 / 주말 ₱550 (약 11,400원, 기계식 1회 +₱100)",
+      "academyPrice": "학원가 ₱1,500 (약 31,200원)",
+      "pros": "시원한 야간 시간대 운영",
+      "cons": "평점 최하위, 대형 롤러코스터 없음, 미운행·정전 후기",
+      "tags": [
+        "night"
+      ],
+      "warnings": [
+        "평점 주의"
+      ],
+      "note": "기대치를 낮추고 SM 씨사이드 방문 겸 가볍게 둘러보는 용도로만 추천."
+    },
+    {
+      "id": "westown-lagoon",
+      "name": "세부 웨스트라군 (Cebu Westown Lagoon)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "시내권 수영장 · 직접 방문 유리",
+      "lat": 10.32019,
+      "lng": 123.9293,
+      "address": "Mantawi Drive, Subangdaku, Mandaue, Cebu",
+      "rating": "4.2★ (2,002)",
+      "hours": "매일 08:00–23:00",
+      "price": "성인 ₱250~300 / 4ft 미만 ₱150~200 (코티지 주말 ₱1,200)",
+      "academyPrice": "학원가 ₱1,500 (약 31,200원)",
+      "pros": "시내권 뛰어난 접근성, 드래곤 풀·키즈 슬라이드",
+      "cons": "지정 흡연 구역 없음, 화장실 어둡고 낡음, 주말 혼잡",
+      "tags": [
+        "night"
+      ],
+      "warnings": [
+        "주말 혼잡"
+      ],
+      "note": "숙소에서 가까워 그랩 타고 가볍게 물놀이하기 좋음. 단, 주말엔 일찍 도착 권장."
+    },
+    {
+      "id": "kartzone",
+      "name": "카트존 세부 (Kartzone Cebu)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "직접 방문 반값 이하",
+      "lat": 10.3247149,
+      "lng": 123.9185205,
+      "address": "F. Cabahug St, Mabolo, Cebu City",
+      "rating": "4.2★ (488)",
+      "hours": "매일 11:00–18:00",
+      "price": "8랩 싱글 ₱475 / 트윈 ₱500 (+바라클라바 ₱25)",
+      "academyPrice": "학원가 ₱1,800 (약 37,500원)",
+      "pros": "안전 브리핑 꼼꼼, 아이 동반 2인승 가능",
+      "cons": "노후 트랙·카트, 8랩은 금방 끝남, 주말 행사 휴장 가능",
+      "tags": [],
+      "warnings": [
+        "휴장 확인"
+      ],
+      "note": "아얄라·SM 시티 동선과 묶어 가기 좋음. 방문 전 SNS에서 대회 휴장 확인 추천."
+    },
+    {
+      "id": "papakits",
+      "name": "파파키즈 (Papa Kit's Marina · Liloan)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "대자연 짚라인 · 숙소서 최장거리",
+      "lat": 10.3945411,
+      "lng": 123.996534,
+      "address": "Silot Bay, Liloan, Cebu",
+      "rating": "4.1★ (1,319)",
+      "hours": "매일 09:00–17:00",
+      "price": "입장 ₱100(식음 ₱50 크레딧) + 짚라인 ₱250 / 카약 ₱250 / 수영장 ₱150",
+      "academyPrice": "학원가 ₱2,000 (약 41,600원)",
+      "pros": "짚라인·카약·낚시 등 다양한 야외 체험",
+      "cons": "숙소에서 편도 45~60분으로 가장 멈, 키 제한 현장 확인",
+      "tags": [],
+      "warnings": [
+        "편도 45~60분"
+      ],
+      "note": "교통 체증 고려하면 주말 여유 일정으로 추천. 아이 혼자 보내면 픽업·식사 관리가 편함."
+    },
+    {
+      "id": "jmall-fantasy",
+      "name": "SM J몰 · 판타지월드 (FantasyWorld)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "비 오는 날 실내 키즈",
+      "lat": 10.3355486,
+      "lng": 123.9338912,
+      "address": "3F SM City J Mall, A.S. Fortuna St, Mandaue",
+      "rating": "실내 키즈",
+      "hours": "몰 운영시간",
+      "price": "현장 입장료 확인 필요",
+      "academyPrice": "학원가 ₱2,000 (약 41,600원)",
+      "pros": "숙소 10~15분 거리 쾌적한 실내 키즈 공간",
+      "cons": "온라인 공개 입장료 정보 없음",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [
+        "요금 현장확인"
+      ],
+      "note": "우천 시나 한낮 더위를 피해 J몰 식사·JTL 마사지와 묶어 방문하기 좋은 코스."
+    },
+    {
+      "id": "cebu-ocean-park",
+      "name": "세부 오션파크 (Cebu Ocean Park)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "구글 4.4★ · 실내 아쿠아리움",
+      "lat": 10.2818731,
+      "lng": 123.879802,
+      "address": "SM Seaside Complex, SRP, Cebu City",
+      "rating": "4.4★ (4,993)",
+      "hours": "매일 10:00–18:00",
+      "price": "온라인 평일 ₱750 / 주말 ₱900 (현장 ₱800/₱1,000, 3ft↓ 무료)",
+      "pros": "시원한 실내 관람, SM 씨사이드 바로 옆",
+      "cons": "시내 숙소에서 교통 체증 시 편도 30~40분",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "온라인 사전 예매가 현장가보다 저렴. 버드쇼 시간 미리 체크 추천."
+    },
+    {
+      "id": "tops-lookout",
+      "name": "탑스 전망대 (Tops Lookout)",
+      "category": "액티비티",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "세부 야경 · IT Park 셔틀 ₱200",
+      "lat": 10.37,
+      "lng": 123.87,
+      "address": "Cebu Tops Rd, Busay, Cebu City",
+      "rating": "4.5★ (6,111)",
+      "hours": "24시간 (상층 덱 ~02:00)",
+      "price": "입장 ₱100 (약 2,100원) / 셔틀+입장 ₱200",
+      "pros": "해발 610m 파노라마 시내 야경",
+      "cons": "현금 결제만 가능, 밤엔 서늘해 겉옷 필요",
+      "tags": [
+        "night"
+      ],
+      "warnings": [
+        "현금만 결제"
+      ],
+      "note": "IT Park에서 왕복 셔틀버스 이용 시 가성비 최고."
+    },
+    {
+      "id": "bluewater-maribago",
+      "name": "블루워터 마리바고 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "만족도 1위 · 점심뷔페 포함",
+      "lat": 10.2875282,
+      "lng": 124.0003102,
+      "address": "Buyong, Maribago, Mactan Island, Lapu-Lapu City",
+      "rating": "4.6★ (13,522)",
+      "hours": "데이유즈 09:00–17:00",
+      "price": "평일 ₱1,700~1,800 / 주말 ₱1,900~2,000 (5~11세 반값, 4세↓ 무료)",
+      "pros": "전용 비치·깔끔한 풀·점심 뷔페 포함 가성비 1위",
+      "cons": "인기 주말엔 선베드 조기 마감",
+      "tags": [],
+      "warnings": [
+        "주말 예약 권장"
+      ],
+      "note": "아이·부모 만족도 최상위 리조트 데이유즈. 주말 기준 아동 ₱1,000 / 성인 ₱2,000."
+    },
+    {
+      "id": "jpark-resort",
+      "name": "제이파크 리조트 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "대형 워터파크 · 4.4★",
+      "lat": 10.2819744,
+      "lng": 123.9949735,
+      "address": "M.L. Quezon National Highway, Maribago, Lapu-Lapu City",
+      "rating": "4.4★ (7,336)",
+      "hours": "데이유즈 (주간)",
+      "price": "₱3,500 (7~12세 ₱1,750, 6세↓ 무료, 식사 포함)",
+      "pros": "슬라이드·유수풀·키즈풀 규모 최강, 한국인 친화",
+      "cons": "데이유즈 가격대 높음, 주말 혼잡",
+      "tags": [],
+      "warnings": [],
+      "note": "물놀이 좋아하는 아이와 하루 종일 보내기 최고의 리조트 워터파크."
+    },
+    {
+      "id": "shangri-la-mactan",
+      "name": "샹그릴라 막탄 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "최고급 비치 · 4.6★",
+      "lat": 10.3081301,
+      "lng": 124.020013,
+      "address": "Punta Engaño Rd, Lapu-Lapu City, Cebu",
+      "rating": "4.6★ (12,273)",
+      "hours": "데이유즈 (주간)",
+      "price": "평일 ₱2,000 / 주말 ₱2,500 (6~12세 ₱1,000, 식사 불포함)",
+      "pros": "해양보호구역 스노클링, 최고 수준의 수질·서비스",
+      "cons": "식사가 별도라 실제 지출 상승",
+      "tags": [],
+      "warnings": [],
+      "note": "스노클링·비치 퀄리티를 최우선으로 둔다면 가장 만족스러운 5성급 리조트."
+    },
+    {
+      "id": "plantation-bay",
+      "name": "플랜테이션 베이 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "라군 카약·자전거 포함",
+      "lat": 10.261019,
+      "lng": 123.9840319,
+      "address": "Marigondon, Mactan Island, Lapu-Lapu City",
+      "rating": "4.4★ (3,575)",
+      "hours": "데이유즈 (주간)",
+      "price": "₱2,500 (0~12세 반값, 세트 런치 포함)",
+      "pros": "넓은 인공 해수 라군, 카약·자전거·양궁 등 액티비티",
+      "cons": "노후 시설 일부, 위치가 막탄 남단",
+      "tags": [],
+      "warnings": [],
+      "note": "바다 파도 걱정 없이 넓고 한적한 라군에서 수영·체험하기 좋음."
+    },
+    {
+      "id": "solea-mactan",
+      "name": "솔레아 막탄 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "수상 에어바운스 · 4.2★",
+      "lat": 10.2551056,
+      "lng": 123.9594059,
+      "address": "Victor Wahing St, Alegria, Cordova, Mactan",
+      "rating": "4.2★ (6,210)",
+      "hours": "데이유즈 (주간)",
+      "price": "₱2,588 (5~12세 ₱1,288, 크레딧 ₱1,000 포함)",
+      "pros": "수상 에어바운스(아쿠아파크) 및 인피니티풀",
+      "cons": "코르도바 지역이라 숙소에서 이동시간 긴 편",
+      "tags": [],
+      "warnings": [],
+      "note": "아이들이 좋아하는 수상 놀이터가 있어 활동적인 가족에게 적합."
+    },
+    {
+      "id": "dusit-thani-mactan",
+      "name": "두짓타니 막탄 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "깔끔한 신축급 · 4.4★",
+      "lat": 10.3303929,
+      "lng": 124.0393159,
+      "address": "Punta Engaño Rd, Mactan Island, Lapu-Lapu City",
+      "rating": "4.4★ (4,088)",
+      "hours": "데이유즈 (주간)",
+      "price": "평일 ₱2,150 / 주말 ₱2,850 (식사 포함; 노밀 ₱696~)",
+      "pros": "막탄 북단이라 비교적 깔끔하고 한적함",
+      "cons": "해변보다는 인피니티풀 중심",
+      "tags": [],
+      "warnings": [],
+      "note": "프로모션 노밀 패스(약 ₱696~) 이용 시 가성비 호캉스 느낌."
+    },
+    {
+      "id": "crimson-resort",
+      "name": "크림슨 리조트 (Day Use)",
+      "category": "데이트립",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "주말 버블파티 · 크레딧",
+      "lat": 10.2966371,
+      "lng": 124.0140605,
+      "address": "Seascapes Resort Town, Mactan Island, Lapu-Lapu City",
+      "rating": "5성급 인기",
+      "hours": "데이유즈 (주간)",
+      "price": "평일 ₱2,500 / 주말 ₱3,000 (식음 크레딧 ₱2,000~2,500)",
+      "pros": "식음 크레딧 환급 폭이 큼, 주말 폼/버블파티",
+      "cons": "인기 리조트라 사전 예약 권장",
+      "tags": [],
+      "warnings": [
+        "예약 권장"
+      ],
+      "note": "크레딧으로 식사까지 해결하면 체감 입장료가 매우 합리적인 리조트."
+    },
+    {
+      "id": "ayala-center",
+      "name": "아얄라센터 세부 (Ayala Center Cebu)",
+      "category": "쇼핑몰",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "실내 맛집·쇼핑 총집합",
+      "lat": 10.3173629,
+      "lng": 123.9052392,
+      "address": "Cebu Business Park, Cebu City",
+      "rating": "4.5★ (6,884)",
+      "hours": "매일 10:00–21:00",
+      "price": "무료입장 (망이나살 ₱146~ / 마니모고)",
+      "pros": "아바카·게리스그릴·망이나살·졸리비·환전소 완비",
+      "cons": "구조가 넓어 초행길엔 다소 헷갈림",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "세부 시내 가장 쾌적한 대표 몰. 테라스 야외 공간과 맛집 동선 최고."
+    },
+    {
+      "id": "ayala-central-bloc",
+      "name": "아얄라몰 센트럴블록 (IT Park)",
+      "category": "쇼핑몰",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "신축 깔끔 · 숙소 10분",
+      "lat": 10.3293875,
+      "lng": 123.9069196,
+      "address": "Cebu IT Park, Padriga St, Cebu City",
+      "rating": "4.5★",
+      "hours": "10:00–21:00 (금~일 ~22:00)",
+      "price": "무료입장",
+      "pros": "치안 좋은 IT Park 내 위치, 동선 컴팩트",
+      "cons": "아얄라센터 본점 대비 브랜드 규모 작음",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "수그보 메르카도·트리쉐이드 스파·게리스그릴과 함께 묶기 딱 좋은 몰."
+    },
+    {
+      "id": "sm-seaside",
+      "name": "SM 씨사이드 시티 세부",
+      "category": "쇼핑몰",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "초대형 몰 · 4.6★",
+      "lat": 10.2818731,
+      "lng": 123.879802,
+      "address": "Cebu South Coastal Rd, SRP, Cebu City",
+      "rating": "4.6★ (14,378)",
+      "hours": "매일 10:00–22:00",
+      "price": "무료입장",
+      "pros": "아이스링크·볼링장·오션파크·옥상공원 완비",
+      "cons": "바닐라드 숙소에서 다소 멀어 체증 주의",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "비 오는 날 하루 종일 보내기 좋은 세부 최대 규모 쇼핑몰."
+    },
+    {
+      "id": "sm-city-cebu",
+      "name": "SM 시티 세부 (SM City Cebu)",
+      "category": "쇼핑몰",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "리뷰 2.4만+ · 마트·푸드코트",
+      "lat": 10.3120113,
+      "lng": 123.9181856,
+      "address": "North Reclamation Area, Mabolo, Cebu City",
+      "rating": "4.4★ (24,825)",
+      "hours": "월~목 10:00–21:00 / 금~일 ~22:00",
+      "price": "무료입장",
+      "pros": "대형 슈퍼마켓·환전소·바이킹스 뷔페 완비",
+      "cons": "현지인 방문객 많아 항상 붐빔",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "아얄라센터와 함께 세부 양대 쇼핑몰. 기념품 대량 구매 시 편리."
+    },
+    {
+      "id": "sm-jmall",
+      "name": "SM 시티 J몰 (SM City J Mall)",
+      "category": "쇼핑몰",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "신축 · 숙소 10~15분",
+      "lat": 10.3355486,
+      "lng": 123.9338912,
+      "address": "A.S. Fortuna St, Mandaue, Cebu",
+      "rating": "신축 깔끔",
+      "hours": "매일 10:00–21:00",
+      "price": "무료입장",
+      "pros": "판타지월드·JTL 마사지·깔끔한 일식/카페 입점",
+      "cons": "주말 A.S. Fortuna 도로 정체 가능",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "토요코인 호텔과 연결되어 있어 가족 동선에 안전하고 편리한 신축 몰."
+    },
+    {
+      "id": "btc-mall",
+      "name": "로빈슨 슈퍼마켓 (바닐라드 타운센터 BTC)",
+      "category": "마트",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "안심 도보 2분",
+      "lat": 10.3408516,
+      "lng": 123.9129429,
+      "address": "Gov. M. Cuenco Ave, Banilad, Cebu City",
+      "rating": "4.2★ (1,888)",
+      "hours": "슈퍼 09:00–21:00 (몰 10:00–20:00)",
+      "price": "생수 · 과일 · 생필품",
+      "pros": "숙소 바로 앞, 쾌적·안전한 일상 장보기",
+      "cons": "대형 하이퍼마켓 대비 품목 수 보통",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "생수·간식·베이커리·약국 등 앨리시아 아파트텔 도보 생활권 핵심 마트."
+    },
+    {
+      "id": "gaisano-country",
+      "name": "가이사노 컨트리몰 마트 (졸리비 · 약국)",
+      "category": "마트",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "도보 3~4분 · 저렴",
+      "lat": 10.3394189,
+      "lng": 123.910812,
+      "address": "Banilad Rd, Cebu City",
+      "rating": "4.2★",
+      "hours": "10:00–20:00 (일부 매장 ~21:00)",
+      "price": "로컬 최저가 수준 생필품",
+      "pros": "가까우면서 가격이 저렴함, 졸리비 입점",
+      "cons": "매장이 다소 낡고 혼잡함",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "생필품 대량 구매나 졸리비 테이크아웃할 때 들르기 좋은 숙소 인근 마트."
+    },
+    {
+      "id": "landers-cebu",
+      "name": "랜더스 슈퍼스토어 세부 (회원제)",
+      "category": "마트",
+      "koreanOperated": false,
+      "safeVerified": true,
+      "badge": "코스트코 스타일 · 4.4★",
+      "lat": 10.3207729,
+      "lng": 123.9104333,
+      "address": "23 Minore Park, Cardinal Rosales Ave, Cebu City",
+      "rating": "4.4★ (3,803)",
+      "hours": "매일 09:00–21:00",
+      "price": "대용량 · 수입식품 (회원카드 필요)",
+      "pros": "매우 쾌적, 피자/베이커리·수입 식재료 풍부",
+      "cons": "유료 멤버십(또는 동반 입장) 필요",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [
+        "회원제 필수"
+      ],
+      "note": "장기 체류 시 소고기·우유·과일·간식을 깨끗하게 구매하기 최고."
+    },
+    {
+      "id": "snr-cebu",
+      "name": "S&R 멤버십 쇼핑 (회원제)",
+      "category": "마트",
+      "koreanOperated": false,
+      "safeVerified": false,
+      "badge": "창고형 할인마트",
+      "lat": 10.3184992,
+      "lng": 123.9305529,
+      "address": "168 Ouano Ave, Mandaue City, Cebu",
+      "rating": "회원제 인기",
+      "hours": "매일 09:00–21:00",
+      "price": "미국식 대용량 · 수입품 (회원카드 필요)",
+      "pros": "푸드코트 피자·치킨 인기, 대용량 가성비",
+      "cons": "회원제 필수, 계산 대기 줄 긴 편",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [
+        "회원제 필수"
+      ],
+      "note": "랜더스와 양대 산맥을 이루는 필리핀 대표 창고형 회원제 마트."
+    },
+    {
+      "id": "assi-mart",
+      "name": "아씨마트 (Assi Mart · F. Cabahug St)",
+      "category": "마트",
+      "isKoreanMart": true,
+      "koreanOperated": true,
+      "safeVerified": true,
+      "badge": "세부 대표 대형 한인마트",
+      "lat": 10.3209197,
+      "lng": 123.9110838,
+      "address": "3 F. Cabahug St, Kasambagan, Cebu City",
+      "rating": "한인 필수 코스",
+      "hours": "상시 영업 (지점별 확인)",
+      "price": "한국 라면 · 김치 · 냉동식품 · 반찬",
+      "pros": "품목 가장 다양, 랜더스와 매우 가까움",
+      "cons": "일부 품목 한국 대비 가격 높음",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "한인 식재료·라면·김치·아기 간식 한 번에 해결. 탈람반점도 있음."
+    },
+    {
+      "id": "pearl-korean-mart",
+      "name": "펄 정육식당 (Pearl Korean Meat Shop)",
+      "category": "마트",
+      "isKoreanMart": true,
+      "koreanOperated": true,
+      "safeVerified": true,
+      "badge": "도보권 한인 정육 · 4.1★",
+      "lat": 10.3394189,
+      "lng": 123.910812,
+      "address": "Gaisano Country Mall, Banilad Rd (A.S. Fortuna점 4.4★)",
+      "rating": "4.1★ (가이사노) / 4.4★ (A.S.Fortuna)",
+      "hours": "가이사노 10:00–22:00 / A.S.Fortuna ~24:00",
+      "price": "삼겹살 · 목살 · 반찬 · 식사",
+      "pros": "숙소 근처에서 신선한 한인 스타일 고기 구매",
+      "cons": "가이사노점은 주말 대기 가능",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "숙소에서 고기 구워 먹거나 반찬 포장할 때 가장 편리한 한인 정육점."
+    },
+    {
+      "id": "orange-mart",
+      "name": "오렌지 마트 (Orange Mart · 한인 반찬)",
+      "category": "마트",
+      "isKoreanMart": true,
+      "koreanOperated": true,
+      "safeVerified": false,
+      "badge": "한인 반찬(Mom's Hand)",
+      "lat": 10.3385,
+      "lng": 123.9285,
+      "address": "A.S. Fortuna St 권역, Mandaue, Cebu (방문 전 검색)",
+      "rating": "한인 반찬 인기",
+      "hours": "방문 전 구글지도 확인 권장",
+      "price": "한인 반찬 · 식재료",
+      "pros": "Mom's Hand 반찬 입점으로 아이 반찬 조달 편리",
+      "cons": "대형 마트 대비 규모 작음",
+      "tags": [
+        "indoor"
+      ],
+      "warnings": [],
+      "note": "한식 밑반찬과 간편 식재료가 필요할 때 A.S. Fortuna 동선에 들르기 좋음."
+    }
+  ]
+}
