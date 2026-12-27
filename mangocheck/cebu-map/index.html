@@ -54,6 +54,17 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    /* On a 375px phone the five distance chips plus the label overflowed the
+       row and clipped '전체'; tighter padding and gap keep all five in view. */
+    @media (max-width: 430px) {
+      .dist-btn {
+        padding-left: .625rem;
+        padding-right: .625rem;
+      }
+      #distanceFilters {
+        gap: .25rem;
+      }
+    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
