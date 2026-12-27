@@ -57,7 +57,9 @@
     /* On a 375px phone the five distance chips plus the label overflowed the
        row and clipped '전체'; tighter padding and gap keep all five in view. */
     @media (max-width: 430px) {
-      .dist-btn {
+      /* Doubled selector: the Tailwind utility px-3 loads after this block and
+         would otherwise win over a single-class rule. */
+      .dist-btn.dist-btn {
         padding-left: .625rem;
         padding-right: .625rem;
       }
