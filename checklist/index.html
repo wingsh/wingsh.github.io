@@ -28,6 +28,9 @@
   .bar{position:relative;flex:1;height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
   .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--gold);transition:width .18s ease}
   .count{flex:none;font-size:12px;font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums}
+  .sync{margin:-6px 2px 12px;font-size:11.5px;font-weight:700;color:var(--mut)}
+  .sync[data-tone="ok"]{color:#3F7A56}
+  .sync[data-tone="warn"]{color:#B4442F}
   .add{display:flex;gap:8px}
   .add textarea{flex:1;min-width:0;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;min-height:48px;max-height:132px;resize:none;overflow-y:auto}
   .add textarea::placeholder{color:#B9A98F}
@@ -93,7 +96,7 @@
   <header>
     <p class="kicker">CHECK LIST</p>
     <h1>체크리스트</h1>
-    <p class="lead">할 일을 적고, 필요한 건 <b>＋ 하위 항목</b>으로 쪼개세요. 하위 항목을 다 체크하면 상위 항목도 자동으로 체크됩니다. 적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
+    <p class="lead">할 일을 적고, 필요한 건 <b>＋ 하위 항목</b>으로 쪼개세요. 하위 항목을 다 체크하면 상위 항목도 자동으로 체크됩니다. 링크를 아는 사람은 같은 목록을 함께 체크할 수 있습니다.</p>
   </header>
 
   <section class="board" aria-label="체크리스트">
@@ -104,6 +107,7 @@
       <div class="bar" aria-hidden="true"><i id="bar"></i></div>
       <p class="count" id="count" aria-live="polite">0개 중 0개 완료</p>
     </div>
+    <p class="sync" id="syncState" data-tone="idle" aria-live="polite">연결 중…</p>
 
     <form id="addForm" class="add" autocomplete="off">
       <label class="sr-only" for="newItem">할 일</label>
@@ -116,6 +120,7 @@
 
     <div class="tools">
       <button id="clearDone" class="btn" type="button" disabled>완료 항목 지우기</button>
+      <button id="shareLink" class="btn" type="button">링크 공유</button>
       <button id="copyList" class="btn" type="button">목록 복사</button>
       <button id="clearAll" class="btn danger" type="button">전체 지우기</button>
     </div>
@@ -127,7 +132,7 @@
   </div>
 
   <footer class="foot">
-    <p>등록한 내용은 이 브라우저에만 남습니다. 브라우저 기록을 지우거나 시크릿 창을 닫으면 사라집니다.</p>
+    <p>등록한 내용은 이 기기 브라우저에도 저장되고, 같은 링크를 아는 사람과 실시간으로 함께 씁니다. 링크를 잃어버리면 목록을 다시 찾을 수 없으니 즐겨찾기에 저장해 두세요.</p>
     <p>문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a> · <a href="/privacy/">개인정보처리방침</a></p>
   </footer>
 </div>
@@ -138,10 +143,26 @@
 
   var KEY = "wingsh-checklist-v2";
   var OLD_KEY = "wingsh-checklist-v1";
-  var state = { v: 2, title: "", tasks: [] };
+  var CLIENT_KEY = "wingsh-checklist-client";
+  var FS_PROJECT = "wingsh-checklist";
+  var FS_KEY = "AIzaSyAEsHygVqF_mLo3voy6LRDVTWN6-aS2vgo";
+  var FS_BASE = "https://firestore.googleapis.com/v1/projects/" + FS_PROJECT + "/databases/(default)/documents/lists/";
+  var POLL_MS = 4000;
+
+  var state = { v: 3, title: "", titleTs: 0, tasks: [] };
   var lastAction = null;
   var toastTimer = 0;
   var addingSubFor = null;
+
+  var listId = "";
+  var clientId = "";
+  var rev = 0;
+  var docUpdateTime = null;
+  var syncTimer = 0;
+  var pushTimer = 0;
+  var pushing = false;
+  var pendingPush = false;
+  var syncState = "idle";
 
   var el = {
     title: document.getElementById("listTitle"),
@@ -154,6 +175,8 @@
     clearDone: document.getElementById("clearDone"),
     clearAll: document.getElementById("clearAll"),
     copy: document.getElementById("copyList"),
+    share: document.getElementById("shareLink"),
+    sync: document.getElementById("syncState"),
     toast: document.getElementById("toast"),
     toastMsg: document.getElementById("toastMsg"),
     undo: document.getElementById("undoBtn")
@@ -164,13 +187,31 @@
     return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
 
+  function randomId(len) {
+    var chars = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var out = "";
+    var buf = new Uint8Array(len);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+    else for (var i = 0; i < len; i++) buf[i] = Math.floor(Math.random() * 256);
+    for (var j = 0; j < len; j++) out += chars[buf[j] % chars.length];
+    return out;
+  }
+
   function clean(text) {
     return String(text).replace(/\s+/g, " ").trim();
   }
 
+  function now() { return Date.now(); }
+
   function normalizeSub(raw) {
     if (!raw || typeof raw.text !== "string" || !raw.text.trim()) return null;
-    return { id: typeof raw.id === "string" ? raw.id : uid(), text: raw.text, done: !!raw.done };
+    return {
+      id: typeof raw.id === "string" ? raw.id : uid(),
+      text: raw.text,
+      done: !!raw.done,
+      ts: typeof raw.ts === "number" ? raw.ts : 0,
+      del: !!raw.del
+    };
   }
 
   function normalizeTask(raw) {
@@ -179,11 +220,17 @@
       id: typeof raw.id === "string" ? raw.id : uid(),
       text: raw.text,
       done: !!raw.done,
+      ts: typeof raw.ts === "number" ? raw.ts : 0,
+      del: !!raw.del,
       subs: []
     };
     if (Array.isArray(raw.subs)) task.subs = raw.subs.map(normalizeSub).filter(Boolean);
-    if (task.subs.length) task.done = task.subs.every(function (s) { return s.done; });
+    if (!task.del && task.subs.filter(function (s) { return !s.del; }).length) syncTask(task);
     return task;
+  }
+
+  function liveSubs(task) {
+    return task.subs.filter(function (s) { return !s.del; });
   }
 
   function load() {
@@ -199,14 +246,16 @@
       var data = JSON.parse(raw);
       if (!data || typeof data !== "object") return;
       state.title = typeof data.title === "string" ? data.title : "";
+      state.titleTs = typeof data.titleTs === "number" ? data.titleTs : 0;
       var list = legacy ? data.items : data.tasks;
       state.tasks = (Array.isArray(list) ? list : []).map(normalizeTask).filter(Boolean);
+      if (legacy) state.tasks.forEach(function (t) { t.ts = t.ts || now(); });
     } catch (e) { /* corrupted storage: start empty */ }
   }
 
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ v: 2, title: state.title, tasks: state.tasks }));
+      localStorage.setItem(KEY, JSON.stringify({ v: 3, title: state.title, titleTs: state.titleTs, tasks: state.tasks }));
     } catch (e) {
       showToast("저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.", null);
     }
@@ -215,8 +264,10 @@
   function stats() {
     var total = 0, done = 0;
     state.tasks.forEach(function (task) {
-      if (task.subs.length) {
-        task.subs.forEach(function (s) { total++; if (s.done) done++; });
+      if (task.del) return;
+      var subs = liveSubs(task);
+      if (subs.length) {
+        subs.forEach(function (s) { total++; if (s.done) done++; });
       } else {
         total++; if (task.done) done++;
       }
@@ -225,8 +276,13 @@
   }
 
   function syncTask(task) {
-    if (!task.subs.length) return;
-    task.done = task.subs.every(function (s) { return s.done; });
+    var subs = liveSubs(task);
+    if (!subs.length) return;
+    var all = subs.every(function (s) { return s.done; });
+    if (task.done !== all) {
+      task.done = all;
+      task.ts = Math.max(task.ts || 0, now());
+    }
   }
 
   var checkSvg = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="#302000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -237,7 +293,13 @@
     el.count.textContent = s.total + "개 중 " + s.done + "개 완료";
     el.bar.style.width = (s.total ? Math.round((s.done / s.total) * 100) : 0) + "%";
     el.clearDone.disabled = s.done === 0;
-    el.empty.hidden = state.tasks.length > 0;
+    el.empty.hidden = state.tasks.some(function (t) { return !t.del; });
+  }
+
+  function setSync(text, tone) {
+    if (!el.sync) return;
+    el.sync.textContent = text;
+    el.sync.setAttribute("data-tone", tone || "");
   }
 
   function makeRow(node, entry, options) {
@@ -291,8 +353,9 @@
   function paintTask(taskLi, task) {
     if (!taskLi) return;
     var cb = taskLi.querySelector(".row input");
-    var doneCount = task.subs.filter(function (s) { return s.done; }).length;
-    var partial = task.subs.length > 0 && doneCount > 0 && doneCount < task.subs.length;
+    var subs = liveSubs(task);
+    var doneCount = subs.filter(function (s) { return s.done; }).length;
+    var partial = subs.length > 0 && doneCount > 0 && doneCount < subs.length;
     if (cb) {
       cb.checked = !!task.done;
       cb.indeterminate = partial;
@@ -309,19 +372,21 @@
       isSub: true,
       onToggle: function (checked) {
         sub.done = checked;
+        sub.ts = now();
         syncTask(task);
         li.className = "sub" + (sub.done ? " done" : "");
         paintTask(li.closest(".task"), task);
         save();
+        pushSoon();
       },
       onDelete: function () {
-        var index = task.subs.indexOf(sub);
-        if (index < 0) return;
-        task.subs.splice(index, 1);
+        sub.del = true;
+        sub.ts = now();
         syncTask(task);
-        lastAction = { type: "sub", task: task, sub: sub, index: index };
+        lastAction = { type: "sub", task: task, sub: sub };
         save();
         render();
+        pushSoon();
         showToast("삭제했어요.", restoreLast);
       }
     }));
@@ -344,7 +409,7 @@
         e.preventDefault();
         var value = clean(input.value);
         if (!value) { closeSubInput(); return; }
-        var sub = { id: uid(), text: value.slice(0, 120), done: false };
+        var sub = { id: uid(), text: value.slice(0, 120), done: false, ts: now(), del: false };
         task.subs.push(sub);
         syncTask(task);
         save();
@@ -354,6 +419,7 @@
         input.value = "";
         paintTask(el.list.querySelector('[data-id="' + task.id + '"]'), task);
         input.focus();
+        pushSoon();
       } else if (e.key === "Escape") {
         e.preventDefault();
         closeSubInput();
@@ -384,35 +450,43 @@
     li.className = "task" + (task.done ? " done" : "");
     li.setAttribute("data-id", task.id);
 
-    var doneCount = task.subs.filter(function (s) { return s.done; }).length;
-    var partial = task.subs.length > 0 && doneCount > 0 && doneCount < task.subs.length;
+    var subs = liveSubs(task);
+    var doneCount = subs.filter(function (s) { return s.done; }).length;
+    var partial = subs.length > 0 && doneCount > 0 && doneCount < subs.length;
 
     li.appendChild(makeRow(li, task, {
       isSub: false,
       partial: partial,
       onToggle: function (checked) {
+        var t = now();
         task.done = checked;
-        task.subs.forEach(function (s) { s.done = checked; });
+        task.ts = t;
+        task.subs.forEach(function (s) {
+          if (s.del) return;
+          s.done = checked;
+          s.ts = t;
+        });
         save();
         render();
+        pushSoon();
       },
       onDelete: function () {
-        var index = state.tasks.indexOf(task);
-        if (index < 0) return;
-        state.tasks.splice(index, 1);
-        lastAction = { type: "task", task: task, index: index };
+        task.del = true;
+        task.ts = now();
+        lastAction = { type: "task", task: task };
         save();
         render();
+        pushSoon();
         showToast("삭제했어요.", restoreLast);
       }
     }));
 
-    if (task.subs.length || addingSubFor === task.id) {
-      var subs = document.createElement("ul");
-      subs.className = "subs";
-      task.subs.forEach(function (sub) { subs.appendChild(buildSub(task, sub)); });
-      if (addingSubFor === task.id) subs.appendChild(buildSubInput(task));
-      li.appendChild(subs);
+    if (subs.length || addingSubFor === task.id) {
+      var ul = document.createElement("ul");
+      ul.className = "subs";
+      subs.forEach(function (sub) { ul.appendChild(buildSub(task, sub)); });
+      if (addingSubFor === task.id) ul.appendChild(buildSubInput(task));
+      li.appendChild(ul);
     }
 
     var addSub = document.createElement("button");
@@ -441,7 +515,10 @@
   function render() {
     updateHeader();
     var frag = document.createDocumentFragment();
-    state.tasks.forEach(function (task) { frag.appendChild(buildTask(task)); });
+    state.tasks.forEach(function (task) {
+      if (task.del) return;
+      frag.appendChild(buildTask(task));
+    });
     el.list.textContent = "";
     el.list.appendChild(frag);
   }
@@ -466,7 +543,9 @@
         var next = clean(input.value);
         if (!next) { options.onDelete(); return; }
         entry.text = next;
+        entry.ts = now();
         save();
+        pushSoon();
       }
       render();
     }
@@ -481,9 +560,11 @@
   function restoreLast() {
     if (!lastAction) return;
     if (lastAction.type === "task") {
-      state.tasks.splice(Math.min(lastAction.index, state.tasks.length), 0, lastAction.task);
+      lastAction.task.del = false;
+      lastAction.task.ts = now();
     } else if (lastAction.type === "sub") {
-      lastAction.task.subs.splice(Math.min(lastAction.index, lastAction.task.subs.length), 0, lastAction.sub);
+      lastAction.sub.del = false;
+      lastAction.sub.ts = now();
       syncTask(lastAction.task);
     } else if (lastAction.type === "done") {
       state.tasks = state.tasks.concat(lastAction.tasks);
@@ -492,6 +573,7 @@
     }
     save();
     render();
+    pushSoon();
   }
 
   var CHECK_PREFIX = /^\s*(?:[-*•]|\u2610|\u2611|\u2713)?\s*(?:\[( |x|X)\])?\s*/;
@@ -512,14 +594,16 @@
   function addTasks(raw) {
     var parsed = parseLines(raw);
     if (!parsed.length) return;
+    var t = now();
     parsed.forEach(function (p) {
-      state.tasks.push({ id: uid(), text: p.text.slice(0, 120), done: p.done, subs: [] });
+      state.tasks.push({ id: uid(), text: p.text.slice(0, 120), done: p.done, ts: t, del: false, subs: [] });
     });
     save();
     render();
     el.input.value = "";
     autoGrow();
     el.input.focus();
+    pushSoon();
   }
 
   function showToast(message, undoFn) {
@@ -541,6 +625,158 @@
     clearTimeout(toastTimer);
   }
 
+  /* ---------- sync ---------- */
+
+  function payload() {
+    return { v: 3, title: state.title, titleTs: state.titleTs, tasks: state.tasks };
+  }
+
+  function mergeInto(base, incoming) {
+    var changed = false;
+    if ((incoming.titleTs || 0) > (base.titleTs || 0) && typeof incoming.title === "string") {
+      if (base.title !== incoming.title) { base.title = incoming.title; changed = true; }
+      base.titleTs = incoming.titleTs;
+    }
+    var byId = {};
+    base.tasks.forEach(function (t) { byId[t.id] = t; });
+    (incoming.tasks || []).forEach(function (raw) {
+      var inc = normalizeTask(raw);
+      if (!inc) return;
+      var cur = byId[inc.id];
+      if (!cur) { base.tasks.push(inc); byId[inc.id] = inc; changed = true; return; }
+      var curTs = cur.ts || 0;
+      if ((inc.ts || 0) > curTs) {
+        cur.text = inc.text;
+        cur.done = inc.done;
+        cur.del = inc.del;
+        cur.ts = inc.ts;
+        changed = true;
+      }
+      var subById = {};
+      cur.subs.forEach(function (s) { subById[s.id] = s; });
+      inc.subs.forEach(function (s) {
+        var cs = subById[s.id];
+        if (!cs) { cur.subs.push(s); changed = true; return; }
+        if ((s.ts || 0) > (cs.ts || 0)) {
+          cs.text = s.text;
+          cs.done = s.done;
+          cs.del = s.del;
+          cs.ts = s.ts;
+          changed = true;
+        }
+      });
+    });
+    return changed;
+  }
+
+  function fsUrl() {
+    return FS_BASE + encodeURIComponent(listId) + "?key=" + FS_KEY;
+  }
+
+  function pull(cb) {
+    fetch(fsUrl(), { method: "GET", cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error("read " + r.status);
+        return r.json();
+      })
+      .then(function (doc) {
+        if (doc) {
+          docUpdateTime = doc.updateTime || docUpdate_time || null;
+          var fields = doc.fields || {};
+          var raw = fields.json && fields.json.stringValue;
+          if (raw) {
+            var remote = null;
+            try { remote = JSON.parse(raw); } catch (e) { remote = null; }
+            if (remote) {
+              if (fields.rev && fields.rev.integerValue) rev = Math.max(rev, parseInt(fields.rev.integerValue, 10) || 0);
+              var changed = mergeInto(state, remote);
+              if (changed) {
+                save();
+                el.title.value = state.title;
+                render();
+              }
+            }
+          }
+        }
+        setSync("동기화됨", "ok");
+        if (cb) cb(null);
+      })
+      .catch(function (err) {
+        setSync("오프라인 · 이 기기에 저장됨", "warn");
+        if (cb) cb(err);
+      });
+  }
+
+  function push() {
+    if (pushing) { pendingPush = true; return; }
+    pushing = true;
+    setSync("저장 중…", "idle");
+    var body = {
+      fields: {
+        json: { stringValue: JSON.stringify(payload()) },
+        rev: { integerValue: String(rev + 1) },
+        client: { stringValue: clientId }
+      }
+    };
+    var url = fsUrl();
+    if (docUpdateTime) url += "&currentDocument.updateTime=" + encodeURIComponent(docUpdateTime);
+    fetch(url, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function (r) {
+        if (r.status === 409 || r.status === 400 || r.status === 404) {
+          return r.text().then(function (txt) {
+            if (r.status === 409 || /FAILED_PRECONDITION|updateTime/i.test(txt)) {
+              return pull(function () { pushing = false; push(); });
+            }
+            throw new Error("write " + r.status + " " + txt.slice(0, 120));
+          });
+        }
+        if (!r.ok) return r.text().then(function (t) { throw new Error("write " + r.status + " " + t.slice(0, 120)); });
+        return r.json().then(function (doc) {
+          rev = rev + 1;
+          docUpdateTime = doc.updateTime || docUpdate_time || docUpdateTime;
+          setSync("동기화됨", "ok");
+          pushing = false;
+          if (pendingPush) { pendingPush = false; push(); }
+        });
+      })
+      .catch(function () {
+        setSync("오프라인 · 이 기기에 저장됨", "warn");
+        pushing = false;
+      });
+  }
+
+  function pushSoon() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(push, 600);
+  }
+
+  function startPolling() {
+    clearInterval(syncTimer);
+    syncTimer = setInterval(function () {
+      if (document.hidden || pushing) return;
+      pull();
+    }, POLL_MS);
+  }
+
+  function initList() {
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (/^[A-Za-z0-9]{12,32}$/.test(hash)) {
+      listId = hash;
+    } else {
+      listId = randomId(22);
+      try { history.replaceState(null, "", location.pathname + location.search + "#" + listId); } catch (e) { /* file:// or old browser */ }
+    }
+    try {
+      clientId = localStorage.getItem(CLIENT_KEY) || "";
+      if (!clientId) { clientId = randomId(12); localStorage.setItem(CLIENT_KEY, clientId); }
+    } catch (e) { clientId = randomId(12); }
+  }
+
   el.form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!clean(el.input.value)) { el.input.focus(); return; }
@@ -558,52 +794,81 @@
 
   el.title.addEventListener("input", function () {
     state.title = el.title.value;
+    state.titleTs = now();
     save();
+    pushSoon();
   });
 
   el.clearDone.addEventListener("click", function () {
     var removed = [];
-    state.tasks = state.tasks.filter(function (task) {
-      if (task.subs.length) {
-        var kept = task.subs.filter(function (s) { return !s.done; });
-        if (!kept.length) { removed.push(task); return false; }
-        if (kept.length !== task.subs.length) {
-          task.subs = kept;
-          syncTask(task);
-        }
-        return true;
+    var t = now();
+    state.tasks.forEach(function (task) {
+      if (task.del) return;
+      var subs = liveSubs(task);
+      if (subs.length) {
+        subs.forEach(function (s) {
+          if (s.done) { s.del = true; s.ts = t; removed.push({ task: task, sub: s }); }
+        });
+        syncTask(task);
+      } else if (task.done) {
+        task.del = true;
+        task.ts = t;
+        removed.push({ task: task });
       }
-      if (task.done) { removed.push(task); return false; }
-      return true;
     });
     if (!removed.length) return;
     save();
     render();
+    pushSoon();
     lastAction = { type: "done", tasks: removed };
-    showToast("완료 항목 " + removed.length + "개를 지웠어요.", restoreLast);
+    showToast("완료 항목 " + removed.length + "개를 지웠어요.", function () {
+      removed.forEach(function (r) {
+        if (r.sub) { r.sub.del = false; r.sub.ts = now(); }
+        else { r.task.del = false; r.task.ts = now(); }
+      });
+      save();
+      render();
+      pushSoon();
+    });
   });
 
   el.clearAll.addEventListener("click", function () {
-    if (!state.tasks.length) return;
-    if (!window.confirm("목록 " + state.tasks.length + "개를 모두 지울까요? 되돌릴 수 없습니다.")) return;
-    lastAction = { type: "all", tasks: state.tasks.slice() };
-    state.tasks = [];
+    var live = state.tasks.filter(function (t) { return !t.del; });
+    if (!live.length) return;
+    if (!window.confirm("목록 " + live.length + "개를 모두 지울까요? 되돌릴 수 없습니다.")) return;
+    var t = now();
+    live.forEach(function (task) {
+      task.del = true;
+      task.ts = t;
+      liveSubs(task).forEach(function (s) { s.del = true; s.ts = t; });
+    });
+    lastAction = { type: "all", tasks: live };
     save();
     render();
+    pushSoon();
     showToast("전체를 지웠어요.", restoreLast);
   });
 
   el.copy.addEventListener("click", function () {
-    if (!state.tasks.length) { showToast("복사할 항목이 없어요.", null); return; }
+    var live = state.tasks.filter(function (t) { return !t.del; });
+    if (!live.length) { showToast("복사할 항목이 없어요.", null); return; }
     var lines = [];
     if (state.title.trim()) lines.push(state.title.trim());
-    state.tasks.forEach(function (task) {
+    live.forEach(function (task) {
       lines.push((task.done ? "\u2611 " : "\u2610 ") + task.text);
-      task.subs.forEach(function (sub) {
+      liveSubs(task).forEach(function (sub) {
         lines.push("  " + (sub.done ? "\u2611 " : "\u2610 ") + sub.text);
       });
     });
-    var text = lines.join("\n");
+    copyText(lines.join("\n"), "목록을 복사했어요. 붙여넣기로 공유하세요.");
+  });
+
+  el.share.addEventListener("click", function () {
+    var url = location.origin + location.pathname + "#" + listId;
+    copyText(url, "링크를 복사했어요. 받은 사람은 같은 목록을 함께 씁니다.");
+  });
+
+  function copyText(text, okMessage) {
     function fallback() {
       var ta = document.createElement("textarea");
       ta.value = text;
@@ -615,16 +880,14 @@
       var ok = false;
       try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      showToast(ok ? "목록을 복사했어요. 붙여넣기로 공유하세요." : "복사하지 못했어요. 직접 선택해 복사해 주세요.", null);
+      showToast(ok ? okMessage : "복사하지 못했어요. 직접 선택해 복사해 주세요.", null);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        showToast("목록을 복사했어요. 붙여넣기로 공유하세요.", null);
-      }, fallback);
+      navigator.clipboard.writeText(text).then(function () { showToast(okMessage, null); }, fallback);
     } else {
       fallback();
     }
-  });
+  }
 
   window.addEventListener("storage", function (e) {
     if (e.key !== KEY && e.key !== OLD_KEY) return;
@@ -633,9 +896,16 @@
     render();
   });
 
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) pull();
+  });
+
   load();
+  initList();
   el.title.value = state.title;
   render();
+  setSync("연결 중…", "idle");
+  pull(function () { push(); startPolling(); });
 })();
 </script>
 </body>
