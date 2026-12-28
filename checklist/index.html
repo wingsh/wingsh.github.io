@@ -181,9 +181,7 @@
       done: !!raw.done,
       subs: []
     };
-    if (Array.isArray(raw.subs)) {
-      task.subs = raw.subs.map(normalizeSub).filter(Boolean);
-    }
+    if (Array.isArray(raw.subs)) task.subs = raw.subs.map(normalizeSub).filter(Boolean);
     if (task.subs.length) task.done = task.subs.every(function (s) { return s.done; });
     return task;
   }
@@ -201,11 +199,8 @@
       var data = JSON.parse(raw);
       if (!data || typeof data !== "object") return;
       state.title = typeof data.title === "string" ? data.title : "";
-      if (legacy) {
-        state.tasks = (Array.isArray(data.items) ? data.items : []).map(normalizeTask).filter(Boolean);
-      } else {
-        state.tasks = (Array.isArray(data.tasks) ? data.tasks : []).map(normalizeTask).filter(Boolean);
-      }
+      var list = legacy ? data.items : data.tasks;
+      state.tasks = (Array.isArray(list) ? list : []).map(normalizeTask).filter(Boolean);
     } catch (e) { /* corrupted storage: start empty */ }
   }
 
@@ -237,6 +232,14 @@
   var checkSvg = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="#302000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var pencilSvg = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.6 3.2a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4l-8.4 8.4-3.6.9.9-3.6 7.9-8.9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 
+  function updateHeader() {
+    var s = stats();
+    el.count.textContent = s.total + "개 중 " + s.done + "개 완료";
+    el.bar.style.width = (s.total ? Math.round((s.done / s.total) * 100) : 0) + "%";
+    el.clearDone.disabled = s.done === 0;
+    el.empty.hidden = state.tasks.length > 0;
+  }
+
   function makeRow(node, entry, options) {
     var row = document.createElement("div");
     row.className = "row";
@@ -246,12 +249,9 @@
 
     var cb = document.createElement("input");
     cb.type = "checkbox";
-    cb.checked = entry.done;
+    cb.checked = !!entry.done;
     cb.setAttribute("aria-label", entry.text + (options.isSub ? " 하위 항목 체크" : " 체크"));
-    if (options.partial) {
-      cb.indeterminate = true;
-      cb.setAttribute("aria-label", entry.text + " 일부 완료");
-    }
+    if (options.partial) cb.indeterminate = true;
 
     var box = document.createElement("span");
     box.className = "box";
@@ -266,11 +266,7 @@
     label.appendChild(box);
     label.appendChild(text);
 
-    cb.addEventListener("change", function () {
-      options.onToggle(cb.checked);
-      save();
-      render();
-    });
+    cb.addEventListener("change", function () { options.onToggle(cb.checked); });
 
     var edit = document.createElement("button");
     edit.type = "button";
@@ -292,6 +288,97 @@
     return row;
   }
 
+  function paintTask(taskLi, task) {
+    if (!taskLi) return;
+    var cb = taskLi.querySelector(".row input");
+    var doneCount = task.subs.filter(function (s) { return s.done; }).length;
+    var partial = task.subs.length > 0 && doneCount > 0 && doneCount < task.subs.length;
+    if (cb) {
+      cb.checked = !!task.done;
+      cb.indeterminate = partial;
+    }
+    taskLi.className = "task" + (task.done ? " done" : "");
+    updateHeader();
+  }
+
+  function buildSub(task, sub) {
+    var li = document.createElement("li");
+    li.className = "sub" + (sub.done ? " done" : "");
+    li.setAttribute("data-id", sub.id);
+    li.appendChild(makeRow(li, sub, {
+      isSub: true,
+      onToggle: function (checked) {
+        sub.done = checked;
+        syncTask(task);
+        li.className = "sub" + (sub.done ? " done" : "");
+        paintTask(li.closest(".task"), task);
+        save();
+      },
+      onDelete: function () {
+        var index = task.subs.indexOf(sub);
+        if (index < 0) return;
+        task.subs.splice(index, 1);
+        syncTask(task);
+        lastAction = { type: "sub", task: task, sub: sub, index: index };
+        save();
+        render();
+        showToast("삭제했어요.", restoreLast);
+      }
+    }));
+    return li;
+  }
+
+  function buildSubInput(task) {
+    var addRow = document.createElement("li");
+    addRow.className = "addrow";
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "subinput";
+    input.maxLength = 120;
+    input.placeholder = "하위 항목 입력 후 Enter";
+    input.setAttribute("aria-label", task.text + " 하위 항목 추가");
+
+    input.addEventListener("keydown", function (e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var value = clean(input.value);
+        if (!value) { closeSubInput(); return; }
+        var sub = { id: uid(), text: value.slice(0, 120), done: false };
+        task.subs.push(sub);
+        syncTask(task);
+        save();
+        var subLi = buildSub(task, sub);
+        var subs = addRow.parentNode;
+        if (subs) subs.insertBefore(subLi, addRow);
+        input.value = "";
+        paintTask(el.list.querySelector('[data-id="' + task.id + '"]'), task);
+        input.focus();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeSubInput();
+      }
+    });
+
+    input.addEventListener("blur", function () {
+      setTimeout(function () {
+        if (!input.isConnected) return;
+        var active = document.activeElement;
+        if (active && active.classList && active.classList.contains("subinput")) return;
+        if (addingSubFor === task.id && !input.value.trim()) closeSubInput();
+      }, 150);
+    });
+
+    addRow.appendChild(input);
+    return addRow;
+  }
+
+  function closeSubInput() {
+    if (addingSubFor === null) return;
+    addingSubFor = null;
+    render();
+  }
+
   function buildTask(task) {
     var li = document.createElement("li");
     li.className = "task" + (task.done ? " done" : "");
@@ -306,6 +393,8 @@
       onToggle: function (checked) {
         task.done = checked;
         task.subs.forEach(function (s) { s.done = checked; });
+        save();
+        render();
       },
       onDelete: function () {
         var index = state.tasks.indexOf(task);
@@ -321,70 +410,8 @@
     if (task.subs.length || addingSubFor === task.id) {
       var subs = document.createElement("ul");
       subs.className = "subs";
-      task.subs.forEach(function (sub) {
-        var subLi = document.createElement("li");
-        subLi.className = "sub" + (sub.done ? " done" : "");
-        subLi.setAttribute("data-id", sub.id);
-        subLi.appendChild(makeRow(subLi, sub, {
-          isSub: true,
-          onToggle: function (checked) { sub.done = checked; syncTask(task); },
-          onDelete: function () {
-            var index = task.subs.indexOf(sub);
-            if (index < 0) return;
-            task.subs.splice(index, 1);
-            syncTask(task);
-            lastAction = { type: "sub", task: task, sub: sub, index: index };
-            save();
-            render();
-            showToast("삭제했어요.", restoreLast);
-          }
-        }));
-        subs.appendChild(subLi);
-      });
-
-      if (addingSubFor === task.id) {
-        var addRow = document.createElement("li");
-        addRow.className = "addrow";
-        var input = document.createElement("input");
-        input.type = "text";
-        input.className = "subinput";
-        input.maxLength = 120;
-        input.placeholder = "하위 항목 입력 후 Enter";
-        input.setAttribute("aria-label", task.text + " 하위 항목 추가");
-        var closed = false;
-        function close() {
-          if (closed) return;
-          closed = true;
-          addingSubFor = null;
-          render();
-        }
-        input.addEventListener("keydown", function (e) {
-          if (e.isComposing || e.keyCode === 229) return;
-          if (e.key === "Enter") {
-            e.preventDefault();
-            var value = clean(input.value);
-            if (!value) { close(); return; }
-            task.subs.push({ id: uid(), text: value.slice(0, 120), done: false });
-            syncTask(task);
-            input.value = "";
-            save();
-            render();
-            focusSubInput(task.id);
-          } else if (e.key === "Escape") {
-            e.preventDefault();
-            close();
-          }
-        });
-        input.addEventListener("blur", function () {
-          setTimeout(function () {
-            if (!input.isConnected) return;
-            if (addingSubFor === task.id && !input.value.trim()) close();
-          }, 120);
-        });
-        addRow.appendChild(input);
-        subs.appendChild(addRow);
-      }
-
+      task.subs.forEach(function (sub) { subs.appendChild(buildSub(task, sub)); });
+      if (addingSubFor === task.id) subs.appendChild(buildSubInput(task));
       li.appendChild(subs);
     }
 
@@ -396,7 +423,7 @@
     addSub.addEventListener("click", function () {
       addingSubFor = task.id;
       render();
-      focusSubInput(task.id);
+      setTimeout(function () { focusSubInput(task.id); }, 0);
     });
     li.appendChild(addSub);
 
@@ -412,12 +439,7 @@
   }
 
   function render() {
-    var s = stats();
-    el.count.textContent = s.total + "개 중 " + s.done + "개 완료";
-    el.bar.style.width = (s.total ? Math.round((s.done / s.total) * 100) : 0) + "%";
-    el.clearDone.disabled = s.done === 0;
-    el.empty.hidden = state.tasks.length > 0;
-
+    updateHeader();
     var frag = document.createDocumentFragment();
     state.tasks.forEach(function (task) { frag.appendChild(buildTask(task)); });
     el.list.textContent = "";
@@ -442,10 +464,7 @@
       finished = true;
       if (commit) {
         var next = clean(input.value);
-        if (!next) {
-          options.onDelete();
-          return;
-        }
+        if (!next) { options.onDelete(); return; }
         entry.text = next;
         save();
       }
@@ -507,10 +526,7 @@
     el.toastMsg.textContent = message;
     if (undoFn) {
       el.undo.hidden = false;
-      el.undo.onclick = function () {
-        hideToast();
-        undoFn();
-      };
+      el.undo.onclick = function () { hideToast(); undoFn(); };
     } else {
       el.undo.hidden = true;
       el.undo.onclick = null;
