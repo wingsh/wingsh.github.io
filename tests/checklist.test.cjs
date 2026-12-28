@@ -67,12 +67,27 @@ test('checklist syncs only with its own firestore project', () => {
   assert.doesNotMatch(html, /XMLHttpRequest|sendBeacon/);
 });
 
-test('checklist shares a list by an unguessable link', () => {
+test('checklist opens one fixed shared list for everyone', () => {
+  assert.match(html, /FIXED_LIST_ID = "[A-Za-z0-9]{22}"/);
+  assert.match(html, /listId = FIXED_LIST_ID/);
+  assert.doesNotMatch(html, /listId = hash/);
+  assert.doesNotMatch(html, /randomId\(22\)/);
   assert.match(html, /id="shareLink"/);
-  assert.match(html, /function randomId\(/);
-  assert.match(html, /randomId\(22\)/);
+  assert.match(html, /var url = location\.origin \+ location\.pathname;/);
+});
+
+test('checklist folds old per-id links into the fixed list', () => {
+  assert.match(html, /legacyListId = hash/);
+  assert.match(html, /function pullLegacy\(cb\)/);
+  assert.match(html, /mergeInto\(state, remote\)/);
   assert.match(html, /history\.replaceState/);
   assert.match(html, /location\.hash/);
+});
+
+test('checklist wording matches the single shared list', () => {
+  assert.match(html, /이 주소를 여는 사람은 모두 같은 목록/);
+  assert.doesNotMatch(html, /링크를 잃어버리면/);
+  assert.doesNotMatch(html, /링크 공유/);
 });
 
 test('checklist merges by item time and keeps deletions deleted', () => {
