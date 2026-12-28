@@ -104,3 +104,37 @@ test('checklist touch targets stay at least 44px', () => {
   const add = html.match(/\.btn\.primary\{[^}]*min-height:(\d+)px/);
   assert.ok(add && Number(add[1]) >= 44, 'primary add button must be at least 44px tall');
 });
+
+test('checklist folds each task and keeps the fold state on the device', () => {
+  assert.match(html, /FOLD_KEY = "wingsh-checklist-fold"/);
+  assert.match(html, /function isFolded\(task\)/);
+  assert.match(html, /function setFold\(id, value\)/);
+  assert.match(html, /localStorage\.setItem\(FOLD_KEY/);
+  assert.match(html, /localStorage\.getItem\(FOLD_KEY\)/);
+  assert.match(html, /lead\.className = "fold"/);
+  assert.match(html, /lead\.setAttribute\("aria-expanded"/);
+  assert.match(html, /\.task\.folded>\.subs,\.task\.folded>\.addsub\{display:none\}/);
+  assert.match(html, /pill\.textContent = doneCount \+ "\/" \+ subs\.length/);
+  const payloadFn = html.match(/function payload\(\) \{[\s\S]*?\n  \}/);
+  assert.ok(payloadFn, 'payload function must exist');
+  assert.doesNotMatch(payloadFn[0], /fold/, 'fold state must stay off the shared document');
+});
+
+test('checklist gathers completed tasks in a collapsible done section', () => {
+  assert.match(html, /id="doneBlock"/);
+  assert.match(html, /id="doneToggle"/);
+  assert.match(html, /id="doneList"/);
+  assert.match(html, /id="doneCount"/);
+  assert.match(html, /function isComplete\(task\)/);
+  assert.match(html, /\(isComplete\(task\) \? done : open\)\.push\(task\)/);
+  assert.match(html, /el\.doneList\.hidden = fold\.done/);
+});
+
+test('checklist folds everything at once and uses two columns on wide screens', () => {
+  assert.match(html, /id="foldAll"/);
+  assert.match(html, /모두 접기/);
+  assert.match(html, /모두 펼치기/);
+  assert.match(html, /@media\(min-width:960px\)\{/);
+  assert.match(html, /grid-template-columns:1fr 1fr/);
+  assert.match(html, /function fillList\(first, second, tasks\)/);
+});
