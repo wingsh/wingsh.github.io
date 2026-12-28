@@ -96,7 +96,7 @@
   <header>
     <p class="kicker">CHECK LIST</p>
     <h1>체크리스트</h1>
-    <p class="lead">할 일을 적고, 필요한 건 <b>＋ 하위 항목</b>으로 쪼개세요. 하위 항목을 다 체크하면 상위 항목도 자동으로 체크됩니다. 링크를 아는 사람은 같은 목록을 함께 체크할 수 있습니다.</p>
+    <p class="lead">할 일을 적고, 필요한 건 <b>＋ 하위 항목</b>으로 쪼개세요. 하위 항목을 다 체크하면 상위 항목도 자동으로 체크됩니다. 이 주소를 여는 사람은 모두 같은 목록을 함께 체크합니다.</p>
   </header>
 
   <section class="board" aria-label="체크리스트">
@@ -120,7 +120,7 @@
 
     <div class="tools">
       <button id="clearDone" class="btn" type="button" disabled>완료 항목 지우기</button>
-      <button id="shareLink" class="btn" type="button">링크 공유</button>
+      <button id="shareLink" class="btn" type="button">주소 공유</button>
       <button id="copyList" class="btn" type="button">목록 복사</button>
       <button id="clearAll" class="btn danger" type="button">전체 지우기</button>
     </div>
@@ -132,7 +132,7 @@
   </div>
 
   <footer class="foot">
-    <p>등록한 내용은 이 기기 브라우저에도 저장되고, 같은 링크를 아는 사람과 실시간으로 함께 씁니다. 링크를 잃어버리면 목록을 다시 찾을 수 없으니 즐겨찾기에 저장해 두세요.</p>
+    <p>등록한 내용은 이 기기 브라우저에도 저장되고, 이 주소를 여는 사람과 실시간으로 함께 씁니다. 주소를 아는 사람은 누구나 고칠 수 있으니 공개된 곳에는 올리지 마세요.</p>
     <p>문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a> · <a href="/privacy/">개인정보처리방침</a></p>
   </footer>
 </div>
@@ -147,6 +147,7 @@
   var FS_PROJECT = "wingsh-checklist";
   var FS_KEY = "AIzaSyAEsHygVqF_mLo3voy6LRDVTWN6-aS2vgo";
   var FS_BASE = "https://firestore.googleapis.com/v1/projects/" + FS_PROJECT + "/databases/(default)/documents/lists/";
+  var FIXED_LIST_ID = "3NnnQRH6RcUA3sGnArDRGL";
   var POLL_MS = 4000;
 
   var state = { v: 3, title: "", titleTs: 0, tasks: [] };
@@ -155,6 +156,7 @@
   var addingSubFor = null;
 
   var listId = "";
+  var legacyListId = "";
   var clientId = "";
   var rev = 0;
   var docUpdateTime = null;
@@ -669,8 +671,8 @@
     return changed;
   }
 
-  function fsUrl() {
-    return FS_BASE + encodeURIComponent(listId) + "?key=" + FS_KEY;
+  function fsUrl(id) {
+    return FS_BASE + encodeURIComponent(id || listId) + "?key=" + FS_KEY;
   }
 
   function pull(cb) {
@@ -764,12 +766,11 @@
   }
 
   function initList() {
+    listId = FIXED_LIST_ID;
     var hash = (location.hash || "").replace(/^#/, "");
-    if (/^[A-Za-z0-9]{12,32}$/.test(hash)) {
-      listId = hash;
-    } else {
-      listId = randomId(22);
-      try { history.replaceState(null, "", location.pathname + location.search + "#" + listId); } catch (e) { /* file:// or old browser */ }
+    if (/^[A-Za-z0-9]{12,32}$/.test(hash) && hash !== FIXED_LIST_ID) legacyListId = hash;
+    if (location.hash) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* file:// or old browser */ }
     }
     try {
       clientId = localStorage.getItem(CLIENT_KEY) || "";
@@ -864,8 +865,8 @@
   });
 
   el.share.addEventListener("click", function () {
-    var url = location.origin + location.pathname + "#" + listId;
-    copyText(url, "링크를 복사했어요. 받은 사람은 같은 목록을 함께 씁니다.");
+    var url = location.origin + location.pathname;
+    copyText(url, "주소를 복사했어요. 받은 사람은 같은 목록을 함께 봅니다.");
   });
 
   function copyText(text, okMessage) {
@@ -900,12 +901,33 @@
     if (!document.hidden) pull();
   });
 
+  function pullLegacy(cb) {
+    if (!legacyListId) { if (cb) cb(); return; }
+    fetch(fsUrl(legacyListId), { method: "GET", cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (doc) {
+        var raw = doc && doc.fields && doc.fields.json && doc.fields.json.stringValue;
+        if (!raw) return;
+        var remote = null;
+        try { remote = JSON.parse(raw); } catch (e) { remote = null; }
+        if (remote && mergeInto(state, remote)) {
+          save();
+          el.title.value = state.title;
+          render();
+        }
+      })
+      .catch(function () { /* 옛 목록을 못 읽어도 새 목록은 그대로 연다 */ })
+      .then(function () { if (cb) cb(); });
+  }
+
   load();
   initList();
   el.title.value = state.title;
   render();
   setSync("연결 중…", "idle");
-  pull(function () { push(); startPolling(); });
+  pullLegacy(function () {
+    pull(function () { push(); startPolling(); });
+  });
 })();
 </script>
 </body>
