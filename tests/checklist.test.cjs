@@ -138,3 +138,24 @@ test('checklist folds everything at once and uses two columns on wide screens', 
   assert.match(html, /grid-template-columns:1fr 1fr/);
   assert.match(html, /function fillList\(first, second, tasks\)/);
 });
+
+test('checklist indents sub tasks and marks them as a group', () => {
+  const subs = html.match(/\.subs\{margin:[^}]*\}/)[0];
+  assert.match(subs, /padding:4px 6px 6px 52px/);
+  assert.match(subs, /border-left:3px solid/);
+  assert.match(subs, /background:#FBF3E2/);
+  const subText = html.match(/\.sub \.text\{[^}]*\}/)[0];
+  const taskText = html.match(/\.text\{font-size:(\d+(?:\.\d+)?)px/)[1];
+  assert.ok(Number(subText.match(/font-size:([\d.]+)px/)[1]) < Number(taskText), 'sub text must be smaller than task text');
+  const subBox = html.match(/\.sub \.box\{[^}]*\}/)[0];
+  assert.ok(Number(subBox.match(/width:(\d+)px/)[1]) < 24, 'sub checkbox must be smaller than the task checkbox');
+  assert.doesNotMatch(html, /box-shadow/, 'the design stays flat');
+});
+
+test('checklist checks only when the box itself is tapped', () => {
+  assert.match(html, /label\.addEventListener\("click", function \(e\)/);
+  assert.match(html, /e\.preventDefault\(\)/);
+  assert.match(html, /\.box::after\{content:"";position:absolute;inset:-10px/);
+  assert.match(html, /\.check\{[^}]*cursor:default/);
+  assert.match(html, /\.box\{[^}]*cursor:pointer/);
+});
