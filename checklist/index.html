@@ -54,7 +54,8 @@
   .check input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
   .box{flex:none;width:24px;height:24px;border:2px solid #C9B99C;border-radius:8px;display:grid;place-items:center;background:#fff;position:relative;cursor:pointer}
   .box::after{content:"";position:absolute;inset:-10px;border-radius:12px}
-  .sub .box{width:19px;height:19px;border-radius:6px;border-color:#D3C3A6}
+  .sub .box{width:20px;height:20px;border-radius:6px;border-color:#D3C3A6}
+  .sub .box::after{inset:-12px}
   .sub .box svg{width:13px;height:13px}
   .sub .box i{left:4px;right:4px}
   .box svg{width:15px;height:15px;opacity:0;transform:scale(.7);transition:opacity .12s ease,transform .12s ease}
