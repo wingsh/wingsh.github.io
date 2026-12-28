@@ -21,7 +21,7 @@ test('checklist stays out of search and off the hub', () => {
   assert.doesNotMatch(hub, /href="\/checklist\//);
 });
 
-test('checklist loads nothing from outside', () => {
+test('checklist loads no outside assets', () => {
   const urls = html.match(/(?:src|href)="(https?:)?\/\/[^"]+"/g) || [];
   assert.deepEqual(urls, [], `unexpected external resources: ${urls.join(', ')}`);
   assert.doesNotMatch(html, /fonts\.googleapis|google-analytics|gtag\(/);
@@ -41,9 +41,9 @@ test('checklist nests sub tasks under tasks and auto checks the parent', () => {
   assert.match(html, /하위 항목/);
   assert.match(html, /subs: \[\]/);
   assert.match(html, /function syncTask\(task\)/);
-  assert.match(html, /task\.done = task\.subs\.every/);
+  assert.match(html, /subs\.every\(function \(s\) \{ return s\.done; \}\)/);
   assert.match(html, /cb\.indeterminate = true/);
-  assert.match(html, /task\.subs\.forEach\(function \(s\) \{ s\.done = checked; \}\)/);
+  assert.match(html, /s\.done = checked;/);
 });
 
 test('checklist migrates the first version of stored items', () => {
@@ -57,10 +57,29 @@ test('checklist escapes item text instead of injecting html', () => {
   assert.match(html, /text\.textContent = entry\.text/);
 });
 
-test('checklist has no server calls', () => {
-  assert.doesNotMatch(html, /\bfetch\s*\(/);
-  assert.doesNotMatch(html, /XMLHttpRequest/);
-  assert.doesNotMatch(html, /navigator\.sendBeacon/);
+test('checklist syncs only with its own firestore project', () => {
+  assert.match(html, /https:\/\/firestore\.googleapis\.com\/v1\/projects\//);
+  assert.match(html, /FS_PROJECT = "wingsh-checklist"/);
+  assert.match(html, /databases\/\(default\)\/documents\/lists\//);
+  const hosts = html.match(/https?:\/\/[a-z0-9.-]+/gi) || [];
+  const external = hosts.filter((h) => !/firestore\.googleapis\.com/i.test(h) && !/w3\.org/i.test(h));
+  assert.deepEqual(external, [], `unexpected external hosts: ${external.join(', ')}`);
+  assert.doesNotMatch(html, /XMLHttpRequest|sendBeacon/);
+});
+
+test('checklist shares a list by an unguessable link', () => {
+  assert.match(html, /id="shareLink"/);
+  assert.match(html, /function randomId\(/);
+  assert.match(html, /randomId\(22\)/);
+  assert.match(html, /history\.replaceState/);
+  assert.match(html, /location\.hash/);
+});
+
+test('checklist merges by item time and keeps deletions deleted', () => {
+  assert.match(html, /function mergeInto\(base, incoming\)/);
+  assert.match(html, /inc\.ts \|\| 0\) > curTs/);
+  assert.match(html, /del = true/);
+  assert.match(html, /currentDocument\.updateTime/);
 });
 
 test('checklist touch targets stay at least 44px', () => {
