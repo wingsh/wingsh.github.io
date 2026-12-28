@@ -73,6 +73,7 @@
   .empty{margin:18px 2px 4px;font-size:13.5px;color:var(--mut);line-height:1.75}
   .empty b{color:var(--ink)}
   .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .tools .btn.danger{flex:1 0 100%}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:10px 14px;border-radius:14px;background:#3B2F4A;color:#fff;font-size:13.5px;font-weight:700}
   .toast button{font:inherit;font-size:13.5px;font-weight:900;color:var(--gold);background:none;border:0;padding:6px 4px;cursor:pointer}
   .toast[hidden]{display:none}
@@ -293,7 +294,7 @@
 
   function buildTask(task) {
     var li = document.createElement("li");
-    li.className = "task" + (task.done && !task.subs.length ? " done" : "") + (task.done && task.subs.length ? " done" : "");
+    li.className = "task" + (task.done ? " done" : "");
     li.setAttribute("data-id", task.id);
 
     var doneCount = task.subs.filter(function (s) { return s.done; }).length;
@@ -376,6 +377,7 @@
         });
         input.addEventListener("blur", function () {
           setTimeout(function () {
+            if (!input.isConnected) return;
             if (addingSubFor === task.id && !input.value.trim()) close();
           }, 120);
         });
