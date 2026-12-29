@@ -25,6 +25,23 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!-- Bump shared.css when CSS changes. -->
 <link rel="stylesheet" href="../shared.css?v=34">
+<style>
+/* Static about section: the map app fills the viewport, so the page text sits
+   below it and is reachable from the "About" link in the sheet foot. */
+.about-doc{max-width:760px;margin:0 auto;padding:28px 18px 56px;color:var(--ink);background:var(--bg);line-height:1.65}
+.about-doc h2{font-size:22px;font-weight:900;margin:26px 0 8px;letter-spacing:-.3px}
+.about-doc h2:first-child{margin-top:0}
+.about-doc p{margin:0 0 12px;font-size:15.5px}
+.about-doc ul{margin:0 0 12px;padding-left:20px;font-size:15.5px}
+.about-doc li{margin-bottom:6px}
+.about-doc .kicker{display:inline-block;border:2.5px solid var(--outline);border-radius:var(--r-pill);background:var(--tag);padding:2px 12px;font-size:12px;font-weight:800;margin-bottom:10px}
+.about-doc details{border:2.5px solid var(--outline);border-radius:var(--r-md);background:var(--card);padding:12px 16px;margin:0 0 10px}
+.about-doc summary{font-weight:800;font-size:15px;cursor:pointer}
+.about-doc details p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+.about-doc .footlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.about-doc .footlinks a{border:2.5px solid var(--outline);border-radius:var(--r-pill);background:var(--card);padding:6px 14px;font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none}
+.site-foot{gap:10px}
+</style>
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=11">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#0e7a5f">
@@ -76,13 +93,41 @@
     <div class="loading" id="loading">Loading the list…</div>
     <button class="more-btn" id="more" type="button" hidden>Show more</button>
     <!-- Privacy policy: this is a full-screen map app with no page footer, so the small legal link sits at the bottom of the list panel. -->
-    <div class="site-foot"><a href="/privacy/">Privacy Policy</a></div>
+    <div class="site-foot"><a href="#about">About this map</a> · <a href="/privacy/">Privacy Policy</a></div>
   </section>
 
   <article class="detail" id="detail" hidden aria-label="Restaurant detail"></article>
 
   <div class="toast" id="toast" hidden></div>
 </div>
+
+<section id="about" class="about-doc" lang="en">
+  <span class="kicker">ABOUT THIS MAP</span>
+  <h2>What Nyamnyam Check is</h2>
+  <p>Nyamnyam Check is a free map of Korean restaurants that celebrities have mentioned on TV, YouTube and interviews. Each entry records who eats there, what they order, and where the restaurant is. The list is small on purpose: a place is added only when a specific person has been named with it, so you are not scrolling through another generic best-restaurant list.</p>
+  <p>The Korean version (<a href="../">냠냠체크</a>) is the original. This English page shows the same restaurants with translated menu and neighbourhood notes.</p>
+
+  <h2>How to use it</h2>
+  <ul>
+    <li><strong>Filter by person or area.</strong> Tap a person chip (Sung Si-kyung, Choiza, Pungja, BTS, IU and others) or pick a region to narrow the list.</li>
+    <li><strong>Find what is near you.</strong> Press the crosshair button to sort by distance, then tap a pin to open the restaurant card with its dishes and address.</li>
+    <li><strong>Decide when you cannot decide.</strong> “What to eat today?” picks one place from the current filter for you.</li>
+  </ul>
+
+  <h2>What each card tells you</h2>
+  <p>Every card lists the person the restaurant is linked to, the dishes they are known to order, the neighbourhood, and buttons that open the place in Naver Map, Kakao Map or a directions app. Prices appear only where a broadcast or the restaurant itself stated one, so most cards show dishes instead of prices.</p>
+
+  <h2>How accurate is it?</h2>
+  <p>Restaurants close, move and change their menus. The list is maintained by hand, and a card can lag behind reality. Opening hours and prices are not guaranteed: check them in the map app before you go. If you find a place that has closed or a wrong address, tell us through the <a href="/contact/">contact page</a> and we will fix it.</p>
+
+  <h2>Questions people ask</h2>
+  <details><summary>Does the site collect my location?</summary><p>Only if you press the locate button. The browser then passes your position to the page so it can sort restaurants by distance. Nothing is sent to a server, because the site has no server: it is a set of static files and all filtering happens in your browser.</p></details>
+  <details><summary>Are these paid placements?</summary><p>No. Restaurants cannot pay to be added, and the order is set by the filters you choose. The site is supported by ads, which are labelled as ads.</p></details>
+  <details><summary>Why are some cards in Korean only?</summary><p>The map is built from Korean broadcasts, so some menu names have no settled English spelling. Where a translation is clear we show both, for example 유니짜장 (minced-pork black bean noodles).</p></details>
+  <details><summary>Can I use it offline?</summary><p>The page needs a connection the first time. After that the browser cache usually covers the list, but the map tiles still need data.</p></details>
+
+  <div class="footlinks"><a href="../">한국어 지도</a><a href="/guide/">체크 시리즈 가이드</a><a href="/about/">About the site</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a></div>
+</section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../vendor/leaflet.markercluster.js"></script>
