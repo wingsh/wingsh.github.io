@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>시작 가이드 — 체크 시리즈를 실제로 쓰는 순서</title>
+<meta name="description" content="망고체크·네코체크·투어체크·냠냠체크·세부 지도·한입을 실제 여행 준비에 쓰는 순서를 예시 숫자와 함께 정리했습니다. 무엇을 넣고 무엇이 나오는지, 결과를 어디에 쓰는지 단계별로 안내합니다." />
+<link rel="canonical" href="https://wingsh.github.io/guide/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="체크 시리즈" />
+<meta property="og:title" content="시작 가이드 — 체크 시리즈를 실제로 쓰는 순서" />
+<meta property="og:description" content="필리핀 무비자 30일, 일본 교통패스, 일본 일정, 유명인 단골 맛집까지. 도구별 입력값과 결과, 이어지는 순서를 예시로 정리했습니다." />
+<meta property="og:url" content="https://wingsh.github.io/guide/" />
+<meta property="og:image" content="https://wingsh.github.io/og.jpg?v=20261209b" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"시작 가이드 — 체크 시리즈를 실제로 쓰는 순서","inLanguage":"ko","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"체크 시리즈 운영자"},"publisher":{"@type":"Organization","name":"체크 시리즈"},"mainEntityOfPage":"https://wingsh.github.io/guide/","about":["필리핀 무비자 30일","일본 교통패스","일본 여행 일정","유명인 단골 맛집"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"계산 결과가 실제 입국 심사와 다를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 망고체크와 네코체크는 공개된 기준을 계산한 참고용 도구입니다. 필리핀 체류 기한은 입국할 때 받은 체류 허가에 적힌 날짜가 기준이고, 일본 교통패스는 요금 개정과 이용 조건 변경으로 결과가 달라질 수 있습니다. 결제 전에 각 운영사의 공식 안내를 한 번 더 확인하세요."}},
+{"@type":"Question","name":"입력한 날짜나 위치가 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계산은 브라우저 안에서 끝나고 서버로 보내지 않습니다. 망고체크 공유 링크에도 입국일·출국일·생년월일은 담기지 않습니다. 위치는 세부 지도나 냠냠체크에서 내 위치 버튼을 눌렀을 때 거리 계산에만 쓰입니다."}},
+{"@type":"Question","name":"요금과 정책은 언제 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"도구 화면에 기준 시점을 적어 두었습니다. 예를 들어 네코체크는 2026년 12월 요금을 반영했습니다. 기준이 오래된 화면을 발견하면 문의 페이지로 알려 주세요. 확인해서 고칩니다."}},
+{"@type":"Question","name":"앱을 설치해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 도구는 브라우저에서 바로 열립니다. 휴대폰 홈 화면에 추가하면 앱처럼 쓸 수 있지만 필수는 아닙니다."}},
+{"@type":"Question","name":"광고나 제휴 링크가 결과에 영향을 주나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계산 결과와 추천 순서는 입력값으로만 정해집니다. 사이트 운영을 위해 광고와 제휴 링크를 쓰고 있고, 해당 링크에는 제휴 고지를 표시합니다."}}
+]}
+</script>
+<style>
+:root{--bg:#FFF8EC;--ink:#3B2F4A;--mut:#6B5B7B;--gold:#FFC857;--card:#fff;--soft:#FFF3D6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all;background:var(--bg) radial-gradient(#EBDCC2 2px,transparent 2.5px) 0 0/28px 28px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 56px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand svg{width:40px;height:40px}
+.brand b{display:block;font-size:20px;font-weight:900;line-height:1.15}
+.brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:2.5px;color:var(--mut)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{border:3px solid var(--ink);border-radius:999px;background:#fff;padding:5px 14px;font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none}
+.hero{padding:22px 0 8px}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:999px;background:var(--gold);padding:4px 14px;font-weight:900;font-size:13px;letter-spacing:.4px}
+h1{font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1.2;margin:14px 0 10px}
+h1 .hl{background:linear-gradient(transparent 58%,var(--gold) 58%);padding:0 4px}
+.lead{font-size:16.5px;color:var(--mut);font-weight:500;margin:0 0 6px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.toc a{border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:4px 13px;font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none}
+h2{font-size:26px;font-weight:900;letter-spacing:-.6px;margin:0 0 4px}
+h3{font-size:17px;font-weight:900;margin:18px 0 6px}
+p{margin:0 0 12px}
+.tool{border:3px solid var(--ink);border-radius:26px;background:var(--card);padding:22px;margin:0 0 20px}
+.tool .tag{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:1px 11px;font-size:12px;font-weight:800;background:var(--soft)}
+.tool .sub{color:var(--mut);font-size:15px;margin:8px 0 14px}
+.steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 34px;font-size:15.5px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border:2.5px solid var(--ink);border-radius:999px;background:var(--gold);font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.ex{border:2.5px dashed var(--ink);border-radius:16px;background:var(--soft);padding:13px 15px;font-size:15px;margin:0 0 14px}
+.ex b{font-weight:900}
+.uses{font-size:15px;color:var(--mut);margin:0 0 14px}
+.go{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:9px 20px;font-weight:900;font-size:15px;text-decoration:none}
+.flow{border:3px solid var(--ink);border-radius:24px;background:#fff;padding:20px 22px;margin:0 0 18px}
+.flow ol{margin:0;padding-left:20px;font-size:15.5px}
+.flow li{margin-bottom:6px}
+details{border:2.5px solid var(--ink);border-radius:16px;background:#fff;padding:12px 16px;margin:0 0 10px}
+summary{font-weight:800;font-size:15.5px;cursor:pointer}
+details p{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.other{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 8px}
+.other a{display:block;border:3px solid var(--ink);border-radius:20px;background:#fff;padding:16px;text-decoration:none;color:var(--ink)}
+.other b{display:block;font-size:17px;font-weight:900}
+.other span{font-size:14px;color:var(--mut)}
+footer{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:34px;font-size:13.5px;color:var(--mut)}
+footer a{color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:640px){h1{font-size:30px}.wrap{padding:0 16px 44px}.tool{padding:18px}.other{grid-template-columns:1fr}.nav a{font-size:12.5px;padding:4px 11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 32 L32 3 A29 29 0 0 0 3 32Z" fill="#FFB627"/><path d="M32 32 L61 32 A29 29 0 0 0 32 3Z" fill="#E8503A"/><path d="M32 32 L32 61 A29 29 0 0 0 61 32Z" fill="#0E7A5F"/><path d="M32 32 L3 32 A29 29 0 0 0 32 61Z" fill="#F6A5B7"/><circle cx="32" cy="32" r="29" fill="none" stroke="#3B2F4A" stroke-width="3.5"/><circle cx="32" cy="32" r="16" fill="#fff" stroke="#3B2F4A" stroke-width="3.5"/><path d="M24 33 l6 6 l11 -13" fill="none" stroke="#3B2F4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>체크 시리즈</b><small>CHECK SERIES</small></span></a>
+    <nav class="nav"><a href="/">홈</a><a href="/about/">소개</a><a href="/contact/">문의</a></nav>
+  </div>
+
+  <header class="hero">
+    <span class="pill">START HERE</span>
+    <h1>여섯 개 도구를<br />실제로 쓰는 <span class="hl">순서</span></h1>
+    <p class="lead">이 사이트는 여행 전에 헷갈리는 숫자를 먼저 확인하는 계산기 모음입니다. 이 페이지는 각 도구에 무엇을 넣고 무엇이 나오는지, 결과를 어디에 쓰는지를 예시와 함께 정리한 안내서입니다.</p>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#mango">망고체크</a><a href="#cebu">세부 지도</a><a href="#neko">네코체크</a><a href="#tour">투어체크</a><a href="#nyam">냠냠체크</a><a href="#hanip">한입</a><a href="#flows">이어 쓰는 순서</a><a href="#faq">자주 묻는 질문</a>
+  </nav>
+
+  <section class="tool" id="mango">
+    <span class="tag">필리핀 무비자</span>
+    <h2>망고체크</h2>
+    <p class="sub">한국 여권으로 필리핀에 관광 입국할 때, 우리 가족이 며칠까지 머물 수 있는지 날짜로 계산합니다.</p>
+    <h3>이럴 때 엽니다</h3>
+    <p>어학연수나 영어캠프 출국일이 정해졌고, 아이와 함께 갈 때 서류와 체류 기한이 겹치지 않는지 확인하고 싶을 때.</p>
+    <h3>쓰는 순서</h3>
+    <ol class="steps">
+      <li>입국일과 출국일을 필리핀 현지 날짜로 넣습니다. 입국일을 1일째로 셉니다.</li>
+      <li>아이 생년월일과 동반 형태(부모 둘 다·한 명만·인솔자)를 고릅니다.</li>
+      <li>결과에서 체류 일수, 30일째 날짜, 30일 기준으로 남거나 넘는 날짜를 봅니다.</li>
+      <li>같이 나오는 eTravel 등록 시작일과 준비 일정으로 서류를 챙깁니다.</li>
+    </ol>
+    <div class="ex"><b>예시</b> 1월 5일 입국, 2월 2일 출국, 7세 아이 동반, 부모 둘 다 → 체류 일수와 30일째 날짜가 나오고, 30일 기준으로 며칠이 남는지 함께 표시됩니다. 결과 화면에서 챙길 서류 목록도 확인할 수 있습니다.</div>
+    <p class="uses">결과는 참고용입니다. 실제 출국 기한은 입국심사 때 받은 체류 허가에 적힌 날짜입니다. 단기 어학연수는 SSP(특별학업허가) 대상일 수 있어 등록 기관에 따로 확인해야 합니다.</p>
+    <a class="go" href="/mangocheck/">망고체크 열기 →</a>
+  </section>
+
+  <section class="tool" id="cebu">
+    <span class="tag">세부 스팟 지도</span>
+    <h2>세부 지도</h2>
+    <p class="sub">망고체크 안에 있는 지도로, 숙소를 기준점으로 잡고 걸어갈 수 있는 곳만 골라 봅니다.</p>
+    <h3>이럴 때 엽니다</h3>
+    <p>세부에 도착했거나 숙소가 정해졌고, 첫날 저녁이나 비 오는 날 갈 곳을 5분 거리 안에서 정해야 할 때.</p>
+    <h3>쓰는 순서</h3>
+    <ol class="steps">
+      <li>기준 위치를 고릅니다. 앨리시아 아파트텔·세부 IT Park·아얄라센터 중에서 고르거나, 내 GPS 위치를 씁니다.</li>
+      <li>거리 필터를 300m·500m·1km·3km 중에서 좁힙니다.</li>
+      <li>원클릭 코스(도보 5분 생활권, 비 오는 날 실내, 귀국날 마지막 코스, 학원가 대비 가성비)로 후보를 한 번에 좁힙니다.</li>
+      <li>마음에 드는 곳을 담아 구글 지도로 내보냅니다. 현지에서 저장한 지도만 열면 됩니다.</li>
+    </ol>
+    <div class="ex"><b>예시</b> 숙소를 앨리시아 아파트텔로 잡고 반경 500m·마트 카테고리를 고르면, 장보러 걸어갈 수 있는 곳만 남습니다. 목록에는 영업시간과 가격 기준이 함께 적혀 있습니다.</div>
+    <p class="uses">지도에는 맛집·마트·액티비티·마사지·쇼핑몰이 함께 들어 있습니다. 지도가 느린 환경에서는 텍스트 목록으로 같은 내용을 볼 수 있습니다.</p>
+    <a class="go" href="/mangocheck/cebu-map/">세부 지도 열기 →</a>
+  </section>
+
+  <section class="tool" id="neko">
+    <span class="tag">일본 교통패스</span>
+    <h2>네코체크</h2>
+    <p class="sub">일본에서 교통패스를 살지, 교통카드로 그냥 탈지 하루 탑승 횟수로 비교합니다.</p>
+    <h3>이럴 때 엽니다</h3>
+    <p>도쿄·오사카·교토·후쿠오카 일정이 대략 정해졌고, 패스 값을 뽑을 수 있는지 확인하고 싶을 때.</p>
+    <h3>쓰는 순서</h3>
+    <ol class="steps">
+      <li>도시와 도착 공항을 고릅니다. 공항에서 시내까지 왕복 요금이 함께 계산됩니다.</li>
+      <li>여행 일수(1~7일)와 하루 평균 탑승 횟수(1~8회)를 넣습니다.</li>
+      <li>한 번 탈 때 평균 거리를 짧게·보통·멀리 중에서 고르고, 공항 왕복 포함 여부를 정합니다.</li>
+      <li>비교 결과에서 패스와 교통카드 중 어느 쪽이 얼마나 유리한지 확인합니다. 도쿄는 메트로 24시간권, 오사카는 주유패스 방문 시설을 추가로 넣을 수 있습니다.</li>
+    </ol>
+    <div class="ex"><b>예시</b> 오사카 3일, 하루 4회, 보통 거리, 공항 왕복 포함으로 넣으면 주유패스와 교통카드의 차액이 나옵니다. 엔조이 에코 카드는 평일·주말 요일을 골라 계산합니다.</div>
+    <p class="uses">요금은 2026년 12월 기준을 반영했습니다. 환율과 개정 요금에 따라 실제 결제 금액은 달라질 수 있습니다.</p>
+    <a class="go" href="/nekocheck/">네코체크 열기 →</a>
+  </section>
+
+  <section class="tool" id="tour">
+    <span class="tag">일본 일정</span>
+    <h2>투어체크</h2>
+    <p class="sub">도시·기간·스타일만 고르면 일정 초안이 나오고, 마음에 안 드는 칸만 눌러서 바꿉니다.</p>
+    <h3>이럴 때 엽니다</h3>
+    <p>일본 여행 날짜는 정했는데 동네 순서와 하루 동선을 아직 못 정했을 때.</p>
+    <h3>쓰는 순서</h3>
+    <ol class="steps">
+      <li>도시, 도착 공항, 기간, 여행 스타일을 고릅니다. 날짜를 넣으면 요일별 휴관일이 칸에 표시됩니다.</li>
+      <li>초안에서 바꾸고 싶은 칸만 눌러 그 동네 후보로 교체합니다. 비우거나 지울 수도 있습니다.</li>
+      <li>숙소 위치를 넣으면 동선에 반영됩니다.</li>
+      <li>완성된 일정은 링크나 텍스트로 복사하고, 인쇄·PDF로 저장합니다. 교통패스가 고민되면 네코체크로 넘어갑니다.</li>
+    </ol>
+    <div class="ex"><b>예시</b> 도쿄 2박 3일, 첫날 도착 시간 입력 → 스타일을 고르면 Day 1부터 초안이 채워집니다. 연말연시(12월 28일~1월 4일 무렵)에는 쉬는 시설이 많아 칸에 휴관 표시가 붙습니다.</div>
+    <p class="uses">휴관일과 영업시간은 바뀔 수 있어 방문 전에 한 번 더 확인하는 걸 전제로 만들었습니다.</p>
+    <a class="go" href="/tourcheck/">투어체크 열기 →</a>
+  </section>
+
+  <section class="tool" id="nyam">
+    <span class="tag">유명인 단골 맛집</span>
+    <h2>냠냠체크</h2>
+    <p class="sub">연예인이 방송에서 다녀간 집을 지도에서 찾고, 지금 있는 자리에서 가까운 순으로 봅니다.</p>
+    <h3>이럴 때 엽니다</h3>
+    <p>여행지나 동네에서 "오늘 뭐 먹지"만 남았을 때. 유명인이 간 집을 기준으로 후보를 좁히고 싶을 때.</p>
+    <h3>쓰는 순서</h3>
+    <ol class="steps">
+      <li>사람 칩(성시경·최자·풍자·BTS·아이유 등)이나 지역으로 후보를 좁힙니다.</li>
+      <li>내 위치를 누르면 가까운 순으로 정렬됩니다. 지도 핀을 누르면 그 집의 메뉴와 정보가 열립니다.</li>
+      <li>고르기 어려우면 "오늘 뭐 먹지?" 버튼으로 한 곳을 뽑습니다.</li>
+      <li>네이버 지도·카카오맵·길찾기 버튼으로 바로 이동합니다.</li>
+    </ol>
+    <div class="ex"><b>예시</b> 서울 용산에서 풍자 칩을 누르면 섬집(간장게장), 오복순대국 같은 후보가 거리순으로 나옵니다. 영어 화면도 같은 목록을 제공합니다.</div>
+    <p class="uses">목록 수는 데이터에서 자동으로 계산해 표시합니다. 방송에 나온 집이라도 영업시간과 휴무는 바뀔 수 있습니다.</p>
+    <a class="go" href="/nyamnyamcheck/">냠냠체크 열기 →</a>
+  </section>
+
+  <section class="tool" id="hanip">
+    <span class="tag">영상 속 상품</span>
+    <h2>한입</h2>
+    <p class="sub">영상에서 소개한 상품을 한 페이지에 정리해 둔 큐레이터 페이지입니다.</p>
+    <h3>이럴 때 엽니다</h3>
+    <p>영상에서 본 사과·한우·찐빵 같은 상품의 구성과 가격을 다시 확인하고 싶을 때.</p>
+    <h3>보는 법</h3>
+    <ol class="steps">
+      <li>상품마다 구성(중량·수량)과 가격, 가격을 확인한 날짜가 적혀 있습니다.</li>
+      <li>가격과 배송 조건은 바뀔 수 있어 구매 전에 판매 화면에서 다시 확인합니다.</li>
+      <li>구매 링크는 제휴 링크이며, 주문이 발생하면 수수료를 받는다는 고지를 상품마다 표시합니다.</li>
+    </ol>
+    <p class="uses">이 페이지는 계산 도구가 아니라 상품 정리 페이지입니다. 가격 판단의 기준이 아니라 구성을 확인하는 용도로 쓰세요.</p>
+    <a class="go" href="/hanip/">한입 열기 →</a>
+  </section>
+
+  <h2 id="flows" style="margin-top:30px">이어 쓰는 순서</h2>
+  <p class="lead" style="margin-bottom:16px">도구는 따로 쓰기보다 순서대로 이어 쓸 때 가장 쓸모가 있습니다.</p>
+
+  <div class="flow">
+    <h3 style="margin-top:0">필리핀 어학연수 한 달 준비</h3>
+    <ol>
+      <li><a href="/mangocheck/">망고체크</a>에 입국일·출국일·아이 생년월일을 넣어 30일 안에 들어오는지 확인합니다.</li>
+      <li>결과에 나온 준비 일정대로 eTravel과 동반 서류를 챙깁니다.</li>
+      <li>숙소가 정해지면 <a href="/mangocheck/cebu-map/">세부 지도</a>에서 걸어갈 마트와 첫 끼를 미리 담아 둡니다.</li>
+    </ol>
+  </div>
+
+  <div class="flow">
+    <h3 style="margin-top:0">일본 3박 4일</h3>
+    <ol>
+      <li><a href="/tourcheck/">투어체크</a>로 도시·기간·스타일을 넣어 일정 초안을 만듭니다.</li>
+      <li>일정의 하루 탑승 횟수를 세어 <a href="/nekocheck/">네코체크</a>에 넣고, 패스가 이득인지 확인합니다.</li>
+      <li>일정 칸 사이 빈 시간은 <a href="/nyamnyamcheck/">냠냠체크</a>에서 근처 한 끼로 채웁니다.</li>
+    </ol>
+  </div>
+
+  <div class="flow">
+    <h3 style="margin-top:0">국내 주말 한 끼</h3>
+    <ol>
+      <li><a href="/nyamnyamcheck/">냠냠체크</a>에서 지역을 고르고 거리순으로 정렬합니다.</li>
+      <li>마음에 드는 곳은 지도에 저장해 두고, 현장에서 길찾기로 엽니다.</li>
+    </ol>
+  </div>
+
+  <h2 id="faq" style="margin-top:30px">자주 묻는 질문</h2>
+  <details><summary>계산 결과가 실제 입국 심사와 다를 수 있나요?</summary><p>네. 참고용 계산기입니다. 필리핀 체류 기한은 입국할 때 받은 체류 허가가 기준이고, 일본 교통패스는 요금 개정과 이용 조건으로 결과가 달라질 수 있습니다. 결제 전에 운영사 공식 안내를 확인하세요.</p></details>
+  <details><summary>입력한 날짜나 위치가 저장되나요?</summary><p>아니요. 계산은 브라우저 안에서 끝나고 서버로 보내지 않습니다. 공유 링크에도 날짜와 생년월일은 담기지 않습니다. 위치는 내 위치 버튼을 눌렀을 때 거리 계산에만 쓰입니다.</p></details>
+  <details><summary>요금과 정책은 언제 기준인가요?</summary><p>화면에 기준 시점을 적어 두었습니다. 네코체크는 2026년 12월 요금 기준입니다. 기준이 오래된 화면을 보면 <a href="/contact/">문의</a>로 알려 주세요.</p></details>
+  <details><summary>앱을 설치해야 하나요?</summary><p>아니요. 브라우저에서 바로 열립니다. 홈 화면에 추가하면 앱처럼 쓸 수 있지만 필수는 아닙니다.</p></details>
+  <details><summary>광고나 제휴 링크가 결과에 영향을 주나요?</summary><p>아니요. 계산 결과와 순서는 입력값으로만 정해집니다. 사이트 운영을 위해 광고와 제휴 링크를 쓰고 있고, 해당 링크에는 고지를 표시합니다.</p></details>
+
+  <h2 style="margin-top:30px">함께 쓰는 다른 도구</h2>
+  <div class="other">
+    <a href="/funmath/"><b>아마수학</b><span>초2 2-1·2-2 전 단원을 매일 20문제로 연습하는 수학 앱. 학습 기록은 브라우저에 저장됩니다.</span></a>
+    <a href="https://funtoday.pages.dev/" rel="noopener"><b>펀투데이</b><span>운세·궁합·직업 시계 같은 1분 테스트 모음.</span></a>
+  </div>
+
+  <footer>
+    <span>문의: <a href="mailto:aiwingsh@gmail.com">aiwingsh@gmail.com</a></span>
+    <span><a href="/">홈</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+</body>
+</html>
