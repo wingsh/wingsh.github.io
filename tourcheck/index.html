@@ -554,6 +554,8 @@ box-shadow: var(--sh-sm);
 .pass-card .go:hover { background: var(--sun); }
 .pass-card .go svg { width: 14px; height: 14px; }
 .pass-card { background: #F0E9FA; }
+/* 숙소 카드: pass-card 구조를 그대로 쓰고 배경만 바꿈 */
+.pass-card.stay-card { background: #E8F6FB; }
 .pass-card p.pc-relation { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .pass-card .pc-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 @media (max-width: 700px) {
@@ -1188,7 +1190,7 @@ crossorigin="anonymous"></script>
 <button type="button" class="stay-x" id="stayClear" aria-label="숙소 지정 초기화" title="숙소 초기화" hidden><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
 </div>
 <div class="stay-affiliate" id="stayAffiliate" hidden>
-<a href="https://www.trip.com/t/ZVOZE68rZX2" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="stayAffiliateDisclosure">오사카 숙소 가격 보기 · 트립닷컴 <span aria-hidden="true">↗</span></a>
+<a id="stayAffiliateLink" href="https://kr.trip.com/hotels/list?city=228&amp;display=%EB%8F%84%EC%BF%84&amp;optionId=228&amp;optionType=City&amp;optionName=%EB%8F%84%EC%BF%84&amp;Allianceid=11658718&amp;SID=338011997&amp;trip_sub1=tour-tokyo" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="stayAffiliateDisclosure"><span id="stayAffiliateText">도쿄 숙소 가격 보기 · 트립닷컴</span> <span aria-hidden="true">↗</span></a>
 <p id="stayAffiliateDisclosure">제휴 링크로 예약하면 수수료를 받을 수 있어요.</p>
 </div>
 </div>
@@ -1308,6 +1310,20 @@ crossorigin="anonymous"></script>
 </div>
 </div>
 </div>
+
+<section class="pass-card stay-card" id="stayCard" aria-label="숙소 가격 비교">
+<div>
+<div class="pc-label"><span class="pc-dot"></span>숙소 · 트립닷컴 제휴</div>
+<h2 id="stayCardTitle">도쿄 숙소, 가격부터 볼까요?</h2>
+<p>동선에 맞는 동네를 골랐다면 남은 건 가격 비교예요.</p>
+</div>
+<div class="pc-act">
+<a class="go" id="stayCardLink" href="https://kr.trip.com/hotels/list?city=228&amp;display=%EB%8F%84%EC%BF%84&amp;optionId=228&amp;optionType=City&amp;optionName=%EB%8F%84%EC%BF%84&amp;Allianceid=11658718&amp;SID=338011997&amp;trip_sub1=tour-tokyo" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="stayCardDisclosure"><span id="stayCardLinkText">도쿄 호텔 최저가 보기</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+</a>
+<span class="pc-sub" id="stayCardDisclosure">제휴 링크로 예약하면 수수료를 받을 수 있어요.</span>
+</div>
+</section>
 
 <section class="pass-card" aria-label="교통패스 계산 연계">
 <div>
@@ -2629,6 +2645,29 @@ function stayTriggerTxt() {
 if (state.perNight) return nightsFilled() ? lodgeSummary() + " · 박별" : "숙소 고르기 (선택)";
 return state.lodge ? lodgeName(state.lodge) + " · 전일" : "숙소 고르기 (선택)";
 }
+/* 트립닷컴 제휴 호텔 검색 딥링크 (도시별 trip_sub1 라벨로 클릭 구분) */
+var TRIP_HOTEL = {
+tokyo: { id: 228, sub: "tour-tokyo", name: "도쿄" },
+osaka: { id: 219, sub: "tour-osaka", name: "오사카" },
+fukuoka: { id: 248, sub: "tour-fukuoka", name: "후쿠오카" }
+};
+function tripHotelURL(c) {
+var t = TRIP_HOTEL[c];
+if (!t) return "";
+return "https://kr.trip.com/hotels/list?city=" + t.id + "&display=" + encodeURIComponent(t.name) +
+"&optionId=" + t.id + "&optionType=City&optionName=" + encodeURIComponent(t.name) +
+"&Allianceid=11658718&SID=338011997&trip_sub1=" + t.sub;
+}
+function syncTripLinks() {
+var t = TRIP_HOTEL[state.city], url = tripHotelURL(state.city);
+if ($("stayAffiliateLink") && url) $("stayAffiliateLink").href = url;
+if ($("stayAffiliateText") && t) $("stayAffiliateText").textContent = t.name + " 숙소 가격 보기 · 트립닷컴";
+if ($("stayAffiliate")) $("stayAffiliate").hidden = !url || anyLodge();
+if ($("stayCard")) $("stayCard").hidden = !url;
+if (t && $("stayCardTitle")) $("stayCardTitle").textContent = t.name + " 숙소, 가격부터 볼까요?";
+if ($("stayCardLink") && url) $("stayCardLink").href = url;
+if ($("stayCardLinkText") && t) $("stayCardLinkText").textContent = t.name + " 호텔 최저가 보기";
+}
 function syncStayTrigger() {
 var btn = $("stayBtn");
 if (!btn) return;
@@ -2639,7 +2678,7 @@ $("stayBtnSub").textContent = state.perNight
 : (state.lodge ? "여행 내내 같은 숙소 · 눌러서 바꾸기" : "동네나 호텔을 골라 동선에 반영해요");
 btn.classList.toggle("is-set", set);
 $("stayClear").hidden = !set;
-$("stayAffiliate").hidden = state.city !== "osaka" || anyLodge();
+syncTripLinks();
 }
 function stayHit(a, h, q) {
 var hay = (h.n + " " + h.j + " " + (h.d || "") + " " + hoodLabel(a)).toLowerCase();
