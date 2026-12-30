@@ -221,3 +221,24 @@ test('Osaka booking: rerender clears stale URL; delta 100, ties and empty config
     assert.equal(page.get('osakaBookingLink').getAttribute('href'), undefined);
   }
 });
+
+const stayCities = { tokyo: [228, '도쿄'], osaka: [219, '오사카'], kyoto: [734, '교토'], fukuoka: [248, '후쿠오카'] };
+
+test('Stay panel: every city links to its trip.com hotel search with the neko sub-id', () => {
+  const page = open();
+  for (const [city, [id, name]] of Object.entries(stayCities)) {
+    page.state.city = city;
+    page.paint();
+    assert.equal(page.get('stayBooking').hidden, false, city);
+    const href = page.get('stayBookingLink').getAttribute('href');
+    assert.ok(href.startsWith('https://kr.trip.com/hotels/list?city=' + id), city);
+    assert.match(href, /Allianceid=11658718/);
+    assert.match(href, /SID=338011997/);
+    assert.match(href, /trip_sub1=neko/);
+    assert.match(href, new RegExp('trip_sub2=' + city));
+    assert.equal(page.get('stayBookingLink').textContent, name + ' 호텔 최저가 보기');
+  }
+  assert.match(html, /id="stayBookingLink" target="_blank" rel="sponsored noopener noreferrer"/);
+  assert.match(html, /제휴 링크 · 이 링크로 예약하면 수수료를 받을 수 있어요/);
+  assert.equal((html.match(/id="stayBookingLink"/g) || []).length, 1);
+});
