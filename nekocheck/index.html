@@ -186,17 +186,17 @@
       .bar-fill.card { background: var(--pink); }
       .bar-fill small { font-weight: 500; color: var(--mut); margin-left: 6px; font-size: 12px; }
       .break-even { font-size: 14px; margin: 10px 0 0; }
-      .osaka-booking {
+      .osaka-booking, .stay-booking {
         margin-top: 12px; padding: 12px; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff;
       }
-      .osaka-booking p { margin: 0 0 8px; font-size: 13px; color: var(--mut); }
-      .osaka-booking p:first-child { color: var(--ink); font-weight: 700; }
-      .osaka-booking a {
+      .osaka-booking p, .stay-booking p { margin: 0 0 8px; font-size: 13px; color: var(--mut); }
+      .osaka-booking p:first-child, .stay-booking p:first-child { color: var(--ink); font-weight: 700; }
+      .osaka-booking a, .stay-booking a {
         display: flex; align-items: center; justify-content: center; padding: 8px 10px; min-height: 44px;
         border: 1.5px solid var(--ink); border-radius: 10px; background: var(--mint); color: var(--ink);
         text-align: center; font-weight: 800;
       }
-      .osaka-booking a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      .osaka-booking a:focus-visible, .stay-booking a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
       .neko-box {
         display: flex; gap: 12px; align-items: flex-start; background: #FFF1D6;
         border: 3px solid var(--ink); border-radius: 18px; padding: 10px 14px; margin-top: 14px;
@@ -843,6 +843,12 @@
             <p id="osakaBookingHelp"></p>
             <a id="osakaBookingLink" target="_blank" rel="sponsored noopener noreferrer"
               aria-describedby="osakaBookingHelp"></a>
+          </aside>
+
+          <aside class="stay-booking" id="stayBooking" aria-label="숙소 검색 제휴 링크" hidden>
+            <p>숙소 가격 비교 · 트립닷컴</p>
+            <a id="stayBookingLink" target="_blank" rel="sponsored noopener noreferrer">도쿄 호텔 최저가 보기</a>
+            <p>제휴 링크 · 이 링크로 예약하면 수수료를 받을 수 있어요.</p>
           </aside>
 
           <details class="fold nc-acc" id="calcFold">
@@ -1594,6 +1600,24 @@
         var OSAKA_BOOKING_URL = "https://affiliate.klook.com/redirect?aid=148301&aff_adid=1652656&k_site=https%3A%2F%2Fwww.klook.com%2Fko%2Factivity%2F82312-amazing-pass-osaka";
         var OSAKA_STANDARD_PASSES = { ap1: "1일권", ap2: "2일권" };
 
+        // 트립닷컴 제휴 호텔 검색 딥링크. Allianceid/SID 고정, trip_sub1=neko + trip_sub2=도시.
+        var TRIP_HOTEL = {
+          tokyo: { id: 228, sub: "tokyo", name: "도쿄" },
+          osaka: { id: 219, sub: "osaka", name: "오사카" },
+          kyoto: { id: 734, sub: "kyoto", name: "교토" },
+          fukuoka: { id: 248, sub: "fukuoka", name: "후쿠오카" }
+        };
+        function renderStayBooking(city) {
+          var panel = $("stayBooking"), link = $("stayBookingLink"), t = TRIP_HOTEL[city];
+          if (!panel || !link) return;
+          panel.hidden = !t;
+          if (!t) { link.removeAttribute("href"); link.textContent = ""; return; }
+          link.setAttribute("href", "https://kr.trip.com/hotels/list?city=" + t.id
+            + "&display=" + encodeURIComponent(t.name) + "&optionId=" + t.id + "&optionType=City&optionName=" + encodeURIComponent(t.name)
+            + "&Allianceid=11658718&SID=338011997&trip_sub1=neko&trip_sub2=" + t.sub);
+          link.textContent = t.name + " 호텔 최저가 보기";
+        }
+
         function renderOsakaBooking(r, city, href) {
           var panel = $("osakaBooking"), link = $("osakaBookingLink"), help = $("osakaBookingHelp");
           var days = r.bestPass.key === "ap1" || r.bestPass.key === "ap2"
@@ -1621,6 +1645,7 @@
           var r = calc();
           var v = verdict(r);
           renderOsakaBooking(r, state.city, OSAKA_BOOKING_URL);
+          renderStayBooking(state.city);
           var waiting = !!r.pending || (state.city === "osaka" && r.attrCount === 0);
           var tone = waiting ? "is-pending" : (v.cls === "ok" ? "is-pass" : v.cls === "warn" ? "is-ic" : "is-idle");
 
