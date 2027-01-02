@@ -52,6 +52,10 @@
   .summary p + p{color:var(--muted);font-size:12px}
   .tags{display:flex;flex-wrap:wrap;gap:4px 5px;margin:8px 0 0;padding:0;list-style:none}
   .tags li{background:#faf2dc;border-radius:999px;color:var(--brown);padding:2px 6px;font-size:11px;line-height:1.45}
+
+  .section{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin:2px 2px -1px;color:var(--brown);font-size:13px;font-weight:780;letter-spacing:-.01em;line-height:1.3}
+  .section svg{width:17px;height:17px;flex:none}
+  .section + .product{margin-top:0}
   @media(min-width:660px){
     .wrap{padding-top:54px}
     .intro{margin-bottom:27px}
@@ -69,6 +73,11 @@
     .date{font-size:12px}
     .button{min-height:45px;margin-top:14px}
     .web{margin-top:3px}
+    .section{font-size:14px;margin:4px 3px 0}
+    .section svg{width:18px;height:18px}
+    .product.featured{grid-column:1/-1;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:20px}
+    .product.featured .photo{grid-row:2/span 2;align-self:center}
+    .product.featured .details{align-self:center;padding:0 3px}
   }
 </style>
 </head>
@@ -83,6 +92,29 @@
     <p class="disclosure">이 포스팅은 올리브영 쇼핑 큐레이터 활동의 일환으로, 구매 시 일정 금액의 수수료를 제공받습니다.</p>
   </header>
   <main aria-label="추천 상품">
+    <h2 class="section" id="cooking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M2.5 9h19"/><path d="M9 6.5c0-1 1-1.3 1-2.5M14 6.5c0-1 1-1.3 1-2.5"/></svg><span>쿠킹 가전</span></h2>
+    <!-- CG-01 · 쿠팡 파트너스 1호 카드 (측정 매핑용 내부 라벨, 화면 표시 없음) -->
+    <article class="product product-with-intro featured" data-curator="CG-01">
+      <p class="disclosure card-intro">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <img class="photo" src="ninja-crispi.webp" width="760" height="760" alt="닌자 크리스피 올인원 유리 에어프라이어 3.8L + 1.4L 세트">
+      <div class="details">
+        <p class="meta"><span class="channel">닌자</span></p>
+        <h2>닌자 크리스피 올인원 유리 에어프라이어</h2>
+        <p class="option">3.8L + 1.4L 세트 · FN100KRWH</p>
+        <p class="pricing"><span class="price">202,300원</span><span class="date"><time datetime="2027-01-02">1.2</time> 확인가</span></p>
+      </div>
+      <div class="summary">
+        <p>유리 용기 안에서 익는 게 그대로 보이는 오븐형 에어프라이어. 3.8L 본체에 1.4L 용기가 함께 옵니다.</p>
+        <p>1.2 쿠팡 기준 정가 249,900원에서 19% 할인에 쿠폰 5,750원까지 더해 202,300원이고, 로켓배송 무료배송이에요.</p>
+        <p>가격과 배송 조건은 바뀔 수 있으니 구매 전 확인해 주세요.</p>
+      </div>
+      <a class="button" href="https://link.coupang.com/a/jXnZAVO0E8" rel="sponsored nofollow" aria-label="닌자 크리스피 올인원 유리 에어프라이어, 쿠팡에서 상품 보기">
+        <span>쿠팡에서 상품 보기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <ul class="tags" aria-label="관련 태그"><li>#닌자크리스피</li><li>#유리에어프라이어</li><li>#에어프라이어</li><li>#쿠킹가전</li><li>#주방가전</li></ul>
+    </article>
+    <h2 class="section" id="snacks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z"/><path d="M3 9h18"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg><span>간식·선물</span></h2>
     <!-- OY-01 · 올리브영 쇼핑 큐레이터 1호 카드 (측정 매핑용 내부 라벨, 화면 표시 없음) -->
     <article class="product" data-curator="OY-01">
       <img class="photo" src="oliveyoung-tea.webp" width="760" height="760" alt="오설록 프리미엄 티 컬렉션 10종 선물 세트">
